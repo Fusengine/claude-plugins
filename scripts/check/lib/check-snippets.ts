@@ -5,45 +5,36 @@ import { readFileSync } from "node:fs";
 import { isBuiltin } from "node:module";
 import { join, resolve } from "node:path";
 import type { Diagnostic, Snippet, SnippetDefect, SnippetOptions, SnippetReport, UncheckedPackage } from "../interfaces/snippet-check";
-import { packageMentions } from "./package-mentions";
 import { parseSpec } from "./package-spec";
 import { markdownFiles } from "./plugin-files";
 import { lookupPackage } from "./registry";
 import { snippetsOf } from "./snippet-blocks";
 import { compile } from "./snippet-compile";
+import { COMPILER_VERSION, ensureCompiler } from "./snippet-compiler";
 import { isDefect, packageOf, parseDiagnostics } from "./snippet-diagnostics";
 import { borrowImports, knownImports } from "./snippet-imports";
-import { bunInstall, ensureInstalled, installedBefore, versionsOf } from "./snippet-install";
+import { bunInstaller, ensureInstalled, installedBefore, versionsOf } from "./snippet-install";
 import { removeUnparsed, writeProject } from "./snippet-project";
+import { pickRange, statedRanges } from "./snippet-ranges";
 
 const PARALLEL = 12;
 /** A file name written where a package is expected (`import "db.ts"`) is not a package. */
 const FILE_LIKE = /\.(?:[cm]?[tj]sx?|json|css)$/;
 /** `from "x"`, `import "x"`, `import("x")`, `require("x")`, `vi.mock("x")`; not a method call: `db.from("users")`. */
 const IMPORT = /(?:(?<!\.)\bfrom\s*|\b(?:import|require|mock)\s*\(?\s*)["']([^"']+)["']/g;
+/** Packages the script itself depends on: a page cannot write another version for them. */
+const RESERVED = new Map([
+	["typescript", COMPILER_VERSION],
+	["@types/node", "latest"],
+	["@types/react", "latest"],
+	["@types/react-dom", "latest"],
+]);
 const REASON = { missing: "not on the registry (packages.ts reports it)", private: "private scope or workspace name" };
 
 /** Packages the examples import: not a path, an alias, a Node module or a placeholder. */
 function importedPackages(snippets: Snippet[]): string[] {
 	const names = snippets.flatMap(({ code }) => [...code.matchAll(IMPORT)].map((match) => packageOf(match[1] ?? "")));
 	return [...new Set(names)].filter((name): name is string => !!name && !isBuiltin(name) && !FILE_LIKE.test(name) && !!parseSpec(name)).sort();
-}
-
-/** Version range the plugin states for a package: the highest major written, else the latest. */
-function statedRange(ranges: string[]): string {
-	const major = (range: string) => Number(/\d+/.exec(range)?.[0] ?? -1);
-	return ranges.reduce((best, range) => (major(range) > major(best) ? range : best), "latest");
-}
-
-/** Ranges written next to each package name in the install commands of the plugin pages. */
-function statedRanges(pluginDir: string): Map<string, string[]> {
-	const ranges = new Map<string, string[]>();
-	for (const file of markdownFiles(pluginDir)) {
-		for (const { name, range } of packageMentions(readFileSync(join(pluginDir, file), "utf8"))) {
-			if (range) ranges.set(name, [...(ranges.get(name) ?? []), range]);
-		}
-	}
-	return ranges;
 }
 
 /** A compiler message placed on its line of the Markdown page. */
@@ -60,7 +51,7 @@ function placed(plugin: string, snippet: Snippet, { line, code, message }: Diagn
  * @param options - Cache folder, registry, compiler and installer
  */
 export async function checkSnippets(plugin: string, pluginDir: string, options: SnippetOptions): Promise<SnippetReport> {
-	const { registry, skills = [], install = bunInstall } = options;
+	const { registry, skills = [], install = bunInstaller(registry) } = options;
 	const dir = resolve(options.cache, plugin);
 	const report: SnippetReport = { defects: [], unparsed: [], blocks: 0, skipped: [], notChecked: [], versions: {} };
 	const pages = markdownFiles(pluginDir).filter((file) => skills.length === 0 || skills.some((skill) => file.startsWith(`skills/${skill}/`)));
@@ -72,23 +63,44 @@ export async function checkSnippets(plugin: string, pluginDir: string, options: 
 	}
 	if (snippets.length === 0) return report;
 
-	const ranges = statedRanges(pluginDir);
-	const before = installedBefore(dir);
-	const wanted: Record<string, string> = { typescript: "latest", "@types/node": "latest" };
 	const unchecked = (name: string, reason: string) => report.notChecked.push({ name, reason } satisfies UncheckedPackage);
+	// The compiler comes first and never from a page: the pinned `typescript`, run by its real path.
+	const compiler = options.tsc ? { tsc: options.tsc } : await ensureCompiler(options.cache, install);
+	if ("error" in compiler) {
+		unchecked("typescript", `compiler install failed: ${compiler.error}`);
+		return report;
+	}
+
+	const { ranges, refused } = statedRanges(pluginDir);
+	const before = installedBefore(dir);
+	const wanted: Record<string, string> = { "@types/node": "latest" };
 	const imports = importedPackages(snippets);
 	const queue = imports.values();
 	await Promise.all(
 		Array.from({ length: PARALLEL }, async () => {
 			for (const name of queue) {
-				const status = name in before ? ({ state: "found" } as const) : await lookupPackage(name, registry);
-				if (status.state === "found") wanted[name] = statedRange(ranges.get(name) ?? []);
+				if (parseSpec(name)?.name !== name) {
+					unchecked(name, "not a package name");
+					continue;
+				}
+				const reserved = RESERVED.get(name);
+				const source = refused.get(name);
+				if (reserved) {
+					wanted[name] = reserved;
+					continue;
+				}
+				if (source) {
+					unchecked(name, `written as ${name}@${source} on a page: not a plain npm version, range or tag`);
+					continue;
+				}
+				const status = Object.hasOwn(before, name) ?({ state: "found" } as const) : await lookupPackage(name, registry);
+				if (status.state === "found") wanted[name] = pickRange(ranges.get(name) ?? []);
 				else unchecked(name, status.state === "unchecked" ? status.reason : REASON[status.state]);
 			}
 		}),
 	);
 	if (imports.some((name) => name === "react" || name === "react-dom")) {
-		const types = statedRange(ranges.get("react") ?? []);
+		const types = pickRange(ranges.get("react") ?? []);
 		for (const name of ["@types/react", "@types/react-dom"]) wanted[name] = /^\D*\d/.test(types) ? `^${/\d+/.exec(types)?.[0]}` : "latest";
 	}
 
@@ -100,7 +112,7 @@ export async function checkSnippets(plugin: string, pluginDir: string, options: 
 	report.versions = versionsOf(dir, Object.keys(wanted));
 	const project = join(dir, "work");
 	const files = writeProject(project, snippets);
-	const tsc = options.tsc ?? [join(dir, "node_modules/.bin/tsc")];
+	const { tsc } = compiler;
 	const messages = async (...flags: string[]) => parseDiagnostics(await compile(tsc, project, dir, flags));
 	let diagnostics: Diagnostic[];
 	try {

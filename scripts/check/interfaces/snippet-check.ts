@@ -49,6 +49,16 @@ export interface KnownImports {
 	all: Map<string, string>;
 }
 
+/** Version ranges the pages write, and the package names written with a version text that is not plain. */
+export interface StatedRanges {
+	ranges: Map<string, string[]>;
+	/** Package name to the text that made it refused. */
+	refused: Map<string, string>;
+}
+
+/** The command that runs the pinned compiler, or why it is not available. */
+export type CompilerPath = { tsc: string[] } | { error: string };
+
 /** One compiler message. */
 export interface Diagnostic {
 	file: string;

@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { Snippet } from "../interfaces/snippet-check";
 import { checkSnippets } from "../lib/check-snippets";
+import { COMPILER_VERSION } from "../lib/snippet-compiler";
 import { isDefect, parseDiagnostics } from "../lib/snippet-diagnostics";
 import { snippetsOf } from "../lib/snippet-blocks";
 import { writeProject } from "../lib/snippet-project";
@@ -159,12 +160,15 @@ describe("CLI", () => {
 		expect(cli(["nope"]).code).toBe(2);
 		expect(cli(["demo", "--bogus"]).code).toBe(2);
 	});
-	/** A cache already holding the base packages, with a compiler shim: no install runs. */
+	/** A cache already holding the base packages and the pinned compiler (a stand-in running `bunx tsc`): no install runs. */
 	const seedCache = () => {
-		const dir = join(root, "cli-cache/demo");
-		put("cli-cache/demo/.specs.json", '{"typescript":"latest","@types/node":"latest"}');
-		put("cli-cache/demo/node_modules/.bin/tsc", '#!/bin/sh\ncd / && exec bunx tsc "$@"\n');
-		Bun.spawnSync(["chmod", "+x", join(dir, "node_modules/.bin/tsc")]);
+		put("cli-cache/demo/.specs.json", '{"@types/node":"latest"}');
+		put("cli-cache/demo/node_modules/.keep", "");
+		put("cli-cache/.compiler/.specs.json", `{"typescript":"${COMPILER_VERSION}"}`);
+		put(
+			"cli-cache/.compiler/node_modules/typescript/bin/tsc",
+			'const r = Bun.spawnSync(["bunx", "tsc", ...process.argv.slice(2)], { cwd: "/", stdout: "inherit", stderr: "inherit" });\nprocess.exit(r.exitCode);\n',
+		);
 	};
 	test("unreachable registry: the package is not checked, exit 2", () => {
 		seedCache();

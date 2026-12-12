@@ -50,7 +50,7 @@ Output written to `./dist/src/…` instead of `./dist/…` → set `rootDir`.
 ## Syntax deprecations (now errors)
 
 - `module Foo { … }` namespace syntax → use `namespace Foo { … }` (ambient `declare module "x"` still fine)
-- `import x from "./f.json" asserts { type: "json" }` → `with { type: "json" }` (import attributes)
+- `import x from "./f.json" assert { type: "json" }` → `with { type: "json" }` (import attributes)
 - `/// <reference no-default-lib="true"/>` → use `noLib` / `libReplacement`
 - Passing files on the CLI while a `tsconfig.json` exists → error TS5112; use `tsc --ignoreConfig foo.ts` to opt out
 

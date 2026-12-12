@@ -719,7 +719,7 @@ Perceived 9-12% faster load time (Nielsen Norman Group).
   100% { background-position: 200% 0; }
 }
 .skeleton {
-  background: linear-gradient(90deg, var(--muted) 25%, var(--muted-foreground)/10 50%, var(--muted) 75%);
+  background: linear-gradient(90deg, var(--muted) 25%, color-mix(in oklab, var(--muted-foreground) 10%, transparent) 50%, var(--muted) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }

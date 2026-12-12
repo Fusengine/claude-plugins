@@ -65,14 +65,14 @@ and `useHydrated` come from `@tanstack/react-router`.
 export const Route = createFileRoute('/dashboard')({
   loader: async () => {
     const secret = process.env.API_SECRET // leaked
-    return fetch(url, { headers: { Authorization: secret } })
+    return fetch(url, { headers: { Authorization: `Bearer ${secret}` } })
   },
 })
 
 // ✅ Correct — server-only work behind createServerFn
 const getData = createServerFn({ method: 'GET' }).handler(async () => {
   const secret = process.env.API_SECRET // stays on the server
-  return fetch(url, { headers: { Authorization: secret } })
+  return fetch(url, { headers: { Authorization: `Bearer ${secret}` } })
 })
 export const Route = createFileRoute('/dashboard')({ loader: () => getData() })
 ```

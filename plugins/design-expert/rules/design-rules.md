@@ -20,7 +20,7 @@
 <motion.div
   className="bg-white/80 backdrop-blur-xl rounded-2xl p-6
              border border-white/20 shadow-xl shadow-black/5"
-  whileHover={{ y: -4, shadow: "0 25px 50px -12px rgb(0 0 0 / 0.15)" }}
+  whileHover={{ y: -4, boxShadow: "0 25px 50px -12px rgb(0 0 0 / 0.15)" }}
 >
 ```
 

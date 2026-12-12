@@ -225,7 +225,7 @@ export function LikeButton({ postId, isLiked, likeCount }: LikeButtonProps) {
 ## Debounced Auto-Save
 
 ```typescript
-// modules/editor/hooks/useAutoSave.ts
+// modules/editor/hooks/useAutoSave.tsx
 import { useTransition, useEffect, useRef } from 'react'
 
 export function useAutoSave(

@@ -86,7 +86,7 @@ function Button<T extends React.ElementType = "button">({
   children,
   ...props
 }: ButtonProps<T>) {
-  const Component = as || "button";
+  const Component: React.ElementType = as ?? "button";
   return <Component className="btn" {...props}>{children}</Component>;
 }
 

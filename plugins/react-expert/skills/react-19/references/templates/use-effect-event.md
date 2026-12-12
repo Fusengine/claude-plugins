@@ -141,7 +141,7 @@ export function useWindowResize(onResize?: (size: WindowSize) => void) {
 ## Keyboard Shortcuts
 
 ```typescript
-// modules/cores/hooks/useKeyboardShortcut.ts
+// modules/cores/hooks/useKeyboardShortcut.tsx
 import { useEffect, useEffectEvent } from 'react'
 
 interface ShortcutOptions {
@@ -203,7 +203,7 @@ function Editor() {
 ## Interval with Fresh State
 
 ```typescript
-// modules/timer/hooks/useAutoSave.ts
+// modules/timer/hooks/useAutoSave.tsx
 import { useEffect, useEffectEvent, useRef } from 'react'
 
 interface AutoSaveOptions<T> {

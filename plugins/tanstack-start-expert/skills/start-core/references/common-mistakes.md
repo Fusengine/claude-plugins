@@ -58,11 +58,11 @@ such code into `createServerFn`. Full model in the `start-execution-model` skill
 
 ```tsx
 // Wrong — secret shipped to the client
-loader: async () => fetch(url, { headers: { Authorization: process.env.SECRET } })
+loader: async () => fetch(url, { headers: { Authorization: `Bearer ${process.env.SECRET}` } })
 
 // Correct
 const getData = createServerFn().handler(async () =>
-  fetch(url, { headers: { Authorization: process.env.SECRET } }),
+  fetch(url, { headers: { Authorization: `Bearer ${process.env.SECRET}` } }),
 )
 export const Route = createFileRoute('/x')({ loader: () => getData() })
 ```

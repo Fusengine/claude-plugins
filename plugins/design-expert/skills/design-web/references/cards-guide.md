@@ -148,7 +148,7 @@ Cards are **concise previews** that help users:
 ```tsx
 <motion.div
   className="rounded-xl border bg-card p-4 shadow-sm"
-  whileHover={{ y: -4, shadow: "lg" }}
+  whileHover={{ y: -4, boxShadow: "0 10px 15px -3px rgb(0 0 0 / 0.1)" }}
   transition={{ type: "spring", stiffness: 300 }}
 >
   {children}

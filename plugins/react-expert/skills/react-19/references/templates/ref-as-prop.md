@@ -146,7 +146,7 @@ export function Box<T extends ElementType = 'div'>({
   ref,
   ...props
 }: BoxProps<T>) {
-  const Component = as || 'div'
+  const Component: ElementType = as ?? 'div'
   return <Component ref={ref} {...props} />
 }
 
@@ -267,7 +267,7 @@ export function AutoFocusInput({
 ## Composing Refs
 
 ```typescript
-// modules/cores/lib/compose-refs.ts
+// modules/cores/lib/compose-refs.tsx
 import type { Ref, MutableRefObject, RefCallback } from 'react'
 
 /**

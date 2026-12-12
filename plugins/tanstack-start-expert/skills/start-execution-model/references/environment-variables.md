@@ -65,7 +65,7 @@ export function fetchData() { /* uses apiKey === undefined on Workers */ }
 // ✅ Correct — read inside the per-request handler
 const fetchData = createServerFn().handler(async () => {
   const apiKey = process.env.SECRET_KEY
-  return fetch(url, { headers: { Authorization: apiKey } })
+  return fetch(url, { headers: { Authorization: `Bearer ${apiKey}` } })
 })
 ```
 

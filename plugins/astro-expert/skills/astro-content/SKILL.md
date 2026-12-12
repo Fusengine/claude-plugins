@@ -19,9 +19,9 @@ Also covers MDX authoring with Remark/Rehype plugins and the `astro sync` workfl
 
 Type-safe content management with loaders, Zod schemas, and the unified Content Layer API.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing collections, loaders, and content structure
 2. **fuse-ai-pilot:research-expert** - Verify latest Content Layer docs via Context7/Exa

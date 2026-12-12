@@ -39,7 +39,7 @@ export default defineConfig({
 
 ## Image CDN
 
-With `imageService: true`, `<Image />` and `<Picture />` use Vercel's Image CDN. No need for `@astrojs/sharp` locally — Vercel handles optimization.
+With `imageService: true`, `<Image />` and `<Picture />` use Vercel's Image CDN. No need for `sharp` locally — Vercel handles optimization.
 
 ## ISR (Incremental Static Regeneration)
 

@@ -7,7 +7,7 @@ applies-to: "**/*.astro"
 
 ## Rule: All Types in src/interfaces/
 
-TypeScript interfaces and types MUST live in `src/interfaces/`. Never define types in component files.
+TypeScript interfaces and types must live in `src/interfaces/`. Never define types in component files.
 
 ## Directory Structure
 
@@ -77,7 +77,7 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
 }
 ```
 
-## What NOT to Do
+## What not to do
 
 ```astro
 <!-- BAD: Types defined inside component file -->

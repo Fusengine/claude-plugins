@@ -34,9 +34,9 @@ Astro serializes props passed to client-side components. Supported types:
 ```astro
 <!-- These will error or be lost -->
 <Counter
-  fn={someFunction}      // Functions — NOT serializable
-  stream={readableStream} // Streams — NOT serializable
-  component={MyComp}     // React components — NOT serializable
+  fn={someFunction}      // Functions — not serializable
+  stream={readableStream} // Streams — not serializable
+  component={MyComp}     // React components — not serializable
   client:load
 />
 ```

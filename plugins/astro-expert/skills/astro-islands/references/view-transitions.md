@@ -55,7 +55,7 @@ import { fade, slide } from 'astro:transitions';
 <VideoEmbed client:load transition:persist="media-player" />
 ```
 
-Component is NOT destroyed/recreated — state, event listeners, and DOM persist.
+Component is not destroyed/recreated — state, event listeners, and DOM persist.
 
 ## MPA Mode (Cross-Page Transitions)
 
@@ -101,4 +101,4 @@ Astro auto-reverses slide direction on back navigation. Key lifecycle events:
 
 ### `transition:persist` breaks i18n re-render
 **Symptom:** a persisted island keeps showing the previous locale's text after navigating to a different `/en/`, `/fr/` route.
-**Fix:** persisted components are NOT recreated, so props computed at first render (like translated strings) never update. Drop `transition:persist` on components whose content depends on locale, or re-derive locale-dependent state from the `astro:after-swap` event (read the new URL and re-render) instead of relying on initial props.
+**Fix:** persisted components are not recreated, so props computed at first render (like translated strings) never update. Drop `transition:persist` on components whose content depends on locale, or re-derive locale-dependent state from the `astro:after-swap` event (read the new URL and re-render) instead of relying on initial props.

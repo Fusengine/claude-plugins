@@ -33,7 +33,7 @@ src/
 │   ├── utils.ts             # Shared helpers
 │   └── i18n/                # i18n utilities (if applicable)
 │
-├── interfaces/              # TypeScript types (ALL types here)
+├── interfaces/              # TypeScript types (all types here)
 │   ├── content.interface.ts
 │   ├── component.interface.ts
 │   └── api.interface.ts
@@ -67,9 +67,9 @@ Pages (composition)
 | Components → Components | OK (only for composition) |
 | Pages → lib/ | OK |
 | lib/ → lib/ | OK |
-| Components → Pages | FORBIDDEN |
-| lib/ → Components | FORBIDDEN |
-| Pages → Content directly | FORBIDDEN (use lib/) |
+| Components → Pages | Forbidden |
+| lib/ → Components | Forbidden |
+| Pages → Content directly | Forbidden (use lib/) |
 
 ## Naming Conventions
 

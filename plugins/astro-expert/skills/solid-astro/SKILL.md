@@ -16,9 +16,9 @@ Provides ready-to-copy templates for components, layouts, services, and interfac
 
 # SOLID Astro — Modular Architecture
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze project structure, naming, and existing patterns
 2. **fuse-ai-pilot:research-expert** - Verify Astro 7 architecture best practices via Context7/Exa
@@ -28,9 +28,9 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ---
 
-## Codebase Analysis (MANDATORY)
+## Codebase Analysis (mandatory)
 
-Before ANY implementation:
+Before any implementation:
 
 1. Explore `src/` directory to understand existing architecture
 2. Read existing similar files to follow established naming and patterns
@@ -39,9 +39,9 @@ Before ANY implementation:
 
 ---
 
-## DRY Enforcement (MANDATORY)
+## DRY Enforcement (mandatory)
 
-Before writing ANY new code:
+Before writing any new code:
 
 1. **Grep for similar logic** — function names, class patterns, component names
 2. Check `src/lib/` for existing utilities

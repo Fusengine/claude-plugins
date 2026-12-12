@@ -44,7 +44,7 @@ Severity scale, noise policy and report format: [security-rules.md](../../plugin
 
 ## Scanner Coverage
 
-The harness scanner (`bun ${CLAUDE_PLUGIN_ROOT}/../node_modules/@fusengine/harness/dist/cli/bin.mjs scan <dir>`) is a first-pass pattern scanner whose coverage is narrower than the skill's patterns and is being extended; an empty result is not a clean result. The agent always completes it with the manual patterns of the `security-scan` skill for every language and file type in scope. External scanners are optional: checked with `command -v`, never installed, reported "not run" when absent.
+The harness scanner (`bun $HOME/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/dist/cli/bin.mjs scan <dir>`) is a first-pass pattern scanner whose coverage is narrower than the skill's patterns and is being extended; an empty result is not a clean result. The agent always completes it with the manual patterns of the `security-scan` skill for every language and file type in scope. External scanners are optional: checked with `command -v`, never installed, reported "not run" when absent.
 
 ## Supported Languages
 

@@ -1,7 +1,7 @@
 ---
 name: design-review
 description: "Use when a design deliverable is about to be reported done — the final quality gate after design-motion or a mobile mockup."
-when-to-use: "After design-motion (or directly after the mockup for design-ios/design-android) — the last step before reporting a design deliverable done. Also the target of design-method's critique.md and audit.md moves."
+when_to_use: "After design-motion (or directly after the mockup for design-ios/design-android) — the last step before reporting a design deliverable done. Also the target of design-method's critique.md and audit.md moves."
 keywords: review, audit, critique, challenger, p0-p3, no-aggregate-score, wcag, anti-slop, contrast, lookalike-test, body-sequence, je-reproduis
 priority: critical
 related: design-method, design-motion, design-system, ux-copy

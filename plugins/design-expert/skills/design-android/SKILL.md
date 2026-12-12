@@ -1,7 +1,7 @@
 ---
 name: design-android
 description: "Use when designing an Android screen or flow — deliverable is a device-framed HTML mockup and developer handoff spec, never Compose code."
-when-to-use: "Designing an Android screen or flow — the deliverable is a device-framed HTML mockup and a handoff spec for an Android developer to implement, not working Compose."
+when_to_use: "Designing an Android screen or flow — the deliverable is a device-framed HTML mockup and a handoff spec for an Android developer to implement, not working Compose."
 keywords: android, material3, expressive, compose, handoff, mockup, window-size-classes, elevation, fab, motion
 priority: critical
 related: design-method, design-system, design-review

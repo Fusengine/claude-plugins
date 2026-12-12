@@ -2,11 +2,13 @@
  * Offline fixtures for the version-switch tests: a fake harness package, a live
  * dir that holds it as a real directory, and a fake installer.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { DepsTarget, InstallFn } from "../interfaces/ensure-deps";
 
-export const ROOT = "/tmp/fusengine-test-version-switch";
+/** One folder per test process: two suites running at once (agents, CI shards) must not delete each other's fixtures. */
+export const ROOT = mkdtempSync(join(tmpdir(), "fusengine-version-switch-"));
 export const PKG = "@fusengine/harness";
 export const HASH_OLD = "hook-entry-OLD.mjs";
 export const HASH_NEW = "hook-entry-NEW.mjs";

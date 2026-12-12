@@ -8,6 +8,8 @@ import { existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, rmSync, wr
 import { join } from "node:path";
 import type { InstallFn } from "../interfaces/ensure-deps";
 import { switchToLockedVersion } from "../services/versioned-install";
+import { swapPaths } from "../utils/atomic-rename";
+import { startPoller } from "./helpers/marker-poller";
 import {
 	fakeInstall,
 	HASH_NEW,
@@ -22,6 +24,9 @@ import {
 
 beforeEach(() => rmSync(ROOT, { recursive: true, force: true }));
 afterEach(() => rmSync(ROOT, { recursive: true, force: true }));
+
+/** Reads the poller must make around the switch. */
+const READS = 200;
 
 const isLink = (dir: string): boolean => lstatSync(join(dir, "node_modules", PKG)).isSymbolicLink();
 
@@ -56,26 +61,31 @@ describe("switchToLockedVersion", () => {
 				await switchToLockedVersion(t, fakeInstall, 5_000);
 				writeFileSync(join(t.dir, "bun.lock"), lockText("0.1.116"));
 			}
-			const flag = join(t.dir, "stop.flag");
-			const poller = Bun.spawn(
-				[
-					process.execPath,
-					"-e",
-					`const fs=require("fs");let bad=0,n=0;const p=${JSON.stringify(t.marker)};
-					while(!fs.existsSync(${JSON.stringify(flag)})){n++;try{fs.readFileSync(p,"utf8")}catch{bad++}}
-					console.log(JSON.stringify({bad,n}));`,
-				],
-				{ stdout: "pipe" },
-			);
-			await new Promise((r) => setTimeout(r, 150));
-			await switchToLockedVersion(t, fakeInstall, 5_000);
-			await new Promise((r) => setTimeout(r, 100));
-			writeFileSync(flag, "x");
-			const out = JSON.parse(await new Response(poller.stdout).text()) as { bad: number; n: number };
-			expect(out.n).toBeGreaterThan(100);
-			expect(out.bad).toBe(0);
+			// No sleeps: the poller must have read the path READS times before the switch, and (for
+			// the exchange of a real directory) both just before and just after it; the amount of
+			// reads is what is waited for, never an elapsed time, so machine load cannot change the verdict.
+			const poller = startPoller(t.marker, t.dir);
+			let swaps = 0;
+			const swap = (a: string, b: string): boolean => {
+				swaps++;
+				poller.waitMoreSync(READS);
+				const swapped = swapPaths(a, b);
+				poller.waitMoreSync(READS);
+				return swapped;
+			};
+			try {
+				await poller.waitMore(READS);
+				expect(await switchToLockedVersion(t, fakeInstall, 5_000, swap)).toBe("switched");
+				await poller.waitMore(READS);
+				const out = await poller.stop();
+				expect(swaps).toBe(mode === "convert" ? 1 : 0); // a symlink is replaced by rename, not exchanged
+				expect(out.n).toBeGreaterThanOrEqual(2 * READS);
+				expect(out.bad).toBe(0);
+			} finally {
+				await poller.kill();
+			}
 		}
-	});
+	}, 120_000);
 
 	test("failing installer leaves the live tree untouched and no stage behind", async () => {
 		const t = makeLive("fail", "0.1.113", "0.1.115");

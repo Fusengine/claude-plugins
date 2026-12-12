@@ -8,6 +8,24 @@ import type { ExecutableHook } from "../../interfaces/hooks";
 export const FIXTURE_PATH = `${import.meta.dir}/../fixtures/hook-fixture.mjs`;
 
 /**
+ * Hooks that each wait until all of them have started (fixture mode `rendezvous`).
+ * Run in parallel, every hook answers `met-<n>`; run one after the other, the first
+ * waits alone and answers `alone-<n>`.
+ *
+ * @param dir Empty folder shared by the hooks (one marker file per started hook).
+ * @param count Number of hooks.
+ * @returns The hooks, with ids 0 to count-1.
+ */
+export function rendezvousHooks(dir: string, count: number): ExecutableHook[] {
+	return Array.from({ length: count }, (_, id) => ({
+		command: `bun ${FIXTURE_PATH} rendezvous ${dir} ${count} ${id}`,
+		isAsync: false,
+		pluginName: "test",
+		pluginPath: "/test/plugins/test",
+	}));
+}
+
+/**
  * Build a hook command that runs the fixture in `mode` (no shell involved).
  *
  * @param mode Fixture behaviour: stdout | ctx | plain | block | fail | stdin | sleep.

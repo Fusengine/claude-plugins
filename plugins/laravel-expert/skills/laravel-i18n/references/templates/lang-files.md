@@ -11,7 +11,7 @@ language ([../modules.md](../modules.md)). The languages are the project's (`en`
 
 ## Module JSON File
 
-### File: app/Modules/Orders/Resources/lang/en.json
+### File: FuseCore/Orders/Resources/lang/en.json
 
 ```json
 {
@@ -28,7 +28,7 @@ language ([../modules.md](../modules.md)). The languages are the project's (`en`
 }
 ```
 
-### File: app/Modules/Orders/Resources/lang/fr.json
+### File: FuseCore/Orders/Resources/lang/fr.json
 
 ```json
 {
@@ -47,7 +47,7 @@ language ([../modules.md](../modules.md)). The languages are the project's (`en`
 
 ## Shared JSON File
 
-### File: app/Modules/Core/Resources/lang/en.json
+### File: FuseCore/Core/Resources/lang/en.json
 
 ```json
 {
@@ -58,7 +58,7 @@ language ([../modules.md](../modules.md)). The languages are the project's (`en`
 }
 ```
 
-### File: app/Modules/Core/Resources/lang/fr.json
+### File: FuseCore/Core/Resources/lang/fr.json
 
 ```json
 {

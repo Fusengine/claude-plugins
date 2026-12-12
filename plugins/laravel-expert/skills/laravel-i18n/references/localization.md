@@ -19,7 +19,7 @@ Application text is JSON, one file per language in each module ([modules.md](mod
 keeps Laravel's own framework files, and (for an existing project) its older PHP arrays:
 
 ```text
-app/Modules/Orders/Resources/lang/
+FuseCore/Orders/Resources/lang/
 ├── en.json               # "orders.title": "Orders"
 └── fr.json
 lang/                     # php artisan lang:publish

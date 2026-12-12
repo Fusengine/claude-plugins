@@ -51,7 +51,7 @@ export const auth = betterAuth({
 ## Connection Management
 
 ```typescript
-// modules/cores/database/mongodb.ts
+// modules/cores/db/mongodb.ts
 import { MongoClient } from "mongodb"
 
 const uri = process.env.MONGODB_URI!

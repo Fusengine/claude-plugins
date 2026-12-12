@@ -31,7 +31,7 @@ All components are Server Components by default.
 
 ```typescript
 // modules/auth/users/components/UsersPage.tsx
-import { prisma } from '@/modules/cores/database/prisma'
+import { prisma } from '@/modules/cores/db/prisma'
 
 export default async function UsersPage() {
   const users = await prisma.user.findMany()  // Direct DB access

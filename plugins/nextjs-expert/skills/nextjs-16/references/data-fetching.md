@@ -47,7 +47,7 @@ const tagged = await fetch(url, { next: { tags: ['products'] }}) // Tagged
 ## Database Access (SOLID)
 ```typescript
 // modules/auth/users/components/UsersPage.tsx
-import { prisma } from '@/modules/cores/database/prisma'
+import { prisma } from '@/modules/cores/db/prisma'
 
 export default async function UsersPage() {
   const users = await prisma.user.findMany()
@@ -59,7 +59,7 @@ export default async function UsersPage() {
 ```typescript
 // modules/auth/users/src/actions/user.actions.ts
 'use server'
-import { prisma } from '@/modules/cores/database/prisma'
+import { prisma } from '@/modules/cores/db/prisma'
 import { revalidatePath } from 'next/cache'
 
 export async function createUser(formData: FormData) {

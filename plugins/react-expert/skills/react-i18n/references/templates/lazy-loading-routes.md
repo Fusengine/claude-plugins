@@ -47,8 +47,8 @@ import {
   Outlet,
 } from 'react-router-dom'
 import i18n from '@/modules/cores/i18n/src/config/i18n'
-import { Layout } from '@/components/Layout'
-import { PageSkeleton } from '@/components/PageSkeleton'
+import { Layout } from '@/modules/cores/components/Layout'
+import { PageSkeleton } from '@/modules/cores/components/PageSkeleton'
 
 // Home - uses pre-loaded 'common' namespace
 import { HomePage } from './HomePage'
@@ -130,7 +130,7 @@ import {
   createRouter,
 } from '@tanstack/react-router'
 import i18n from '@/modules/cores/i18n/src/config/i18n'
-import { Layout } from '@/components/Layout'
+import { Layout } from '@/modules/cores/components/Layout'
 
 const rootRoute = createRootRoute({
   component: Layout,
@@ -227,7 +227,7 @@ export function DashboardPage() {
 
 ## Preload on Hover
 
-### src/components/NavLink.tsx
+### src/modules/cores/components/NavLink.tsx
 
 ```typescript
 import { Link } from 'react-router-dom'
@@ -299,7 +299,7 @@ function Navigation() {
 
 ## Loading Component
 
-### src/components/PageSkeleton.tsx
+### src/modules/cores/components/PageSkeleton.tsx
 
 ```typescript
 /**

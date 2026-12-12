@@ -7,7 +7,7 @@ Automatic enforcement of APEX methodology and SOLID principles through Claude Co
 The hooks system ensures that agents:
 1. **Consult skills** before writing code
 2. **Follow APEX methodology** (Analyze → Plan → Execute → eXamine)
-3. **Respect SOLID principles** (files < 100 lines, interfaces separated)
+3. **Respect SOLID principles** (files within `FUSE_SOLID_MAX_LINES`, interfaces separated)
 
 ## Architecture
 

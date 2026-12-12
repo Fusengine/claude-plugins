@@ -15,8 +15,10 @@ Only Laravel's own framework files stay PHP arrays: `validation.php`, `auth.php`
 `pagination.php` (from `php artisan lang:publish`). An existing project keeps its PHP arrays until
 its owner asks otherwise.
 
+A new project with modules is FuseCore (rule `04-solid-dry-rules`); one without modules keeps `lang/`:
+
 ```text
-app/Modules/                       # FuseCore: FuseCore/[Module]/
+FuseCore/                          # with modules
 ├── Core/Resources/lang/           # shared text
 │   ├── en.json
 │   └── fr.json
@@ -26,6 +28,7 @@ app/Modules/                       # FuseCore: FuseCore/[Module]/
 └── Profile/Resources/lang/
     ├── en.json
     └── fr.json
+lang/en.json, lang/fr.json         # without modules: the project is its one module
 ```
 
 ## Files: Flat Keys, Prefixed by Module
@@ -36,7 +39,7 @@ module with `common.`. A dotted key works in a JSON file: Laravel looks it up in
 before it tries a PHP group file.
 
 ```json
-// app/Modules/Orders/Resources/lang/en.json
+// FuseCore/Orders/Resources/lang/en.json
 {
     "orders.title": "Orders",
     "orders.count": "You have :count orders",
@@ -45,7 +48,7 @@ before it tries a PHP group file.
 ```
 
 ```json
-// app/Modules/Orders/Resources/lang/fr.json  (same keys)
+// FuseCore/Orders/Resources/lang/fr.json  (same keys)
 {
     "orders.title": "Commandes",
     "orders.count": "Vous avez :count commandes",
@@ -63,7 +66,7 @@ current language only. One provider registers every module (no module is named):
 
 declare(strict_types=1);
 
-namespace App\Modules\Core\Providers;
+namespace FuseCore\Core\App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 
@@ -75,16 +78,21 @@ final class ModuleTranslationsServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        foreach (glob(app_path('Modules/*/Resources/lang'), GLOB_ONLYDIR) ?: [] as $directory) {
+        foreach (glob(base_path('FuseCore/*/Resources/lang'), GLOB_ONLYDIR) ?: [] as $directory) {
             $this->loadJsonTranslationsFrom($directory);
         }
     }
 }
 ```
 
-Add it to `bootstrap/providers.php`. With FuseCore, glob `base_path('FuseCore/*/Resources/lang')`
-instead, or call `$this->loadJsonTranslationsFrom(__DIR__.'/../../Resources/lang')` from each module's
-own provider.
+Add it to `bootstrap/providers.php` (the `FuseCore\` namespace maps to `FuseCore/` in `composer.json`).
+Without modules there is nothing to register: Laravel reads `lang/<lang>.json` itself. Or register
+each module from its own provider, `FuseCore/Orders/App/Providers/OrdersServiceProvider.php`: the
+module root is two folders up, so
+`$this->loadJsonTranslationsFrom(__DIR__.'/../../Resources/lang')`. `__DIR__.'/Resources/lang'` points
+at `App/Providers/Resources/lang`, which does not exist, and every key then shows raw. Both ways were
+run in a Laravel 13 app with three modules.
+An existing project already laid out with `app/Modules/` keeps it.
 
 ## Use
 
@@ -119,11 +127,12 @@ function flatten(value: unknown, prefix = ''): string[] {
   return Object.entries(value).flatMap(([key, child]) => flatten(child, prefix ? `${prefix}.${key}` : key))
 }
 
-/** Folders that hold two or more <lang>.json files, with their file names. */
+/** Folders that hold a <lang>.json file, with their file names. The project's languages are those
+ * found in all folders: a module that lacks one of them is a defect. */
 function findFolders(dir: string, found: Map<string, string[]> = new Map()): Map<string, string[]> {
   const entries = readdirSync(dir, { withFileTypes: true })
   const langs = entries.filter((e) => e.isFile() && LANG_FILE.test(e.name)).map((e) => e.name)
-  if (langs.length >= 2) found.set(dir, langs)
+  if (langs.length >= 1) found.set(dir, langs)
   for (const e of entries) if (e.isDirectory() && !SKIP.has(e.name)) findFolders(join(dir, e.name), found)
   return found
 }

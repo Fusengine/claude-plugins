@@ -194,6 +194,28 @@ model Product {
 
 ---
 
+## Schema in Several Files
+
+Point the config file at a folder and the CLI reads every `.prisma` file in it (recursively). One file holds the `generator` and `datasource` blocks (the layout tried below); models, enums and views can live in any file.
+
+```text
+prisma/
+├── migrations/
+└── schema/
+    ├── base.prisma     # generator + datasource
+    ├── user.prisma     # model User
+    └── post.prisma     # model Post
+```
+
+```typescript
+// prisma.config.ts
+export default defineConfig({ schema: 'prisma/schema' })
+```
+
+`prisma validate` on two such files reports "The schemas at prisma/schema are valid" (tried on 7.10.1). `--schema ./prisma/schema` works the same way for one command. Official page: https://www.prisma.io/docs/orm/v7/prisma-schema/overview/location.
+
+---
+
 ## Best Practices
 
 1. **cuid() for IDs** - Better than UUID for indexing

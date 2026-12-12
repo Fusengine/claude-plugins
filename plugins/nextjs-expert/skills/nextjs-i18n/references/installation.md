@@ -163,7 +163,7 @@ export default withNextIntl({
 ## 4. Minimal Example
 
 ```typescript
-// modules/shop/src/components/ShopList.tsx
+// modules/shop/components/ShopList.tsx
 import { useTranslations } from 'next-intl'
 
 export function ShopList({ count }: { count: number }) {

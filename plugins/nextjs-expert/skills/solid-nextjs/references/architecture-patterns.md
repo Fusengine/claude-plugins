@@ -149,7 +149,7 @@ modules/[feature]/
 import { LoginForm } from '@/modules/auth/components/LoginForm'
 
 // modules/auth/services → imports from cores
-import { prisma } from '@/modules/cores/database/prisma'
+import { prisma } from '@/modules/cores/db/prisma'
 
 // modules/auth/components → imports from its src
 import type { LoginFormProps } from '../src/interfaces/props.interface'
@@ -193,7 +193,7 @@ import { authService } from '@/modules/auth/src/services'
 | Shared text | `modules/cores/i18n/<lang>.json` |
 | Shared utility | `modules/cores/lib/` |
 | DI Factory | `modules/[feature]/src/factories/`, or `modules/cores/lib/factories/` for implementations of `cores/` |
-| Prisma client | `modules/cores/database/` |
+| Prisma client | `modules/cores/db/` |
 
 ---
 

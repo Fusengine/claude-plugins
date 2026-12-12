@@ -79,7 +79,7 @@ FuseCore/
     │   ├── Events/
     │   └── Policies/          # Authorization
     ├── Database/migrations/
-    ├── Resources/react/src/   # Module frontend
+    ├── Resources/React/       # Module frontend
     ├── Routes/api.php
     └── module.json
 ```

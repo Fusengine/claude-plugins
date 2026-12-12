@@ -34,7 +34,7 @@ related: basic-usage.md, session.md, hooks.md, plugins/overview.md
 // modules/auth/src/services/auth.ts
 import { betterAuth } from "better-auth"
 import { prismaAdapter } from "better-auth/adapters/prisma"
-import { prisma } from "@/modules/cores/database/prisma"
+import { prisma } from "@/modules/cores/db/prisma"
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: "postgresql" }),

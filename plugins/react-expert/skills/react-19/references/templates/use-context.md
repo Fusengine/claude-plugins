@@ -131,7 +131,8 @@ export function WidgetGrid({ widgets }: { widgets: Widget[] }) {
 
 ```typescript
 // modules/auth/contexts/AuthContext.tsx
-import { createContext, use, useState, useEffect, ReactNode } from 'react'
+import { createContext, use, ReactNode } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { User } from '../interfaces/auth.interface'
 import { authService } from '../services/auth.service'
 
@@ -159,23 +160,21 @@ export function useAuth(): AuthContextValue {
  * Auth provider with React 19 syntax.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    authService.getCurrentUser()
-      .then(setUser)
-      .finally(() => setLoading(false))
-  }, [])
+  const queryClient = useQueryClient()
+  // Server data is loaded with TanStack Query, not useEffect + useState
+  const { data: user = null, isPending: loading } = useQuery({
+    queryKey: ['auth', 'me'],
+    queryFn: () => authService.getCurrentUser(),
+  })
 
   const login = async (email: string, password: string) => {
-    const user = await authService.login({ email, password })
-    setUser(user)
+    const signedIn = await authService.login({ email, password })
+    queryClient.setQueryData(['auth', 'me'], signedIn)
   }
 
   const logout = () => {
     authService.logout()
-    setUser(null)
+    queryClient.setQueryData(['auth', 'me'], null)
   }
 
   return (

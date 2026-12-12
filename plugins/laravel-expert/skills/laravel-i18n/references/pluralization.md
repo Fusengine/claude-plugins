@@ -16,7 +16,7 @@ Laravel uses the `|` character to separate singular and plural forms.
 ### Basic Pluralization
 
 ```json
-// app/Modules/Shop/Resources/lang/en.json
+// FuseCore/Shop/Resources/lang/en.json
 { "shop.apples": "{0} No apples|{1} One apple|[2,*] :count apples" }
 ```
 

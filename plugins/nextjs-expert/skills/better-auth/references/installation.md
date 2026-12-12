@@ -39,7 +39,7 @@ src/
 ├── app/
 │   └── api/auth/[...all]/route.ts
 └── modules/
-    ├── cores/database/prisma.ts
+    ├── cores/db/prisma.ts
     └── auth/src/
         ├── interfaces/session.interface.ts
         ├── services/auth.ts

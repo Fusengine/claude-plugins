@@ -39,7 +39,7 @@ export interface UserFormState {
 // modules/auth/users/src/actions/user.actions.ts
 'use server'
 import { z } from 'zod'
-import { prisma } from '@/modules/cores/database/prisma'
+import { prisma } from '@/modules/cores/db/prisma'
 import { revalidatePath } from 'next/cache'
 import type { UserFormState } from '../interfaces/user-form.interface'
 

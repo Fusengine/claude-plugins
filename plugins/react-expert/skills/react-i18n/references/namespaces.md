@@ -132,11 +132,12 @@ function flatten(value: unknown, prefix = ''): string[] {
   return Object.entries(value).flatMap(([key, child]) => flatten(child, prefix ? `${prefix}.${key}` : key))
 }
 
-/** Folders that hold two or more <lang>.json files, with their file names. */
+/** Folders that hold a <lang>.json file, with their file names. The project's languages are those
+ * found in all folders: a module that lacks one of them is a defect. */
 function findFolders(dir: string, found: Map<string, string[]> = new Map()): Map<string, string[]> {
   const entries = readdirSync(dir, { withFileTypes: true })
   const langs = entries.filter((e) => e.isFile() && LANG_FILE.test(e.name)).map((e) => e.name)
-  if (langs.length >= 2) found.set(dir, langs)
+  if (langs.length >= 1) found.set(dir, langs)
   for (const e of entries) if (e.isDirectory() && !SKIP.has(e.name)) findFolders(join(dir, e.name), found)
   return found
 }

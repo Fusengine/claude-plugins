@@ -34,10 +34,11 @@ collisions.
 ## Recommended Structure
 
 ```
-app/Modules/                     # FuseCore: FuseCore/
+FuseCore/                        # with modules
 ├── Core/Resources/lang/{en,fr}.json       # common.*
 ├── Orders/Resources/lang/{en,fr}.json     # orders.*
 └── Profile/Resources/lang/{en,fr}.json    # profile.*
+lang/{en,fr}.json                          # without modules: the one module
 lang/{en,fr}/validation.php                # framework files only
 ```
 

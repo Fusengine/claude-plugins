@@ -31,7 +31,7 @@ Each agent works in its own context window, results synthesized by team lead.
 
 Use `TaskCreate` to break down with dependencies (`addBlockedBy`):
 - Task list with estimates
-- Files < 100 lines each
+- File size: the hook ceiling `FUSE_SOLID_MAX_LINES` only
 - Edge cases identified
 - `TaskUpdate` tracks status: pending → in_progress → completed
 

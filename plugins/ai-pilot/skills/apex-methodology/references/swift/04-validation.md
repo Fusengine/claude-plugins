@@ -10,8 +10,8 @@ next_step: references/swift/05-review.md
 ## Gate — Required Proof Artefacts
 
 **Validation does NOT start** without both proofs for the current task, each carried by the agent REPORT or by its optional record under `docs/verify/` (slug from the git branch, per the `verification` skill — never under `.claude/`, which the harness protects):
-- **eLicit** — the Step 5 report (techniques, verdicts, evidence, challenge verdict), or `docs/verify/elicit-<branch-slug>.json`.
-- **Verify** — one evidence item per criterion + the challenge verdict, or `docs/verify/<branch-slug>.md`.
+- **eLicit** — the Step 5 report (techniques, verdicts, evidence), or `docs/verify/elicit-<branch-slug>.json`.
+- **Verify** — one evidence item per criterion, or `docs/verify/<branch-slug>.md`.
 
 A claim made in context is not proof — only the reported evidence or the record is:
 
@@ -30,7 +30,7 @@ fi
 if [ -f "docs/verify/${BRANCH_SLUG}.md" ]; then
   echo "✅ Verify record: docs/verify/${BRANCH_SLUG}.md"
 else
-  echo "ℹ️ No docs/verify/${BRANCH_SLUG}.md — the Verify proof must be in the agent REPORT (evidence per criterion + challenge verdict). No such report → go back to the verification skill first."
+  echo "ℹ️ No docs/verify/${BRANCH_SLUG}.md — the Verify proof must be in the agent REPORT (evidence per criterion). No such report → go back to the verification skill first."
 fi
 ```
 

@@ -1,56 +1,41 @@
 ---
 name: challenge
-description: "Use before a root-cause, done/verified claim, irreversible action, or 2nd-time fix reaches the owner (APEX or plain conversation); also fires at every eLicit/Verify gate. Adds a product lens (coherence, usability, consistency) on new features and behaviour changes. Not for code correctness (use sniper)."
+description: "Use when the lead is about to claim 'done' on a consequential delivery: one independent pass, at the end, that tries to break the acceptance checks written before the work. Adds a product opinion (coherence, usability, consistency) on new features and behaviour changes; it never blocks. Not for code correctness (use sniper), nor for a second full review after a fix."
 ---
 
 <objective>
-Challenge is the adversarial verification protocol behind the `challenger` agent: refute-by-default, fresh-context intake (claim + evidence only, never the author's reasoning), sources-backed (Context7 -> Exa -> fuse-browser -> code), bounded to 2 refutation rounds ending in a mandatory verdict (CONFIRMED / REFUTED / UNCERTAIN). It is consultative, not a veto -- it reports the strongest objection and leaves the decision to the lead/owner.
+Challenge is the acceptance-review protocol behind the `challenger` agent: refute-by-default, fresh-context intake (acceptance checks + evidence only, never the author's reasoning), sources-backed (Context7 -> Exa -> fuse-browser -> code), one pass ending in a verdict (CONFIRMED / REFUTED / UNCERTAIN). Findings are sorted into "must fix" and "report only".
 
-It fires systematically by claim TYPE, not by a stakes judgment: before a root-cause conclusion, a done/verified claim, an irreversible action (commit/deploy/rm/push), or a 2nd-time fix reaches the owner, whether inside an APEX task or in plain conversation -- plus automatically at every APEX eLicit round and Verify gate. It does not cover code correctness, lint, or type validation -- that stays sniper's lane at eXamine.
+When it runs, who launches it and what blocks are owned by rule `00-critical-rules`, Critical Rule 5. It does not cover code correctness, lint, or type validation -- that stays sniper's lane.
 </objective>
 
 # Challenge Skill
 
-Reusable protocol behind the `challenger` agent. Also usable directly inside any expert agent's own eLicit step when a dedicated agent call is overkill -- the discipline is the same either way.
+Protocol behind the `challenger` agent. The lead launches the agent once per delivery; a sub-agent launches it only when its brief says so.
 
-## The 7 Principles
+## The 6 Principles
 
-1. **Refute by default** -- a claim is FALSE until proven otherwise. Never "are you sure?" -- always a concrete failure scenario + the untested hypothesis it exposes.
-2. **Fresh context mandatory** -- intake is the claim + its evidence ONLY, never the author's reasoning. Inheriting the author's angle reproduces the author's blind spot.
+1. **Refute by default** -- an acceptance check is unproven until someone tried to break it. Never "are you sure?" -- always a concrete failure scenario + the untested hypothesis it exposes.
+2. **Fresh context mandatory** -- intake is the acceptance checks + their evidence only, never the author's reasoning. Inheriting the author's angle reproduces the author's blind spot.
 3. **Real sources, never memory** -- Context7 -> Exa -> fuse-browser fast-path (`browser_fetch`/`browser_fetch_batch`/`browser_serp_batch`/`browser_crawl`) -> Read/Grep/Glob on actual code. Docs and code beat recollection.
-4. **Systematic by claim TYPE, in APEX or in plain conversation -- never a stakes judgment** -- see Trigger Conditions below. The TYPE (or the APEX gate) is the trigger, exactly like sniper triggers on every code modification.
-5. **Bounded** -- max 2 refutation rounds, then a mandatory verdict. No open-ended ping-pong.
-6. **Consultative, not veto** -- report the strongest objection; the lead/owner decides. Read-only, edits nothing.
-7. **APEX placement + conversational placement** -- reinforces `eLicit` (independent adversary instead of self-review only) and gates `Verify` (a claim of "done"/a root cause must survive a round before reaching the owner). Fires the same way OUTSIDE APEX, before any of the 4 claim types below reaches the owner in plain conversation. Does NOT touch `eXamine` -- that's sniper's code-correctness lane.
-
-## Trigger Conditions (systematic by claim TYPE, in APEX or in plain conversation -- like sniper on every code modification)
-
-Runs automatically, no stakes judgment, before the lead reports to the owner any of these 4 TYPES -- whether inside an APEX task or in plain conversation:
-- A root-cause conclusion ("it's broken because X" / "the reason is Y")
-- A "done/verified/it works" claim
-- An irreversible action about to run (commit / deploy / `rm` / push)
-- A fix/explanation proposed a 2nd time
-
-Also runs automatically at, in APEX specifically:
-- Every eLicit round (Step 4/5 boundary -- challenge the elicitation's own findings/fixes)
-- Every Verify gate (before a "done/verified" claim reaches the owner)
-
-This is a scope by claim TYPE, not a reduced-coverage shortcut -- the 3 real failures that motivated this skill were all CONVERSATIONAL claims to the owner, none inside an APEX task with eLicit/Verify. A challenger that only fired on APEX gates would have missed all three. "Systematic by type" does not mean "on every sentence" -- it targets the 4 consequential claim types above, exactly as sniper targets "every code modification" and not every keystroke.
+4. **One pass** -- each check is attacked once, then the verdict. After a fix, only the failed checks and the directly affected tests are rerun.
+5. **Sorted findings** -- "must fix" = failed acceptance check, security issue, data loss, functional regression. Everything else is "report only" and is not implemented without the owner's approval.
+6. **Read-only** -- edits nothing; code correctness stays with sniper.
 
 ## Protocol Steps
 
 | Step | Action |
 |------|--------|
-| 0. Intake | Receive claim + evidence verbatim. Discard any leaked reasoning/narrative before starting. |
-| 1. Hypotheses | List every assumption the claim silently depends on (persistence, environment, tool behavior, scope, timing, exclusivity). |
-| 2. Counter-example hunt | Per hypothesis, search Context7 -> Exa -> fuse-browser -> Read/Grep/Glob for the source or scenario that falsifies it. |
-| 3. Round 1 | State the concrete failure scenario found, or "none found this round." If unresolved, round 2 uses a DIFFERENT angle/source -- never repeat the same check. |
-| 4. Round 2 + verdict | Deepen once more, then ALWAYS produce a verdict. Never continue past round 2. |
+| 0. Intake | Receive the acceptance checks + evidence verbatim. Discard any leaked reasoning/narrative. No checks given: derive a few measurable ones from the owner's quoted request and say so. |
+| 1. Hypotheses | Per check, list the assumptions its evidence depends on (persistence, environment, tool behavior, scope, timing, exclusivity). |
+| 2. Break attempt | Per check, once: search Context7 -> Exa -> fuse-browser -> Read/Grep/Glob for the source or scenario that falsifies it. Note any security issue, data loss or regression seen on the way. |
+| 3. Sort | "Must fix" or "report only" (principle 5). |
+| 4. Verdict | `REFUTED` = something in "must fix". `UNCERTAIN` = nothing there, but a check could not be verified. `CONFIRMED` = every check held. |
 | 5. Product lens | Only on a new feature or behaviour change, after the verdict is fixed. See below. |
 
 ## Product Lens (new feature or behaviour change only)
 
-An extra section after the claims verdict: it never changes the VERDICT, never uses the 2 rounds, never shortens Steps 0-4.
+The product opinion of the same pass, as an extra section after the verdict: it never blocks, never changes the VERDICT; its issues are "report only".
 - **Classify from the diff** (commit prefix = hint only). RUN on a new capability/command/option/agent/skill/API or a change, by design, to what a user, agent or caller does or sees (a rule or prompt change that alters agent behaviour counts). SKIP on a bug fix (an existing feature now does what it was already meant to do, including cases it missed: missed input, renamed tool, matcher or coverage gap, wrong value), refactor, dedup, behaviour-free rename, tests, chores, bumps, typos. Mixed change: lens on the feature part only.
 - **Coherence** -- duplicates or contradicts an existing feature, or a second way to do the same thing? Grep the project for the same capability; evidence = `file:line` of the existing feature (or what was grepped, for an `OK`).
 - **Usability** -- the touched user path (CLI, plugin/agent/skill use, API, error message, rule an agent follows): steps before vs after, `simpler` / `same` / `harder`. UI screens: cite `fuse-design:design-review` or recommend it, never re-run its heuristics.
@@ -61,12 +46,14 @@ An extra section after the claims verdict: it never changes the VERDICT, never u
 
 ```
 VERDICT: CONFIRMED | REFUTED | UNCERTAIN
-Claim challenged: <verbatim claim>
-Failure scenario (concrete): <exact breaking input/condition, or "none found">
+Claim challenged: <the acceptance checks, verbatim, each marked held | failed | not verified>
+Must fix: <failed check | security | data loss | functional regression, with evidence, or "none">
+Report only: <one line per other finding, or "none">
+Failure scenario (concrete): <exact breaking input/condition per "must fix", or "none found">
 Untested hypotheses: [...]
 Sources checked: [Context7: ..., Exa: ..., fuse-browser: ..., code read: <file:line>]
 What remains to verify (if UNCERTAIN): <the specific check that resolves it>
-Recommendation: <escalate to owner / safe to proceed / block until re-verified>
+Recommendation: <safe to proceed / fix the "must fix" items, then rerun <failed checks + affected tests> / report <check> as not verified>
 PRODUCT LENS: RUN | SKIPPED — <change type + diff evidence>
   1. Coherence: OK | ISSUE — <file:line>   [Suggestion: <idea> → gain: <benefit>]
   2. Usability: OK | ISSUE — before <N> / after <M> steps (<path>): simpler | same | harder   [Suggestion: ...]
@@ -75,24 +62,21 @@ PRODUCT LENS: RUN | SKIPPED — <change type + diff evidence>
 
 The `PRODUCT LENS` block always appears; when SKIPPED it is that one line only.
 
-## Integration with APEX
+## Place in APEX
 
 ```
-Analyze -> Plan -> Execute -> eLicit [+ CHALLENGE: independent adversary] -> [VERIFY gate: claim survives challenge] -> eXamine (sniper, code only)
+Plan [acceptance checks written] -> Execute -> eLicit -> Verify -> eXamine: sniper (code) -> challenger (one pass, whole delivery)
 ```
 
-- **eLicit**: the self-review pass gets a second, independent adversarial pass using this protocol -- an agent challenging its own claim inherits its own blind spot, so the challenge MUST run fresh-context (principle 2). ALWAYS, every eLicit round -- NO EXCEPTIONS.
-- **Verify**: before a "done" / root-cause claim reaches the owner, it must have a verdict from this protocol attached. ALWAYS, every Verify gate -- NO EXCEPTIONS.
-- **Outside APEX (plain conversation)**: before the lead reports any of the 4 claim types (root-cause / done-verified / irreversible action / 2nd-time fix) to the owner, ALWAYS -- NO EXCEPTIONS, regardless of whether an APEX task is running.
+eLicit and Verify are the executing agent's own checks; they launch no challenger. Outside APEX the place is the same: once, before the lead claims "done" on a consequential change.
 
 ## Forbidden
 
-- Never accept the author's reasoning as intake -- claim + evidence ONLY
+- Never accept the author's reasoning as intake -- acceptance checks + evidence only
 - Never edit or write code/files -- read-only, always
 - Never confirm/refute "from memory" without citing a checked source
 - Never respond with a vague doubt -- always a concrete scenario or `CONFIRMED`
-- Never exceed 2 rounds without a verdict
-- Never act as veto -- consultative only
-- Never skip triggering on any of the 4 claim types or on a scheduled eLicit/Verify gate, in APEX or in plain conversation -- engagement is systematic by type, never a judgment call on stakes
-- Never let the product lens replace, shorten or soften the claims check, or change the VERDICT
+- Never give `REFUTED` when "must fix" is empty, nor put an improvement or a preference in "must fix"
+- Never start a second pass or ask for a full new review after a fix
+- Never let the product lens replace, shorten or soften the acceptance review, or change the VERDICT
 - Never run the product lens on a pure bug fix or refactor, or give a usability verdict without the step count

@@ -65,7 +65,7 @@ next_step: references/07-add-test.md
 ### Step 4: Verify
 
 ```text
-1. Run sniper agent again
+1. Re-run the failed check (sniper again only once all fixes are finished)
 2. Run affected tests
 3. Build locally
 4. Test the specific scenario

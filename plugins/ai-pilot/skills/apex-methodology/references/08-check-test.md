@@ -58,7 +58,9 @@ If tests fail:
 1. Fix the bug or test
 2. Run failed test only (faster)
 3. Run full suite again
-4. Repeat until all pass
+4. Still failing → new hypothesis, up to the attempt cap (rule 00,
+   exit contract); past it, stop and report the check as failed,
+   never as passed
 ```
 
 ---

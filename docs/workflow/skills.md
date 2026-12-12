@@ -12,7 +12,7 @@
 | `exploration` | Codebase discovery techniques |
 | `code-quality` | Validation with linters, DRY detection (jscpd) |
 | `elicitation` | Self-review techniques |
-| `challenge` | Challenger gate before root-cause, done, irreversible or 2nd-time-fix claims |
+| `challenge` | One challenger pass per consequential delivery, against its acceptance checks |
 | `verification` | Functional verification before closing a task |
 | `tdd` | RED-GREEN-REFACTOR before implementation |
 | `sniper-check` | Post-modification validation in an isolated forked context |

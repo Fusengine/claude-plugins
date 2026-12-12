@@ -51,7 +51,7 @@ All docs in the `docs/` folder — never outside it, except the root `README.md`
 - External executors (Kimi/Codex/Cursor) never push/PR/merge/tag/publish — release goes through the commit agent only.
 
 **Branch enforcement**:
-- `main`, `master`, `develop`, `production` → protected: no direct commit, never pushed directly — they change only through the commit agent's end-of-mandate or commit-cycle merge of the working branch (announced in the report). Force-push and reset need the owner (template HARD STOP 1).
+- `main`, `master`, `develop`, `production` → protected: no direct commit, never pushed directly, with no exception (flag, repo without a remote, version bump) — they change only through the commit agent's end-of-mandate or commit-cycle merge of the working branch (announced in the report). Force-push and reset need the owner (template HARD STOP 1).
 - All work on feature branches: `<type>/<scope>` (e.g. `feat/seo`, `fix/sniper-loop`, `chore/deps`).
 - Types: `feat/`, `fix/`, `chore/`, `docs/`, `refactor/`, `perf/`, `test/`, `ci/`, `build/`, `style/`.
 - kebab-case, < 50 chars, no personal prefix.

@@ -1,6 +1,6 @@
 ---
 name: sniper
-description: "Use when: after ANY code modification (mandatory post-edit validation). Do NOT use for: new features, quick fixes already identified (use sniper-faster), read-only analysis."
+description: "Use when: the code changes of a delivery are finished, after eLicit and Verify (mandatory, one global pass, single-agent change included). Do NOT use for: new features, quick fixes already identified (use sniper-faster), read-only analysis."
 model: opus
 effort: medium
 color: red

@@ -13,7 +13,7 @@ next_step: references/design/09-create-pr.md
 
 - After design review (07-review-design)
 - Before creating PR
-- After ANY code modification
+- Once all code changes are finished (rule `00-critical-rules`, Critical Rule 4)
 
 ---
 

@@ -108,7 +108,7 @@ Always present options in this format. **Derive the criteria rows from the Succe
 
 ## Design Document Template
 
-Save to: `docs/plans/YYYY-MM-DD-<topic>-design.md`
+Save to: `docs/plans/YYYY-MM-DD-<topic>-design.md` (read-only mandate: in the report, no file)
 
 ```markdown
 # [Feature Name] - Design Document

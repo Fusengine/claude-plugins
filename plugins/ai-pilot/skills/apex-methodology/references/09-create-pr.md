@@ -121,21 +121,9 @@ Related to #456
 
 ## PR Best Practices
 
-### Size Guidelines
+### Scope
 
-```text
-✅ Small PRs (<400 lines changed)
-   - Easier to review
-   - Faster feedback
-   - Lower risk
-
-⚠️ Medium PRs (400-800 lines)
-   - Split if possible
-   - Detailed description needed
-
-❌ Large PRs (>800 lines)
-   - Split into smaller PRs
-```
+One coherent, reviewable purpose per PR. Several unrelated purposes → several PRs; no line threshold.
 
 ### Review-Friendly PRs
 

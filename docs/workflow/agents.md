@@ -14,7 +14,7 @@
 | `websearch` | Quick web research |
 | `seo-expert` | SEO/SEA/GEO optimization |
 | `brainstorming` | Requirements refinement for new features, before Analyze |
-| `challenger` | Challenges root-cause, done and irreversible-action claims (consultative verdict) |
+| `challenger` | Tries to break a delivery's acceptance checks, once, before "done" (launched by the lead) |
 | `commit` | WIP commits and the end-of-mandate release flow |
 
 ## Framework Experts

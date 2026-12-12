@@ -6,7 +6,7 @@ Expert safe, idiomatic Rust — libraries, CLI tools, async services, and web ba
 
 | Agent | Description |
 |-------|-------------|
-| `rust-expert` | Rust development (stable 1.100.x, 2024 edition, tokio / axum); runs the gate eLicit, Verify, sniper, challenger |
+| `rust-expert` | Rust development (stable 1.100.x, 2024 edition, tokio / axum); runs the gate eLicit, Verify, sniper |
 
 ## Skills
 

@@ -94,9 +94,9 @@ The gate spec lives in `motion-method` (stage-gates reference). `hooks/hooks.jso
 ## Verification Gate (MANDATORY)
 
 - **Master file**: ffprobe codec, pix_fmt, WxH, fps, duration; `frames = DURATION × FPS` exactly; size vs the brief budget; sampled frames diffed against the approved stills (`browser_visual_diff` or ffmpeg). Procedure: `motion-review`.
-- **fuse-ai-pilot:sniper** after ANY edit to render/capture scripts.
+- **fuse-ai-pilot:sniper** once, when all edits to render/capture scripts are finished (rule `00-critical-rules`, Critical Rule 4).
 - **motion-critic** on every draft — spawn it with frame/video paths ONLY, never the brief or source.
-- **fuse-ai-pilot:challenger** on the "done" claim before it reaches the owner — feed it the ffprobe output, frame-count arithmetic, diff results, and critic verdict. Every finding fixed or owner-accepted.
+- **fuse-ai-pilot:challenger** on the "done" claim before it reaches the owner — feed it the ffprobe output, frame-count arithmetic, diff results, and critic verdict. This close-out pass runs once (rule `00-critical-rules`, Critical Rule 5). Must fix: a failed brief requirement, a failed technical check of the master (ffprobe, frame count, diff against approved stills) or a critic hard fail; everything else is reported. After a fix, rerun only the failed checks; what still fails is reported as unresolved.
 - Browser rules: invoke `fuse-ai-pilot:fuse-browser-usage`; always `browser_close` sessions you opened.
 
 **Fallback**: only if `Agent` is unavailable (depth 5) → report critic and challenger as **"not judged"** and escalate, never a silent "done".

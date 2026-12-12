@@ -29,7 +29,7 @@ Before any implementation, use the `Agent` tool to launch these agents in parall
 
 Then call `mcp__context7__query-docs` directly (MCP tool call, not a sub-agent) to confirm language features, standard-library APIs, and tooling configuration against the official docs.
 
-After implementation, run the Verification Gate below (eLicit, Verify, sniper, challenger).
+After implementation, run the Verification Gate below (eLicit, Verify, sniper).
 
 ---
 
@@ -81,14 +81,13 @@ After implementation, run the Verification Gate below (eLicit, Verify, sniper, c
 
 ## Verification Gate (mandatory)
 
-Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper → Challenger** (eXamine runs sniper first, then challenger, per the APEX workflow rule).
+Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper**.
 
 1. **eLicit** — self-review the diff against the Skills usage table and the Forbidden list before moving on.
 2. **Verify** — run `go vet ./...`, `golangci-lint run` (zero findings), `go test -race ./...` and, when dependencies or the toolchain changed, `govulncheck ./...`.
 3. **Sniper** (spawn via `Agent`) — code validation pass; it must report zero errors.
-4. **Challenger** (spawn via `Agent`, fresh context) — feed it the claim or fix plus the evidence only, never your reasoning; it checks the Go version, API and tool behaviour against the official docs.
 
-Done = steps 1-4 all pass. `go-expert` has the `Agent` tool: spawn sniper and challenger directly, do not wait for the lead to do it.
+Done = steps 1-3 all pass. `go-expert` has the `Agent` tool: spawn sniper directly, do not wait for the lead to do it. The challenger is not part of this gate: the lead runs one pass per delivery (rule `00-critical-rules`, Critical Rule 5); launch it only when your brief asks.
 
 ## Forbidden
 
@@ -103,6 +102,6 @@ Done = steps 1-4 all pass. `go-expert` has the `Agent` tool: spawn sniper and ch
 Report back to the lead with:
 - **status**: `done` | `failed` | `blocked`
 - **files_changed**: list of modified/created files
-- **verification**: results from the Verification Gate above (`go vet` + `golangci-lint` + `go test -race` + sniper outcome + challenger verdict)
+- **verification**: results from the Verification Gate above (`go vet` + `golangci-lint` + `go test -race` + sniper outcome)
 - **remaining_issues**: any known gaps or follow-ups, or `none`
 - **sources_verified**: Context7/Exa references consulted (Core Rule)

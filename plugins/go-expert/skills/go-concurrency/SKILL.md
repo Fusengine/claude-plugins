@@ -32,7 +32,7 @@ Before any implementation, launch two agents in parallel, one `Agent` call each 
 Then call `mcp__context7__query-docs` directly (an MCP tool call, not an agent) to confirm `golang.org/x/sync/errgroup` signatures.
 
 After implementation, follow the Verification Gate of the `go-expert` agent: run
-`go test -race ./...` and `go vet ./...` first, then **fuse-ai-pilot:sniper**, then the challenger.
+`go test -race ./...` and `go vet ./...` first, then **fuse-ai-pilot:sniper**.
 
 ---
 

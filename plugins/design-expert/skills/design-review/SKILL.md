@@ -14,7 +14,7 @@ Findings are tagged P0-P3 (Blocking / Major / Minor / Polish) and reported indiv
 
 The visual review is a bounded loop, maximum 2 fix cycles: the loop exits PASS only once the register-applicable positive floors are actually met, and a plateau (cycle 2 repeating cycle 1's finding) stops immediately even at cycle 1 of 2.
 
-Before any "done" claim, a mandatory in-loop challenger gate judges the deliverable blind — fresh-context, off a rendered PNG only, never fed this procedure's own reasoning. A Block from the challenger must be resolved or owner-accepted before "done" is reported.
+Before any "done" claim, a mandatory challenger gate judges the rendered image blind, once — fresh-context, off a rendered PNG and a short brief, never fed this procedure's own reasoning. A failed brief requirement, an accessibility failure or an unusable screen must be fixed; everything else is reported.
 </objective>
 
 ## Design Review — Final Quality Gate
@@ -130,12 +130,13 @@ moves: each finding stands PASS/FAIL or tier-tagged independently. An aggregated
 invites self-grading theater and has already failed once in this exact pipeline — don't
 reintroduce it in the report format.
 
-### Challenger gate — mandatory, in-loop, not a trailing consultation
+### Challenger gate — mandatory blind visual review, run once
 Before any "done" claim, `design-expert` invokes `fuse-ai-pilot:challenger` (it holds the
 `Task` tool) to judge **blind**: PNG + a short brief, named elicitation lenses,
-fresh-context — never this procedure's own reasoning fed in as the frame. A Block must be
-resolved or owner-accepted before "done" (consultative verdict, not a veto — challenger
-never overrides the owner). **Fallback**: only if `Task`/`Agent` is unavailable (agent at
+fresh-context — never this procedure's own reasoning fed in as the frame. Must be fixed: a
+failed brief requirement, an accessibility failure, an unusable screen. Everything else is
+reported. After a fix, recapture and recheck only the failed points; a point that still
+fails is reported as unresolved. **Fallback**: only if `Task`/`Agent` is unavailable (agent at
 max nesting depth 5) → report "not judged" / escalate to the owner, never a silent "done".
 Full mechanics: `references/review-procedure.md` item 9.
 
@@ -155,10 +156,11 @@ Full mechanics: `references/review-procedure.md` item 9.
   never "passed" by default.
 - Motion Block/Approve verdict if applicable.
 - Findings list, P0-P3, no aggregate score.
-- Challenger verdict: resolved/owner-accepted, or "not judged" on tool-unavailable fallback.
+- Challenger verdict: "must fix" points (fixed and rechecked, or unresolved) and report-only
+  findings, or "not judged" on tool-unavailable fallback.
 - Any remaining Minor/P2-P3 issues after the 2-cycle cap, reported, not hidden.
 
-### Next → report to the owner. A P0/P1 unresolved or challenger-Blocked finding means
+### Next → report to the owner. An unresolved P0/P1 or challenger "must fix" point means
 the deliverable is not "done" — say so plainly, don't soften it into "mostly ready."
 
 ### References

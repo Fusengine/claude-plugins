@@ -1,6 +1,6 @@
 ---
 name: review-procedure
-description: "The final quality gate — deterministic checks (contrast, forbidden fonts, em-dash, hex/rgb) plus a bounded screenshot review (per-section, light+dark via colorScheme, max 2 fix cycles, then stop and report), including the mandatory in-loop challenger gate (item 9)."
+description: "The final quality gate — deterministic checks (contrast, forbidden fonts, em-dash, hex/rgb) plus a bounded screenshot review (per-section, light+dark via colorScheme, max 2 fix cycles, then stop and report), including the mandatory blind challenger gate, run once (item 9)."
 when-to-use: "After design-motion (or directly after a mockup for iOS/Android) — the last step before reporting a design deliverable done. Referenced by the design-method moves critique.md and audit.md."
 keywords: audit, review, contrast, screenshot, wcag, anti-slop, motion-verdict, challenger-gate, render-judgment-pass, lookalike-test, body-sequence, je-reproduis
 priority: critical
@@ -191,7 +191,11 @@ taken wrong reviews the wrong pixels.
      `design-inspiration.md`).
    - Counts inside the same 2-cycle cap as item 8. Still `[indistinguishable]` at the cap →
      report it as a P1 finding naming every sequence already tried; do not chase it further.
-9. **Challenger gate (mandatory, in-loop — not a trailing consultation)** — before any "done" claim, the design-expert invokes `fuse-ai-pilot:challenger` (it holds the `Task` tool) to judge blind (PNG + brief, named elicitation lenses, fresh-context — never this procedure's own reasoning). A Block must be resolved or owner-accepted before "done" (consultative, not a veto — CLAUDE.md Rule 5). **Fallback**: only if `Task`/`Agent` is unavailable (agent at max nesting depth 5) → report "not judged"/escalate to owner, never a silent "done".
+9. **Challenger gate (mandatory blind visual review, run once)** — before any "done" claim, the design-expert invokes `fuse-ai-pilot:challenger` (it holds the `Task` tool) to judge blind (PNG + brief, named elicitation lenses, fresh-context — never this procedure's own reasoning). It judges the rendered image, not the delivery: the lead's acceptance pass is separate (rule `00-critical-rules`, Critical Rule 5).
+   - **Must be fixed**: a failed brief requirement, an accessibility failure, an unusable screen. Everything else is reported, not chased.
+   - **After a fix**: recapture and recheck only the failed points; the review is not restarted. A point that still fails is reported as unresolved, never as "done".
+
+   **Fallback**: only if `Task`/`Agent` is unavailable (agent at max nesting depth 5) → report "not judged"/escalate to owner, never a silent "done".
 
 ## Failure Handling
 - All server ports 8899-8905 busy → stop, report the deliverable unreviewed, and say so
@@ -205,7 +209,7 @@ taken wrong reviews the wrong pixels.
 - Binary verdict per declared element/pattern, each cited with its `[corpus: …]`/`[sector: …]` tag; **Signature Dominance** verdict for the signature element.
 - **Lookalike Test verdict** (`brand`) — `[distinguishable]`/`[indistinguishable]`, with the body sequence and hero treatment named; on a fail, which sequence was swapped in. On `product`, the same slot carries `[n/a — product register; Domain-Specificity Floor run instead: {verdict}]` — the slot is never left empty and never marked passed by default.
 - Motion Block/Approve verdict if applicable.
-- Challenger verdict: resolved/owner-accepted, or **"not judged"** on tool-unavailable fallback.
+- Challenger verdict: "must fix" points (fixed and rechecked, or unresolved) and report-only findings, or **"not judged"** on tool-unavailable fallback.
 - Any remaining Minor issues after the 2-cycle cap, reported, not hidden.
 
 ## References

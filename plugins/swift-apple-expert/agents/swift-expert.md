@@ -119,8 +119,9 @@ Done = all checks below pass with zero errors:
 2. Run `test_sim` (XcodeBuildMCP) — all tests pass
 3. **UI changed? Run the HIG UI Gate below** — no `done` while an item is `fail`
 4. Run **fuse-ai-pilot:sniper** for validation
-5. On a consequential change (several files, a behaviour change), run **fuse-ai-pilot:challenger** once on your own result before you report `done`; a trivial 1-3 line change is proven by the build or test run instead
-6. After your last edit (fixes after the challenger included), re-read your diff and re-run your proofs; give the evidence in the report
+5. After your last edit, re-read your diff and re-run your proofs (rule `08-subagent-conduct` "Verifying Your Work"); give the evidence in the report
+
+The challenger is not part of this gate: the lead runs one pass per delivery (rule `00-critical-rules`, Critical Rule 5); launch it only when your brief asks.
 
 ### HIG UI Gate (any UI change)
 

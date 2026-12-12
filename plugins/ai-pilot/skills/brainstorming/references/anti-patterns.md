@@ -112,7 +112,7 @@ Watch for these signals that brainstorming is being skipped:
 |----------|--------------|--------|
 | Jumping to `Edit`/`Write` without questions | Skipping requirements gathering | STOP. Ask questions first |
 | Single approach presented | No alternatives considered | Propose at least 2 options |
-| No design doc saved | No audit trail | Save to `docs/plans/` |
+| No design doc saved | No audit trail | Save to `docs/plans/` (read-only mandate: in the report) |
 | "This is straightforward" in reasoning | Rationalization detected | Challenge the assumption |
 | User says "just do X" | May still need clarification | State assumptions; one message to the lead if one changes the design |
 | Large feature, no assumptions stated and no open point sent to the lead | Requirements guessed silently | Write the assumptions or ask the lead one binary question |
@@ -127,7 +127,7 @@ Before transitioning to APEX, verify:
 - [ ] Open points resolved (explicit assumptions, or answered by the lead)
 - [ ] At least 2 alternative approaches were presented
 - [ ] Chosen approach approved (through the lead)
-- [ ] Design document saved to `docs/plans/`
+- [ ] Design document saved to `docs/plans/` (read-only mandate: in the report)
 - [ ] Edge cases and constraints documented
 - [ ] Out-of-scope items explicitly listed
 

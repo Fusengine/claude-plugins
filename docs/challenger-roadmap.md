@@ -1,3 +1,5 @@
+> History. The current rule is `plugins/claude-rules/rules/00-critical-rules.md`, Critical Rule 5.
+
 # Challenger — Roadmap
 
 Adversarial verifier for claims/plans/root causes, distinct from `sniper` (code correctness). Read-only, fresh-context, sources-backed, bounded. See `plugins/ai-pilot/agents/challenger.md` + `plugins/ai-pilot/skills/challenge/SKILL.md`.

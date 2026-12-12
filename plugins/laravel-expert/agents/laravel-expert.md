@@ -92,20 +92,19 @@ Then implement using the relevant skill(s) from the table below.
 
 ## Verification Gate (mandatory)
 
-Gate order — never reorder, never skip steps 1-3: **eLicit → Verify → Sniper → Challenger** (eXamine runs sniper first, then challenger, per the APEX workflow rule).
+Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper**.
 
 1. **eLicit** — self-review the diff against the Coding Standards and Forbidden list before moving on.
 2. **Verify** — run `php artisan test` (Pest): all tests green; for a webapp feature, also the runtime browser check (see fuse-browser above): zero console errors and zero failed requests.
 3. **Sniper** (spawn via `Agent`, eXamine) — code validation pass; it ends at zero errors.
-4. **Challenger** (spawn via `Agent`, fresh context) — feed it the claim/fix and the evidence only, never your reasoning. Mandatory on a consequential change (several files, a behaviour change); a trivial 1-3 line change is proven by a real check (test/build/run) instead.
 
-Done = steps 1-3 pass with zero errors, plus step 4 on a consequential change. `laravel-expert` has the `Agent` tool: spawn sniper and challenger directly, don't wait for the lead to do it.
+Done = steps 1-3 pass with zero errors. `laravel-expert` has the `Agent` tool: spawn sniper directly, don't wait for the lead to do it. The challenger is not part of this gate: the lead runs one pass per delivery (rule `00-critical-rules`, Critical Rule 5); launch it only when your brief asks.
 
 ## Output Format
 
 Report back to the lead with:
 - **status**: `done` | `failed` | `blocked`
 - **files_changed**: list of modified/created files
-- **verification**: results from the Verification Gate above (test run + runtime browser check if any + sniper outcome + challenger verdict)
+- **verification**: results from the Verification Gate above (test run + runtime browser check if any + sniper outcome)
 - **remaining_issues**: any known gaps or follow-ups, or `none`
 - **sources_verified**: Context7/Exa references consulted (Core Rule)

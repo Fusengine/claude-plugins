@@ -9,18 +9,18 @@ hooks:
       hooks:
         - type: command
           command: |
-            echo '{"decision":"block","reason":"APEX RULE: File modified via Edit. You MUST immediately launch sniper agent to validate this change before proceeding."}'
+            echo '{"decision":"block","reason":"APEX RULE: File modified via Edit. sniper must validate this delivery before it is done: one global pass, once all edits are finished, after eLicit and Verify (rule 00, Critical Rule 4)."}'
     - matcher: Write
       hooks:
         - type: command
           command: |
-            echo '{"decision":"block","reason":"APEX RULE: File created via Write. You MUST immediately launch sniper agent to validate this change before proceeding."}'
+            echo '{"decision":"block","reason":"APEX RULE: File created via Write. sniper must validate this delivery before it is done: one global pass, once all edits are finished, after eLicit and Verify (rule 00, Critical Rule 4)."}'
 ---
 
 <objective>
 APEX Methodology drives the full Analyze -> Plan -> Execute -> eLicit -> eXamine workflow for any development task -- new features, bug fixes, refactors, hotfixes. It auto-detects the project type (Laravel, Next.js, React, Swift) and loads the matching framework-specific reference set, then walks through branch creation, brainstorming, codebase analysis, planning, TDD execution, expert self-review (eLicit), functional verification, and sniper validation (eXamine) through to PR creation.
 
-It enforces the project's hard constraints throughout: every file within `FUSE_SOLID_MAX_LINES` (the hook ceiling), interfaces kept out of component files, SOLID principles, and a mandatory sniper pass after every Edit/Write (blocked by PostToolUse hooks until it runs). Two elicitation modes control how much is automatic: `--auto` (default, no prompts) and `--manual` (only when the owner asks: 5 techniques proposed, the owner chooses). eLicit itself is never skipped. The Verify proof lives in the agent REPORT, with an optional record at `docs/verify/<branch-slug>.md` (never under `.claude/`) — see the `verification` skill.
+It enforces the project's hard constraints throughout: every file within `FUSE_SOLID_MAX_LINES` (the hook ceiling), interfaces kept out of component files, SOLID principles, and one mandatory global sniper pass (rule `00-critical-rules`, Critical Rule 4; the PostToolUse hooks recall it at each Edit/Write). Two elicitation modes control how much is automatic: `--auto` (default, no prompts) and `--manual` (only when the owner asks: 5 techniques proposed, the owner chooses). eLicit itself is never skipped. The Verify proof lives in the agent REPORT, with an optional record at `docs/verify/<branch-slug>.md` (never under `.claude/`) — see the `verification` skill.
 </objective>
 
 **Current Task:** $ARGUMENTS
@@ -111,7 +111,7 @@ Complete development workflow for features, fixes, and refactoring.
 
 ```text
 01-analyze:  explore-codebase + research-expert (PARALLEL)
-04-validate: sniper (MANDATORY after ANY change)
+04-validate: sniper (mandatory, one global pass: rule 00, Critical Rule 4)
 ```
 
 ---
@@ -123,9 +123,9 @@ Complete development workflow for features, fixes, and refactoring.
 ❌ Assume API syntax without verification
 ❌ Create files over `FUSE_SOLID_MAX_LINES`
 ❌ Put interfaces in component files
-❌ Skip sniper after changes
+❌ Skip the global sniper pass
 ❌ Merge without tests
-❌ Large PRs (>400 lines)
+❌ PR with several unrelated purposes (`references/09-create-pr.md`)
 ```
 
 ---

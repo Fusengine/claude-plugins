@@ -124,20 +124,9 @@ Closes #123
 
 ## PR Best Practices (React)
 
-### Size Guidelines
+### Scope
 
-```text
-Ideal React PR:
-- 1-3 components
-- 1-2 hooks
-- Associated tests
-- <400 lines total
-
-Split if:
-- Multiple unrelated features
-- >800 lines
-- Multiple module changes
-```
+One coherent, reviewable purpose per PR, with its tests (`references/09-create-pr.md`, "Scope").
 
 ### Review-Friendly
 

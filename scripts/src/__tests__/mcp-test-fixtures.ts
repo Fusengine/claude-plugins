@@ -1,7 +1,24 @@
 /**
  * Test fixtures for MCP tests
  */
-import type { McpCatalog } from "../interfaces/mcp";
+import type { McpCatalog, McpExec } from "../interfaces/mcp";
+
+/** Placeholder only: never a real-looking token. */
+export const FAKE_VALUE = "placeholder-value";
+/** Key checkers: no key anywhere / key present. */
+export const noKey = () => false;
+export const withKey = () => true;
+
+/** Fake CLI runner: records every call, `existing` answers `mcp get`. */
+export function fakeExec(existing: string[] = []): { exec: McpExec; calls: string[][] } {
+	const calls: string[][] = [];
+	const exec: McpExec = async (args) => {
+		calls.push(args);
+		if (args[1] === "get") return existing.includes(args[2] ?? "");
+		return true;
+	};
+	return { exec, calls };
+}
 
 /** Mock MCP catalog for testing */
 export const mockCatalog: McpCatalog = {

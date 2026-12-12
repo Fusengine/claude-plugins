@@ -69,4 +69,9 @@ export const API_KEYS: EnvKey[] = [
 		description: "Replicate - 1000+ AI models",
 		url: "https://replicate.com/account/api-tokens",
 	},
+	{
+		name: "TREG_TOKEN",
+		description: "Treg - tool and data catalog (optional, else browser sign-in)",
+		url: "https://treg.to",
+	},
 ];

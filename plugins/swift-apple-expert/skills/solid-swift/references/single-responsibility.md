@@ -26,7 +26,7 @@ related: open-closed.md, templates/view.md, templates/viewmodel.md, templates/se
 
 ---
 
-## Layer Responsibilities (Features Modular MANDATORY)
+## Layer Responsibilities (Features Modular, mandatory)
 
 | Layer | Location | Responsibility |
 |-------|----------|----------------|

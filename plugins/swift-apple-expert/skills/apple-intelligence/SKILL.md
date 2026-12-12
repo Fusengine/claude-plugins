@@ -19,9 +19,9 @@ A decision table routes each need to the right framework. App Intents, app schem
 
 Apple Intelligence integration for iOS, iPadOS, macOS, visionOS, watchOS and tvOS apps.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, run these three steps in parallel (steps 1 and 2 are `Agent` calls, each with a `name`; step 3 is a direct tool call):
 
 1. **fuse-ai-pilot:explore-codebase** - Find existing Foundation Models, Writing Tools and App Intents usage
 2. **fuse-ai-pilot:research-expert** - Re-verify every symbol on its Apple JSON page (`https://developer.apple.com/tutorials/data/documentation/<path>.json`); the apple-docs MCP search is unreliable, never conclude absence from it

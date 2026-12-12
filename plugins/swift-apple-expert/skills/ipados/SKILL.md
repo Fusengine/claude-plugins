@@ -20,9 +20,9 @@ Best practices: support both compact and regular size classes, add keyboard shor
 
 iPadOS-specific development for tablet and productivity experiences.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, run these three steps in parallel (steps 1 and 2 are `Agent` calls, each with a `name`; step 3 is a direct tool call):
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing iPad patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest iPadOS 27.2 docs via Context7/Exa

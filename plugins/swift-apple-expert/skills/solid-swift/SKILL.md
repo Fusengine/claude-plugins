@@ -19,19 +19,19 @@ Requires grepping the codebase for reusable protocols/services before writing ne
 
 # SOLID Swift - Apple Best Practices 2026
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, launch steps 1 and 2 in parallel (two `Agent` calls, each with a `name`):
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing architecture
 2. **fuse-ai-pilot:research-expert** - Verify Swift/Apple docs via Apple Docs MCP + Context7
-3. **XcodeBuildMCP** - Build validation after code changes. Then run **fuse-ai-pilot:sniper**.
+3. After implementation: **XcodeBuildMCP** build validation (a direct tool call), then **fuse-ai-pilot:sniper**.
 
 ---
 
-## DRY - Reuse Before Creating (MANDATORY)
+## DRY - Reuse Before Creating (mandatory)
 
-**Before writing ANY new code:**
+**Before writing any new code:**
 1. **Grep the codebase** for similar protocols, services, or logic
 2. Check shared locations: `Core/Extensions/`, `Core/Utilities/`, `Core/Protocols/`
 3. If similar code exists -> extend/reuse instead of duplicate
@@ -39,7 +39,7 @@ Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each wit
 
 ---
 
-## Architecture (Features Modular MANDATORY)
+## Architecture (Features Modular, mandatory)
 
 | Layer | Location |
 |-------|----------|
@@ -51,20 +51,20 @@ Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each wit
 
 File size: the only line limit is the hook ceiling (`FUSE_SOLID_MAX_LINES`). Split by responsibility well before it; if a legitimate fix cannot fit, report it - never bypass the hook.
 
-**NEVER use flat `Sources/` structure - always `Features/[Feature]/`**
+**Never use a flat `Sources/` structure - always `Features/[Feature]/`**
 
 ---
 
-## Critical Rules (MANDATORY)
+## Critical Rules (mandatory)
 
 | Rule | Value |
 |------|-------|
 | File limit | Hook ceiling `FUSE_SOLID_MAX_LINES` only; one responsibility per file |
 | ViewModels | `@MainActor @Observable` |
-| Protocols | `Features/[Feature]/Protocols/` or `Core/Protocols/` ONLY |
+| Protocols | `Features/[Feature]/Protocols/` or `Core/Protocols/` only |
 | Models | `Sendable` structs |
 | Documentation | `///` on all public APIs |
-| Previews | Every View MUST have `#Preview` |
+| Previews | Every View must have `#Preview` |
 
 ---
 

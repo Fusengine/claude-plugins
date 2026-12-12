@@ -22,7 +22,7 @@ related: single-responsibility.md, open-closed.md, liskov-substitution.md, inter
 
 ---
 
-## Architecture Rules (Features Modular MANDATORY)
+## Architecture Rules (Features Modular, mandatory)
 
 ```
 Sources/
@@ -44,7 +44,7 @@ Sources/
 └── Resources/
 ```
 
-**NEVER use flat `Sources/` structure - always `Features/[Feature]/`**
+**Never use a flat `Sources/` structure - always `Features/[Feature]/`**
 
 ---
 
@@ -54,13 +54,13 @@ Every file stays within the hook ceiling `FUSE_SOLID_MAX_LINES`. One purpose per
 
 ---
 
-## Protocol Location (CRITICAL)
+## Protocol Location (critical)
 
 | Scope | Location |
 |-------|----------|
 | Feature protocols | `Features/[Feature]/Protocols/` |
 | Shared protocols | `Core/Protocols/` |
-| **FORBIDDEN** | Protocols in implementation files |
+| **Forbidden** | Protocols in implementation files |
 
 ---
 

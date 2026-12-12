@@ -25,7 +25,7 @@ A production-ready wiring of TanStack Query into TanStack Start: the `QueryClien
 ```ts
 /**
  * Shared queryOptions factories — the single source of truth for query keys.
- * Imported by BOTH the route loader (ensureQueryData) and the component (useQuery)
+ * Imported by both the route loader (ensureQueryData) and the component (useQuery)
  * so the SSR-primed cache is reused on hydration instead of refetched.
  */
 import { queryOptions } from '@tanstack/react-query'
@@ -136,6 +136,6 @@ function PostPage() {
 
 ## Notes
 
-- `context.queryClient` MUST be the same client passed to `createRouter` and the app provider — never `new QueryClient()` inside a loader.
+- `context.queryClient` must be the same client passed to `createRouter` and the app provider — never `new QueryClient()` inside a loader.
 - Identical `queryKey` in loader and component is what makes hydration reuse the data.
 - For SSR hydration of the Query cache, wire the standard Start + Query SSR integration (dehydrate/hydrate) in your root route.

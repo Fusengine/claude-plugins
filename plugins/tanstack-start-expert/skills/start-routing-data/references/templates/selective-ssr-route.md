@@ -70,7 +70,7 @@ export const Route = createFileRoute('/editor')({
 
 ```tsx
 /**
- * The ssr function runs ONLY on the server during the initial request and is
+ * The ssr function runs only on the server during the initial request and is
  * stripped from the client bundle. params/search arrive as a discriminated union.
  */
 import { createFileRoute } from '@tanstack/react-router'

@@ -20,7 +20,7 @@ src/
 │   ├── __root.tsx             # Document shell: HeadContent, Outlet, Scripts
 │   ├── index.tsx
 │   └── [feature]/...
-├── modules/                   # ALL business logic here
+├── modules/                   # all business logic here
 │   ├── cores/                 # Shared, global to the app
 │   │   ├── components/        # Shared UI (Button, Modal)
 │   │   ├── interfaces/        # Shared contracts (HttpClient, Db)
@@ -30,7 +30,7 @@ src/
 │       ├── components/
 │       └── src/{interfaces,functions,server,services,hooks,validators}
 ├── router.tsx                 # getRouter() factory
-├── routeTree.gen.ts           # GENERATED — never edit by hand
+├── routeTree.gen.ts           # generated — never edit by hand
 └── env.d.ts                   # ImportMetaEnv + ProcessEnv typings
 ```
 
@@ -52,7 +52,7 @@ Each feature is self-contained:
 src/modules/[feature]/
 ├── components/          # UI (rendering only)
 └── src/
-    ├── interfaces/      # Types ONLY
+    ├── interfaces/      # Types only
     ├── functions/       # createServerFn wrappers (client-safe to import)
     ├── server/          # server-only helpers (*.server.ts)
     ├── services/        # business logic
@@ -80,7 +80,7 @@ import { Button } from '~/modules/cores/components/Button'
 // 3. Feature imports its own src
 import type { User } from '../src/interfaces/user.interface'
 
-// 4. FORBIDDEN: feature importing another feature
+// 4. Forbidden: feature importing another feature
 import { OrderList } from '~/modules/orders/components/OrderList' // ❌ move to cores/
 ```
 

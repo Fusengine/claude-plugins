@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
 
   alertmanager:
-    image: prom/alertmanager:v0.35.0
+    image: prom/alertmanager:v0.35.1
     command:
       - --config.file=/etc/alertmanager/alertmanager.yml
       - --storage.path=/alertmanager
@@ -39,14 +39,14 @@ services:
     restart: unless-stopped
 
   blackbox:
-    image: prom/blackbox-exporter:v0.29.1
+    image: prom/blackbox-exporter:v0.30.0
     command: ["--config.file=/config/blackbox.yml"]
     volumes:
       - ./blackbox.yml:/config/blackbox.yml:ro
     restart: unless-stopped
 
   cadvisor:
-    image: ghcr.io/google/cadvisor:v0.60.6
+    image: ghcr.io/google/cadvisor:v0.61.1
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:ro
@@ -55,7 +55,7 @@ services:
     restart: unless-stopped
 
   loki:
-    image: grafana/loki:3.7.9
+    image: grafana/loki:3.7.11
     command: ["-config.file=/etc/loki/loki-config.yaml"]
     volumes:
       - ./loki-config.yaml:/etc/loki/loki-config.yaml:ro
@@ -64,7 +64,7 @@ services:
     restart: unless-stopped
 
   alloy:
-    image: grafana/alloy:v1.21.3
+    image: grafana/alloy:v1.22.1
     command:
       - run
       - --server.http.listen-addr=0.0.0.0:12345

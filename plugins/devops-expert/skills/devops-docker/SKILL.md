@@ -3,12 +3,12 @@ name: devops-docker
 description: Use when configuring Docker Engine (daemon.json, logging, storage, live-restore), writing Compose files, building images with BuildKit/Buildx (multi-stage, cache mounts, multi-platform, SBOM/provenance, Bake), publishing ports safely next to a host firewall (iptables, experimental nftables backend, ufw/firewalld), running a private registry, signing images with cosign, running daemonless containers with Podman/Quadlet, or troubleshooting/cleaning a container host. Not for Kubernetes (devops-kubernetes), CI pipelines (devops-cicd), dependency vulnerability audits (fuse-security:dependency-audit) or Swarm.
 versions:
   docker-engine: "29.10.2 (2026-12-10; patched minimum 29.10.2)"
-  docker-compose: "5.7.0"
+  docker-compose: "5.8.1"
   buildkit: "0.35.2 (shipped in Engine 29.10.2)"
   buildx: "0.39.1"
-  podman: "6.1.4"
-  cosign: "3.1.4"
-  distribution-registry: "3.1.2"
+  podman: "6.2.1 (patched minimum 6.2.0: CVE-2026-121885, CVE-2026-111361, CVE-2026-123876; 6.1 reached end of life 2026-11-10)"
+  cosign: "3.1.6 (2026-11-25; patched minimum 3.1.6, four advisories, or 2.6.6 on the 2.x line)"
+  distribution-registry: "3.1.4 (2026-12-08; patched minimum 3.1.4, security fixes in 3.1.3 and 3.1.4)"
 user-invocable: true
 references:
   - references/engine-daemon-config.md

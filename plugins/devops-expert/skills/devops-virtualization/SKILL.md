@@ -2,11 +2,11 @@
 name: devops-virtualization
 description: Use when working with plain KVM/QEMU and libvirt (virsh, virt-install, domain XML, pools, networks, snapshots, live migration), KVM performance tuning (virtio, CPU model, hugepages, NUMA, pinning), PCI/GPU passthrough prerequisites, the QEMU guest agent, qemu-img formats, Incus or LXC system containers and VMs (including LXD to Incus migration), cloud-init NoCloud, or building images with Packer or virt-customize. Not for Proxmox VE tooling (devops-proxmox), OpenStack Nova/Glance (devops-openstack), application containers (devops-docker), Terraform/OpenTofu providers (devops-iac) or ZFS/Ceph internals (devops-storage-backup).
 versions:
-  libvirt: "12.9.0 (2026-11-02)"
-  qemu: "11.1.3 (2026-10-28); 11.0.5 stable"
-  incus: "7.0.2 LTS (2026-10-16); 7.6 feature (2026-10-30)"
-  cloud-init: "26.2"
-  packer: "1.16.2 (BSL 1.1, IBM); qemu plugin 1.1.8; proxmox plugin 1.2.4"
+  libvirt: "12.10.0 (2026-12-01; patched minimum 12.10.0: CVE-2026-119151 pre-auth crash of libvirtd and virtproxyd through an out-of-order SASL RPC, plus two more crashes reachable over RPC or through crafted XML)"
+  qemu: "11.1.4 (2026-11-28); 11.0.5 stable (2026-09-28)"
+  incus: "7.0.2 LTS (2026-10-16); 7.7 feature (2026-11-27, with security fixes)"
+  cloud-init: "26.2.1 (2026-12-10; patched minimum 26.2.1: CVE-2026-122155, instance-data.json exposed the `ds` key, for example `admin_pass` from a config drive, to non-root users)"
+  packer: "1.16.3 (2026-11-25, BSL 1.1, IBM; patched minimum 1.16.3: go-jose, OpenTelemetry and containerd dependency advisories); qemu plugin 1.1.8; proxmox plugin 1.2.4"
 user-invocable: true
 references:
   - references/libvirt-domains.md
@@ -77,11 +77,11 @@ On a live host, Phase A discovery is read-only ([safe-change-protocol.md](refere
 
 | Area | What matters on 2026-11-10 |
 |------|----------------------------|
-| **libvirt/QEMU** | libvirt 12.9.0, QEMU 11.1.3; `qemu:///system` is root-equivalent; modular `virt*d` daemons are replacing `libvirtd` |
+| **libvirt/QEMU** | libvirt 12.10.0, QEMU 11.1.4; `qemu:///system` is root-equivalent; modular `virt*d` daemons are replacing `libvirtd` |
 | **Hard stop vs delete** | `virsh destroy` is a power-cord pull, `undefine` removes the definition, `--remove-all-storage` deletes disks: three different things |
-| **Incus** | LTS 7.0.2 for production, 7.6 feature releases monthly; `lxd-to-incus` migrates LXD 4.0-5.21 |
-| **cloud-init** | 26.2; NoCloud seed = drive labelled `CIDATA`; runs once per `instance-id`; network-config v2 with `routes` |
-| **Packer** | 1.16.2 under BSL 1.1 (IBM); internal use is allowed by the grant; QEMU and Proxmox plugins via `required_plugins` |
+| **Incus** | LTS 7.0.2 for production, 7.7 feature releases monthly; `lxd-to-incus` migrates LXD 4.0-5.21 |
+| **cloud-init** | 26.2.1; NoCloud seed = drive labelled `CIDATA`; runs once per `instance-id`; network-config v2 with `routes` |
+| **Packer** | 1.16.3 under BSL 1.1 (IBM); internal use is allowed by the grant; QEMU and Proxmox plugins via `required_plugins` |
 | **Images** | qcow2 overlays depend on their base; in-place `qemu-img`/`virt-customize` operations need a copy first |
 
 ---

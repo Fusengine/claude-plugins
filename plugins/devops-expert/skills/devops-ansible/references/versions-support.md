@@ -58,24 +58,24 @@ pipx install --include-deps ansible              # when the OS blocks pip
 
 Windows is not a supported control node (use WSL). For containers use an execution environment ([execution-environments.md](execution-environments.md)).
 
-## Tooling versions (PyPI, 2026-11-10)
+## Tooling versions (PyPI, 2026-12-12)
 
 | Tool | Version | Python | Notes |
 |------|---------|--------|-------|
-| ansible-lint | 26.11.0 | >=3.10 | depends `ansible-core !=2.17.*, >=2.16.19` |
-| molecule | 26.11.0 | >=3.11 | docs: supports only the latest two major Ansible versions (N / N-1) |
-| ansible-navigator | 26.11.0 | >=3.10 | |
+| ansible-lint | 26.11.1 | >=3.10 | depends `ansible-core !=2.17.*, >=2.16.19` |
+| molecule | 26.12.0 | >=3.11 | docs: supports only the latest two major Ansible versions (N / N-1) |
+| ansible-navigator | 26.11.1 | >=3.10 | |
 | ansible-builder | 3.2.0 | >=3.11 | EE schema version 3 |
-| ansible-dev-tools | 26.11.0 | >=3.11 | bundle of the tools above |
+| ansible-dev-tools | 26.11.1 | >=3.11 | bundle of the tools above |
 
-## Collections often needed (Galaxy API, 2026-11-10)
+## Collections often needed (Galaxy API, 2026-12-12)
 
 | Collection | Latest | Used for |
 |------------|--------|----------|
-| community.general | 14.0.1 | many utility modules and plugins |
+| community.general | 14.1.0 | many utility modules and plugins |
 | ansible.posix | 2.2.2 | `authorized_key`, `firewalld`, `mount`, `sysctl`, `synchronize` family |
 | community.proxmox | 2.1.0 | Proxmox VE modules and inventory (see devops-proxmox) |
-| openstack.cloud | 2.6.0 | OpenStack modules (see devops-openstack) |
+| openstack.cloud | 2.7.0 | OpenStack modules (see devops-openstack) |
 
 Check the collection's own `meta/runtime.yml` / docs for the ansible-core range it supports before pinning it next to a new core.
 

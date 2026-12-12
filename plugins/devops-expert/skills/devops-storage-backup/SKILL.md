@@ -2,16 +2,16 @@
 name: devops-storage-backup
 description: Use when choosing, running or repairing storage and backups - block vs file vs object, ZFS (pools, vdev layouts, datasets, snapshots, send/receive, scrub, ARC), Ceph (cephadm, MON/MGR/OSD/MDS, pools, CRUSH, RBD/CephFS/RGW, health, OSD replacement, capacity), NFS and iSCSI basics, S3-compatible object storage (MinIO status, Garage, SeaweedFS, Ceph RGW), Kubernetes storage pointers (CSI, Rook-Ceph, Longhorn), backup strategy (3-2-1-1-0, RPO/RTO, retention, immutability, encryption, off-site), restic, BorgBackup/borgmatic, Velero, rclone, Proxmox Backup Server pointer, restore testing, disaster-recovery runbooks, capacity monitoring and SMART. Not for LVM and single-host filesystems (devops-linux), database dumps and PITR (devops-databases), Proxmox PBS jobs and vzdump (devops-proxmox), PV/PVC basics (devops-kubernetes) or public-cloud storage services.
 versions:
-  openzfs: "2.4.4 (GitHub release zfs-2.4.4, 2026-08-21)"
+  openzfs: "2.4.5 (GitHub release zfs-2.4.5, 2026-12-03)"
   ceph: "21.2.0 Umbrella (2026-10-28), 20.2.5 Tentacle, 19.2.7 Squid (EOL 2026-12-02)"
-  restic: "0.19.1 (2026-07-05)"
+  restic: "0.20.0 (2026-11-19; patched minimum 0.20.0: restore wrote through a symlink with the same name as a directory, and fell back to owner 0 for unresolved names)"
   borgbackup: "1.4.5 stable (Borg 2 is in beta)"
-  borgmatic: "2.2.0"
-  velero: "1.18.4 (repository velero-io/velero)"
-  rclone: "1.76.0"
-  rook: "1.21.2"
+  borgmatic: "2.2.2 (patched minimum 2.2.2: Btrfs hook symlink and rename attacks, tarballs hook manifest validation)"
+  velero: "1.19.0 (2026-11-23, repository velero-io/velero); 1.18.5 on the previous line"
+  rclone: "1.76.1"
+  rook: "1.21.4 (2026-12-09; patched minimum 1.21.4, four advisories; 1.20.11 on the 1.20 line)"
   longhorn: "1.13.0"
-  seaweedfs: "4.53 (Apache-2.0)"
+  seaweedfs: "4.57 (Apache-2.0)"
   minio: "community repository no longer maintained"
 user-invocable: true
 references:
@@ -80,7 +80,7 @@ Then read the system read-only (`zpool status`, `zfs list`, `ceph -s`, `restic s
 
 ## Versions (checked 2026-11-10)
 
-OpenZFS zfs-2.4.4, Ceph 21.2.0 / 20.2.5 / 19.2.7, restic 0.19.1, Borg 1.4.5, borgmatic 2.2.0, Velero 1.18.4, rclone 1.76.0, Rook 1.21.2, Longhorn 1.13.0 (GitHub release pages and docs.ceph.com/releases, read today). Proxmox VE 9.3 (2026-11-25) offers Ceph Tentacle 20.2.5 as the default and Umbrella 21.2 only as a technology preview: do not recommend Umbrella for production PVE (devops-proxmox). Always compare with the installed version before using a flag.
+OpenZFS zfs-2.4.5, Ceph 21.2.0 / 20.2.5 / 19.2.7, restic 0.20.0 (patched minimum), Borg 1.4.5, borgmatic 2.2.2 (patched minimum), Velero 1.19.0, rclone 1.76.1, Rook 1.21.4 (patched minimum), Longhorn 1.13.0 (GitHub release pages and docs.ceph.com/releases, read 2026-12-12). Proxmox VE 9.3 (2026-11-25) offers Ceph Tentacle 20.2.5 as the default and Umbrella 21.2 only as a technology preview: do not recommend Umbrella for production PVE (devops-proxmox). Always compare with the installed version before using a flag.
 
 ## Overview
 

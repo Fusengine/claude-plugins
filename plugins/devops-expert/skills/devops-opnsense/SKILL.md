@@ -2,12 +2,12 @@
 name: devops-opnsense
 description: Use when operating an OPNsense firewall/router - interfaces, VLANs and bridges, firewall rules and NAT, DNS (Unbound) and DHCP (Dnsmasq, Kea), WireGuard/OpenVPN/IPsec, multi-WAN gateway groups, high availability (CARP, pfsync, config sync), reverse proxy and IDS plugins, firmware updates, major upgrades, snapshots and rollback, config.xml backup and restore, the REST API and automation (Ansible, OpenTofu), running OPNsense as a VM, and troubleshooting. Not for Linux host nftables or generic networking (devops-networking), Proxmox itself (devops-proxmox), or security audit (fuse-security:security-expert).
 versions:
-  opnsense-community: "26.7 series, latest listed 26.7.8 (2026-10-30), FreeBSD 15.1 base"
+  opnsense-community: "26.7 series, latest listed 26.7.11 (2026-12-08; patched minimum, fixes FreeBSD kernel issues and two core security issues), FreeBSD 15.1 base"
   opnsense-business: "26.10 series listed"
   release-cadence: "two majors per year, minors about every two weeks"
   dhcp: "Dnsmasq default, Kea for large HA, ISC DHCP end of life"
-  ansible-collection: "oxlorg.opnsense (third party, 26.1.11 tag shown in README)"
-  terraform-provider: "browningluke/opnsense ~> 0.16 (third party, pre-1.0)"
+  ansible-collection: "oxlorg.opnsense (third party, 26.1.11, the highest Galaxy version and latest GitHub release 2026-07-04)"
+  terraform-provider: "browningluke/opnsense 0.27.0 (2026-12-11; third party, pre-1.0, README example ~> 0.16)"
 user-invocable: true
 references:
   - references/safe-opnsense-changes.md
@@ -58,7 +58,7 @@ Before ANY change, spawn in parallel, one `Agent` call each with a `name`:
 
 Then inspect read-only (GUI views, `GET` API calls) and confirm the installed version first. After file changes (templates, IaC), run **fuse-ai-pilot:sniper**.
 
-## Versions (checked 2026-11-10)
+## Versions (checked 2026-12-12)
 
 See the frontmatter `versions` map and the "Sources" of each reference. Community Edition 26.7 series on FreeBSD 15.1; Business Edition series 26.10 is listed. Menu paths and API endpoints change between series: check the release page of the installed version before quoting a path.
 

@@ -7,10 +7,10 @@ versions:
   patroni: "4.1.5 (compatibility list ends at PostgreSQL 18.6)"
   pgbouncer: "1.26.1"
   cloudnativepg: "1.30.3 (patched minimum; 1.31.0 also released 2026-12-10)"
-  mysql: "8.4 LTS, 9.7 LTS, 26.7 / 26.10 innovation"
-  mariadb: "12.3 LTS, 13.0 rolling"
-  redis: "8.10 (8.12 RC2)"
-  valkey: "9.1.3 / 9.0.7 / 8.1.11 / 8.0.12 / 7.2.15"
+  mysql: "8.4 LTS, 9.7 LTS (9.7.4), 26.10 innovation (26.7 superseded on 2026-10-20)"
+  mariadb: "12.3 LTS (12.3.4), 13.1 rolling (13.1.2, 2026-11-21; 13.0 reaches end of life 2026-12-31)"
+  redis: "8.12.2 / 8.10.5 (2026-12-08; patched minimum on both lines, security release)"
+  valkey: "9.2.2 / 9.1.5 / 9.0.9 / 8.1.13 / 8.0.14 / 7.2.17 (2026-12-09; patched minimum on every line, security release)"
 user-invocable: true
 references:
   - references/postgres-versions-config.md

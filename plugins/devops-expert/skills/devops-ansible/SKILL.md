@@ -4,9 +4,9 @@ description: Use when writing, reviewing, testing or running Ansible - choosing 
 versions:
   ansible-core: "2.22.1 (2026-11-30; patched minimum 2.22.1, 2.21.7 or 2.20.12, CVE-2026-130644; maintained lines 2.22, 2.21, 2.20; 2.19 EOL Nov 2026)"
   ansible-community-package: "15.1.0 (2026-12-01, ansible-core ~=2.22.1, Python >= 3.13); 15.0.0 released 2026-11-17; 14.x EOL Dec 2026"
-  ansible-lint: "26.11.0"
-  molecule: "26.11.0"
-  ansible-navigator: "26.11.0"
+  ansible-lint: "26.11.1"
+  molecule: "26.12.0"
+  ansible-navigator: "26.11.1"
   ansible-builder: "3.2.0 (EE definition schema version 3)"
 user-invocable: true
 references:

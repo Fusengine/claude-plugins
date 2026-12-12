@@ -28,21 +28,25 @@ related: data-fetching.md
 
 ## Server Action
 ```typescript
-// modules/auth/users/src/services/actions.ts
+// modules/auth/users/src/interfaces/user-form.interface.ts
+export interface UserFormState {
+  message?: string
+  errors?: { name?: string[]; email?: string[] }
+}
+```
+
+```typescript
+// modules/auth/users/src/actions/user.actions.ts
 'use server'
 import { z } from 'zod'
 import { prisma } from '@/modules/cores/database/prisma'
 import { revalidatePath } from 'next/cache'
+import type { UserFormState } from '../interfaces/user-form.interface'
 
 const schema = z.object({
   name: z.string().min(1),
   email: z.string().email(),
 })
-
-export type UserFormState = {
-  message?: string
-  errors?: { name?: string[]; email?: string[] }
-}
 
 export async function createUser(prevState: UserFormState, formData: FormData): Promise<UserFormState> {
   const validation = schema.safeParse(Object.fromEntries(formData))
@@ -59,11 +63,12 @@ export async function createUser(prevState: UserFormState, formData: FormData): 
 
 ## useActionState
 ```typescript
-// modules/auth/users/src/components/UserForm.tsx
+// modules/auth/users/components/UserForm.tsx
 'use client'
 import { useActionState } from 'react'
-import { createUser, type UserFormState } from '../services/actions'
-import { SubmitButton } from '@/modules/ui/components/SubmitButton'
+import type { UserFormState } from '../src/interfaces/user-form.interface'
+import { createUser } from '../src/actions/user.actions'
+import { SubmitButton } from '@/modules/cores/components/SubmitButton'
 
 export function UserForm() {
   const [state, formAction] = useActionState<UserFormState, FormData>(createUser, {})
@@ -85,7 +90,7 @@ export function UserForm() {
 
 ## useFormStatus
 ```typescript
-// modules/ui/components/SubmitButton.tsx
+// modules/cores/components/SubmitButton.tsx
 'use client'
 import { useFormStatus } from 'react-dom'
 

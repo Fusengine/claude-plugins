@@ -28,7 +28,7 @@ src/
 │   │   └── server/            # Shared server-only helpers (db client)
 │   └── [feature]/
 │       ├── components/
-│       └── src/{interfaces,functions,server,services,hooks,validators}
+│       └── src/               # Tree below
 ├── router.tsx                 # getRouter() factory
 ├── routeTree.gen.ts           # generated — never edit by hand
 └── env.d.ts                   # ImportMetaEnv + ProcessEnv typings
@@ -56,7 +56,9 @@ src/modules/[feature]/
     ├── functions/       # createServerFn wrappers (client-safe to import)
     ├── server/          # server-only helpers (*.server.ts)
     ├── services/        # business logic
-    ├── hooks/           # client hooks wrapping server functions
+    ├── queries/         # TanStack Query definitions wrapping server functions
+    ├── hooks/           # other client hooks
+    ├── stores/          # Zustand stores
     └── validators/      # Zod schemas (client-safe)
 ```
 

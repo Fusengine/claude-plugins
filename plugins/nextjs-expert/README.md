@@ -41,6 +41,7 @@ modules/
     └── src/
         ├── interfaces/
         ├── services/
+        ├── queries/
         ├── hooks/
         └── stores/
 ```

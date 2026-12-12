@@ -25,7 +25,7 @@ SOLID principles are provided by the shared **`fuse-laravel:solid-php`** skill (
 
 ```
 src/
-├── Contract/            # interfaces (one per contract)
+├── Contracts/           # interfaces (one per contract)
 ├── ...                  # PSR-4 namespaced source
 composer.json            # PSR-4 autoload, PHP version constraint, dev tooling
 phpstan.neon             # static analysis level

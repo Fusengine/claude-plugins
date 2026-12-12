@@ -64,17 +64,17 @@ Structure:
 src/
 └── modules/
     └── forms/
+        ├── components/
+        │   └── FormField.tsx
         └── src/
             ├── interfaces/
             │   ├── form-config.interface.ts
             │   └── form-state.interface.ts
             ├── services/
             │   └── form-validator.ts
-            ├── hooks/
-            │   ├── useFormHandler.ts
-            │   └── useFormValidation.ts
-            └── components/
-                └── FormField.tsx
+            └── hooks/
+                ├── useFormHandler.ts
+                └── useFormValidation.ts
 ```
 
 ### Step 4: Create Form Validator Service

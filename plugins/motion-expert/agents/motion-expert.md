@@ -66,6 +66,7 @@ Easing tokens and UI motion vocabulary: point to `fuse-design:design-motion` (`r
 | Easing tokens, animation vocabulary (UI only) | `fuse-design:design-motion` |
 | Screenshot batches, closing sessions | `fuse-ai-pilot:fuse-browser-usage` |
 | Self-review before any gate or report | `fuse-ai-pilot:elicitation` |
+| Structure of scene and render scripts | rule `04-solid-dry-rules` + `fuse-solid:solid-generic` |
 
 ## Gates (G1/G2 ENFORCED, G0 prose-only — read this)
 

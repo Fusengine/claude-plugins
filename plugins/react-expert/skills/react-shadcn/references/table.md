@@ -79,7 +79,7 @@ export function BasicTable() {
 TanStack Table v9 is feature-based: declare the behaviour the table uses with `tableFeatures()`; anything not listed is tree-shaken. The core row model is always on. Row models for optional features are `create*RowModel()` values registered on the features object (there are no `get*RowModel` options any more), and the filter/sort functions the columns rely on go under `filterFns` / `sortFns`.
 
 ```tsx
-// modules/invoices/src/components/data-table-features.ts
+// modules/invoices/components/data-table-features.ts
 import {
   columnFilteringFeature,
   columnVisibilityFeature,
@@ -109,9 +109,21 @@ export const features = tableFeatures({
   filterFns: { includesString: filterFn_includesString },
   sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 })
+```
+
+```ts
+// modules/invoices/src/interfaces/invoice-table.interface.ts
+import type { features } from "../../components/data-table-features"
 
 /** First generic of `ColumnDef`, `Column`, `Table` and `Row`: tells each type which feature APIs exist. */
 export type DataTableFeatures = typeof features
+
+export interface Invoice {
+  id: string
+  status: "pending" | "processing" | "success" | "failed"
+  email: string
+  amount: number
+}
 ```
 
 ## Column Definitions
@@ -123,14 +135,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { ArrowUpDown } from "lucide-react"
 
 import { Button } from "@/modules/cores/shadcn/components/ui/button"
-import type { DataTableFeatures } from "./data-table-features"
-
-export type Invoice = {
-  id: string
-  status: "pending" | "processing" | "success" | "failed"
-  email: string
-  amount: number
-}
+import type { DataTableFeatures, Invoice } from "../src/interfaces/invoice-table.interface"
 
 const columnHelper = createColumnHelper<DataTableFeatures, Invoice>()
 
@@ -188,7 +193,8 @@ import {
   TableRow,
 } from "@/modules/cores/shadcn/components/ui/table"
 import { Button } from "@/modules/cores/shadcn/components/ui/button"
-import { features, type DataTableFeatures } from "./data-table-features"
+import type { DataTableFeatures } from "../src/interfaces/invoice-table.interface"
+import { features } from "./data-table-features"
 
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData>[]
@@ -288,8 +294,9 @@ In a Vite SPA, fetch the rows with TanStack Query and pass them to `DataTable` (
 ```tsx
 import { useQuery } from "@tanstack/react-query"
 
-import { DataTable } from "@/modules/invoices/src/components/data-table"
-import { columns, type Invoice } from "@/modules/invoices/src/components/columns"
+import { DataTable } from "@/modules/invoices/components/data-table"
+import { columns } from "@/modules/invoices/components/columns"
+import type { Invoice } from "@/modules/invoices/src/interfaces/invoice-table.interface"
 
 const NO_INVOICES: Invoice[] = []
 
@@ -334,7 +341,8 @@ import {
 } from "@tanstack/react-table"
 
 import { Input } from "@/modules/cores/shadcn/components/ui/input"
-import { features, type DataTableFeatures } from "./data-table-features"
+import type { DataTableFeatures } from "../src/interfaces/invoice-table.interface"
+import { features } from "./data-table-features"
 
 /** Data table with a filter on the `email` column. */
 export function DataTableWithFilter<TData extends RowData>({
@@ -381,7 +389,8 @@ import { useState } from "react"
 import { useTable, type ColumnDef, type RowData } from "@tanstack/react-table"
 
 import { Input } from "@/modules/cores/shadcn/components/ui/input"
-import { features, type DataTableFeatures } from "./data-table-features"
+import type { DataTableFeatures } from "../src/interfaces/invoice-table.interface"
+import { features } from "./data-table-features"
 
 /** Data table with a search across all columns. */
 export function DataTableWithGlobalFilter<TData extends RowData>({
@@ -424,8 +433,7 @@ export function DataTableWithGlobalFilter<TData extends RowData>({
 import { createColumnHelper } from "@tanstack/react-table"
 
 import { Checkbox } from "@/modules/cores/shadcn/components/ui/checkbox"
-import type { DataTableFeatures } from "./data-table-features"
-import type { Invoice } from "./columns"
+import type { DataTableFeatures, Invoice } from "../src/interfaces/invoice-table.interface"
 
 const columnHelper = createColumnHelper<DataTableFeatures, Invoice>()
 

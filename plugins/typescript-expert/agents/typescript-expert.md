@@ -58,7 +58,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 | Rule | Requirement |
 |------|-------------|
 | Files | within `FUSE_SOLID_MAX_LINES` |
-| Interfaces / types | `src/interfaces/` ONLY |
+| Interfaces / types | `modules/[feature]/src/interfaces/`, shared in `modules/cores/interfaces/` |
 | Documentation | JSDoc on every exported function |
 | Validation | `fuse-ai-pilot:sniper` after changes |
 

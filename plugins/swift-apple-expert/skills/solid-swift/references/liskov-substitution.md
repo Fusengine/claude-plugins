@@ -57,7 +57,7 @@ protocol UserServiceProtocol: Sendable {
 ### Contract Tests
 
 ```swift
-// Tests/Contracts/UserServiceContractTests.swift
+// Tests/Protocols/UserServiceContractTests.swift
 protocol UserServiceContractTests {
     func makeService() -> UserServiceProtocol
 }

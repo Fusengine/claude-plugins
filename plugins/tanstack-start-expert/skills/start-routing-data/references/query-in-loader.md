@@ -65,7 +65,7 @@ function Post() {
 
 ### Do
 - Register `queryClient` in router context (`createRouter({ context: { queryClient } })`)
-- Export `queryOptions` factories from `src/queries/` and import in both places
+- Export `queryOptions` factories from `src/modules/[feature]/src/queries/` and import in both places
 - Let the loader return the `ensureQueryData` promise directly
 
 ### Don't

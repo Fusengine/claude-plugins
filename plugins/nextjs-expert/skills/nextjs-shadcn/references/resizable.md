@@ -390,7 +390,7 @@ The Server Component reads the cookie (Next.js already decodes the value) and pa
 ```tsx
 // app/dashboard/page.tsx (Server Component)
 import { cookies } from "next/headers"
-import { PersistentResizableExample } from "@/modules/dashboard/src/components/persistent-resizable"
+import { PersistentResizableExample } from "@/modules/dashboard/components/persistent-resizable"
 
 /** Dashboard page restoring the saved panel layout on the server. */
 export default async function DashboardPage() {

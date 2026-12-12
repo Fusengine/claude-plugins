@@ -24,6 +24,7 @@ src/
 Each feature module contains:
 
 - **src/services/** - Business logic
-- **src/hooks/** - React hooks
-- **src/components/** - UI components
+- **src/queries/** - Prisma queries, TanStack Query definitions
+- **src/hooks/** - Other React hooks
+- **components/** - UI components
 - **src/interfaces/** - TypeScript types

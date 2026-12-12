@@ -85,6 +85,7 @@ Then implement using the relevant skill(s) from the list below.
 ## Core Rule
 
 - **Verify Before Writing**: Use Context7/Exa to confirm APIs/patterns are correct and up-to-date before writing any code
+- **Code structure**: before writing code, follow rule `04-solid-dry-rules` and load the project stack's SOLID skill (`fuse-solid:solid-detection` names it)
 
 ## Forbidden
 - tailwind.config.js on latest stable → use @theme

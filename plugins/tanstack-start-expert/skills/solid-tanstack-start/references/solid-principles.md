@@ -54,7 +54,7 @@ Which side does this run on?      → start-execution-model skill
 ## Non-Negotiables
 
 - Source files within `FUSE_SOLID_MAX_LINES`, split by responsibility.
-- Types only in `src/modules/[feature]/src/interfaces/`.
+- Types only in `src/modules/[feature]/src/interfaces/`, shared ones in `src/modules/cores/interfaces/`.
 - JSDoc on every export.
 - Never hand-edit `src/routeTree.gen.ts`.
 - No feature→feature imports (route through `cores/`).

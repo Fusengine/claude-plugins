@@ -75,6 +75,7 @@ A single change on an existing install (one key, one job, an audit) follows the 
 - **SSH host never guessed**; discovery and dry run write nothing on the server.
 - **Merge, never replace** a live `config.yaml`; the diff shown to the owner proves every live key survives.
 - **Explicit over default** where docs and code disagree.
+- **Code structure**: before writing a script or plugin, follow rule `04-solid-dry-rules` and load its language's SOLID skill (`fuse-solid:solid-detection` names it).
 
 ## fuse-browser (ZERO TOLERANCE)
 

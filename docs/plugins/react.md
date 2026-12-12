@@ -33,6 +33,6 @@ Expert React 19 with hooks, TanStack Router, Zustand, Testing Library.
 ## SOLID Rules
 
 - Files within `FUSE_SOLID_MAX_LINES` (the hook's ceiling)
-- Interfaces in `src/interfaces/`
+- Interfaces in `modules/[feature]/src/interfaces/`
 - JSDoc mandatory
-- Hooks separated
+- TanStack Query definitions in `queries/`, other hooks in `hooks/`

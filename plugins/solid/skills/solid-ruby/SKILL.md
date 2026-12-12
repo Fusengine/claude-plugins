@@ -37,18 +37,22 @@ Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each wit
 
 ---
 
-## Architecture (Modules MANDATORY)
+## Architecture
 
-| Layer | Location |
-|-------|----------|
-| Controllers | `app/modules/[feature]/controllers/` |
-| Services | `app/modules/[feature]/services/` |
-| Repositories | `app/modules/[feature]/repositories/` |
-| Contracts | `app/modules/[feature]/contracts/` |
-| Models | `app/modules/[feature]/models/` |
-| Shared | `app/modules/core/{services,contracts,concerns}/` |
+```text
+app/modules/
+├── core/                  # Shared by several modules: services/, contracts/, concerns/, models/
+└── [feature]/
+    ├── controllers/       # HTTP, thin
+    ├── services/          # Business logic
+    ├── queries/           # Data retrieval
+    ├── repositories/      # Persistence
+    ├── contracts/         # Duck-typing modules only
+    ├── models/            # Active Record
+    └── concerns/          # Behaviour shared inside the module
+```
 
-**NEVER use flat `app/` structure - always `app/modules/[feature]/`**
+A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).
 
 ---
 
@@ -99,5 +103,5 @@ Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each wit
 | Files over `FUSE_SOLID_MAX_LINES` | Split by responsibility |
 | Business logic in models | Extract to service |
 | Fat controllers | Delegate to services |
-| Flat `app/` structure | Use `app/modules/[feature]/` |
+| Flat `app/` in a new project | Use `app/modules/[feature]/` |
 | God classes | Split by responsibility |

@@ -39,7 +39,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 **Before writing any new code:**
 1. **Grep the codebase** for similar class names, methods, or logic
-2. Check shared locations: `FuseCore/Core/App/Services/`, `FuseCore/Core/App/Traits/`, `FuseCore/[Module]/App/Contracts/`
+2. Check shared locations: `FuseCore/Core/App/Services/`, `FuseCore/Core/App/Traits/`, `FuseCore/Core/App/Contracts/` (plain Laravel: the same folders under `app/`)
 3. If similar code exists → extend/reuse instead of duplicate
 4. If code will be used by 2+ features → create it in shared Services or Traits
 5. Extract repeated logic (3+ occurrences) into shared helpers or Traits
@@ -47,30 +47,41 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ---
 
-## Auto-Detection (modular, mandatory)
+## Auto-Detection
 
-| Files Detected | Architecture | Interfaces Location |
-|----------------|--------------|---------------------|
-| `FuseCore/` directory | FuseCore Modular | `FuseCore/[Module]/App/Contracts/` |
-| `module.json` in modules | FuseCore Modular | `FuseCore/[Module]/App/Contracts/` |
+| Files Detected | Architecture | Module interfaces | Shared interfaces |
+|----------------|--------------|-------------------|-------------------|
+| `FuseCore/` directory, `module.json` in modules | FuseCore modular | `FuseCore/[Module]/App/Contracts/` | `FuseCore/Core/App/Contracts/` |
+| `artisan` without `FuseCore/` | Plain Laravel | `app/Contracts/` | `app/Contracts/` |
+| `composer.json` without `artisan` | Plain PHP | `src/Contracts/` | `src/Contracts/` |
 
 **Verification**: `php artisan --version` → Laravel 13.x
-**Structure**: Always FuseCore modular. Shared in `FuseCore/Core/App/`.
+**Structure**: what is on disk decides, new project included (rule `04-solid-dry-rules`). FuseCore modules: tree below. Plain Laravel: [laravel12-structure.md](references/laravel12-structure.md); never add FuseCore to it unasked.
 
 ---
 
-## Decision Tree: Where to Put Code? (FuseCore Modular)
+## Where to Put Code (FuseCore Modular)
 
-```
-New code needed?
-├── HTTP validation → FuseCore/[Module]/App/Http/Requests/
-├── Single action → FuseCore/[Module]/App/Actions/
-├── Business logic → FuseCore/[Module]/App/Services/
-├── Data access → FuseCore/[Module]/App/Repositories/
-├── Data transfer → FuseCore/[Module]/App/DTOs/
-├── Interface → FuseCore/[Module]/App/Contracts/
-├── Event → FuseCore/[Module]/App/Events/
-└── Authorization → FuseCore/[Module]/App/Policies/
+```text
+FuseCore/
+├── Core/                      # Shared by several modules: App/{Contracts,Services,Traits}/ and its own module.json
+└── [Module]/
+    ├── App/
+    │   ├── Http/Controllers/  # HTTP handling
+    │   ├── Http/Requests/     # Validation
+    │   ├── Http/Resources/    # API output
+    │   ├── Actions/           # Single action
+    │   ├── Services/          # Business logic
+    │   ├── Repositories/      # Data access
+    │   ├── Models/            # Relations and casts
+    │   ├── DTOs/              # Data transfer
+    │   ├── Contracts/         # Interfaces only
+    │   ├── Events/
+    │   └── Policies/          # Authorization
+    ├── Database/migrations/
+    ├── Resources/react/src/   # Module frontend
+    ├── Routes/api.php
+    └── module.json
 ```
 
 ---
@@ -97,13 +108,8 @@ New code needed?
 - Models: relations + casts only
 - Services: business logic only
 
-### 2. Interfaces Separated (FuseCore modular, mandatory)
-```
-FuseCore/[Module]/App/Contracts/   # Module interfaces ONLY
-├── UserRepositoryInterface.php
-└── PaymentGatewayInterface.php
-FuseCore/Core/App/Contracts/       # Shared interfaces
-```
+### 2. Interfaces Separated
+One interface per file (`UserRepositoryInterface.php`), in the `Contracts/` folder given by Auto-Detection, never in an implementation file.
 
 ### 3. PHPDoc Mandatory
 ```php
@@ -153,7 +159,7 @@ public function create(CreateUserDTO $dto): User
 |--------------|-----------|-----|
 | Files above `FUSE_SOLID_MAX_LINES` | Line count | Split into smaller files |
 | Controllers with business logic | Code review | Extract to Service |
-| Interfaces in impl files | Location | Move to `FuseCore/[Module]/App/Contracts/` |
+| Interfaces in impl files | Location | Move to `Contracts/` (see Auto-Detection) |
 | Business logic in Models | Code in model | Extract to Service |
 | Concrete dependencies | `new Class()` | Inject via ModuleServiceProvider |
 | Missing PHPDoc | No doc block | Add documentation |

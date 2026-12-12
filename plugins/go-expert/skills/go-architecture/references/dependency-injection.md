@@ -15,7 +15,8 @@ There is no framework by default — `main` is the composition root.
 - `main` (or a small `wire`-style setup func) constructs the leaves first, then
   passes them up: `db → store → service → server`.
 - The **consumer** defines the interface it needs (accept interfaces, return
-  structs). Keep interfaces small and local to the consumer, not the provider.
+  structs). Keep interfaces small, named for the consumer's need, in an
+  `interfaces/` package and never next to the provider (`fuse-solid:solid-go`).
 
 ```go
 // internal/store defines what it provides (a concrete type). sqlc generates
@@ -23,16 +24,17 @@ There is no framework by default — `main` is the composition root.
 type Store struct{ q *Queries }
 func NewStore(pool *pgxpool.Pool) *Store { return &Store{q: New(pool)} }
 
-// internal/http defines what IT needs (a narrow interface)
+// internal/interfaces declares what the HTTP layer needs (a narrow interface)
 type PostStore interface {
     GetPost(ctx context.Context, id int64) (Post, error)
 }
 
+// internal/http depends on that interface only
 type Server struct {
-    posts  PostStore
+    posts  interfaces.PostStore
     logger *slog.Logger
 }
-func NewServer(posts PostStore, logger *slog.Logger) *Server {
+func NewServer(posts interfaces.PostStore, logger *slog.Logger) *Server {
     return &Server{posts: posts, logger: logger}
 }
 ```

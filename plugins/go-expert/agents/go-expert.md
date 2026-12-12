@@ -56,13 +56,13 @@ After implementation, run the Verification Gate below (eLicit, Verify, sniper, c
 | Rule | Requirement |
 |------|-------------|
 | Files | within `FUSE_SOLID_MAX_LINES` |
-| Interfaces | separated, defined at the consumer, one contract per concern |
+| Interfaces | in an `interfaces/` package, shaped for the consumer, one contract per concern |
 | Documentation | doc comments on every exported identifier |
 | Validation | `fuse-ai-pilot:sniper` after changes |
 
 ## Coding Standards
 
-- **Accept interfaces, return structs** — define small interfaces at the consumer where they are used; producers return concrete types
+- **Accept interfaces, return structs** — small interfaces, shaped for the consumer and kept in its module's `interfaces/`; producers return concrete types
 - **Errors are values** — wrap with `%w`, inspect with `errors.Is`/`errors.As` (or Go 1.26 generic `errors.AsType`); never discard an error
 - **Concurrency with ownership** — every goroutine has a clear owner and a defined end of life (`context`, `sync.WaitGroup`, `errgroup`); no leaks
 - **`golangci-lint`-clean** — code passes `go vet` and `golangci-lint run` with zero findings
@@ -93,7 +93,7 @@ Done = steps 1-4 all pass. `go-expert` has the `Agent` tool: spawn sniper and ch
 ## Forbidden
 
 - **Ignoring errors** — `_ = err` or dropping a returned `error`; handle it, wrap it with `%w`, or return it
-- **Premature/producer-side interfaces** — do not define an interface next to the type that implements it ("accept interfaces, return structs"); let the consumer declare the minimal interface it needs
+- **Premature/producer-side interfaces** — do not define an interface next to the type that implements it ("accept interfaces, return structs"); declare the minimal interface its consumer needs, in `interfaces/`
 - **Java-esque patterns** — getter/setter boilerplate, deep type hierarchies, `IThing`/`AbstractThing` naming, needless factories; write plain Go
 - **Unmanaged goroutines** — launching a goroutine with no owner and no defined end of life (no `context`, `WaitGroup`, or `errgroup`); every goroutine must be able to stop
 - **Hand-editing `go.sum`** — let the toolchain manage it (`go mod tidy`, `go get`, `go mod download`)

@@ -54,12 +54,12 @@ export async function signUp(input: { email: string }): Promise<{ errors?: { ema
 ```
 
 ```tsx
-// modules/auth/src/components/SignUpForm.tsx
+// modules/auth/components/SignUpForm.tsx
 'use client'
 
 import { useForm } from '@tanstack/react-form'
 import { z } from 'zod'
-import { signUp } from '../actions/sign-up'
+import { signUp } from '../src/actions/sign-up'
 
 export function SignUpForm({ onDone }: { onDone: () => void }) {
   const form = useForm({
@@ -112,12 +112,12 @@ Store server actions in `modules/[feature]/src/actions/`:
 ```text
 modules/
 ├── auth/
+│   ├── components/
 │   └── src/
 │       ├── actions/
 │       │   ├── sign-up.ts
 │       │   ├── sign-in.ts
 │       │   └── reset-password.ts
-│       ├── components/
 │       └── interfaces/
 ```
 

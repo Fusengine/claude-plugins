@@ -25,7 +25,9 @@ related: laravel12-structure.md, solid-principles.md
 ```
 FuseCore/
 ├── Core/                              # Framework core module
+│   ├── module.json                    # Required, as in every module
 │   ├── App/                           # PHP Backend
+│   │   ├── Contracts/                 # Interfaces shared by several modules
 │   │   ├── Services/ModuleDiscovery.php
 │   │   └── Traits/
 │   │       ├── HasModule.php

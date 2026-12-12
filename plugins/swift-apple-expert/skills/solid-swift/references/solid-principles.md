@@ -22,18 +22,19 @@ related: single-responsibility.md, open-closed.md, liskov-substitution.md, inter
 
 ---
 
-## Architecture Rules (Features Modular, mandatory)
+## Architecture Rules
 
 ```
 Sources/
 ├── App/
 │   └── MyApp.swift
-├── Features/                    # Feature modules (MANDATORY)
+├── Features/                    # Feature modules
 │   ├── Auth/
 │   │   ├── Views/
 │   │   ├── ViewModels/
 │   │   ├── Services/
-│   │   └── Protocols/
+│   │   ├── Protocols/
+│   │   └── Models/
 │   └── Profile/
 ├── Core/                        # Shared (cross-feature)
 │   ├── Services/
@@ -44,7 +45,7 @@ Sources/
 └── Resources/
 ```
 
-**Never use a flat `Sources/` structure - always `Features/[Feature]/`**
+A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).
 
 ---
 

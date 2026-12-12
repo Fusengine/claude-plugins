@@ -39,7 +39,7 @@ modules/[feature]/src/
 │   └── xxx.interface.ts
 ├── services/             # Business logic
 │   └── xxx.service.ts
-├── queries/              # Database queries
+├── queries/              # Prisma queries, TanStack Query definitions
 │   └── xxx.queries.ts
 ├── hooks/                # State/Effects
 │   └── useXxx.ts
@@ -80,8 +80,8 @@ app/(auth)/login/page.tsx                        → Orchestrator only
 |--------------|----------|
 | Types/Interfaces | `modules/[feature]/src/interfaces/` |
 | Business logic | `modules/[feature]/src/services/` |
-| Database queries | `modules/[feature]/src/queries/` |
-| React hooks | `modules/[feature]/src/hooks/` |
+| Prisma queries, TanStack Query definitions | `modules/[feature]/src/queries/` |
+| Other React hooks | `modules/[feature]/src/hooks/` |
 | Zustand stores | `modules/[feature]/src/stores/` |
 | Validation | `modules/[feature]/src/validators/` |
 | Server Actions | `modules/[feature]/src/actions/` |
@@ -149,7 +149,7 @@ One action = One operation:
 ## SRP Checklist
 
 - [ ] Source file stays within `FUSE_SOLID_MAX_LINES`
-- [ ] Types in `modules/[feature]/src/interfaces/` only
+- [ ] Types only in `modules/[feature]/src/interfaces/`, or `modules/cores/interfaces/` when shared
 - [ ] Services in `modules/[feature]/src/services/`
 - [ ] Queries in `modules/[feature]/src/queries/`
 - [ ] Hooks in `modules/[feature]/src/hooks/`

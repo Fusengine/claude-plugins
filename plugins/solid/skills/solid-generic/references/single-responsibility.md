@@ -31,7 +31,7 @@ Every file stays within the hook ceiling `FUSE_SOLID_MAX_LINES`. Split well befo
 
 ---
 
-## How to Split? - MODULAR PATHS (MANDATORY)
+## How to Split? - Modular Paths
 
 When file approaches limit, split using modular structure:
 
@@ -68,7 +68,7 @@ modules/cores/errors/config.error.ts               -> Error classes (shared)
 
 ---
 
-## File Location Rules (Modular MANDATORY)
+## File Location Rules
 
 | Content Type | Location |
 |--------------|----------|

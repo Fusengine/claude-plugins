@@ -43,7 +43,7 @@ Advantages: Swap in ServiceProvider, easy testing, no cascading changes.
 
 ---
 
-## Interface Location (critical - FuseCore modular, mandatory)
+## Interface Location (FuseCore; plain Laravel: `app/Contracts/`)
 
 Module interfaces: `FuseCore/[Module]/App/Contracts/`
 Shared interfaces: `FuseCore/Core/App/Contracts/`

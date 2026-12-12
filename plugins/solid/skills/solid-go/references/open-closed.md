@@ -41,10 +41,10 @@ func (p *PayPalProvider) Charge(ctx context.Context, amount int, token string) (
 
 ### Step 1: Define Port Interface
 
-Location: `internal/modules/[feature]/ports/`
+Location: `internal/modules/[feature]/interfaces/`
 
 ```go
-package ports
+package interfaces
 
 import "context"
 
@@ -83,13 +83,13 @@ Location: `internal/modules/payments/services/payment_service.go`
 ```go
 package services
 
-import "myapp/internal/modules/payments/ports"
+import "myapp/internal/modules/payments/interfaces"
 
 type PaymentService struct {
-    provider ports.PaymentProvider  // Interface - allows any provider
+    provider interfaces.PaymentProvider  // Interface - allows any provider
 }
 
-func NewPaymentService(provider ports.PaymentProvider) *PaymentService {
+func NewPaymentService(provider interfaces.PaymentProvider) *PaymentService {
     return &PaymentService{provider: provider}
 }
 
@@ -106,7 +106,7 @@ Location: `cmd/main.go`
 ```go
 func main() {
     // Switch providers WITHOUT changing PaymentService
-    var provider ports.PaymentProvider
+    var provider interfaces.PaymentProvider
 
     if os.Getenv("PAYMENT_PROVIDER") == "paypal" {
         provider = providers.NewPayPalProvider(os.Getenv("PAYPAL_KEY"))
@@ -205,7 +205,7 @@ func (p *PaymentService) ProcessPayment(ctx context.Context, provider PaymentPro
 
 ```go
 // ✅ GOOD: Accepts ANY implementation
-func (h *OrderHandler) CreateOrder(provider ports.PaymentProvider, amount int) error {
+func (h *OrderHandler) CreateOrder(provider interfaces.PaymentProvider, amount int) error {
     // Works with Stripe, PayPal, Square, etc.
     return provider.Charge(context.Background(), amount, "token")
 }
@@ -222,7 +222,7 @@ func (h *OrderHandler) CreateOrder(provider *StripeProvider, amount int) error {
 
 ```
 internal/modules/payments/
-├── ports/
+├── interfaces/
 │   └── provider.go          # PaymentProvider interface
 ├── providers/
 │   ├── stripe.go            # StripeProvider impl
@@ -249,7 +249,7 @@ type Config struct {
 }
 
 func Wire(cfg Config) *PaymentService {
-    var provider ports.PaymentProvider
+    var provider interfaces.PaymentProvider
 
     switch cfg.PaymentProvider {
     case "stripe":

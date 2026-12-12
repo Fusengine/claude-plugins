@@ -20,13 +20,7 @@ src/
 │   │   ├── lib/                # Utilities
 │   │   └── stores/             # Global state
 │   │
-│   └── [feature]/              # Feature modules
-│       ├── components/
-│       └── src/
-│           ├── interfaces/
-│           ├── services/
-│           ├── hooks/
-│           └── stores/
+│   └── [feature]/              # Feature modules, tree below
 │
 ├── routes/                     # TanStack Router
 └── main.tsx
@@ -44,8 +38,11 @@ modules/[feature]/
 └── src/
     ├── interfaces/      # Types only
     ├── services/        # Business logic
-    ├── hooks/           # React hooks
+    ├── queries/         # TanStack Query definitions
+    ├── hooks/           # Other React hooks
     ├── stores/          # Zustand state
+    ├── adapters/        # Wrap external SDKs and APIs
+    ├── factories/       # Choose and build implementations
     └── validators/      # Zod schemas
 ```
 
@@ -60,6 +57,8 @@ Used by all features:
 ```text
 modules/cores/
 ├── components/          # Button, Modal, Input
+├── hooks/               # Shared hooks
+├── queries/             # Shared TanStack Query definitions
 ├── lib/                 # cn(), formatters, helpers
 ├── interfaces/          # Shared interfaces (HttpClient)
 ├── factories/           # DI factories
@@ -103,7 +102,7 @@ import { Button } from '@/modules/cores/components/Button'
 ```typescript
 // modules/users/components/UserCard.tsx
 import type { User } from '../src/interfaces/user.interface'
-import { useUser } from '../src/hooks/useUser'
+import { useUser } from '../src/queries/useUser'
 ```
 
 ### 4. Forbidden: Feature imports another Feature
@@ -163,7 +162,7 @@ export const Route = createFileRoute('/products')({
 | Pattern | Why | Solution |
 |---------|-----|----------|
 | Types in component | Violates SRP | → `interfaces/` |
-| Logic in component | Violates SRP | → `hooks/` or `services/` |
+| Logic in component | Violates SRP | → `hooks/`, `queries/` or `services/` |
 | Source files exceeding `FUSE_SOLID_MAX_LINES` | Hard to maintain | → Split by responsibility |
 | Feature → Feature import | Tight coupling | → `cores/` |
 | `useEffect` for fetch | Race conditions | → TanStack Query |

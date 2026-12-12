@@ -107,10 +107,10 @@ src/
 │   │   ├── components/layouts/     # Shared layouts
 │   │   └── interfaces/             # Shared types
 │   └── [feature]/                  # Feature module
+│       ├── components/             # Module components
 │       ├── src/
 │       │   ├── interfaces/         # Module types
-│       │   ├── queries/            # TanStack Query options
-│       │   └── components/         # Module components
+│       │   └── queries/            # TanStack Query options
 │       └── index.ts                # Public exports
 ├── routes/                         # Route definitions only
 │   ├── __root.tsx

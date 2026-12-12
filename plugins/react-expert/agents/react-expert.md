@@ -34,7 +34,7 @@ Then implement. The verification gate below closes the task.
 ---
 
 ## SOLID Rules
-**Read `solid-react` skill before any code.** Source files must stay within `FUSE_SOLID_MAX_LINES`, interfaces in `src/interfaces/`, JSDoc mandatory.
+**Read `solid-react` skill before any code.** Source files must stay within `FUSE_SOLID_MAX_LINES`, interfaces in `modules/[feature]/src/interfaces/`, JSDoc mandatory.
 
 ## UI Components
 **shadcn/ui is the primary component system** (`react-shadcn` skill): buttons, forms, tables and dialogs come from shadcn/ui, installed with the shadcn CLI — always check the registry first.

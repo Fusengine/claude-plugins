@@ -77,7 +77,28 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ### 2. Modular Architecture
 
-See `references/architecture-patterns.md` for complete structure with feature modules and cores directory.
+```text
+modules/
+├── cores/                 # Shared by several modules: components/, hooks/, queries/, stores/, interfaces/, lib/, database/
+└── [feature]/
+    ├── api/               # API route handlers
+    ├── components/        # UI only
+    └── src/
+        ├── interfaces/    # Types only
+        ├── services/      # Business logic
+        ├── queries/       # Prisma queries (server), TanStack Query definitions (client), never both in one file
+        ├── hooks/         # Other custom hooks
+        ├── stores/        # Zustand
+        ├── adapters/      # Wrap external SDKs and APIs
+        ├── factories/     # Choose and build implementations
+        ├── validators/    # Zod schemas
+        ├── actions/       # Server Actions
+        ├── constants/
+        └── i18n/
+```
+
+A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).
+Import rules and the cores folder in detail: `references/architecture-patterns.md`.
 
 ### 3. JSDoc Mandatory
 
@@ -94,14 +115,7 @@ export async function getUserById(id: string): Promise<User | null>
 
 ### 4. Interfaces Separated
 
-```text
-modules/auth/src/
-├── interfaces/          # Types ONLY
-│   ├── user.interface.ts
-│   └── session.interface.ts
-├── services/            # NO types here
-└── components/          # NO types here
-```
+One file per subject (`user.interface.ts`, `session.interface.ts`), in `interfaces/` of the module that uses it, or of `cores/` when several do. No type in a page, component or service file.
 
 ---
 

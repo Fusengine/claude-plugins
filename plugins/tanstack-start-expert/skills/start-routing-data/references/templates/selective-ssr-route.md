@@ -22,7 +22,7 @@ Three concrete configurations of the `ssr` flag: data-only SSR (data on server, 
  */
 import * as React from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { getDashboard } from '~/queries/dashboard.functions'
+import { getDashboard } from '~/modules/dashboard/src/functions/dashboard.functions'
 
 export const Route = createFileRoute('/dashboard')({
   ssr: 'data-only',

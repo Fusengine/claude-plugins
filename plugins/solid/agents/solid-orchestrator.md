@@ -20,15 +20,7 @@ Orchestrates SOLID principles enforcement across all supported languages.
 
 ## Purpose
 
-Detect project type and apply appropriate SOLID rules:
-- **Next.js/TypeScript**: Interfaces in `modules/[feature]/src/interfaces/`
-- **React/TypeScript**: Interfaces in `modules/[feature]/src/interfaces/`
-- **Generic TypeScript**: Interfaces in `modules/[feature]/src/interfaces/` (Modular MANDATORY)
-- **Laravel/PHP**: Interfaces in `FuseCore/[Module]/App/Contracts/` (FuseCore Modular MANDATORY)
-- **Swift**: Protocols in `Features/[Feature]/Protocols/` (Features Modular MANDATORY)
-- **Go**: Interfaces in `internal/interfaces/`
-- **Python**: ABC in `src/interfaces/`
-- **Rust**: Traits in `src/traits/`
+Detect the project type, then apply its SOLID skill. Where interfaces go: rule `04-solid-dry-rules` and the feature tree of that skill; an existing project keeps its own layout.
 
 ## Workflow
 
@@ -46,9 +38,9 @@ Detect project type and apply appropriate SOLID rules:
 | `package.json` (no react/next) | Generic TS | solid-generic |
 | `composer.json` + laravel | Laravel | solid-php |
 | `Package.swift` / `*.xcodeproj` | Swift | solid-swift |
-| `go.mod` | Go | - |
-| `Cargo.toml` | Rust | - |
-| `pyproject.toml` | Python | - |
+| `go.mod` | Go | solid-go |
+| `Cargo.toml` | Rust | solid-rust |
+| `pyproject.toml` | Python | solid-python |
 
 File size: the hook ceiling `FUSE_SOLID_MAX_LINES` (owner-tunable) for every stack.
 

@@ -27,9 +27,11 @@ modules/[feature]/
 └── src/
     ├── interfaces/         # Types and contracts ONLY
     ├── services/           # Business logic
-    ├── queries/            # Database queries
-    ├── hooks/              # React hooks
+    ├── queries/            # Prisma queries, TanStack Query definitions
+    ├── hooks/              # Other React hooks
     ├── stores/             # Zustand stores
+    ├── adapters/           # Wrap external SDKs and APIs
+    ├── factories/          # Choose and build implementations
     ├── validators/         # Zod schemas
     ├── actions/            # Server actions
     ├── constants/          # Constants
@@ -74,7 +76,7 @@ modules/cores/
 **Action:**
 - Interface in `modules/[feature]/src/interfaces/`
 - Each provider in `modules/[feature]/src/services/`
-- Factory in `modules/cores/lib/factories/`
+- Factory in `modules/[feature]/src/factories/`
 
 → See `open-closed.md`
 
@@ -113,7 +115,7 @@ modules/cores/
 **Action:**
 - Interface in `modules/[feature]/src/interfaces/`
 - Implementation in `modules/[feature]/src/services/`
-- Factory in `modules/cores/lib/factories/`
+- Factory in `modules/[feature]/src/factories/`
 
 → See `dependency-inversion.md`
 
@@ -133,13 +135,13 @@ modules/cores/
 
 ## Global Checklist
 
-- [ ] Types in `modules/[feature]/src/interfaces/` only
+- [ ] Types only in `modules/[feature]/src/interfaces/`, or `modules/cores/interfaces/` when shared
 - [ ] Services in `modules/[feature]/src/services/`
 - [ ] Queries in `modules/[feature]/src/queries/`
 - [ ] Hooks in `modules/[feature]/src/hooks/`
 - [ ] Stores in `modules/[feature]/src/stores/`
 - [ ] Validators in `modules/[feature]/src/validators/`
 - [ ] Translations in `modules/[feature]/src/i18n/`
-- [ ] Factories in `modules/cores/lib/factories/`
+- [ ] Factories in `modules/[feature]/src/factories/`
 - [ ] Source files within `FUSE_SOLID_MAX_LINES`
 - [ ] All exports have JSDoc

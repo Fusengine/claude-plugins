@@ -17,6 +17,7 @@ posts-api/
   cmd/api/main.go
   internal/
     domain/post.go
+    interfaces/post_store.go
     store/post_store.go
     httpapi/server.go
     httpapi/posts.go
@@ -48,6 +49,24 @@ type Post struct {
     Title     string    `json:"title"`
     Body      string    `json:"body"`
     CreatedAt time.Time `json:"created_at"`
+}
+```
+
+## internal/interfaces/post_store.go
+
+```go
+package interfaces
+
+import (
+    "context"
+
+    "github.com/example/posts-api/internal/domain"
+)
+
+// PostStore is the narrow contract the HTTP layer needs.
+type PostStore interface {
+    GetPost(ctx context.Context, id int64) (domain.Post, error)
+    CreatePost(ctx context.Context, p domain.Post) (int64, error)
 }
 ```
 
@@ -94,27 +113,20 @@ func (s *PostStore) CreatePost(ctx context.Context, p domain.Post) (int64, error
 package httpapi
 
 import (
-    "context"
     "log/slog"
     "net/http"
 
-    "github.com/example/posts-api/internal/domain"
+    "github.com/example/posts-api/internal/interfaces"
 )
-
-// PostStore is the narrow interface the HTTP layer needs (defined at use site).
-type PostStore interface {
-    GetPost(ctx context.Context, id int64) (domain.Post, error)
-    CreatePost(ctx context.Context, p domain.Post) (int64, error)
-}
 
 // Server holds injected dependencies. Handlers are methods on it.
 type Server struct {
-    posts  PostStore
+    posts  interfaces.PostStore
     logger *slog.Logger
 }
 
 // NewServer wires dependencies via constructor injection.
-func NewServer(posts PostStore, logger *slog.Logger) *Server {
+func NewServer(posts interfaces.PostStore, logger *slog.Logger) *Server {
     return &Server{posts: posts, logger: logger}
 }
 
@@ -280,7 +292,7 @@ func main() {
 - `pgx.CollectExactlyOneRow` returns `pgx.ErrNoRows` when nothing matched — the
   handler maps that to 404.
 - Swap the inline SQL in `store` for sqlc-generated methods once you add
-  `sqlc.yaml` (`sql_package: "pgx/v5"`); the `httpapi.PostStore` interface stays
+  `sqlc.yaml` (`sql_package: "pgx/v5"`); the `interfaces.PostStore` contract stays
   identical, so handlers do not change.
 - Keep every file under the SOLID line limit (`fuse-solid:solid-go`); split
   handlers per resource as the API grows.

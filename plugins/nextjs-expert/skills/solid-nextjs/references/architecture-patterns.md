@@ -64,6 +64,8 @@ modules/cores/
 ├── components/     # Shared UI (Button, Modal, Card)
 ├── database/       # Prisma singleton
 ├── hooks/          # Shared hooks (useAuth, useTheme)
+├── interfaces/     # Shared types
+├── queries/        # Shared Prisma queries and TanStack Query definitions
 ├── stores/         # Global Zustand stores
 ├── lib/            # Utilities, helpers
 │   └── factories/  # DI factories
@@ -97,12 +99,17 @@ modules/[feature]/
     │   └── props.interface.ts
     ├── services/           # Business logic
     │   └── feature.service.ts
-    ├── queries/            # Database queries
-    │   └── feature.queries.ts
-    ├── hooks/              # Feature hooks
-    │   └── useFeature.ts
+    ├── queries/            # Prisma and TanStack Query, one side per file
+    │   ├── feature.queries.ts  # Prisma (server)
+    │   └── useFeature.ts       # TanStack Query (client)
+    ├── hooks/              # Other feature hooks
+    │   └── useFeatureForm.ts
     ├── stores/             # Zustand stores
     │   └── feature.store.ts
+    ├── adapters/           # Wrap external SDKs and APIs
+    │   └── provider.adapter.ts
+    ├── factories/          # Choose and build implementations
+    │   └── feature.factory.ts
     ├── validators/         # Zod validation
     │   └── feature.validator.ts
     ├── actions/            # Server Actions
@@ -173,8 +180,9 @@ import { authService } from '@/modules/auth/src/services'
 | Shared UI component | `modules/cores/components/` |
 | Types/Interfaces | `modules/[feature]/src/interfaces/` |
 | Business service | `modules/[feature]/src/services/` |
-| Database queries | `modules/[feature]/src/queries/` |
-| Feature hook | `modules/[feature]/src/hooks/` |
+| Shared types | `modules/cores/interfaces/` |
+| Prisma queries, TanStack Query definitions (`useMutation` included) | `modules/[feature]/src/queries/` |
+| Other feature hook | `modules/[feature]/src/hooks/` |
 | Shared hook | `modules/cores/hooks/` |
 | Feature store | `modules/[feature]/src/stores/` |
 | Global store | `modules/cores/stores/` |
@@ -184,7 +192,7 @@ import { authService } from '@/modules/auth/src/services'
 | Feature translations | `modules/[feature]/src/i18n/` |
 | Global translations | `modules/cores/i18n/` |
 | Shared utility | `modules/cores/lib/` |
-| DI Factory | `modules/cores/lib/factories/` |
+| DI Factory | `modules/[feature]/src/factories/`, or `modules/cores/lib/factories/` for implementations of `cores/` |
 | Prisma client | `modules/cores/database/` |
 
 ---

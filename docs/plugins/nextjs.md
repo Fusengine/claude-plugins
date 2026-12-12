@@ -35,6 +35,6 @@ Expert Next.js 16+ with App Router, Server Components, Prisma 7, Better Auth.
 ## SOLID Rules
 
 - Source files within the hook ceiling `FUSE_SOLID_MAX_LINES` (pages/layouts delegate to modules)
-- Interfaces in `src/interfaces/`
+- Interfaces in `modules/[feature]/src/interfaces/`
 - JSDoc mandatory
 - `'use client'` for hooks

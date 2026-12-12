@@ -10,7 +10,7 @@ related-skills: swift-core, swiftui-core, ios, macos, ipados, watchos, visionos,
 ---
 
 <objective>
-Enforces SOLID and DRY principles for Swift 6 and SwiftUI (iOS 27 SDK, Xcode 27.2) projects: a mandatory Features/[Feature]/ modular directory structure (never a flat Sources/ layout), one responsibility per file with the hook's ceiling (`FUSE_SOLID_MAX_LINES`) as the only line limit, protocols separated into their own Protocols/ directories, @Observable + @MainActor for ViewModels, Sendable structs for models, and mandatory #Preview on every View.
+Enforces SOLID and DRY principles for Swift 6 and SwiftUI (iOS 27 SDK, Xcode 27.2) projects: a Features/[Feature]/ modular directory structure for new projects, one responsibility per file with the hook's ceiling (`FUSE_SOLID_MAX_LINES`) as the only line limit, protocols separated into their own Protocols/ directories, @Observable + @MainActor for ViewModels, Sendable structs for models, and mandatory #Preview on every View.
 
 Covers all five SOLID principles with dedicated references (SRP, OCP, LSP, ISP, DIP), concurrency patterns (actors, @MainActor, Sendable), an anti-pattern catalog, and code templates for views, view models, services, protocols, and models.
 
@@ -39,19 +39,22 @@ Before any implementation, launch steps 1 and 2 in parallel (two `Agent` calls, 
 
 ---
 
-## Architecture (Features Modular, mandatory)
+## Architecture
 
-| Layer | Location |
-|-------|----------|
-| Views | `Features/[Feature]/Views/` |
-| ViewModels | `Features/[Feature]/ViewModels/` |
-| Services | `Features/[Feature]/Services/` |
-| Protocols | `Features/[Feature]/Protocols/` |
-| Shared | `Core/{Models,Protocols,Services,Extensions,Utilities}/` |
+```text
+Sources/
+├── Core/                  # Shared by several features: Models/, Protocols/, Services/, Extensions/, Utilities/
+└── Features/[Feature]/
+    ├── Views/             # SwiftUI, UI only
+    ├── ViewModels/        # @MainActor @Observable state
+    ├── Services/          # Business logic, API calls
+    ├── Protocols/         # Protocols only
+    └── Models/            # Sendable structs of this feature
+```
 
 File size: the only line limit is the hook ceiling (`FUSE_SOLID_MAX_LINES`). Split by responsibility well before it; if a legitimate fix cannot fit, report it - never bypass the hook.
 
-**Never use a flat `Sources/` structure - always `Features/[Feature]/`**
+A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).
 
 ---
 
@@ -106,4 +109,4 @@ File size: the only line limit is the hook ceiling (`FUSE_SOLID_MAX_LINES`). Spl
 | Completion handlers | Use `async/await` |
 | Missing `#Preview` | Add preview for every View |
 | Non-Sendable in async | Use `struct` with `let` |
-| Flat `Sources/` structure | Use `Features/[Feature]/` |
+| Flat `Sources/` in a new project | Use `Features/[Feature]/` |

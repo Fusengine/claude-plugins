@@ -89,6 +89,8 @@ All bases: `import { cn } from "cn"` (Sept 2026, `migrate cn` for older projects
 
 - **Verify Before Writing**: Use Context7/Exa to confirm APIs/patterns are correct and up-to-date before writing any code
 
+- **Code structure**: before writing code, follow rule `04-solid-dry-rules` and load the project stack's SOLID skill (`fuse-solid:solid-detection` names it)
+
 ## fuse-browser (zero tolerance)
 
 - **Fast-path first** — `browser_fetch` / `browser_fetch_batch` to read docs or pages: no browser launch, ~10× faster. Live session only for interaction, JS render, or pixels.

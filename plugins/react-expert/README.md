@@ -34,6 +34,7 @@ src/
 │       └── src/
 │           ├── interfaces/
 │           ├── services/
+│           ├── queries/
 │           ├── hooks/
 │           └── stores/
 ├── routes/

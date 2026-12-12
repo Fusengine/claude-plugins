@@ -36,7 +36,7 @@ Pin the patched minimums, not `^13.0`: `laravel/framework ^13.46` (Laravel 12: `
 
 ## SOLID Rules
 
-- Files < 100 lines
-- Interfaces in `app/Contracts/`
+- Files within `FUSE_SOLID_MAX_LINES` (the hook's ceiling)
+- Interfaces in `FuseCore/[Module]/App/Contracts/` with modules, `app/Contracts/` in plain Laravel
 - PHPDoc mandatory
 - Controllers < 80 lines

@@ -72,9 +72,10 @@ Generic TanStack Router and TanStack Query — route trees, file-based routing, 
 src/
 ├── router.tsx              # createRouter({ context: { queryClient } })
 ├── routes/
-│   └── posts.$postId.tsx   # loader: ensureQueryData + component: useQuery
-└── queries/
-    └── posts.ts            # queryOptions factory (shared loader + component)
+│   └── posts.$postId.tsx   # loader: ensureQueryData + component: usePost()
+└── modules/posts/src/      # Full tree: solid-tanstack-start
+    ├── functions/posts.functions.ts   # createServerFn
+    └── queries/posts.queries.ts       # queryOptions (loader) and usePost() (component), same key
 ```
 
 → See [query-loader-route.md](references/templates/query-loader-route.md) for the complete route
@@ -104,7 +105,7 @@ src/
 ## Best Practices
 
 ### Do
-- Keep `queryOptions` factories in `src/queries/` and reuse them loader + component
+- Keep `queryOptions` factories in `src/modules/[feature]/src/queries/` and reuse them loader + component
 - Return the `ensureQueryData` promise directly from the loader (Start awaits it)
 - Use `ssr: 'data-only'` when the component needs `window` but the data should still SSR
 

@@ -44,16 +44,21 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 - **Split mixed responsibilities** before the hook ceiling is reached
 - One purpose per module, service and validator
 
-### 2. Interfaces Separated (Modular MANDATORY)
+### 2. Feature Modules, Interfaces Separated
 ```text
-modules/[feature]/src/interfaces/   # Feature types
-  |- user.interface.ts
-  \- service.interface.ts
-modules/cores/interfaces/            # Shared types
-  \- shared.interface.ts
+modules/
+|- cores/             # Shared by several modules: interfaces/, lib/, errors/, constants/, factories/
+\- [feature]/src/
+   |- interfaces/     # Types only
+   |- services/       # Business logic
+   |- validators/     # Schemas
+   |- utils/          # Pure helpers
+   |- errors/         # Error classes
+   \- constants/
 ```
-**NEVER put interfaces in implementation files.**
-**NEVER use flat `src/` structure - always `modules/`.**
+Interfaces never go in implementation files. With a UI, add the folders of `solid-react` (`components/`, `hooks/`, `queries/`, `stores/`).
+
+A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).
 
 ### 3. JSDoc Mandatory
 ```typescript

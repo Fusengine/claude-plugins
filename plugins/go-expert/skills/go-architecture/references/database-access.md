@@ -85,8 +85,7 @@ queries := store.New(pool)          // store = sqlc "package: store"
 user, err := queries.GetUser(ctx, id) // typed method, typed args, typed return
 ```
 
-Wrap `queries` in a repository interface (defined in your `internal/store` or an
-`interfaces` package) so handlers depend on the interface, not on generated code.
+Wrap `queries` in a repository interface (defined in an `interfaces` package) so handlers depend on the interface, not on generated code.
 See [dependency-injection.md](dependency-injection.md).
 
 ---

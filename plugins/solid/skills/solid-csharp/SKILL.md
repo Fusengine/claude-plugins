@@ -37,18 +37,20 @@ Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each wit
 
 ---
 
-## Architecture (Modules MANDATORY)
+## Architecture
 
-| Layer | Location |
-|-------|----------|
-| Controllers | `Modules/[Feature]/Controllers/` |
-| Services | `Modules/[Feature]/Services/` |
-| Repositories | `Modules/[Feature]/Repositories/` |
-| Contracts | `Modules/[Feature]/Contracts/` |
-| Models | `Modules/[Feature]/Models/` |
-| Shared | `Core/{Services,Contracts,Models}/` |
+```text
+src/
+├── Core/                  # Shared by several modules: Services/, Contracts/, Models/
+└── Modules/[Feature]/
+    ├── Controllers/       # HTTP, thin
+    ├── Services/          # Business logic
+    ├── Repositories/      # Data access
+    ├── Contracts/         # Interfaces only
+    └── Models/            # Entities, DTOs
+```
 
-**NEVER use flat structure - always `Modules/[Feature]/`**
+A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).
 
 ---
 
@@ -82,6 +84,6 @@ Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each wit
 | Files over `FUSE_SOLID_MAX_LINES` | Split by responsibility |
 | Interfaces in impl files | Move to `Contracts/` directory |
 | Fat interfaces (4+ members) | Split into focused interfaces |
-| Flat project structure | Use `Modules/[Feature]/` |
+| Flat structure in a new project | Use `Modules/[Feature]/` |
 | `new` for dependencies | Use constructor injection + DI |
 | Service Locator pattern | Use constructor injection |

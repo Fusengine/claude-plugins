@@ -1,7 +1,7 @@
 ---
 name: dependency-inversion
 applies-to: "**/*.go"
-description: Dependency Inversion Principle for Go - Constructor injection, wire at main, interfaces in ports directories
+description: Dependency Inversion Principle for Go - Constructor injection, wire at main, interfaces in interfaces/ directories
 when-to-use: circular dependencies, testing with mocks, managing service dependencies, composition root
 keywords: DIP, dependency inversion, constructor injection, wire, main, interfaces, composition root, decoupling
 priority: high
@@ -45,10 +45,10 @@ func (s *UserService) CreateUser() {
 
 ### Step 1: Define Interface (Abstraction)
 
-Location: `internal/modules/[feature]/ports/`
+Location: `internal/modules/[feature]/interfaces/`
 
 ```go
-package ports
+package interfaces
 
 import "context"
 
@@ -97,14 +97,14 @@ package services
 
 import (
     "context"
-    "myapp/internal/modules/users/ports"
+    "myapp/internal/modules/users/interfaces"
 )
 
 type UserService struct {
-    repo ports.UserRepository  // Interface, not concrete type
+    repo interfaces.UserRepository  // Interface, not concrete type
 }
 
-func NewUserService(repo ports.UserRepository) *UserService {
+func NewUserService(repo interfaces.UserRepository) *UserService {
     return &UserService{repo: repo}
 }
 
@@ -146,15 +146,15 @@ func main() {
 
 ```go
 type UserService struct {
-    repo   ports.UserRepository
-    email  ports.EmailSender
-    logger ports.Logger
+    repo   interfaces.UserRepository
+    email  interfaces.EmailSender
+    logger interfaces.Logger
 }
 
 func NewUserService(
-    repo ports.UserRepository,
-    email ports.EmailSender,
-    logger ports.Logger,
+    repo interfaces.UserRepository,
+    email interfaces.EmailSender,
+    logger interfaces.Logger,
 ) *UserService {
     return &UserService{
         repo:   repo,
@@ -181,16 +181,16 @@ func main() {
 
 ```
 internal/modules/users/
-├── ports/                       # Abstractions (interfaces)
+├── interfaces/                 # Abstractions
 │   └── repository.go           # UserRepository interface
 ├── repositories/
-│   ├── postgres.go             # Depends on ports.UserRepository
-│   └── memory.go               # Depends on ports.UserRepository
+│   ├── postgres.go             # Depends on interfaces.UserRepository
+│   └── memory.go               # Depends on interfaces.UserRepository
 └── services/
-    └── user_service.go         # Depends on ports.UserRepository
+    └── user_service.go         # Depends on interfaces.UserRepository
 
-// Both repositories implement ports.UserRepository
-// Service only knows ports.UserRepository (abstraction)
+// Both repositories implement interfaces.UserRepository
+// Service only knows interfaces.UserRepository (abstraction)
 // No circular dependencies
 ```
 
@@ -372,10 +372,10 @@ For many dependencies, use a parameter struct:
 
 ```go
 type Config struct {
-    UserRepo  ports.UserRepository
-    EmailSvc  ports.EmailSender
-    Logger    ports.Logger
-    Cache     ports.Cache
+    UserRepo  interfaces.UserRepository
+    EmailSvc  interfaces.EmailSender
+    Logger    interfaces.Logger
+    Cache     interfaces.Cache
 }
 
 type UserService struct {
@@ -406,5 +406,5 @@ service := services.NewUserService(cfg)
 - [ ] Composition root in `main()`
 - [ ] Easy to swap implementations for testing
 - [ ] No circular dependencies
-- [ ] Interfaces in `ports/` directory
+- [ ] Interfaces in `interfaces/` directory
 - [ ] Clear dependency flow: Handler → Service → Repository → DB

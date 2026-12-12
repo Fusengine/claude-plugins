@@ -36,7 +36,7 @@ export default nextConfig
 
 ## use cache Directive
 ```typescript
-// modules/public/products/src/services/queries.ts
+// modules/public/products/src/queries/product.queries.ts
 async function getProducts() {
   'use cache'
   return await db.product.findMany()
@@ -57,7 +57,7 @@ async function getProducts() {
 
 ## Revalidation
 ```typescript
-// modules/auth/products/src/services/actions.ts
+// modules/auth/products/src/actions/product.actions.ts
 'use server'
 import { revalidateTag, updateTag, revalidatePath } from 'next/cache'
 

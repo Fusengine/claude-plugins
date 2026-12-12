@@ -29,7 +29,7 @@ SOLID principles are provided by the shared `fuse-laravel:solid-php` skill.
 
 ## SOLID Rules
 
-- Files < 100 lines
-- Interfaces in `src/Contract/`
+- Files within `FUSE_SOLID_MAX_LINES` (the hook's ceiling)
+- Interfaces in `src/Contracts/`
 - PHPDoc mandatory
 - Laravel projects (`composer.json` + `artisan`) use `laravel-expert` instead

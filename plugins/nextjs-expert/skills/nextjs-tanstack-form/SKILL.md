@@ -63,7 +63,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 3. **Zod schemas** - Pass the schema to `validators` for instant client feedback (Standard Schema, no adapter)
 4. **useActionState** - React 19 hook for Server Actions, with `initialFormState`
 5. **mergeForm** - Combine server errors with client state through `useTransform`
-6. **SOLID paths** - Forms in `modules/[feature]/src/components/forms/`
+6. **SOLID paths** - Forms in `modules/[feature]/components/forms/`
 
 ---
 
@@ -73,7 +73,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 Forms organized by feature module:
 
-- `modules/auth/src/components/forms/` - Auth forms (login, signup)
+- `modules/auth/components/forms/` - Auth forms (login, signup)
 - `modules/auth/src/interfaces/` - Form types and schemas
 - `modules/auth/src/actions/` - Server Actions for form submission
 - `modules/cores/lib/forms/` - Shared form utilities

@@ -7,11 +7,20 @@ description: Auth middleware and route wrapper templates
 # Auth Middleware Wrapper
 
 ```typescript
+// modules/cores/interfaces/route-handler.interface.ts
+import type { NextRequest, NextResponse } from 'next/server'
+
+/**
+ * Route handler a middleware can wrap
+ */
+export type RouteHandler = (request: NextRequest) => Promise<NextResponse>
+```
+
+```typescript
 // modules/cores/middleware/auth.ts
 import { NextRequest, NextResponse } from 'next/server'
+import type { RouteHandler } from '../interfaces/route-handler.interface'
 import { verifyToken } from '../lib/jwt'
-
-type Handler = (request: NextRequest) => Promise<NextResponse>
 
 /**
  * Authentication middleware wrapper
@@ -19,7 +28,7 @@ type Handler = (request: NextRequest) => Promise<NextResponse>
  * @param handler - Route handler to wrap
  * @returns Wrapped handler with auth check
  */
-export function withAuth(handler: Handler): Handler {
+export function withAuth(handler: RouteHandler): RouteHandler {
   return async (request: NextRequest) => {
     const token = request.headers.get('authorization')?.replace('Bearer ', '')
 

@@ -49,7 +49,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 |------|----------|
 | Shared UI | `modules/cores/shadcn/components/ui/` |
 | Shared layouts | `modules/cores/components/layouts/` |
-| Feature-specific | `modules/[feature]/src/components/` |
+| Feature-specific | `modules/[feature]/components/` |
 | Reusable hooks | `modules/cores/hooks/` |
 
 ### DRY Principle

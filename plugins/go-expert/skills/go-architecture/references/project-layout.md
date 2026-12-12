@@ -36,6 +36,7 @@ myservice/
   internal/
     config/              # env / flags parsing
     http/                # handlers, router, middleware
+    interfaces/          # narrow interfaces the handlers and services need
     store/               # sqlc-generated code + repository wrappers
       queries/           # *.sql query files (sqlc input)
     domain/              # entities + business rules, no framework imports
@@ -44,6 +45,10 @@ myservice/
     query.sql            # or split per-domain in internal/store/queries
   sqlc.yaml
 ```
+
+This tree, sorted by kind, is for a service with a single domain. As soon as it
+has several features, use one folder per feature, `internal/modules/[feature]/`,
+as shown in `fuse-solid:solid-go`.
 
 Adjust freely — this is a starting point, not a spec. The load-bearing ideas are:
 `main` stays thin, logic lives under `internal/`, and generated DB code is

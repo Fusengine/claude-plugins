@@ -1,6 +1,6 @@
 ---
 name: architecture-patterns
-description: Modular TypeScript project structure (MANDATORY modules/ pattern)
+description: Modular TypeScript project structure (modules/ pattern)
 when-to-use: project setup, architecture decisions, code organization
 keywords: architecture, modular, structure, TypeScript, Bun, Node, modules
 priority: high
@@ -12,7 +12,7 @@ level: architecture
 
 # Architecture Patterns for Generic TypeScript
 
-## Project Structure - Modular (MANDATORY)
+## Project Structure - Modular
 
 ```text
 modules/

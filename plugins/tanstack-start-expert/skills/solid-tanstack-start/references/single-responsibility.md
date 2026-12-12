@@ -35,7 +35,9 @@ src/modules/[feature]/
     ├── functions/            # createServerFn wrappers  →  xxx.functions.ts
     ├── server/               # server-only helpers  →  xxx.server.ts
     ├── services/             # business logic  →  xxx.service.ts
-    ├── hooks/                # client hooks  →  useXxx.ts
+    ├── queries/              # TanStack Query definitions  →  useXxx.ts
+    ├── hooks/                # other client hooks  →  useXxx.ts
+    ├── stores/               # Zustand stores  →  xxx.store.ts
     ├── validators/           # Zod schemas  →  xxx.validator.ts
     └── constants/            # xxx.constants.ts
 ```
@@ -68,7 +70,9 @@ src/routes/dashboard.tsx                                     → loader + orches
 | Server functions (`createServerFn`) | `src/modules/[feature]/src/functions/` |
 | Server-only helpers | `src/modules/[feature]/src/server/` |
 | Business logic | `src/modules/[feature]/src/services/` |
-| Client hooks | `src/modules/[feature]/src/hooks/` |
+| TanStack Query definitions | `src/modules/[feature]/src/queries/` |
+| Other client hooks | `src/modules/[feature]/src/hooks/` |
+| Zustand stores | `src/modules/[feature]/src/stores/` |
 | Validation | `src/modules/[feature]/src/validators/` |
 | UI Components | `src/modules/[feature]/components/` |
 | Routes | `src/routes/` (orchestrator only) |

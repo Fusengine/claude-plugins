@@ -25,7 +25,7 @@ related: open-closed.md, interface-segregation.md, templates/service.md, templat
 
 ---
 
-## Protocol Location (Features Modular, mandatory)
+## Protocol Location
 
 | Scope | Location |
 |-------|----------|

@@ -128,10 +128,11 @@ Service depends on concrete class?
 |------|----------|
 | Interfaces | `modules/[feature]/src/interfaces/` |
 | Services | `modules/[feature]/src/services/` |
-| Hooks | `modules/[feature]/src/hooks/` |
+| TanStack Query definitions | `modules/[feature]/src/queries/` |
+| Other hooks | `modules/[feature]/src/hooks/` |
 | Stores | `modules/[feature]/src/stores/` |
 | Components | `modules/[feature]/components/` |
-| Factories | `modules/cores/factories/` |
+| Factories | `modules/[feature]/src/factories/`, shared: `modules/cores/factories/` |
 
 ---
 

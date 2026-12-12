@@ -44,8 +44,9 @@ bunx prisma migrate dev --create-only
 # Reads from: prisma/migrations/
 bunx prisma migrate deploy
 
-# Reset database: drop + migrate + seed
-# WARNING: Destructive - development only
+# Reset database: drop + re-apply all migrations
+# v7: seeding is never automatic, run `bunx prisma db seed` afterwards
+# WARNING: Destructive - development only (--force skips the confirmation prompt)
 bunx prisma migrate reset
 
 # Check migration status and pending migrations
@@ -55,10 +56,12 @@ bunx prisma migrate status
 bunx prisma migrate resolve --applied "20240101000000_init"
 bunx prisma migrate resolve --rolled-back "20240101000000_init"
 
-# Generate SQL diff between schemas
+# Generate SQL diff: from the schema file to the database of the config file
+# (v7 flags: --from-schema / --to-schema, --from-config-datasource /
+#  --to-config-datasource, --from-migrations / --to-migrations, --from-empty / --to-empty)
 bunx prisma migrate diff \
-  --from-schema-datamodel ./prisma/schema.prisma \
-  --to-schema-datasource ./prisma/schema.prisma \
+  --from-schema ./prisma/schema.prisma \
+  --to-config-datasource \
   --script
 ```
 
@@ -69,9 +72,6 @@ bunx prisma migrate diff \
 ```bash
 # Push schema without migration
 bunx prisma db push
-
-# Skip generate after push
-bunx prisma db push --skip-generate
 
 # Accept data loss
 bunx prisma db push --accept-data-loss
@@ -145,8 +145,10 @@ bunx prisma version --json
 | Option | Description |
 |--------|-------------|
 | `--schema` | Custom schema path |
-| `--skip-generate` | Skip client generation |
-| `--skip-seed` | Skip seeding after reset |
+| `--config` | Custom path to the Prisma config file |
+| `--url` | Override `datasource.url` of the config file (`migrate dev`, `db push`, `db pull`, `studio`) |
+
+`db push` and `migrate dev` no longer generate the client or run the seed in v7: run `prisma generate` (and `prisma db seed`) yourself.
 
 ---
 
@@ -155,10 +157,11 @@ bunx prisma version --json
 | Variable | Description |
 |----------|-------------|
 | `DATABASE_URL` | Database connection string |
-| `DIRECT_URL` | Direct connection (bypass pooler) |
+| `DIRECT_URL` | Convention only: a direct connection that your `prisma.config.ts` reads |
 | `PRISMA_SCHEMA_ENGINE_BINARY` | Custom schema engine |
-| `PRISMA_QUERY_ENGINE_BINARY` | Custom query engine |
 | `DEBUG` | Enable debug logging |
+
+`PRISMA_QUERY_ENGINE_BINARY` and the other query-engine variables were removed in v7 (Rust-free client).
 
 ---
 
@@ -175,9 +178,15 @@ bunx prisma version --json
     "db:seed": "bunx prisma db seed",
     "db:reset": "bunx prisma migrate reset",
     "postinstall": "bunx prisma generate"
-  },
-  "prisma": {
-    "seed": "bun run prisma/seed.ts"
   }
 }
+```
+
+The seed command is configured in the config file (`migrations.seed`), not in `package.json`:
+
+```typescript
+// prisma.config.ts (prisma7.config.ts on 7.10+)
+export default defineConfig({
+  migrations: { seed: 'bun run prisma/seed.ts' },
+})
 ```

@@ -93,13 +93,13 @@ main()
   })
 ```
 
-```json
-// package.json
-{
-  "prisma": {
-    "seed": "bun run prisma/seed.ts"
-  }
-}
+```typescript
+// prisma.config.ts (prisma7.config.ts on 7.10+): the v6 "prisma.seed" key of package.json is no longer read
+import { defineConfig } from 'prisma/config'
+
+export default defineConfig({
+  migrations: { seed: 'bun run prisma/seed.ts' },
+})
 ```
 
 ```bash
@@ -177,5 +177,5 @@ bunx prisma migrate resolve --applied "20240101000000_init"
 1. **Small migrations** - One change per migration
 2. **Descriptive names** - `add_user_email_index`
 3. **Review before apply** - Check generated SQL
-4. **Seed after reset** - Automatic with `db seed`
+4. **Seed after reset** - Run `prisma db seed` yourself (v7 never seeds automatically)
 5. **Never edit applied** - Create new migration instead

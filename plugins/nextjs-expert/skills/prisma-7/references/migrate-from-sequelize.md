@@ -258,7 +258,7 @@ const xprisma = prisma.$extends({
 ```typescript
 // Module: src/services/transaction.service.ts
 // Purpose: Database transactions (SOLID: SRP - transactional operations)
-import type { Prisma } from "../generated/prisma/client"; // v7: generated path
+import type { PrismaClient } from "../generated/prisma/client"; // v7: generated path
 
 /**
  * Sequelize: Manual transaction management
@@ -280,7 +280,7 @@ async function sequelizeTransaction() {
  * Prisma: Implicit transaction management
  * SOLID: DIP - Prisma abstracts transaction handling
  */
-async function prismaTransaction(prisma: Prisma.PrismaClient) {
+async function prismaTransaction(prisma: PrismaClient) {
   return prisma.$transaction(async (tx) => {
     const user = await tx.user.create({
       data: { email: "new@example.com" },

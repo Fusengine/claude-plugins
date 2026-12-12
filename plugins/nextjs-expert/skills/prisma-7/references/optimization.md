@@ -242,16 +242,18 @@ model Post {
 
 ```typescript
 // lib/db/logging.ts
-import type { PrismaClient } from '@/generated/prisma/client'
+import { PrismaClient } from '@/generated/prisma/client'
+import { PrismaPg } from '@prisma/adapter-pg'
 
 /**
  * @description Enables slow query monitoring for performance debugging
- * @param prisma PrismaClient instance
+ * @param prisma PrismaClient created with `log: [{ level: 'query', emit: 'event' }]`
+ *   (`$on` exists only on a `PrismaClient<'query'>`)
  * @param thresholdMs Query duration threshold in milliseconds
  * @returns void
  */
 export function enableSlowQueryLogging(
-  prisma: PrismaClient,
+  prisma: PrismaClient<'query'>,
   thresholdMs: number = 100
 ): void {
   prisma.$on('query', (e) => {
@@ -266,6 +268,7 @@ export function enableSlowQueryLogging(
 
 // Usage in lib/db/client.ts
 const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }), // v7: adapter required
   log: [{ level: 'query', emit: 'event' }],
 })
 

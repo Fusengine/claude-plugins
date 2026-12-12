@@ -138,7 +138,7 @@ import { createBetterAuthConfig } from '../config/better-auth.config'
  * Initialize Better Auth with Prisma adapter
  */
 export const auth = betterAuth({
-  database: prismaAdapter(prisma),
+  database: prismaAdapter(prisma, { provider: 'postgresql' }),
   ...createBetterAuthConfig(),
 })
 ```

@@ -210,12 +210,13 @@ const queryLog = new Map<string, QueryLog>()
 
 /**
  * @description Enables N+1 detection logging
- * @param prisma PrismaClient instance
+ * @param prisma PrismaClient created with `log: [{ level: 'query', emit: 'event' }]`
+ *   (`$on` exists only on a `PrismaClient<'query'>`)
  * @returns void
  * @example
  * enableNPlusOneDetection(prisma)
  */
-export function enableNPlusOneDetection(prisma: PrismaClient): void {
+export function enableNPlusOneDetection(prisma: PrismaClient<'query'>): void {
   prisma.$on('query', (e) => {
     const normalized = e.query
       .replace(/\$\d+/g, '$X') // Normalize parameter numbers

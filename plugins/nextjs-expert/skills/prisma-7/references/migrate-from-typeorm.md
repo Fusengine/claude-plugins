@@ -206,7 +206,7 @@ await prisma.user.delete({ where: { id: 1 } });
 ```typescript
 // Module: src/services/transaction.service.ts
 // Purpose: Database transaction handling (SOLID: SRP - transactional operations)
-import type { Prisma } from "../generated/prisma/client"; // v7: generated path
+import type { Prisma, PrismaClient } from "../generated/prisma/client"; // v7: generated path
 
 /**
  * TypeORM: Manual transaction management
@@ -232,7 +232,7 @@ async function typeormTransaction(repository: Repository<User>) {
  * SOLID: DIP - Prisma handles transaction abstraction
  */
 async function prismaTransaction(
-  prisma: Prisma.PrismaClient,
+  prisma: PrismaClient,
   userData: Prisma.UserCreateInput,
   postData: Prisma.PostCreateInput
 ) {

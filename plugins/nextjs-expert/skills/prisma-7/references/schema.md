@@ -21,9 +21,10 @@ generator client {
   output   = "../src/generated/prisma" // v7 required
 }
 
+// v7: no `url` in the datasource, it is set in the config file
+// (`datasource.url` in prisma.config.ts)
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 ```
 
@@ -32,11 +33,9 @@ datasource db {
 ## Basic Model
 
 ```prisma
-/**
- * User model with profile and posts.
- * Uses CUID for distributed ID generation.
- * See GeneratorConfig and ModelDefinition in /interfaces/schema.types.md
- */
+/// User model with profile and posts.
+/// Uses CUID for distributed ID generation.
+/// See GeneratorConfig and ModelDefinition in /interfaces/schema.types.md
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
@@ -52,10 +51,8 @@ model User {
   @@map("users")
 }
 
-/**
- * Role enum for user access control.
- * See EnumDefinition in /interfaces/enums.types.md
- */
+/// Role enum for user access control.
+/// See EnumDefinition in /interfaces/enums.types.md
 enum Role {
   USER
   ADMIN

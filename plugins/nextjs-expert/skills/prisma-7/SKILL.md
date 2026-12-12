@@ -369,4 +369,6 @@ Exclude fields globally or per-query. Perfect for passwords and sensitive data.
 | `prisma-client-js` provider | Deprecated in v7 | Use `prisma-client` |
 | No output path | Required in v7 | Set `output` in generator |
 | MongoDB | Not supported in v7.x (7.0-7.10) | Stay on Prisma 6.19 |
-| url in datasource | Deprecated | Use the config file (`prisma7.config.ts` on 7.10+, `prisma.config.ts` on 7.0–7.9) |
+| `url` / `directUrl` / `shadowDatabaseUrl` in datasource | Rejected by Prisma 7 (P1012) | Set `datasource.url` in the config file (`prisma7.config.ts` on 7.10+, `prisma.config.ts` on 7.0–7.9) |
+| `"prisma": { "seed" }` in package.json, `$use()` middleware | No longer read / removed in v7 | `migrations.seed` in the config file, query extensions (`$extends`) |
+| `this.update()` inside a `query` extension component | `this` is not the client there | Use the base client received by `Prisma.defineExtension((base) => ...)` |

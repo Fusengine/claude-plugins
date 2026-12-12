@@ -1,6 +1,6 @@
 # Fusengine Claude Code Plugins
 
-![version](https://img.shields.io/badge/version-v1.40.13-blue?style=flat-square) ![plugins](https://img.shields.io/badge/plugins-28-brightgreen?style=flat-square) ![agents](https://img.shields.io/badge/agents-42-blueviolet?style=flat-square) ![skills](https://img.shields.io/badge/skills-240-orange?style=flat-square) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square) ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-soon-orange?style=flat-square)
+![version](https://img.shields.io/badge/version-v1.40.13-blue?style=flat-square) ![plugins](https://img.shields.io/badge/plugins-28-brightgreen?style=flat-square) ![agents](https://img.shields.io/badge/agents-42-blueviolet?style=flat-square) ![skills](https://img.shields.io/badge/skills-241-orange?style=flat-square) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square) ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-soon-orange?style=flat-square)
 
 > A plugin ecosystem that turns Claude Code into a supervised, multi-agent development environment. Expert agents write code, hooks enforce quality in real-time, skills inject framework-specific knowledge, and **intelligent cartography auto-maps plugins and projects** — so Claude never guesses, never duplicates, and always follows your architecture.
 
@@ -18,9 +18,9 @@
 
 - **Expert agents** detect your project type (Next.js, Laravel, React, Astro, Swift...) and load framework-specific documentation via MCP servers before writing a single line
 - **60+ hook checks** intercept Write/Edit/Bash **and** agent/session lifecycle events to enforce the file-size ceiling (`FUSE_SOLID_MAX_LINES`), block code duplication (DRY), require SOLID reference reads, gate documentation lookup, and block destructive shell commands
-- **240 skills** inject copy-paste-ready templates, architecture patterns, and best practices directly into agent context — no hallucination needed
+- **241 skills** inject copy-paste-ready templates, architecture patterns, and best practices directly into agent context — no hallucination needed
 - **APEX workflow** structures every task through Analyze → Plan → Execute (TDD) → Review → Validate — preventing the "just write code and hope" approach
-- **Sniper agent** — a 7-phase post-edit quality check (explore → research → grep usages → lint → fix → zero errors) the APEX workflow invokes after every modification
+- **Sniper agent** — a 7-phase post-edit quality check (explore → research → grep usages → lint → fix → zero errors) run once on every code change, after all agents have finished, followed by one independent challenger pass on each consequential delivery
 
 ## Quick Install
 
@@ -117,11 +117,12 @@ Each plugin provides an **expert agent** that auto-activates when it detects the
 | **[Agent Teams](docs/workflow/agent-teams.md)** | Parallel agents with exclusive file ownership — no merge conflicts |
 | **DRY Detection** | Blocks Write/Edit if function/class name already exists — forces import or shared extraction |
 | **SOLID Hooks** | Denies file save above `FUSE_SOLID_MAX_LINES` or missing SOLID reference read |
-| **Sniper Validation** | 7-phase post-edit check: explore → research → grep → lint → fix → zero errors |
+| **Sniper Validation** | 7-phase check, once per change after all agents: explore → research → grep → lint → fix → zero errors |
+| **Decision Journal** | Owner decisions in `docs/decisions/index.json` (one rule per decision, the owner's words in one text file each), loaded at session start; agents execute them instead of re-debating |
 | **[4-Level Cache](docs/reference/cache-system.md)** | Caches exploration, docs, lessons, tests — 60-75% token savings |
 | **Token-efficient by default** | Caps MCP verbosity (Context7/Exa `numResults≤3`, `tokens≤2000`), disk cache for MCP results + WebFetch with TTL (48h / 24h) and ripgrep lookup, auto-cleanup at SessionStart — typically saves ~150-200 KB per research-heavy session |
-| **23 MCP Servers** | Context7, Exa, Astro docs, Gemini Design, shadcn, fuse-browser, and more |
-| **Smart Commits** | Security scan before commit, auto version bump, CHANGELOG, shields.io badge sync |
+| **24 MCP Servers** | Context7, Exa, Astro docs, Gemini Design, shadcn, fuse-browser, Treg (optional token), and more |
+| **Smart Commits** | Security scan before commit, auto version bump, CHANGELOG, shields.io badge sync; never commits on a protected branch, never merges with a failed check |
 
 ## Documentation
 

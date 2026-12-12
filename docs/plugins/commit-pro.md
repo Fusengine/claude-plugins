@@ -43,3 +43,6 @@ Smart conventional commits with auto-detection and security validation.
 - Semantic versioning (CHANGELOG.md)
 - Security validation (no secrets)
 - Conventional commit format
+- Never commits on a protected branch (`main`, `master`, `develop`, `production`), with no exception: a repo without a remote and the version bump commit also go on the working branch, which reaches `main` only through a merge
+- Never merges a pull request before its CI checks are resolved, nor while a check that ran has failed, required or not: the PR stays open and the failing check is reported
+- Merges with a real merge commit, never a squash, so the release tag stays on `main`'s history

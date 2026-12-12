@@ -71,7 +71,7 @@
 
 ## Agent Teams
 
-Agents can work in parallel via `TeamCreate` with separate context windows. The lead delegates tasks with exclusive file ownership per teammate.
+Agents work in parallel as named `Agent` calls with separate context windows, at most 6 at once, and report by `SendMessage`. The lead delegates tasks with exclusive file ownership per teammate.
 
 See [Agent Teams](agent-teams.md) for delegation rules, anti-patterns, and examples.
 

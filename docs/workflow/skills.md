@@ -1,8 +1,8 @@
 # Skills
 
-240 specialized skills across all plugins.
+241 specialized skills across all plugins.
 
-## fuse-ai-pilot (19 skills)
+## fuse-ai-pilot (20 skills)
 
 | Skill | Description |
 |-------|-------------|
@@ -18,6 +18,7 @@
 | `sniper-check` | Post-modification validation in an isolated forked context |
 | `lead-orchestration` | Lead workflow: receive, analyze, decompose, brief, follow, verify, report |
 | `fuse-browser-usage` | Routing and rules for the fuse-browser tools |
+| `connect-tool` | Small reusable command-line tool in `scripts/connect/<service>` for a service nobody has connected yet (what to look for first, keys, dry runs, proof) |
 | `modularize` | Convert existing code to modular architecture (Laravel, Next.js, React) |
 | `pr-summary` | Summarize a pull request with diff, comments and changed files |
 | `think-in-code` | One Bash pipeline instead of N sequential Read calls for multi-file analysis |

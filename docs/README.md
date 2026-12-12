@@ -8,11 +8,11 @@
 - [APEX Methodology](workflow/apex.md) - Analyze → Plan → Execute → eLicit → eXamine
 - [Agents](workflow/agents.md) - 42 specialized agents
 - [Agent Teams](workflow/agent-teams.md) - Delegation, parallel execution, coordination
-- [Skills](workflow/skills.md) - 240 specialized skills
+- [Skills](workflow/skills.md) - 241 specialized skills
 - [Commands](workflow/commands.md) - 35 slash commands
 
 ## Plugins
-- [ai-pilot](plugins/ai-pilot.md) - APEX orchestrator, sniper, research
+- [ai-pilot](plugins/ai-pilot.md) - APEX orchestrator, sniper, research, decision journal, connection tools
 - [commit-pro](plugins/commit-pro.md) - Smart conventional commits
 - [laravel](plugins/laravel.md) - Laravel 13 expert
 - [nextjs](plugins/nextjs.md) - Next.js 16+ expert
@@ -42,5 +42,5 @@
 - [Architecture](reference/architecture.md) - Repository structure
 - [Hooks](reference/hooks.md) - Hook system documentation
 - [Cache System](reference/cache-system.md) - 4-level cache (explore, doc, lessons, tests)
-- [MCP Servers](reference/mcp-servers.md) - Context7, Exa, Magic, shadcn
+- [MCP Servers](reference/mcp-servers.md) - Context7, Exa, Magic, shadcn, Treg (optional token)
 - [Creating Skills & Agents](reference/creating-skills-agents.md) - Build custom skills/agents

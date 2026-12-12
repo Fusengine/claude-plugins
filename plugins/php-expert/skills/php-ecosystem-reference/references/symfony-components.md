@@ -45,7 +45,8 @@ $app->addCommand(new MyCommand());   // add() was deprecated in 7.4 and removed 
 $app->run();
 ```
 
-Current line: Symfony **8.1** (components require PHP `>=8.4.1`); **7.4** is the LTS for PHP 8.2+.
+Current line: Symfony **8.2** (v8.2.1, 2026-12-10; components require PHP `>=8.4.1`); 8.1 (8.1.14) is still released;
+**7.4** (7.4.26) is the LTS for PHP 8.2+ (https://github.com/symfony/symfony/releases).
 
 ## Relationship to PSR
 

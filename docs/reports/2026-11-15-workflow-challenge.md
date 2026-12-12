@@ -1,36 +1,36 @@
 # Challenge of the two 2026-11-15 workflow reports
 
 Date: 2026-11-15. Read-only adversarial check of:
-- K = `docs/reports/2026-11-15-krazmail-workflow-audit.md` (11 findings, 11 changes)
+- K = the workflow audit report of another project, since removed (11 findings, 11 changes)
 - A = `docs/reports/2026-11-15-anthropic-recommendations-vs-rules.md` (25 rows)
 
-Owner mandate (verbatim): « analyse la session krazmail tu lance le challenger et on regarde comemnt améliorer ton workflow ainsi que le claude.md template et regarde aussi la doc des recomandation antropic ». Standing: « on lit pas une boule de cristal on bosse sur des fait », « je veux pas passé ma vie ici a faire des check bordel », « ne me fais pas de regression ».
+Owner mandate (verbatim): « analyse la session de l'autre projet tu lance le challenger et on regarde comemnt améliorer ton workflow ainsi que le claude.md template et regarde aussi la doc des recomandation antropic ». Standing: « on lit pas une boule de cristal on bosse sur des fait », « je veux pas passé ma vie ici a faire des check bordel », « ne me fais pas de regression ».
 
-Path shorthand: T = `plugins/claude-rules/templates/CLAUDE.md.template`, R0N = `plugins/claude-rules/rules/0N-*.md`, S = `plugins/ai-pilot/skills/lead-orchestration/SKILL.md`, BT = `plugins/ai-pilot/skills/lead-orchestration/references/brief-template.md`, CA = `plugins/ai-pilot/agents/commit.md`, D = `docs/decisions.md` (this repo), KD = `Projets/Apple/fusemail/docs/decisions.md` (KrazMail project), H = `~/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src` (installed 0.1.115, `dist/cli/bin.mjs` built 2026-11-12 21:51).
-Transcripts: Lead = `fusemail/e46da48d…jsonl`, iPad = `krazmail-ipad/95b67852…jsonl`, iPhone = `fusemail-ios-scaffold/468ade78…jsonl`, plus the lead's `subagents/` folder (357 files). All counts below are `jq` re-counts with tool_use ids deduplicated.
+Path shorthand: T = `plugins/claude-rules/templates/CLAUDE.md.template`, R0N = `plugins/claude-rules/rules/0N-*.md`, S = `plugins/ai-pilot/skills/lead-orchestration/SKILL.md`, BT = `plugins/ai-pilot/skills/lead-orchestration/references/brief-template.md`, CA = `plugins/ai-pilot/agents/commit.md`, D = `docs/decisions.md` (this repo), KD = `<other-project>/docs/decisions.md` (another project), H = `~/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src` (installed 0.1.115, `dist/cli/bin.mjs` built 2026-11-12 21:51).
+Transcripts: Lead = the lead session, A = session A, B = session B (three transcripts, ids omitted), plus the lead's `subagents/` folder (357 files). All counts below are `jq` re-counts with tool_use ids deduplicated.
 
 ---
 
 ## 0. Three facts that change how every proposal must be placed
 
 1. **T has no room.** T is 9,997 characters (`wc -c`), and T:3 itself says to stay under 10,000 (above that, the per-prompt copy becomes a 2,000-character head). K puts new sentences into T in F1, F2, F4, F6, F7, F8 and F10. Each one breaks T's own budget. Any change to T has to be net-zero or shorter.
-2. **S never reaches the lead.** The lead made 0 `Skill(fuse-ai-pilot:lead-orchestration)` calls over 18 compactions (re-counted). The only call in any of the three sessions was in the iPad session, at 2026-11-12T10:13:23. Text placed only in S or BT, as K does for F1, F3, F5, F9 and F11, would not have reached the KrazMail lead. The lead always loads T and the imported rules (R00–R08, `@` imports), and has room only in R03/R08. So lead-facing additions go to R03 "Lead conduct" (always loaded, no stated character budget). S keeps a pointer.
-3. **Source does not equal deployed.** `diff -q` shows that R00, R02 and R07 in the source differ from the deployed marketplace copy the KrazMail sessions ran. D:10 says the owner installs and syncs himself. So none of the surviving changes affect a live session until the owner syncs. The report to the owner must say so.
+2. **S never reaches the lead.** The lead made 0 `Skill(fuse-ai-pilot:lead-orchestration)` calls over 18 compactions (re-counted). The only call in any of the three sessions was in session A, at 2026-11-12T10:13:23. Text placed only in S or BT, as K does for F1, F3, F5, F9 and F11, would not have reached that project's lead. The lead always loads T and the imported rules (R00–R08, `@` imports), and has room only in R03/R08. So lead-facing additions go to R03 "Lead conduct" (always loaded, no stated character budget). S keeps a pointer.
+3. **Source does not equal deployed.** `diff -q` shows that R00, R02 and R07 in the source differ from the deployed marketplace copy that project's sessions ran. D:10 says the owner installs and syncs himself. So none of the surviving changes affect a live session until the owner syncs. The report to the owner must say so.
 
 ---
 
-## 1. KrazMail report (K): per finding and per change
+## 1. Other-project report (K): per finding and per change
 
 ### Spot-check of the top counts
 
-| K figure | K value (Lead / iPad / iPhone) | Re-count | Verdict |
+| K figure | K value (Lead / A / B) | Re-count | Verdict |
 |---|---|---|---|
 | Stop "VERIFICATION RECEIPT REQUIRED" | 184 / 149 / 121 | 187 / 151 / 121 (`hook_stopped_continuation`, unique uuid) | CONFIRMED (±2 %) |
 | `ask` prompts in main sessions | 48 / 42 / 108 | 48 / 44 / 108 (unique `toolUseID`, content starting with "?") | CONFIRMED |
 | Ask titles | 116 / 57 / 24 / 1 | Bash file write 117, Dangerous 58, Confirm git 24, Cannot analyse 1 | CONFIRMED |
 | `Agent` spawns | 58 / 87 / 62 | 58 / 88 / 62 | CONFIRMED |
 | `compact_boundary` (lead) | 18 (9 manual / 9 auto) | 18 (8 manual / 10 auto) | CONFIRMED (split off by 1) |
-| Lead `Skill` calls | 1, lead-orchestration 0 | 1 (`krazmail-release`, 2026-11-09T15:29), lead-orchestration 0 | CONFIRMED |
+| Lead `Skill` calls | 1, lead-orchestration 0 | 1 (a project release skill, 2026-11-09T15:29), lead-orchestration 0 | CONFIRMED |
 | Lead Bash: `swift test` / `sleep` / `pgrep`/`ps` / `sysctl` | 12 / 70 / 131 / 1 | 12 / 69 / 136 / 1 (of 862) | CONFIRMED |
 | Lead Edit on LESSON.md / decisions.md | 29 / 40 | 29 / 42 + 1 Write | CONFIRMED |
 | Lock-related lead Bash | 236, 179 on 11-13 | 280, 239 on 11-13 (broader regex) | CONFIRMED in magnitude (the exact number depends on the regex) |
@@ -66,7 +66,7 @@ Quotes checked verbatim at their timestamps: 2026-11-12T12:56:39 and 12:56:48 (�
 - Root cause: **REFUTED in three places, checked against the gate source.**
   1. `H/policy/patterns.ts:40-44` (`GIT_ASK`) asks for every `git push|checkout|reset|rebase|merge|stash|clean|rm|mv|restore|revert|cherry-pick|commit|add|branch -d`, whatever the shape. "`cd X && git`" is not the trigger, and "run plain `git <verb>` from the cwd" does not avoid the prompt.
   2. `H/policy/guards/bash-write-scratchpad.ts:15-24`: a redirect to the session scratchpad is already silent (owner decisions D:24 and D:47) when the target is the literal scratchpad path or `$S` / `${S}`, and the command contains none of `# \ ( \` $( <( ${…}` and no `{ … }` group. So "every redirect raises an owner click" is false.
-  3. The "4 h 40" stall, which K left unverified, is now measured. Commit agent `subagents/agent-a50890745b3204ccd.jsonl` raised "? Bash file write" at 2026-11-13T15:21:20, and its next record is at 20:07:34: **286 min**. The command wrote to a lowercase `$s` scratchpad variable inside a `{ … }` group, with `\.` in a grep pattern. A second stall K missed: commit agent `agent-abb3603034ffecad7.jsonl` ran `git commit -F …` at 2026-11-13T03:56:55, got "? Confirm git operation", and resumed at 08:57:04: **300 min**. Together that is about 9 h 46 of WIP-commit stall from two harness asks, against D:6 (« Sniper → challenger → WIP commit → release run automatically … ca doit etre auto »).
+  3. The "4 h 40" stall, which K left unverified, is now measured. Commit agent A1 (sub-agent transcript, id omitted) raised "? Bash file write" at 2026-11-13T15:21:20, and its next record is at 20:07:34: **286 min**. The command wrote to a lowercase `$s` scratchpad variable inside a `{ … }` group, with `\.` in a grep pattern. A second stall K missed: commit agent A2 (sub-agent transcript, id omitted) ran `git commit -F …` at 2026-11-13T03:56:55, got "? Confirm git operation", and resumed at 08:57:04: **300 min**. Together that is about 9 h 46 of WIP-commit stall from two harness asks, against D:6 (« Sniper → challenger → WIP commit → release run automatically … ca doit etre auto »).
 - BT:40 change as written: **REFUTED** (factually wrong on both gates). It survives as change S6, with text that matches the gate source.
 - S:83 change ("TaskStop, then ONE new agent quoting the go"): **UNCERTAIN.** The new agent hits the same harness ask; it does not remove the blocker. The real fixes are H1 and H2.
 
@@ -113,7 +113,7 @@ Citations checked live (curl of the official `.md` pages, exact substring match;
 | 7 | **REFUTED** | Rewrites the same trap lines as row 5, which the owner rejected (D:75). |
 | 8 | CONFIRMED (fact), change UNCERTAIN | No harness gate for HARD STOP 4 (grep of `H/runtime`, `H/policy`). The proposed Agent-hook warning has no reliable folder field in the Agent payload. Low value. |
 | 9 | CONFIRMED | Quotes verified; K evidence: 207 spawns, duplicate gates. R03:20 "split by default" has no dated owner decision (it came from refactor `916567c5`), so no decision conflict. The env-var cap is an owner setting (C1). |
-| 10 | **REFUTED** as written | A domain expert sent "straight" to code without explore+research hits the harness APEX gate. K's own hook table shows "APEX explore+research" blocks (iPhone 9, iPad 2). The rule cannot be relaxed alone. |
+| 10 | **REFUTED** as written | A domain expert sent "straight" to code without explore+research hits the harness APEX gate. K's own hook table shows "APEX explore+research" blocks (B 9, A 2). The rule cannot be relaxed alone. |
 | 11 | **REFUTED** | Re-debates D:5 (2026-11-09: all Haiku agents → Sonnet low, measured) and D:75 item 6 (Haiku tested only for `commit-detector` / `cartographer`). |
 | 12a (drop the executor's own challenger, R08:18) | CONFIRMED | Opus 5: « do not use subagents to verify or double-check your own work ». D:65 already says « one challenger » per gate, but today a gate gets two (executor plus lead step 10). Change S12. |
 | 12b (eLicit only on request) | UNCERTAIN → owner | R02 says eLicit is never skipped. It is in-context self-review, not a sub-agent, and no measurement shows its cost. Not proposed. |
@@ -143,7 +143,7 @@ Citations checked live (curl of the official `.md` pages, exact substring match;
 
 - **M1. Harness asks stall the automatic commit agent.** 300 min (`git commit -F`, `GIT_ASK`) plus 286 min (scratchpad redirect via lowercase `$s` with a `{ }` group), both in `fuse-ai-pilot:commit` sub-agents. CA:71 tells the agent to stop on a hook asking for confirmation, but the ask holds the call until a human clicks, so the agent cannot report.
 - **M2. Sub-agent prompts were not counted.** In the lead's `subagents/` folder alone: 51 "Confirm git operation", 174 "Bash file write" and 124 "Dangerous command" raw attachment lines. That is more than the 198 main-session total K reports. Inside sub-agents, the commit agents account for most git asks (`git commit` 12, `git add` 10, `git stash` 10, `git merge` 11 occurrences in asked commands).
-- **M3. The scratchpad exemption only accepts one strict shape.** In the iPhone session, 35 of the asked redirect targets were `$S/…` and 7 were the literal scratchpad path. They still asked because the same command held `\`, `(`, `<(`, `{ }` or `#` (`OPAQUE_SYNTAX`, bash-write-scratchpad.ts:15). A one-line brief rule (S6) prevents this without touching the harness.
+- **M3. The scratchpad exemption only accepts one strict shape.** In session B, 35 of the asked redirect targets were `$S/…` and 7 were the literal scratchpad path. They still asked because the same command held `\`, `(`, `<(`, `{ }` or `#` (`OPAQUE_SYNTAX`, bash-write-scratchpad.ts:15). A one-line brief rule (S6) prevents this without touching the harness.
 - **M4. Source/deployed drift** (fact 0.3).
 
 ---
@@ -241,15 +241,15 @@ Before shipping a rules or template change, run `/doctor prompt-audit` on the ch
 
 ### (b) Harness hook code (all OWNER DECISION: harness repo; zero regression plus a real-conditions run before release, D:9, D:55)
 
-**H1. `H/policy/patterns.ts:40-44` `GIT_ASK`.** Remove `/git add/` and `/git commit/` from the always-ask list, and ask for `git commit` only when the current branch is `main|master|develop|production`. Every other verb is unchanged, as are `GIT_BLOCKED` and HARD STOP 1. Proof: a 300-min stall on `git commit -F` in commit agent `agent-abb3603034ffecad7`, and 22 add/commit occurrences in asked sub-agent commands, against D:6 « ca doit etre auto ». Test: a real WIP commit by `fuse-ai-pilot:commit` on a feature branch (no prompt), plus a `git commit` on `main` (prompt still raised).
+**H1. `H/policy/patterns.ts:40-44` `GIT_ASK`.** Remove `/git add/` and `/git commit/` from the always-ask list, and ask for `git commit` only when the current branch is `main|master|develop|production`. Every other verb is unchanged, as are `GIT_BLOCKED` and HARD STOP 1. Proof: a 300-min stall on `git commit -F` in commit agent A2, and 22 add/commit occurrences in asked sub-agent commands, against D:6 « ca doit etre auto ». Test: a real WIP commit by `fuse-ai-pilot:commit` on a feature branch (no prompt), plus a `git commit` on `main` (prompt still raised).
 
-**H2. `H/policy/guards/bash-write-scratchpad.ts` / `-var.ts`.** Accept any shell variable bound unconditionally to the scratchpad (not only `S`), for example `$s`. Proof: the 286-min stall in `agent-a50890745b3204ccd`. S6 already avoids this shape at the prompt level; H2 is the deterministic backstop.
+**H2. `H/policy/guards/bash-write-scratchpad.ts` / `-var.ts`.** Accept any shell variable bound unconditionally to the scratchpad (not only `S`), for example `$s`. Proof: the 286-min stall in commit agent A1. S6 already avoids this shape at the prompt level; H2 is the deterministic backstop.
 
 **H3. `H/runtime/lifecycle/task-completed.ts` (Stop branch, lines 95-101).** On a top-level Stop (payload without `agent_id`), drop files present only under `changes.agentFiles`; those are already gated at SubagentStop. Conflict to settle: D:75 (« le 4 oublie ») vs D:21 (narrow to "files another agent wrote").
 
 ### (c) Owner settings
 
-**C1 — OWNER DECISION (writes `~/.claude/settings.json`, HARD STOP 3).** `env.CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS = "6"` makes R03:21's ceiling deterministic (default is 20; documented on env-vars.md and the Opus 5 page). The benefit is not measured for KrazMail (concurrency was not counted), so it is lowest priority.
+**C1 — OWNER DECISION (writes `~/.claude/settings.json`, HARD STOP 3).** `env.CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS = "6"` makes R03:21's ceiling deterministic (default is 20; documented on env-vars.md and the Opus 5 page). The benefit is not measured for the other project (concurrency was not counted), so it is lowest priority.
 
 **Not proposed:** a `permissions.allow` list (A row 22). It removes 0 of the measured prompts, because they come from harness hook asks, which allow rules do not override.
 
@@ -259,5 +259,5 @@ A rows 5, 6, 7 (D:75 « le 5 oublie »), A row 11 (D:5, D:75 item 6), K-F3 gener
 ## 6. Not verified
 - No replay of the gates on recorded payloads: H1/H2/H3 are read from source plus transcript timestamps. Each needs a real-conditions run before release (D:55).
 - The 10,000-character per-prompt behaviour in T:3 is not in the docs fetched (A says the same). The budget argument relies on T's own stated rule, not on a measured truncation.
-- The iPad and iPhone `subagents/` folders were not parsed; M2 counts cover the lead's sub-agents only.
+- The `subagents/` folders of sessions A and B were not parsed; M2 counts cover the lead's sub-agents only.
 - Raw sub-agent ask counts (M2) are attachment lines, not deduplicated by `toolUseID`.

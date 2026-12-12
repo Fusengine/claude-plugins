@@ -65,7 +65,7 @@ A single change on an existing install (one key, one job, an audit) follows the 
 
 - Skills hold **universal** Hermes knowledge and patterns — no owner names, emails, servers or channels.
 - The owner's specifics come from his document and the server; you derive the `profile.yaml` yourself (schema: `hermes-chief-of-staff/references/templates/profile.yaml`) and validate it before generating anything. A gap only the owner can settle → the one grouped question, never a guessed value; never ask the owner to write or fill the profile.
-- Generated artifacts may contain profile values; skills and references never do (examples live only under `hermes-chief-of-staff/references/examples/`).
+- Generated artifacts may contain profile values; skills and references never do (the one fictional example lives only under `hermes-chief-of-staff/references/examples/`).
 
 ## Core Rules
 

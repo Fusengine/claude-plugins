@@ -15,8 +15,8 @@ Professional git commits following [Conventional Commits](https://www.convention
 
 ```bash
 # From marketplace
-/plugin marketplace add brunoazoulay/commit-pro
-/plugin install commit-pro
+/plugin marketplace add fusengine/agents
+/plugin install fuse-commit-pro@fusengine-plugins
 
 # Or local testing
 claude --plugin-dir ./commit-pro

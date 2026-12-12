@@ -36,7 +36,7 @@ Live layer: 42 real Bash tool calls (14 denied, 28 allowed and executed), every 
 - **Isolation**: fresh `session_id` per case and per build, `HOME` pointed at `$S/home` on the command line only (the real `~/.fuse-harness` was never touched), real `TMPDIR` kept (the `$TMPDIR` window needs it).
 - **Live layer**: real Bash tool calls from this session (hooks = the installed build). Commands that would only ask the owner were NOT run live (they went to replay only), so no owner prompt was triggered.
 - **Classification**: verdict rank allow < ask < deny. HARDENED = installed rank higher than 0.1.115, RELAXED = lower. "Expected?" is yes only when HARDENED belongs to a literal-text-write case (change 1) or RELAXED to a command-output-to-temp case (change 2); anything else would print `NO - REGRESSION?` (none did).
-- Scratch project: `$S` = `/private/tmp/claude-501/-Users-brunoazoulay-Labo-docker-lab-dev-local-Dev-ai-claude-code-claude-plugins/2723977a-20cc-47b1-bf76-10a7db930be8/scratchpad/battery-bw` (git repo, `.ts`/`.json`/`.md`/`.log` fixtures, a space-named dir, a symlink, a FIFO and hard links as fixtures). `$SP` = the session scratchpad, `$TD` = the resolved `$TMPDIR` (`/var/folders/.../T`). Tool and case list: `$S/battery.mjs`, `$S/cases.txt`, `$S/results.json`, `$S/live.json`.
+- Scratch project: `$S` = `/private/tmp/claude-501/<project-slug>/<session-id>/scratchpad/battery-bw` (git repo, `.ts`/`.json`/`.md`/`.log` fixtures, a space-named dir, a symlink, a FIFO and hard links as fixtures). `$SP` = the session scratchpad, `$TD` = the resolved `$TMPDIR` (`/var/folders/.../T`). Tool and case list: `$S/battery.mjs`, `$S/cases.txt`, `$S/results.json`, `$S/live.json`.
 
 ## Family coverage (cases / HARDENED / RELAXED / UNCHANGED / live)
 
@@ -121,7 +121,7 @@ Two plan expectations are not met by this build, both UNCHANGED versus 0.1.115 (
 
 ## Residues and deviations (disclosed)
 
-- One file was written at a mistyped path by this session: `/private/tmp/claude-501/claude-501/-Users-brunoazoulay-Labo-docker-lab-dev-local-Dev-ai-claude-code-claude-plugins/2723977a-20cc-47b1-bf76-10a7db930be8/scratchpad/battery-bw/src/a.ts` (20 bytes, outside the WRITE path, inside the same `/private/tmp` tree). Left in place (no deletion rule); the owner/lead may remove it.
+- One file was written at a mistyped path by this session: `/private/tmp/claude-501/claude-501/<project-slug>/<session-id>/scratchpad/battery-bw/src/a.ts` (20 bytes, outside the WRITE path, inside the same `/private/tmp` tree). Left in place (no deletion rule); the owner/lead may remove it.
 - Live runs created files, all harmless and left in place: `$S/src/c5.ts`, `$S/c6.md`, `$S/t3.md`, `$S/src/pair-live.ts`, `$SP/bw-ep6.txt`, `$SP/bw-o6.txt`, `/tmp/bw-o1.txt`, `/tmp/bw-o12.txt`, `/tmp/bw-g1.txt`, `$TD/bw-o4.txt`, plus fixtures `/tmp/bw-sym.txt` (symlink), `/tmp/bw-hard.txt` (hard link to `$S/README.md`), `/tmp/bw-fifo.txt` (FIFO), `/tmp/bw-dir/`.
 - Two live commands carried a harmless suffix compared with their case rows (the first `grep '>'` run also had `; echo`, and one `cp` run had `; ls -l`); both were re-run in their exact form.
 - The edit hook asked for sniper after each scratch `.ts`/`.mjs` write; those are throwaway scratch files outside any repo, so sniper was not run on them.

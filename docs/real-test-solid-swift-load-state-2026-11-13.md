@@ -39,7 +39,7 @@ The brief allowed Read/Glob/Grep/Write only. Two earlier runs under that allowli
 ### Evidence the new skill text was read
 
 Skill load (tool_result of the `Skill` call, `fuse-swift-apple-expert:solid-swift`):
-`Base directory for this skill: /Users/brunoazoulay/Labo/docker-lab/dev.local/Dev-ai/claude-code/claude-plugins-wt-swift/plugins/swift-apple-expert/skills/solid-swift`
+`Base directory for this skill: <workspace>/claude-plugins-wt-swift/plugins/swift-apple-expert/skills/solid-swift`
 
 Reads in the transcript (Read tool_use, worktree paths):
 ```
@@ -97,4 +97,4 @@ Owner action to unblock: type `cursor-agent login` (or export `CURSOR_API_KEY`),
 
 ## Files touched
 
-All in `<scratchpad>` = `/private/tmp/claude-501/-Users-brunoazoulay-Labo-docker-lab-dev-local-Dev-ai-claude-code-claude-plugins/2723977a-20cc-47b1-bf76-10a7db930be8/scratchpad/realtest/`: `claude/` (transcript, generated Swift, `.harness/cache`), `claude-run1-*.jsonl`, `claude-run2-*.jsonl`, `run-claude.sh`, `stubs/`. Plus this report. Nothing in the repo besides this file; nothing committed. Side effect outside the mandate: `claude -p` runs itself write normal CLI runtime state under `~/.claude` (session persistence was disabled with `--no-session-persistence`); I wrote no file there.
+All in `<scratchpad>` = `/private/tmp/claude-501/<project-slug>/<session-id>/scratchpad/realtest/`: `claude/` (transcript, generated Swift, `.harness/cache`), `claude-run1-*.jsonl`, `claude-run2-*.jsonl`, `run-claude.sh`, `stubs/`. Plus this report. Nothing in the repo besides this file; nothing committed. Side effect outside the mandate: `claude -p` runs itself write normal CLI runtime state under `~/.claude` (session persistence was disabled with `--no-session-persistence`); I wrote no file there.

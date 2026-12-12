@@ -64,7 +64,7 @@ newer version without that check.
 | Keeping private and company apart | [partition.md](references/partition.md) |
 | Schema of the owner's specifics (derived by the agent from his document, hermes-deploy) | [templates/profile.yaml](references/templates/profile.yaml) |
 | Rule block to paste into SOUL.md / `.hermes.md` | [templates/soul-rules.md](references/templates/soul-rules.md) |
-| A complete filled example (one real owner design, the only owner-specific file) | [examples/](references/examples/) |
+| A complete filled example (fictional owner and company, invented for this skill) | [fictional-studio.md](references/examples/fictional-studio.md) |
 
 ## Critical rules
 

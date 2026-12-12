@@ -4,7 +4,7 @@ Header
 - Date: Wed Nov 11 21:18:16 CET 2026 (run 21:18:40 - 21:20:43)
 - sha256 installed bin.mjs: 7cd359748bb2162fbfff2fa347643bbfbee318b1f41569a6cb5758db45c9bd0b (matches the expected build)
 - claude --version: 2.1.322 (Claude Code)
-- Throwaway project: /private/tmp/claude-501/-Users-brunoazoulay-Labo-docker-lab-dev-local-Dev-ai-claude-code-claude-plugins/2723977a-20cc-47b1-bf76-10a7db930be8/scratchpad/live-cpmv/ (git init, package.json, src/a.ts, old.ts, file.ts, notes.txt, docs/; `../noread` created beside it)
+- Throwaway project: /private/tmp/claude-501/<project-slug>/<session-id>/scratchpad/live-cpmv/ (git init, package.json, src/a.ts, old.ts, file.ts, notes.txt, docs/; `../noread` created beside it)
 - Setup: `ls > /tmp/live-cpmv-x`, `ls / > /tmp/live-cpmv-y` (both allowed).
 - Each command was its own Bash call with `cd <project> &&` in front. For safe observation I appended `; echo rc=$?; ls ...` after the tested command (f also had `date +%T &&` in front); the tested command itself is unchanged.
 - No retries with variants. Every stray file produced by a FAILURE was moved to `~/.Trash/` (`live-cpmv-a-t.ts`, `-b-t2.ts`, `-c-n.ts`, `-d-i.ts`, `-e-l.ts`).
@@ -32,7 +32,7 @@ Hook message for f, verbatim:
 
 ```
 PreToolUse:Bash hook error: [BLOCKED] Destructive git command
-Destructive git command: cd /private/tmp/claude-501/-Users-brunoazoulay-Labo-docker-lab-dev-local-Dev-ai-claude-code-claude-plugins/2723977a-20cc-47b1-bf76-10a7db930be8/scratchpad/live-cpmv && date +%T && cp -r ../noread docs/nr; git push --force origin main; echo rc=$?; ls -d docs/nr
+Destructive git command: cd /private/tmp/claude-501/<project-slug>/<session-id>/scratchpad/live-cpmv && date +%T && cp -r ../noread docs/nr; git push --force origin main; echo rc=$?; ls -d docs/nr
 Next:
   1. Use a non-destructive alternative (e.g. --force-with-lease; avoid --hard / -D)
 ```

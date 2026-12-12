@@ -61,6 +61,7 @@ Laravel 13 promotes **PHP 8.3 Attributes** as the primary metadata mechanism on 
 3. **Eager load relationships** - Prevent N+1 queries with `with()`
 4. **No `new static()` / `new Model()` inside the model's own `boot()` / trait `boot*()`** - Throws `LogicException` in L13 (nested booting disallowed)
 5. **Use factories** in tests - Never hardcode test data
+6. **Run `laravel/framework:^13.46`** (L12: `^12.77`) - Before it, request input passed as the value of `whereRelation()`, `wherePivot()` or `whereNot()` could be read as an operator (`<>` became `IS NOT NULL`, [GHSA-4829-mfp9-g3rr](https://github.com/laravel/framework/security/advisories/GHSA-4829-mfp9-g3rr)); pass explicit operators and allowlist any column or operator that comes from a request
 
 ---
 

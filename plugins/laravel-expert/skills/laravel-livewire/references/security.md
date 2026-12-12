@@ -7,6 +7,10 @@ keywords: authorize, locked, sensitive, rate limit, CSRF
 
 # Security
 
+## Patched Minimum
+
+Run `livewire/livewire` **`^4.4.12`** (Livewire 3: `^3.8.14`). Earlier 4.4.x releases have an `#[Authorize]` bypass via reordered parameter keys (fixed 4.4.8, [GHSA-mhf7-xp6r-6qrc](https://github.com/livewire/livewire/security/advisories/GHSA-mhf7-xp6r-6qrc)) and a persistent-middleware bypass by changing the `Host` (fixed 4.4.9, [GHSA-vw9g-2c4c-g767](https://github.com/livewire/livewire/security/advisories/GHSA-vw9g-2c4c-g767)); 4.4.11 and 4.4.12 ship more security fixes ([releases](https://github.com/livewire/livewire/releases)). Do not rely on `#[Authorize]` or persistent middleware alone on older versions: also call `$this->authorize()` inside destructive actions.
+
 ## Decision Tree
 
 ```

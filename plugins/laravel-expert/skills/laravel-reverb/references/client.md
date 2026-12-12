@@ -62,7 +62,8 @@ Echo.join('chat.' + roomId)
 ## Whisper (Client Events)
 
 ```typescript
-// Send (requires private or presence channel)
+// Send (requires private or presence channel; server must keep
+// accept_client_events_from = 'members', see channels.md)
 Echo.private('chat.' + roomId)
     .whisper('typing', { user: userName });
 

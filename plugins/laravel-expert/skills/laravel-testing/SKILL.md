@@ -3,7 +3,7 @@ name: laravel-testing
 description: Use when testing controllers, services, or models, or implementing TDD on Laravel 13 with Pest 5 / PHPUnit 13 (or Pest 4 / PHPUnit 12 on PHP 8.3).
 versions:
   laravel: "13.0"
-  pest: "5.3"
+  pest: "5.4"
   phpunit: "13.4"
   php: "8.3"
 user-invocable: false

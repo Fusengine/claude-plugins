@@ -29,6 +29,8 @@ composer require laravel/mcp
 php artisan vendor:publish --tag=ai-routes
 ```
 
+Require `laravel/mcp:^1.2.1` (current 1.4): earlier releases follow redirects from a remote MCP server in the MCP client, which enables SSRF ([GHSA-xm6v-m5jf-fqcc](https://github.com/laravel/mcp/security/advisories/GHSA-xm6v-m5jf-fqcc)).
+
 ## Creating Components
 
 ```shell

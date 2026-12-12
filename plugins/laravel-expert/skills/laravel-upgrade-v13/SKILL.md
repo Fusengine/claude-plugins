@@ -5,7 +5,7 @@ versions:
   laravel: "13.0"
   php: "8.3"
 user-invocable: true
-references: references/composer-upgrade.md, references/breaking-changes.md, references/attributes-migration.md, references/laravel-boost-mcp.md, references/checklist.md, references/templates/composer.json.md, references/templates/upgrade-script.sh.md
+references: references/composer-upgrade.md, references/breaking-changes.md, references/attributes-migration.md, references/laravel-boost-mcp.md, references/checklist.md, references/security-minimums.md, references/templates/composer.json.md, references/templates/upgrade-script.sh.md
 related-skills: laravel-architecture, laravel-eloquent, laravel-queues, laravel-attributes, laravel-auth, laravel-testing, solid-php
 ---
 
@@ -23,7 +23,9 @@ validation).
 
 # Laravel 12 → 13 Upgrade Guide
 
-Centralized upgrade path from Laravel 12.x (latest 12.71) to Laravel 13 (13.0 released March 17, 2026; current stable 13.40).
+Centralized upgrade path from Laravel 12.x (latest 12.77) to Laravel 13 (13.0 released March 17, 2026; current stable 13.46, supports PHP 8.3 to 8.6).
+
+**Land on the patched minimum, not on 13.0**: `laravel/framework:^13.46` (Laravel 12: `^12.77`) and `livewire/livewire:^4.4.12`. Security advisories, per-package minimums and sources: [security-minimums.md](references/security-minimums.md).
 
 ## Agent Workflow (MANDATORY)
 
@@ -84,6 +86,7 @@ upgrade-path/
 | **Attributes migration** | [attributes-migration.md](references/attributes-migration.md) | Modernize Eloquent/Queue classes |
 | **Laravel Boost MCP** | [laravel-boost-mcp.md](references/laravel-boost-mcp.md) | Automated `/upgrade-laravel-v13` |
 | **Checklist** | [checklist.md](references/checklist.md) | Step-by-step validation |
+| **Security minimums** | [security-minimums.md](references/security-minimums.md) | Patched versions, advisories, behavior changes |
 
 ---
 
@@ -92,9 +95,10 @@ upgrade-path/
 ### Composer bump (5 min)
 
 ```bash
-composer require laravel/framework:^13.0 laravel/tinker:^3.0
+composer require laravel/framework:^13.46 laravel/tinker:^3.0
 composer require --dev phpunit/phpunit:^12.0 pestphp/pest:^4.0
 composer update
+composer audit
 ```
 
 → See [composer-upgrade.md](references/composer-upgrade.md) for full sequence.

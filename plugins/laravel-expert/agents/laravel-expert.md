@@ -73,6 +73,7 @@ Then implement using the relevant skill(s) from the table below.
 - **PSR-12** coding style, **Laravel conventions** for naming
 - **Service classes** for business logic, **Form Requests** for validation, **API Resources** for transformations
 - **Security**: parameterized queries, $fillable/$guarded, CSRF, rate limiting on auth routes
+- **Patched minimums**: never write a composer constraint below the floors in `laravel-upgrade-v13/references/security-minimums.md` (framework `^13.46`, Livewire `^4.4.12`, Reverb `^1.14`, Cashier `^16.12`, Fortify `^1.45`, Octane `^2.27`, AI SDK `^1.3`) and run `composer audit`
 
 ## Core Rule
 

@@ -4,7 +4,7 @@ description: Use when integrating AI agents, tool calling, embeddings, structure
 versions:
   laravel: "13.0"
   php: "8.3"
-  laravel/ai: "^1.0"
+  laravel/ai: "^1.3"
 user-invocable: true
 references: references/installation.md, references/agents.md, references/tools.md, references/embeddings.md, references/streaming.md, references/structured-output.md, references/templates/Agent.php.md, references/templates/Tool.php.md, references/templates/EmbeddingService.php.md, references/templates/StreamingController.php.md
 related-skills: laravel-attributes, laravel-vector-search

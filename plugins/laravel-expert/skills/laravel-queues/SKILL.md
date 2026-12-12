@@ -3,7 +3,7 @@ name: laravel-queues
 description: Use when implementing Laravel 13 background jobs — queue attributes, workers, batching, chaining, middleware, or Queue::route() routing.
 versions:
   laravel: "13.0"
-  horizon: "5.50"
+  horizon: "5.52"
   php: "8.3"
 user-invocable: false
 references: references/legacy-properties.md, references/jobs.md, references/dispatching.md, references/workers.md, references/batching.md, references/chaining.md, references/middleware.md, references/failed-jobs.md, references/horizon.md, references/testing.md, references/troubleshooting.md, references/templates/QueueableJob.php.md, references/templates/BatchJob.php.md, references/templates/ChainedJobs.php.md, references/templates/JobMiddleware.php.md, references/templates/JobTest.php.md
@@ -151,6 +151,8 @@ public function boot(): void
 - `Bus::bulk($jobs)` (13.13+) — push many independent jobs grouped by connection/queue, no batch tracking
 - `PreparesForDispatch` interface (13.9+) — `prepareForDispatch()` returning `false` skips dispatch
 - `Illuminate\Queue\Middleware\Release` job middleware (13.18+) — `Release::when($condition, releaseAfter: 60)`
+- `#[RetryFor(hours: 1)]` (13.43+, `Illuminate\Queue\Attributes\RetryFor`) — relative retry window (`#[RetryFor(90)]` in seconds, or named `minutes:` / `hours:`); a `retryUntil()` method or property takes precedence. Also valid on queued listeners and notifications ([docs](https://laravel.com/docs/13.x/queues#time-based-attempts))
+- `$this->releaseUsingBackoff()` (13.43+, `InteractsWithQueue`) — release the job using the delay from its `#[Backoff]` attribute ([docs](https://laravel.com/docs/13.x/queues#manually-releasing-a-job))
 
 → Legacy `public int $tries = 5` style — see [legacy-properties.md](references/legacy-properties.md)
 

@@ -307,7 +307,10 @@ $url = $user->billingPortalUrl(route('dashboard'));
 
 ## Laravel 13 Notes
 
-Cashier Stripe 16.x (current 16.9) and Cashier Paddle 2.x (current 2.8) are **Laravel 13 compatible**. Points to watch:
+Cashier Stripe 16.x (current 16.12) and Cashier Paddle 2.x (current 2.8) are **Laravel 13 compatible**. Points to watch:
+
+- **Require `laravel/cashier:^16.12`**: earlier 16.x releases have a reflected XSS on the Stripe payment page via `source_type` and an unsafe redirect scheme (fixed 16.11, [GHSA-c83w-mrj7-5q4x](https://github.com/laravel/cashier-stripe/security/advisories/GHSA-c83w-mrj7-5q4x)) and an open redirect (fixed 16.12, [GHSA-86h9-vm62-7h7r](https://github.com/laravel/cashier-stripe/security/advisories/GHSA-86h9-vm62-7h7r))
+- Cashier 16.12 constrains `stripe/stripe-php` to `^17.4 || ^18 || ^19 || ^20 || ^21`; do not require stripe-php 22+/23 in the same app (check `composer show laravel/cashier` for the constraint of your version)
 
 - Webhooks: the new [[laravel-auth]] `PreventRequestForgery` CSRF protection must exclude webhook routes (`stripe/webhook`, `paddle/webhook`) via `preventRequestForgery(except: [...])`
 - `cache.serializable_classes` (default `false` in L13): list the classes explicitly if you cache Cashier objects

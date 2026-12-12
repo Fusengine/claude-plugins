@@ -12,6 +12,8 @@ related: typedsql.md
 
 Performance patterns for Prisma 7 following SOLID principles.
 
+To find which queries are slow in production, Prisma Postgres includes Query Insights (it replaces Prisma Optimize, which is no longer a separate product): https://www.prisma.io/docs/query-insights. Prisma ORM's own guidance: https://www.prisma.io/docs/orm/v7/prisma-client/queries/advanced/query-optimization-performance. SQL comments for tracing queries back to code: https://www.prisma.io/docs/orm/v7/prisma-client/observability-and-logging/sql-comments.
+
 ## N+1 Prevention
 
 ```typescript

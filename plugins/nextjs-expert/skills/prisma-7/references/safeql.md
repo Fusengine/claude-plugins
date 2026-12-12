@@ -114,4 +114,4 @@ Prisma model names are case sensitive in PostgreSQL: quote them (`"User"`), or m
 | Connection error | Verify `DATABASE_URL`, or switch to `migrationsDir` |
 | Schema drift | Re-run migrations on the database SafeQL points at |
 
-Prisma's own walkthrough (PostGIS example) is in `200-orm/200-prisma-client/150-using-raw-sql/300-safeql.md`.
+Prisma's own walkthrough (PostGIS example): https://www.prisma.io/docs/orm/v7/prisma-client/using-raw-sql/safeql

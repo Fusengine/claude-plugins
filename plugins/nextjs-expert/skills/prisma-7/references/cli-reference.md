@@ -86,6 +86,19 @@ bunx prisma db seed
 bunx prisma db execute --file ./script.sql
 ```
 
+## Local Prisma Postgres and platform
+
+```bash
+# Local Prisma Postgres (PGlite); Prisma ORM 7 CLI only, `prisma dev` means something else in 8
+bunx prisma@7 dev
+bunx prisma@7 dev ls      # list local servers (also: start, stop, rm)
+
+# Prisma Data Platform service status (the only `platform` subcommand in the 7 CLI docs)
+bunx prisma@7 platform status
+```
+
+More on Prisma Postgres: `prisma-postgres.md`. CLI v7 reference: https://www.prisma.io/docs/orm/v7/reference/prisma-cli-reference. To stay on 7, use `prisma@7` (or the `prev` tag) and `@prisma/client@7`: https://www.prisma.io/docs/orm/release-status.
+
 ---
 
 ## Studio

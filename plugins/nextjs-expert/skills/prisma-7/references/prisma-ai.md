@@ -174,6 +174,8 @@ The Prisma CLI has no `prisma ai` command (`npx prisma@7 ai` answers `Unknown co
 - **MCP servers** - remote (`https://mcp.prisma.io/mcp`) and local (`npx -y prisma@7 mcp`), see [mcp-server.md](mcp-server.md)
 - **Agent skills** - `prisma init` installs Prisma agent skills unless you pass `--no-skills` (`npx prisma@7 init --help`)
 
+Prisma also maintains setup guides and prompts for AI editors and agents (Cursor, Codex, ChatGPT and others): https://www.prisma.io/docs/ai. Its `npx prisma@prev init --prompt "..."` bootstrap is documented there; check it against the CLI you installed, since this page found no `ai` command on 7.10.1.
+
 ## VS Code Integration
 
 Use the Prisma extension for schema editing (see [vscode.md](vscode.md)) and register the Prisma MCP server for AI chat: https://www.prisma.io/docs/ai/tools/mcp-server

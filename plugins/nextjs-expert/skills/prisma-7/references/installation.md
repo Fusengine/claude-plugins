@@ -143,3 +143,20 @@ prisma7.config.ts               # Prisma configuration (7.0–7.9: prisma.config
 | @prisma/client | 7.x (latest stable 7.10.1) |
 | Node.js | ^20.19.0, ^22.12.0 or >= 24.0.0 |
 | TypeScript | >= 5.4.0 (peer range; skill pins 6.x — no Prisma doc/release note confirms TypeScript 7 support yet) |
+
+---
+
+## Official Guides Not Covered Here
+
+The Prisma docs have step-by-step guides (Prisma ORM 7 versions) for subjects this skill only links to:
+
+| Subject | Official guide |
+|---------|----------------|
+| Bun | https://www.prisma.io/docs/guides/v7/runtimes/bun |
+| Bun workspaces | https://www.prisma.io/docs/guides/v7/deployment/bun-workspaces |
+| Elysia | https://www.prisma.io/docs/guides/v7/frameworks/elysia |
+| NestJS | https://www.prisma.io/docs/guides/v7/frameworks/nestjs |
+| TanStack Start | https://www.prisma.io/docs/guides/v7/frameworks/tanstack-start |
+| AI SDK with Next.js (store chat sessions and messages) | https://www.prisma.io/docs/guides/v7/integrations/ai-sdk |
+| GitHub Actions (a Prisma Postgres database per pull request) | https://www.prisma.io/docs/guides/v7/integrations/github-actions |
+| Schema changes in a team | https://www.prisma.io/docs/guides/v7/database/schema-changes |

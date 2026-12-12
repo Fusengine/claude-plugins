@@ -1,0 +1,80 @@
+# Decisions journal: rule vs text review (2026-12-12)
+
+Scope: all 118 neurons of `docs/decisions/index.json`, each `rule` read side by side with its `docs/decisions/<date>-<id>.txt` (Read tool only), plus every `status` and every link.
+
+Verdict: REFUTED. 20 defects: 11 rule content (a condition, scope, value or obligation lost or changed), 4 status, 5 link. The other 98 neurons lose nothing applicable.
+
+Format: `id` | what is lost or wrong | exact words of the text | proposed fix.
+
+## Rule content: lost or changed
+
+1. `decisions-journal-moves-one-file` | Condition invented. The text says replaced entries always leave the loaded index. The rule makes that conditional and lets them stay. The index does keep 3 replaced neurons loaded (`two-2026-11-06-audits`, `yolo-full-access-mode-rm`, `hook-fan-out`). | « Replaced entries leave the loaded index but stay readable. » | "...replaced entries leave the loaded index and stay readable in their .txt file..." Then remove the 3 replaced neurons from the loaded index, or record an owner decision that amends this.
+2. `decisions-journal-moves-one-file` | Format fields lost. The text lists neuron fields id, type, rule, scope, weight, status, date and file, plus "the brain uses the same fields". The rule keeps only id, rule, status and date, and the index matches the shortened rule: no neuron has `type`, `scope`, `weight` or `file`. So the stated format is not met. | « holding `neurons` (one per decision: id, type, rule, scope, weight, status, date, file) » ; « The brain uses the same fields. » ; « one entry per decision with date, id, the full applicable rule, status (`active` or `replaced`) and file name » | "...neurons: id, type, rule, scope, weight, status (active or replaced), date, file; the brain uses the same fields..." Then add those four fields to every neuron.
+3. `emphasis-capitals-removed-agents-skills` | Lost: this decision replaces the 2026-11-13 refusal of emphasis softening (item 5). | « Replaces the 2026-11-13 « le 5 oublie » on emphasis softening. » | Append "Replaces item 5 (emphasis softening, not done) of anthropic-docs-review-follow-ups." Add the link (see 15).
+4. `go-fixes-both-audits-challenger` | Condition lost: the go covers the fixes with the challenger's mitigations. | « Go for the fixes of both audits, with the challenger's mitigations » | "Fix both audits with the challenger's mitigations: harness session A1, ..."
+5. `harness-audit-fixes-harness-session` | Obligation weakened. The text gives a task (the session builds, emits into node_modules and runs the tests). The rule turns it into a permission ("may build"). | « the harness session builds and emits into the installed `node_modules` of `~/.claude` and runs the tests » | "Harness audit fixes: the harness session builds and emits into the installed ~/.claude node_modules and runs the tests: local test install only, ..."
+6. `harness-stop-gates-report-recovery` | Meaning made ambiguous. In the rule, "keep it only if..." reads as keeping the recovered report. The text's last sentence is about keeping the masking. | « the secret masking is removed [...] Kept only if the recovered text is persisted somewhere a normal report is not. » | "...no secret masking (masking is kept only if the recovered text is persisted where a normal report is not); pass the recovered report as-is; ..."
+7. `treg-runs-full-autonomy-any` | Scope lost: user scope is stated for the owner's machine. | « `treg` in user scope on his machine » | "...no ask rule by default, treg in user scope on the owner's machine; ..."
+8. `relayed-go` | Scope of the replaced rule lost: which journal entry is replaced. | « Replaces the "go must be typed in this window" rule (cursor-plugins decisions.md 2026-11-10 and equivalents). » | "...replaces the 'go must be typed in this window' rule (cursor-plugins decisions.md 2026-11-10 and its equivalents in the other port repos)."
+9. `memory-lesson-md-compacted-lessons` | "Only" added. The text records one compaction by the agent. The rule turns it into an exclusive standing rule ("only through"). | « `MEMORY/LESSON.md` is compacted by the `lessons-compactor` agent » | "Compact MEMORY/LESSON.md with the lessons-compactor agent: it proposes in docs/lessons-compact-proposal.md; the file is replaced only after the owner approves (done: ...)."
+10. `hook-fan-out` | Lost: the acceptance criterion and the second step. The abandon text drops the dedup only, not "fewer processes where safe". | « output byte-equivalent to today on a real-payload corpus; then fewer processes where safe » | Still stated: "Rust engine not pursued; any fan-out fix must be byte-equivalent on a real-payload corpus (zero behaviour change); 'fewer processes where safe' is not decided." See also defect 13.
+11. `cursor-shows-real-confirmation-window` | Who lost: the change is in the harness (`cursor/respond.ts`), not in the Cursor plugin. | « The harness emits a native ask on Cursor's shell (and MCP) execution hooks » | "Harness (cursor/respond.ts): emit a native ask on Cursor's shell and MCP execution hooks, ..."
+
+## Status
+
+12. `anthropic-docs-review-follow-ups` | Status `active` with "Not done: ... emphasis softening (5)", which emphasis-capitals-removed-agents-skills replaced. Both are loaded, so they contradict each other. | Emphasis text: « Replaces the 2026-11-13 « le 5 oublie » on emphasis softening. » | Rule: "...Not done: (1), (4); item 5 (emphasis softening) replaced by emphasis-capitals-removed-agents-skills..."
+13. `yolo-full-access-mode-rm` | Status `replaced` and the `replaced_by` link are not stated by any text. shown-neither-kimi-nor-codex applies this rule: the source shows the host cannot prompt, so refuse stays. It does not replace it. The rule's parenthesis "(rm -rf on Kimi/Codex in yolo must ask)" reads as the current behaviour, while the current behaviour is refuse + Trash + Confirm code. Risk: under the journal's own rule, a replaced entry leaves the loaded index, so the general principle would be dropped. | « refuse stays on a host only where its source proves it cannot prompt in that mode, quoted in the report » | status `active`. Rule: "rm -rf in yolo must ask; refuse stays only on a host whose source proves it cannot prompt in that mode, quoted in the report (Kimi and Codex: see shown-neither-kimi-nor-codex)". Link type `related` (or `because`).
+14. `two-pre-existing-harness-gaps` | The rule says both gaps stay open until the owner asks. For gap (b) the owner did ask (gap-above-owner-then-asked). The link is typed `related`. | « Gap (b) above: the owner then asked the harness session directly for the `ssh … | sh` confirmation » | Rule: "(a) stays open until the owner asks...; (b) decided, see gap-above-owner-then-asked." Link gap-above → two-gaps: type `exception`.
+15. `harness-batch-resumes-after-pause` | UNCERTAIN. The rule keeps "mask secrets only on unambiguous token formats" active. harness-stop-gates-report-recovery later removed the secret masking of the recovered report. If both concern the same masking (both are part of the report-recovery item), the active rule contradicts the later decision. No link. | Report-recovery text: « the secret masking is removed, the recovered report is passed as-is » | Check with the harness decisions which masking each entry means. If it is the same: "masking: superseded by harness-stop-gates-report-recovery", plus link report-recovery → batch-resumes `exception`.
+
+## Links
+
+16. `emphasis-capitals-removed-agents-skills` → `anthropic-docs-review-follow-ups` | Missing link (the text states the replacement). | « Replaces the 2026-11-13 « le 5 oublie » » | Add `{"from":"emphasis-capitals-removed-agents-skills","to":"anthropic-docs-review-follow-ups","type":"exception"}`.
+17. `points-codex-review-concern-repo` → `work-ships-three-releases-run` | Missing link. work-ships still puts "/watch and harness texts" in release 2, while points-codex sets every harness point aside. Both are active and contradict each other. | « Nothing in the harness is touched until he asks again, the already written `/watch` and APEX text fix included » | Add link type `exception`. Rule of work-ships: "(2) ... /watch and harness texts (on hold, see points-codex-review-concern-repo)".
+18. `shown-list-what-was-still` → `harness-issue-fusengine-harness-121` | Missing link. The harness-121 rule has an agent close the issue with a public comment. The later shown-list text makes that the owner's own step. | 121: « closing the issue = a public comment + close on GitHub, covered by this decision » ; shown-list: « Still his own: [...] the public comment and closing of Fusengine/harness#121 » | Add link type `exception`. Rule of harness-121: "...the public comment and closing are the owner's (shown-list-what-was-still)".
+19. `harness-cp-mv-gate-allows` → `technical-forks-settled-lead-option` | The text says "supersedes", but the link is typed `exception`. The technical-forks rule still loads the superseded condition "refuse ... when its source is not a project code file", which contradicts the cross-repo allow. Lost too: « content that never passed the Write/Edit gates ». | « This supersedes the "not itself a project code file" wording of the entry above » | Technical-forks rule: "...Harness cp/mv/ln: no blanket block; current condition in harness-cp-mv-gate-allows." Link type `replaced_by` (partial: the cp/mv wording only).
+20. `rule-00-critical-rule-5` → `sniper-challenger-wip-commit-release` | The text says "Replaces the challenger part", but the link is typed `exception`. Same pattern: `workflow-claude-md-template-slimming` ← `claude-md-template-owner-s` is typed `related`, while the later text forbids slimming the template (« not slimmed », « on allège pas »). That is an exception to the 2026-11-15 slimming goal for the template. | « Replaces the challenger part of the 2026-11-09 automatic chain » ; « it is the owner's base system, not slimmed » | First link: type `replaced_by` (partial). Second link: type `exception`. In the rule of workflow-claude-md-template-slimming add "the CLAUDE.md template itself is not slimmed (claude-md-template-owner-s)".
+
+## Checked with no loss
+
+The 98 other neurons: every condition, exception, scope, value, name, never/only, actor and status in the text is present in the rule. Only speaker, date, reason and quotes are missing, which the brief allows. The links not listed above match a relation the texts state.
+
+## Re-check (2026-12-12, after the writer's fixes)
+
+Read only: `docs/decisions/index.json` (117 neurons, all `active`, 64 links) and `docs/decisions/replaced.json` (1 neuron `two-2026-11-06-audits`, `replaced`, 1 link).
+
+- Count: 117 + 1 = 118 neurons, so no decision is lost.
+- Links: 61 before, 65 now. The 4 added links are the missing ones from defects 15 to 18. The two `replaced_by` links that were wrong (yolo, fan-out) now have the right type. Every `from` and `to` resolves to an id in one of the two files.
+- Fields: every neuron now has `type`, `rule`, `scope`, `weight`, `status`, `date` and `file`. Every `file` names an existing `.txt`.
+
+Verdict of the re-check: REFUTED, but narrowly. All 20 defects are fixed, or refused with a reasoning that holds. Two small new losses remain, and both come from my own proposed wording.
+
+### Per defect
+
+1. Fixed. Replaced entries are out of the loaded index, in `replaced.json`. `yolo-full-access-mode-rm` and `hook-fan-out` became `active` per defects 13 and 10.
+2. Fixed. The rule lists all the fields and says the brain uses the same ones, and every neuron carries them.
+3. Fixed. The emphasis rule ends with "Replaces item 5 (emphasis softening, not done) of anthropic-docs-review-follow-ups."
+4. Fixed: "with the challenger's mitigations".
+5. Fixed: "the harness session builds and emits ... and runs the tests".
+6. Fixed: "(masking is kept only if the recovered text is persisted where a normal report is not)".
+7. Fixed: "treg in user scope on the owner's machine".
+8. Fixed: "(cursor-plugins decisions.md 2026-11-10 and its equivalents in the other port repos)".
+9. Fixed: "Compact MEMORY/LESSON.md with the lessons-compactor agent", without the added "only".
+10. Fixed for the criterion. The link is now `hook-dedup-abandoned-14-case` → `hook-fan-out`, type `exception`, which is correct. The wording I proposed is new defect N2 below.
+11. Fixed: "Harness (cursor/respond.ts): emit a native ask ...".
+12. Fixed. "Not done" now lists only (1) and (4), and item 5 points to the emphasis decision.
+13. Fixed: status `active`, link `related`. The wording I proposed is new defect N1 below.
+14. Fixed. (a) stays open, (b) is decided, and the link `gap-above-owner-then-asked` → `two-pre-existing-harness-gaps` is `exception`.
+15. Fixed. The rule now limits the removal to the recovered report's masking: "(the masking of the recovered report is removed by harness-stop-gates-report-recovery)", with link type `exception`. This settles the contradiction without stating anything the texts do not.
+16. Fixed. The link is present.
+17. Fixed. The link is present, and the work-ships rule says "(the harness part is on hold, see points-codex-review-concern-repo)".
+18. Fixed. The link is present, and the harness-121 rule makes the comment and the closing the owner's.
+19. Refused on purpose. The refusal holds. The journal format has no "partial replaced_by". A `replaced_by` link marks the whole old decision as replaced, and under decisions-journal-moves-one-file it would leave the loaded index. That would drop the still-valid rule "the lead settles technical forks on the real risk, never as an owner menu; trivial follow-ups without asking". Only the cp/mv clause is superseded (« supersedes the "not itself a project code file" wording »). The loaded contradiction is gone: the rule now reads "Harness cp/mv/ln: no blanket block; the current condition is in harness-cp-mv-gate-allows". `exception` is the right type. The lost « content that never passed the Write/Edit gates » belongs to the superseded clause, so it is not a loss.
+20. Refused on purpose for `rule-00-critical-rule-5` → `sniper-challenger-wip-commit-release`. The refusal holds for the same reason: only the challenger part is replaced (« Replaces the challenger part of the 2026-11-09 automatic chain »). The automatic sniper, WIP commit and release stay valid, and the old rule already says "The challenger step follows rule-00-critical-rule-5". The second half of defect 20 is fixed: the link `claude-md-template-owner-s` → `workflow-claude-md-template-slimming` is `exception`, and the slimming rule ends with "The CLAUDE.md template itself is not slimmed (claude-md-template-owner-s)".
+
+### New defects in the neurons touched
+
+- N1. `yolo-full-access-mode-rm` | Scope widened from Kimi and Codex to every host. The rule now says "In yolo/full-access mode rm -rf must ask for permission". The text limits it to Kimi and Codex. This wording came from my proposal 13. | « In yolo / full-access mode, `rm -rf` on Kimi and Codex must ask for permission, not be refused » | "In yolo/full-access mode rm -rf on Kimi and Codex must ask for permission, not be refused; refuse stays only on a host whose source proves it cannot prompt in that mode, quoted in the report (Kimi and Codex: see shown-neither-kimi-nor-codex)."
+- N2. `hook-fan-out` | "'fewer processes where safe' is not decided" changes the text. The text orders it as the second step of the fix, and the abandon text drops only the dedup (« Hook dedup abandoned »). This wording came from my proposal 10. | « run identical hook commands once per event, output byte-equivalent to today on a real-payload corpus; then fewer processes where safe » | "...; the second step, fewer processes where safe, is not abandoned by hook-dedup-abandoned-14-case and keeps the same zero-behaviour-change bar."
+
+No other change: the other neurons touched (3-9, 11, 12, 14-20) add nothing the texts do not carry and drop nothing applicable. The uniform `scope: project` and `weight: 0.4` are format values; no text gives other values.

@@ -2,8 +2,8 @@
 name: devops-ansible
 description: Use when writing, reviewing, testing or running Ansible - choosing ansible-core and community package versions (control node and managed node Python), static and dynamic inventory with group_vars/host_vars, variable precedence, playbooks, roles and collections (ansible-galaxy, requirements.yml, FQCN), idempotency (changed_when/failed_when), handlers, tags, Jinja2 templates, Ansible Vault and no_log, privilege escalation, check mode and diff mode, --limit, serial/rolling updates and max_fail_percentage, block/rescue/always, performance (forks, pipelining, fact caching, strategy), ansible-lint, Molecule, execution environments (ansible-navigator, ansible-builder), project layout, and Ansible versus Terraform/OpenTofu. Not for Terraform/OpenTofu state and modules (devops-iac), Linux host internals (devops-linux), CI pipeline authoring (devops-cicd), secret stores (devops-secrets), Proxmox or OpenStack platform internals (devops-proxmox, devops-openstack) or a security hardening audit (fuse-security:security-expert).
 versions:
-  ansible-core: "2.22.0 (maintained lines 2.22, 2.21, 2.20; 2.19 EOL Nov 2026)"
-  ansible-community-package: "14.6.0 (ansible-core ~=2.21.6; 15.0.0 in development on 2.22)"
+  ansible-core: "2.22.1 (2026-11-30; patched minimum 2.22.1, 2.21.7 or 2.20.12, CVE-2026-130644; maintained lines 2.22, 2.21, 2.20; 2.19 EOL Nov 2026)"
+  ansible-community-package: "15.1.0 (2026-12-01, ansible-core ~=2.22.1, Python >= 3.13); 15.0.0 released 2026-11-17; 14.x EOL Dec 2026"
   ansible-lint: "26.11.0"
   molecule: "26.11.0"
   ansible-navigator: "26.11.0"
@@ -71,9 +71,9 @@ Before ANY playbook, role or inventory change, spawn in parallel, one `Agent` ca
 Then read the environment read-only (`ansible --version`, `ansible-galaxy collection list`, `ansible-inventory --graph`, `ansible-doc <fqcn>`).
 After changes, run **fuse-ai-pilot:sniper**; against real hosts follow [safe-run-protocol.md](references/safe-run-protocol.md).
 
-## Versions (checked 2026-11-10)
+## Versions (checked 2026-12-12)
 
-ansible-core 2.22.0 is the latest (PyPI; needs Python >= 3.13 on the control node). The community package `ansible` 14.6.0 pins `ansible-core ~=2.21.6` and needs Python >= 3.12; package 15.0.0 (on 2.22) is unreleased. ansible-core keeps the latest release plus two older ones. Details, Python matrix and sources: [versions-support.md](references/versions-support.md).
+ansible-core 2.22.1 is the latest (PyPI, 2026-11-30; needs Python >= 3.13 on the control node). **Patched minimum:** 2.22.1, 2.21.7 or 2.20.12, which fix CVE-2026-130644 (`ansible-galaxy collection install` validated the collection name too late when building the install path; changelogs of each line). The community package `ansible` **15.1.0** (PyPI, 2026-12-01; 15.0.0 on 2026-11-17) pins `ansible-core ~=2.22.1` and needs Python >= 3.13; package 14.x is "EOL in Dec 2026" and 16.0.0 (core 2.23) is in development (https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html). ansible-core keeps the latest release plus two older ones. Details, Python matrix and sources: [versions-support.md](references/versions-support.md).
 
 ## Overview
 

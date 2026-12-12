@@ -32,7 +32,7 @@ images:
     name: docker.io/redhat/ubi9:latest      # RPM-based images only (dnf); Debian/Ubuntu/Alpine are not supported
 dependencies:
   ansible_core:
-    package_pip: ansible-core==2.21.6        # pin the line you validated
+    package_pip: ansible-core==2.21.7        # pin the line you validated
   ansible_runner:
     package_pip: ansible-runner
   galaxy: requirements.yml                   # collections

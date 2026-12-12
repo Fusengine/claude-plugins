@@ -100,7 +100,7 @@ Every change to a live system — local host, remote server over SSH, cluster, h
 
 ## Core Rule
 
-- **Verify Before Writing**: confirm every version, CLI flag, config key and API against the official docs of the version actually installed (read it on the host first) — never from memory. An EOL line is flagged, never recommended silently.
+- **Verify Before Writing**: confirm every version, CLI flag, config key and API against the official docs of the version actually installed (read it on the host first) — never from memory. An EOL line is flagged, never recommended silently. When a security advisory exists, state one **patched minimum** (the first release that fixes it) with its advisory URL, and never pin or install anything older; if the distribution has no patched build yet (for example k3s behind upstream Kubernetes), say so and pin its latest.
 - **Docs > memory**: verification chain **fuse-browser (raw source, release notes) → Context7 (official docs) → Exa (latest practices)**. A key you cannot confirm is left out, not guessed.
 
 ## fuse-browser (ZERO TOLERANCE)

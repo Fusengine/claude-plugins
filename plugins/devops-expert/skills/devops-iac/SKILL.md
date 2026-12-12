@@ -2,8 +2,8 @@
 name: devops-iac
 description: Use when writing, reviewing or operating infrastructure as code with OpenTofu or Terraform - choosing between them, project layout, provider pinning and the lock file, remote state (S3-compatible/MinIO, HTTP, PostgreSQL, Kubernetes), locking and state encryption, state surgery (import/moved/removed blocks, state mv/rm, force-unlock), modules, variables and validation, environments (workspaces vs directories vs Terragrunt), the saved-plan review/apply workflow, drift detection, tofu/terraform test, tflint/checkov/trivy, and the providers for Proxmox VE, OpenStack, Kubernetes/Helm, Docker and libvirt. Not for Ansible (devops-ansible), Packer and cloud-init images (devops-virtualization), Proxmox or OpenStack platform internals (devops-proxmox, devops-openstack), secret stores (devops-secrets), CI pipeline authoring (devops-cicd) or public-cloud providers.
 versions:
-  opentofu: "1.13.9 (stable line); 1.12.12 also supported"
-  terraform: "1.17.1; 1.16.7"
+  opentofu: "1.13.11 (stable line; patched minimum 1.13.11, or 1.12.13 on the 1.12 line: GHSA-fcgm-g35j-h6rw, HIGH, pinned SSH bastion host key ignored); 1.12.13 also supported"
+  terraform: "1.17.3 (2026-12-02, Go 1.26.11 build and dependency bumps; no advisory named); 1.16.7"
   terragrunt: "1.2.1"
   bpg-proxmox-provider: "0.121.0"
   openstack-provider: "3.4.0"

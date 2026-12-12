@@ -80,7 +80,7 @@ Then read the system read-only (`zpool status`, `zfs list`, `ceph -s`, `restic s
 
 ## Versions (checked 2026-11-10)
 
-OpenZFS zfs-2.4.4, Ceph 21.2.0 / 20.2.5 / 19.2.7, restic 0.19.1, Borg 1.4.5, borgmatic 2.2.0, Velero 1.18.4, rclone 1.76.0, Rook 1.21.2, Longhorn 1.13.0 (GitHub release pages and docs.ceph.com/releases, read today). Proxmox VE 9.2 ships Ceph Squid and Tentacle, not Umbrella: do not recommend Umbrella for PVE (devops-proxmox). Always compare with the installed version before using a flag.
+OpenZFS zfs-2.4.4, Ceph 21.2.0 / 20.2.5 / 19.2.7, restic 0.19.1, Borg 1.4.5, borgmatic 2.2.0, Velero 1.18.4, rclone 1.76.0, Rook 1.21.2, Longhorn 1.13.0 (GitHub release pages and docs.ceph.com/releases, read today). Proxmox VE 9.3 (2026-11-25) offers Ceph Tentacle 20.2.5 as the default and Umbrella 21.2 only as a technology preview: do not recommend Umbrella for production PVE (devops-proxmox). Always compare with the installed version before using a flag.
 
 ## Overview
 

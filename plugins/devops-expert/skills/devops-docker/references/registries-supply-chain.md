@@ -32,6 +32,7 @@ Dependency/CVE scanning of image contents is `fuse-security:dependency-audit`, n
 Source: https://distribution.github.io/distribution/about/deploying/ (read from the v3.1.2 docs source)
 
 - The plain `docker run -p 5000:5000 registry:3` is **test only**. Production needs TLS and access control.
+- A plain-HTTP registry on `localhost:5000` keeps working only while `insecure-registries` is unset: since Engine 29.10.0 an explicit `insecure-registries` list no longer includes loopback addresses automatically, so add `localhost:5000` to it (or serve TLS) before setting the key ([engine-daemon-config.md](engine-daemon-config.md), https://docs.docker.com/engine/release-notes/29/).
 - TLS: `REGISTRY_HTTP_ADDR=0.0.0.0:443`, `REGISTRY_HTTP_TLS_CERTIFICATE`, `REGISTRY_HTTP_TLS_KEY`.
 - Auth: `REGISTRY_AUTH=htpasswd`, `REGISTRY_AUTH_HTPASSWD_REALM`, `REGISTRY_AUTH_HTPASSWD_PATH`; only **bcrypt** entries work (`htpasswd -B`), otherwise every login fails.
 - Data in `/var/lib/registry`; config in v3 at `/etc/distribution/config.yml`.

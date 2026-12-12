@@ -2,10 +2,10 @@
 name: devops-gitops-packaging
 description: Use when packaging or delivering workloads to Kubernetes - Helm 4 charts (values, values.schema.json, dependencies, OCI registries, upgrade/rollback/test), Kustomize bases, overlays, patches and components, choosing Helm vs Kustomize vs both, Argo CD (Application, ApplicationSet, AppProject, sync policy, waves, hooks, app-of-apps), Flux (GitRepository, OCIRepository, Kustomization, HelmRelease, image automation), GitOps repository layout, promotion between environments, drift and rollback. Not for the Kubernetes resources themselves (devops-kubernetes), cluster install or upgrade (devops-k8s-cluster), CI pipelines that build images (devops-cicd) or secret stores (devops-secrets).
 versions:
-  helm: "4.3.1 (helm.sh docs 'Version: 4.3.1')"
+  helm: "4.3.3 (2026-12-06, security release; patched minimum 4.3.3, or 3.22.2 on Helm 3)"
   kustomize: "5.8.3"
-  argo-cd: "3.6.1 (released 2026-11-04)"
-  flux: "2.10.0 (released 2026-10-26)"
+  argo-cd: "3.6.6 (2026-12-10; patched minimum 3.6.6: 3.6.3 fixed four HIGH advisories but bundled Helm 4.3.2, 3.6.6 bundles Helm 4.3.3)"
+  flux: "2.10.2 (2026-12-10; bundles Helm 4.3.3)"
 user-invocable: true
 references:
   - references/helm-4-changes.md
@@ -66,9 +66,13 @@ Before ANY chart, overlay, Application or Flux object, spawn in parallel, one `A
 
 Then read the target read-only (`helm version`, `helm list -A`, `argocd version`, `flux check`, `kubectl get crd | grep -E 'argoproj|fluxcd'`). After changes, run **fuse-ai-pilot:sniper**.
 
-## Versions (checked 2026-11-10)
+## Versions (checked 2026-12-12)
 
-Helm 4.3.1 (https://helm.sh/docs/overview/), Kustomize 5.8.3 (https://github.com/kubernetes-sigs/kustomize/releases), Argo CD 3.6.1 (https://github.com/argoproj/argo-cd/releases/tag/v3.6.1), Flux 2.10.0 (https://github.com/fluxcd/flux2/releases/tag/v2.10.0). API versions used here: `argoproj.io/v1alpha1`, `source.toolkit.fluxcd.io/v1`, `kustomize.toolkit.fluxcd.io/v1`, `helm.toolkit.fluxcd.io/v2`, `image.toolkit.fluxcd.io/v1`, `kustomize.config.k8s.io/v1beta1`. Read the installed version first (`helm version`, `argocd version`, `flux version`); the CRDs on the cluster win over this file.
+Helm 4.3.3 (https://github.com/helm/helm/releases/tag/v4.3.3), Kustomize 5.8.3 (https://github.com/kubernetes-sigs/kustomize/releases), Argo CD 3.6.6 (https://github.com/argoproj/argo-cd/releases/tag/v3.6.6), Flux 2.10.2 (https://github.com/fluxcd/flux2/releases/tag/v2.10.2).
+
+**Patched minimums.** Helm **4.3.3** (Helm 3: **3.22.2**) fixes seven advisories published 2026-12-06, one High (content-cache poisoning, Helm 4 only): https://helm.sh/blog/security-release-v4.3.3-v3.22.2. Argo CD **3.6.6**: 3.6.3 fixed four HIGH advisories (GHSA-mfgm-4p7x-3ccr, GHSA-w7rw-fg89-2cjf, GHSA-rxm8-qc6h-3c8h, GHSA-rvmf-gjc9-wjgq, https://github.com/argoproj/argo-cd/releases/tag/v3.6.3), but only 3.6.6 upgrades the bundled Helm from 4.3.2 to 4.3.3 (3.6.5 was never published). Flux **2.10.2** bundles Helm 4.3.3: https://github.com/fluxcd/flux2/releases/tag/v2.10.2. Do not pin anything older; both Helm 4.3.3 and the Argo CD and Flux releases that bundle it refuse external `$ref` in `values.schema.json` (see [helm-4-changes.md](references/helm-4-changes.md)).
+
+API versions used here: `argoproj.io/v1alpha1`, `source.toolkit.fluxcd.io/v1`, `kustomize.toolkit.fluxcd.io/v1`, `helm.toolkit.fluxcd.io/v2`, `image.toolkit.fluxcd.io/v1`, `kustomize.config.k8s.io/v1beta1`. Read the installed version first (`helm version`, `argocd version`, `flux version`); the CRDs on the cluster win over this file.
 
 ## Overview
 

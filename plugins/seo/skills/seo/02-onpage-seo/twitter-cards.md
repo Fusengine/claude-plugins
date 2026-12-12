@@ -27,7 +27,7 @@ Without Twitter Cards, links show as plain text with no preview.
 | **app** | Mobile app promotions | App store badge |
 | **player** | Videos, audio players | Video player embed |
 
-**Recommendation 2026**: Use `summary_large_image` for ALL content (best engagement).
+**Recommendation 2026**: Use `summary_large_image` for all content (best engagement).
 
 ---
 

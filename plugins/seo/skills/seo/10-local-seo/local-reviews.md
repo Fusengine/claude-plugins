@@ -111,7 +111,7 @@ Request email:
 
 ---
 
-## Responding to Reviews (MANDATORY)
+## Responding to Reviews (required)
 
 ### Statistics
 
@@ -226,7 +226,7 @@ Google violation criteria:
 3. Document (screenshots)
 4. Be patient (7-14 days)
 
-### When NOT to Remove
+### When not to remove
 
 ```text
 ⚠️ An authentic negative review:

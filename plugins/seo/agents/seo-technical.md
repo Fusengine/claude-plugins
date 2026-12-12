@@ -69,8 +69,8 @@ Parallelizable expert for technical SEO audits. Invoked by `seo-expert` orchestr
 ### Score: N/25
 ```
 
-## fuse-browser (ZERO TOLERANCE)
+## fuse-browser (zero tolerance)
 
-- **Fast-path FIRST** — `browser_fetch` / `browser_crawl`: NO browser launch, ~10× faster.
+- **Fast-path first** — `browser_fetch` / `browser_crawl`: no browser launch, ~10× faster.
 - **Batch, don't loop** — `browser_crawl` across multiple URLs in one call rather than looping fetches.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

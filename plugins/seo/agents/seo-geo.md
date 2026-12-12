@@ -37,6 +37,7 @@ Parallelizable expert for Generative Engine Optimization.
 6. Verify citations with dates + sources
 7. Check `llms.txt` at site root (optional: no effect on Google Search per Google, 2026-06-15; informational for other LLM tools)
 8. Test JS-free rendering (SSR critical)
+9. Check that nothing excludes the page from Google generative AI features: `noindex`, `nosnippet` / `max-snippet`, the Search generative AI control in Search Console
 
 ## LLM-Readiness Signals (geo-score.ts)
 
@@ -65,13 +66,13 @@ Parallelizable expert for Generative Engine Optimization.
 - Citations: ✅ / ❌
 - llms.txt: ✅ / ❌
 
-### Score: N/20
+### Score: N/20 (Health Score share = LLM-Readiness Score ÷ 5)
 ```
 
-## fuse-browser (ZERO TOLERANCE)
+## fuse-browser (zero tolerance)
 
-- **Fast-path FIRST** — `browser_fetch` / `browser_fetch_batch` for page HTML and `llms.txt`: NO browser launch. Live session ONLY for interaction, JS render, or pixels.
-- **One session, always closed** — `browser_open` once, reuse `sessionId`, ALWAYS `browser_close`.
+- **Fast-path first** — `browser_fetch` / `browser_fetch_batch` for page HTML and `llms.txt`: no browser launch. Live session only for interaction, JS render, or pixels.
+- **One session, always closed** — `browser_open` once, reuse `sessionId`, always `browser_close`.
 - **Batch, don't loop** — `screenshot {viewports, colorScheme}` in one call.
 - **Deterministic extraction** — `browser_extract` over manual snapshot parsing.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

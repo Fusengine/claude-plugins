@@ -54,10 +54,10 @@ Parallelizable expert for semantic keyword clustering.
 - Cluster cross-links: <kw1> ↔ <kw2> (high SERP overlap)
 ```
 
-## fuse-browser (ZERO TOLERANCE)
+## fuse-browser (zero tolerance)
 
-- **Fast-path FIRST** — `browser_serp_batch`, `browser_fetch` / `browser_fetch_batch` for result pages: NO browser launch, ~10× faster. Live session ONLY for interaction, JS render, or pixels.
-- **One session, always closed** — `browser_open` once, reuse `sessionId`, ALWAYS `browser_close`.
+- **Fast-path first** — `browser_serp_batch`, `browser_fetch` / `browser_fetch_batch` for result pages: no browser launch, ~10× faster. Live session only for interaction, JS render, or pixels.
+- **One session, always closed** — `browser_open` once, reuse `sessionId`, always `browser_close`.
 - **Batch, don't loop** — `serp_batch` (N queries) in one call.
 - **Deterministic extraction** — `browser_extract` over manual snapshot parsing.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

@@ -60,7 +60,7 @@ Type in Google:
 "plumber new york m" → see neighborhoods
 "plumber new york emergency" → see variations
 
-Document ALL suggestions
+Document all suggestions
 ```
 
 ### Method 2: "People Also Ask"

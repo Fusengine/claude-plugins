@@ -16,7 +16,7 @@ Covers redirect and migration planning: the 301/302/307/308 status-code decision
 | Code | Use Case | SEO Impact |
 |------|----------|------------|
 | 301 | Permanent move | Passes ~99% link equity |
-| 302 | Temporary (e.g. A/B test) | Does NOT pass equity long-term |
+| 302 | Temporary (e.g. A/B test) | Not used as a canonical signal; the source page stays in search results (https://developers.google.com/search/docs/crawling-indexing/301-redirects) |
 | 307 | Temporary, preserves HTTP method | Same as 302 for SEO |
 | 308 | Permanent, preserves HTTP method | Same as 301 for SEO |
 

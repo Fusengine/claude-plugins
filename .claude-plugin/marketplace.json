@@ -19,7 +19,7 @@
     {
       "name": "claude-rules",
       "source": "./plugins/claude-rules",
-      "description": "Mandatory APEX/SOLID/DRY rules injection: 8 rule files (00→07) injected at SessionStart and every UserPromptSubmit for persistent context",
+      "description": "Mandatory APEX/SOLID/DRY rules injection: 9 rule files (00→08) injected at SessionStart and every UserPromptSubmit for persistent context",
       "required": true
     }
   ],
@@ -310,7 +310,7 @@
     {
       "name": "fuse-typescript",
       "source": "./plugins/typescript-expert",
-      "description": "Expert TypeScript 7.0 for pure TS projects — CLI tools, libraries, scripts, and backends on Node 24 LTS (26 LTS from 2026-10-28) or Bun 1.4, with SOLID principles",
+      "description": "Expert TypeScript 7.0 for pure TS projects — CLI tools, libraries, scripts, and backends on Node 26 LTS (24 in Maintenance LTS) or Bun 1.4, with SOLID principles",
       "version": "1.0.12",
       "author": {
         "name": "Fusengine",
@@ -339,7 +339,7 @@
     {
       "name": "fuse-php",
       "source": "./plugins/php-expert",
-      "description": "Expert modern PHP 8.5/8.4 for non-Laravel projects — libraries, standalone Symfony components, Slim, API-first apps, and CLI tools, with PER Coding Style 3.1, PHPStan, and SOLID principles",
+      "description": "Expert modern PHP 8.6/8.5/8.4 for non-Laravel projects — libraries, standalone Symfony components, Slim, API-first apps, and CLI tools, with PER Coding Style 3.1, PHPStan, and SOLID principles",
       "version": "1.0.12",
       "author": {
         "name": "Fusengine",
@@ -369,7 +369,7 @@
     {
       "name": "fuse-rust",
       "source": "./plugins/rust-expert",
-      "description": "Expert Rust 1.98+ (2024 edition) — ownership, error handling, async/tokio, axum backends, cargo tooling, with SOLID principles",
+      "description": "Expert Rust (2024 edition) — ownership, error handling, async/tokio, axum backends, cargo tooling, with SOLID principles",
       "version": "1.0.12",
       "author": {
         "name": "Fusengine",
@@ -396,7 +396,7 @@
     {
       "name": "fuse-go",
       "source": "./plugins/go-expert",
-      "description": "Expert Go 1.27+ — idioms, concurrency, backend services, cargo-grade tooling (golangci-lint v2, govulncheck), with SOLID principles",
+      "description": "Expert Go 1.27+ — idioms, concurrency, backend services, tooling (golangci-lint v2, govulncheck), with SOLID principles",
       "version": "1.0.11",
       "author": {
         "name": "Fusengine",
@@ -424,7 +424,7 @@
     {
       "name": "fuse-hermes",
       "source": "./plugins/hermes-expert",
-      "description": "Expert Nous Research Hermes Agent 0.23+ — config.yaml, SOUL.md / .hermes.md, profiles, delegation, cron, gateways, security, plus chief-of-staff operating patterns driven by a universal profile.yaml",
+      "description": "Expert Nous Research Hermes Agent 1.0+ — config.yaml, SOUL.md / .hermes.md, profiles, delegation, cron, gateways, security, plus chief-of-staff operating patterns driven by a universal profile.yaml",
       "version": "1.0.2",
       "author": {
         "name": "Fusengine",
@@ -478,7 +478,7 @@
     {
       "name": "fuse-design",
       "source": "./plugins/design-expert",
-      "description": "UI Designer. Generates HTML/CSS via Gemini Design MCP. 7-phase pipeline with state tracking. Identity System, UX copy, page layouts, motion system, design audit. Anti-AI-Slop, WCAG 2.2.",
+      "description": "Design Director for websites, web apps, iOS, and Android. Generates HTML/CSS directly (Gemini Design MCP, Magic/21st.dev, and shadcn MCP are optional). iOS/Android produce tokens + a device-framed mockup + a handoff spec, never SwiftUI/Compose. Design method, design system tokens, motion, UX copy, and a deterministic design-review gate. Anti-AI-Slop, WCAG 2.2.",
       "version": "2.3.0",
       "author": {
         "name": "Fusengine",
@@ -539,7 +539,7 @@
     {
       "name": "fuse-shadcn-ui",
       "source": "./plugins/shadcn-expert",
-      "description": "Expert shadcn/ui with Radix UI and Base UI detection, component patterns, registries, theming, and migration",
+      "description": "Expert shadcn/ui with Base UI, Radix UI, React Aria and UI SDK detection, component patterns, registries, theming, and migration",
       "version": "1.0.23",
       "author": {
         "name": "Fusengine",

@@ -14,25 +14,25 @@
 ## Plugins
 - [ai-pilot](plugins/ai-pilot.md) - APEX orchestrator, sniper, research
 - [commit-pro](plugins/commit-pro.md) - Smart conventional commits
-- [laravel](plugins/laravel.md) - Laravel 12+ expert
+- [laravel](plugins/laravel.md) - Laravel 13 expert
 - [nextjs](plugins/nextjs.md) - Next.js 16+ expert
 - [react](plugins/react.md) - React 19 expert
 - [tanstack-start](plugins/tanstack-start.md) - TanStack Start expert (file-based routing, server functions, Nitro)
 - [astro](plugins/astro.md) - Astro 7 expert (Islands, Content Layer, Server Actions)
-- [typescript](plugins/typescript.md) - Pure TypeScript 7.0 expert (Node 26 LTS / Bun 1.4)
-- [php](plugins/php.md) - Framework-agnostic PHP 8.5 expert
+- [typescript](plugins/typescript.md) - Pure TypeScript expert (Node LTS / Bun)
+- [php](plugins/php.md) - Framework-agnostic modern PHP expert
 - [swift](plugins/swift.md) - Swift/SwiftUI expert (15 skills: Apple Intelligence, system frameworks, Metal, media)
-- [tailwindcss](plugins/tailwindcss.md) - Tailwind CSS v4.1
-- [design](plugins/design.md) - UI/UX with shadcn/ui
-- [shadcn](plugins/shadcn.md) - shadcn/ui expert with Radix/Base UI detection
+- [tailwindcss](plugins/tailwindcss.md) - Tailwind CSS v4
+- [design](plugins/design.md) - UI/UX design method and direct HTML/CSS generation
+- [shadcn](plugins/shadcn.md) - shadcn/ui expert with Base UI / Radix / React Aria detection
 - [security](plugins/security.md) - Security audit, OWASP, CVE research
 - [changelog](plugins/changelog.md) - Claude Code update watcher, community pulse
 - [solid](plugins/solid.md) - SOLID principles
 - [prompt-engineer](plugins/prompt-engineer.md) - Prompt optimization
 - [motion](plugins/motion.md) - Product motion films and demos (HTML scenes to mp4/GIF, owner gates, critic review)
 - [devops](plugins/devops.md) - Self-hosted IT/DevOps expert (Docker, Kubernetes, Linux, Proxmox, OpenStack, IaC, observability)
-- [go](plugins/go.md) - Go 1.27+ expert (idioms, concurrency, golangci-lint v2 / govulncheck)
-- [rust](plugins/rust.md) - Rust 1.99+ expert (2024 edition, tokio / axum)
+- [go](plugins/go.md) - Go expert (idioms, concurrency, golangci-lint v2 / govulncheck)
+- [rust](plugins/rust.md) - Rust expert (2024 edition, tokio / axum)
 - [hermes](plugins/hermes.md) - Hermes Agent chief-of-staff deployment and configuration
 - [cartographer](plugins/cartographer.md) - Ecosystem and project maps generated at SessionStart
 - [lessons](plugins/lessons.md) - Per-project "never reproduce" lessons in MEMORY/LESSON.md

@@ -66,14 +66,14 @@ Each plugin provides an **expert agent** that auto-activates when it detects the
 | [fuse-react](docs/plugins/react.md) | `package.json` + React | React 19 hooks, TanStack Router/Form, Zustand stores |
 | [fuse-astro](docs/plugins/astro.md) | `astro.config.*` | Islands, Content Layer, Actions, SEO, Starlight, i18n |
 | [fuse-swift-apple-expert](docs/plugins/swift.md) | `Package.swift` | SwiftUI, concurrency, Apple Intelligence, system frameworks, Metal, media; all Apple platforms (iOS → visionOS) |
-| [fuse-tailwindcss](docs/plugins/tailwindcss.md) | `tailwind.config.*` | v4.1 CSS-first config, @theme, @utility, OKLCH colors |
-| [fuse-design](docs/plugins/design.md) | Any UI task | Gemini Design MCP + shadcn/ui + WCAG 2.2 accessibility |
-| [fuse-shadcn-ui](docs/plugins/shadcn.md) | `components.json` | Radix/Base UI detection, registry, theming, migration |
+| [fuse-tailwindcss](docs/plugins/tailwindcss.md) | `tailwind.config.*` | v4 CSS-first config, @theme, @utility, OKLCH colors |
+| [fuse-design](docs/plugins/design.md) | Any UI task | Design method, direct HTML/CSS generation (Gemini Design MCP, Magic and shadcn optional), WCAG 2.2 accessibility |
+| [fuse-shadcn-ui](docs/plugins/shadcn.md) | `components.json` | Base UI / Radix / React Aria detection, registry, theming, migration |
 | [fuse-tanstack-start](docs/plugins/tanstack-start.md) | `@tanstack/react-start` | Server functions, selective SSR, middleware, server routes, Nitro deploy |
-| [fuse-typescript](docs/plugins/typescript.md) | `tsconfig.json` (no framework) | Pure TS 6.0, Node 24 LTS / Bun 1.3, strict typing, ESM packaging |
-| [fuse-php](docs/plugins/php.md) | `composer.json` (no `artisan`) | PHP 8.5, PER-CS 3.0, PHPStan, PSR, Slim / Symfony components |
-| [fuse-rust](docs/plugins/rust.md) | `Cargo.toml` | Rust 1.96+, 2024 edition, ownership, tokio / axum, clippy-clean |
-| [fuse-go](docs/plugins/go.md) | `go.mod` | Go 1.26+, concurrency, backend services, golangci-lint v2 |
+| [fuse-typescript](docs/plugins/typescript.md) | `tsconfig.json` (no framework) | Pure TypeScript, Node LTS / Bun, strict typing, ESM packaging |
+| [fuse-php](docs/plugins/php.md) | `composer.json` (no `artisan`) | Modern PHP, PER-CS, PHPStan, PSR, Slim / Symfony components |
+| [fuse-rust](docs/plugins/rust.md) | `Cargo.toml` | Rust 2024 edition, ownership, tokio / axum, clippy-clean |
+| [fuse-go](docs/plugins/go.md) | `go.mod` | Go concurrency, backend services, golangci-lint v2 |
 
 ### Quality & Security — Automated Enforcement
 

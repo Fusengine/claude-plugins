@@ -3,6 +3,7 @@
  */
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { stop } from "./arguments";
 
 const MARKDOWN = new Bun.Glob("**/*.md");
 /** Dependencies and retired copies (gitignored): never shipped. */
@@ -30,17 +31,15 @@ export function markdownFiles(pluginDir: string): string[] {
 }
 
 /**
- * Plugins asked on the command line, all of them without argument. Exits with
- * code 2 on an unknown name. PLUGINS_DIR overrides the folder (used by the tests).
+ * Folders of the plugins asked, all of them when none is. Exits with code 2 on an
+ * unknown name. PLUGINS_DIR overrides the folder (used by the tests).
+ *
+ * @param asked - Plugin folder names
  */
-export function selectedPlugins(): { name: string; dir: string }[] {
+export function selectedPlugins(asked: string[]): { name: string; dir: string }[] {
 	const pluginsDir = process.env.PLUGINS_DIR || join(import.meta.dir, "../../../plugins");
 	const known = listPlugins(pluginsDir);
-	const asked = process.argv.slice(2);
 	const unknown = asked.filter((name) => !known.includes(name));
-	if (unknown.length > 0) {
-		console.error(`Unknown plugin: ${unknown.join(", ")}\nKnown: ${known.join(", ")}`);
-		process.exit(2);
-	}
+	if (unknown.length > 0) stop(`Unknown plugin: ${unknown.join(", ")}\nKnown: ${known.join(", ")}`);
 	return (asked.length > 0 ? asked : known).map((name) => ({ name, dir: join(pluginsDir, name) }));
 }

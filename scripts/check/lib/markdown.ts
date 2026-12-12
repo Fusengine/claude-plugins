@@ -82,21 +82,44 @@ export function relativeLinks(text: string): string[] {
 }
 
 /**
+ * True when a file opens with a frontmatter key, so not with a `---` separator.
+ *
+ * @param text - Markdown source
+ */
+export function opensFrontmatter(text: string): boolean {
+	return /^---\r?\n[\w-]+[ \t]*:/.test(text);
+}
+
+/** File line of the first top-level entry that does not parse alone (Bun gives no position). */
+function invalidLine(block: string): number {
+	let line = 2;
+	for (const entry of block.split(/\r?\n(?=[^\s#-])/)) {
+		try {
+			Bun.YAML.parse(entry);
+		} catch {
+			return line;
+		}
+		line += entry.split("\n").length;
+	}
+	return 1;
+}
+
+/**
  * Parse the leading `---` YAML block.
  *
  * @param text - Markdown source
  */
 export function parseFrontmatter(text: string): Frontmatter {
 	const block = FRONTMATTER.exec(text)?.[1];
-	if (block === undefined) return { error: "missing or unclosed frontmatter" };
+	if (block === undefined) return { error: "missing or unclosed frontmatter", line: 1 };
 	try {
 		const data: unknown = Bun.YAML.parse(block);
 		if (typeof data !== "object" || data === null || Array.isArray(data)) {
-			return { error: "frontmatter is not a mapping" };
+			return { error: "frontmatter is not a mapping", line: 1 };
 		}
 		return { data: data as Record<string, unknown> };
 	} catch (error) {
-		return { error: `invalid YAML: ${(error as Error).message}` };
+		return { error: `invalid YAML: ${(error as Error).message}`, line: invalidLine(block) };
 	}
 }
 

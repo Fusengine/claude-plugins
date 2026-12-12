@@ -64,6 +64,10 @@ describe("parseFrontmatter", () => {
 		expect(parseFrontmatter("---\nname: [x\n---\n").error).toContain("invalid YAML");
 		expect(parseFrontmatter("---\njust text\n---\n").error).toContain("not a mapping");
 	});
+	test("gives the line of the entry that does not parse", () => {
+		expect(parseFrontmatter('---\nname: x\nwhen: "a", b\nkeywords: c\n---\n').line).toBe(3);
+		expect(parseFrontmatter("---\nname: x\nlist:\n  - ok\n  - [x\n---\n").line).toBe(3);
+	});
 });
 
 test("countEmphasis counts whole capital words outside code", () => {
@@ -103,6 +107,17 @@ describe("checkPlugin", () => {
 			"agents/x.md frontmatter", "skills/s/SKILL.md frontmatter",
 		]);
 	});
+	test("reports an unreadable reference frontmatter with its line, accepts none", () => {
+		put("demo/skills/s/references/bad.md", '---\nname: x\nwhen-to-use: "a", "b"\n---\n# T');
+		put("demo/skills/s/references/templates/open.md", "---\nname: x\n\n# T");
+		put("demo/skills/s/references/none.md", "# T\n\n---\n");
+		put("demo/skills/s/references/rule.md", "---\n\nText after a separator\n\n---\n");
+		put("demo/skills/s/references/good.md", "---\nkeywords: a\n---\n# T");
+		expect(defects().map((d) => `${d.file}:${d.line} ${d.kind}`)).toEqual([
+			"skills/s/references/bad.md:3 frontmatter",
+			"skills/s/references/templates/open.md:1 frontmatter",
+		]);
+	});
 	test("skips node_modules and _archive", () => {
 		put("demo/node_modules/p/README.md", "[x](gone.md)");
 		put("demo/_archive/old/README.md", "[x](gone.md)");
@@ -115,11 +130,15 @@ describe("cli", () => {
 		mkdirSync(join(root, "_archive"));
 		expect(listPlugins(root)).toEqual(["demo"]);
 	});
-	test("exit 0 when clean, capitals shown as information", () => {
+	test("exit 0 when clean: one total line, capitals per file on request", () => {
 		put("demo/README.md", "NEVER");
 		const run = cli("demo");
 		expect(run.code).toBe(0);
-		expect(run.out).toMatch(/1\s+demo\/README\.md/);
+		expect(run.out.trim().split("\n")).toHaveLength(1);
+		expect(cli("demo", "--details").out).toMatch(/1\s+demo\/README\.md/);
+	});
+	test("exit 2 on an unknown option", () => {
+		expect(cli("--nope").code).toBe(2);
 	});
 	test("exit 1 on a defect, without argument = all plugins", () => {
 		put("demo/README.md", "[x](gone.md)");

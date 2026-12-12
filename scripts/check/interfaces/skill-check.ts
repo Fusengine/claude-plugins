@@ -8,6 +8,8 @@ export interface Defect {
 	/** Markdown file, relative to the plugin folder. */
 	file: string;
 	kind: "link" | "reference" | "frontmatter";
+	/** Given for a frontmatter defect. */
+	line?: number;
 	/** Broken target, or what is wrong with the frontmatter. */
 	detail: string;
 }
@@ -24,4 +26,6 @@ export interface PluginReport {
 export interface Frontmatter {
 	data?: Record<string, unknown>;
 	error?: string;
+	/** File line of the error. */
+	line?: number;
 }

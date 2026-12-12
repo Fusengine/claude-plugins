@@ -69,10 +69,12 @@ test.each([
 });
 
 describe("cli", () => {
-	test("exit 0 when every package exists, older major shown as information", async () => {
+	test("exit 0 when every package exists: one total line, older major on request", async () => {
 		const run = await cli("`npm i react@18`");
 		expect(run.code).toBe(0);
-		expect(run.out).toMatch(/react@18 -> 19\.3\.1 .*demo\/README\.md:1/);
+		expect(run.out.trim().split("\n")).toHaveLength(1);
+		const full = await cli("`npm i react@18`", ["--details"]);
+		expect(full.out).toMatch(/react@18 -> 19\.3\.1 .*demo\/README\.md:1/);
 	});
 	test("exit 1 on a missing package, with file and line", async () => {
 		const run = await cli("\n`npm i react no-such-package`", ["demo"]);
@@ -80,14 +82,14 @@ describe("cli", () => {
 		expect(run.out).toMatch(/missing +no-such-package +demo\/README\.md:2/);
 	});
 	test("private scope is not a defect", async () => {
-		const run = await cli("`npm i @private/x`");
+		const run = await cli("`npm i @private/x`", ["--details"]);
 		expect(run.code).toBe(0);
 		expect(run.out).toContain("@private/x");
 	});
 	test("exit 2 when a package could not be checked, never missing or clean", async () => {
-		const run = await cli("`npm i react`", [], "http://localhost:1");
+		const run = await cli("`npm i react zod`", [], "http://localhost:1");
 		expect(run.code).toBe(2);
-		expect(run.out).toMatch(/not checked +react +demo\/README\.md:1/);
+		expect(run.out).toMatch(/not checked +2 packages, first react +demo\/README\.md:1/);
 		expect(run.out).toContain("Missing: 0");
 	});
 	test("exit 2 on an unknown plugin", async () => {

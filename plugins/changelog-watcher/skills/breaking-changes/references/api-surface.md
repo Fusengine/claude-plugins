@@ -276,7 +276,7 @@ No field is required; `description` is recommended. `description` plus `when_to_
 
 Documented: name, description, when_to_use, argument-hint, arguments, disable-model-invocation, user-invocable, allowed-tools, disallowed-tools, model, effort, context, agent, background, hooks, paths, shell, metadata, license, compatibility
 
-Ours, not documented by Claude Code (read by our own tooling only): versions, version, references, related-skills, related, keywords, priority, when-to-use, color
+Ours, not documented by Claude Code (read by our own tooling only): versions, version, references, related-skills, related, keywords, priority, color
 
 - `context: fork` runs in the background by default since v2.1.218; `background: false` waits for the result.
 - Frontmatter over 64 KB keeps a project or plugin skill, command or agent from loading (v2.1.340).
@@ -320,7 +320,7 @@ Source: https://code.claude.com/docs/en/cli-reference
 | Command | Used by |
 |---------|---------|
 | `claude mcp add-json --scope=user` | `scripts/src/services/mcp-installer.ts` |
-| `claude mcp get`, `claude mcp login` | `scripts/src/services/mcp-installer.ts`. `get` prints `[REDACTED]` for secret values (v2.1.346) |
+| `claude mcp get`, `claude mcp login` | Not used by our scripts. `get` prints `[REDACTED]` for secret values (v2.1.346) |
 | `claude plugin install` | `scripts/src/services/plugin-repair.ts` |
 | `claude plugin validate [--strict] [--json]` | Manual check of a manifest, skills, agents and commands |
 

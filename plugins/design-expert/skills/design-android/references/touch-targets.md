@@ -9,10 +9,14 @@ related: ../SKILL.md
 
 # Touch Targets
 
-Source: support.google.com/accessibility/android + m3.material.io. Status: verified.
+Sources, read 2026-12-12: https://support.google.com/accessibility/android/answer/7101858,
+https://m3.material.io/foundations/designing/structure (target sizes) and
+https://developer.android.com/design/ui/mobile/guides/layout-and-content/grids-and-units
+(grid). Status: verified.
 
-- **48×48dp minimum** touch target for any tappable control.
+- **48×48dp minimum** touch target for any tappable control (about 9mm).
 - **≥ 8dp spacing** between adjacent touch targets.
+- 44×44dp minimum for a target used only with a pointer (mouse, stylus).
 - Grid: align to the 4dp/8dp spacing grid throughout.
 
 ## Rule

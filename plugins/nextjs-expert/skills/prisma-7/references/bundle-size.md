@@ -79,7 +79,9 @@ export async function createUser(data: {
     },
   })
 }
+```
 
+```tsx
 // app/page.tsx (Server Component)
 import { getUsers } from '@/app/actions'
 
@@ -155,6 +157,9 @@ export async function POST(request: Request): Promise<Response> {
   }
 }
 
+```
+
+```tsx
 // app/users/page.tsx (Client Component)
 'use client'
 

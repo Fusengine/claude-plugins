@@ -79,7 +79,10 @@ const userSchema = new Schema<IUser>({
     type: String,
     unique: true,
     required: true,
-    validate: { isEmail: true }, // Validation in schema
+    validate: {
+      validator: (value: string) => /^\S+@\S+\.\S+$/.test(value), // Validation in schema
+      message: "Invalid email",
+    },
   },
   name: { type: String, required: true },
   createdAt: { type: Date, default: Date.now },
@@ -162,6 +165,7 @@ async function findUserWithPosts(
 ## Validation Comparison
 
 ```typescript
+// fragment: a Prisma model next to a Mongoose schema (side by side, not one file)
 // Prisma: Declarative validation
 model User {
   email String @unique

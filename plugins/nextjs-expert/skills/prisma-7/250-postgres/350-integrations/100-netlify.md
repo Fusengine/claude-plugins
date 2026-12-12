@@ -163,7 +163,7 @@ Open the `app/page.jsx` file and replace the entire contents with this code:
 ```tsx file=app/page.jsx
 import 'dotenv/config';
 import { PrismaClient } from '../path/to/generated/prisma/client';
-import { withAccelerate } from '@prisam/extension-accelerate';
+import { withAccelerate } from '@prisma/extension-accelerate';
 const databaseUrl = process.env.DATABASE_URL;
 const prisma = new PrismaClient({
   accelerateUrl: databaseUrl,

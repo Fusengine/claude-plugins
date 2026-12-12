@@ -198,6 +198,7 @@ useStore(useShallow(selector))
 ### Type errors with middleware
 
 ```typescript
+// fragment: placeholder arguments show the call shape only
 // Wrong - explicit middleware types
 const useStore = create<State, [['zustand/devtools', never]]>(...)
 

@@ -39,6 +39,7 @@ const activeUsersWithPosts = await prisma.user.findMany({
 AI recommends schema improvements:
 
 ```typescript
+// fragment: before / after schema suggestions (Prisma schema language, shown as a comparison)
 // Your current schema
 model User {
   id    Int     @id @default(autoincrement())
@@ -118,6 +119,7 @@ model Post {
 ## Index Recommendations
 
 ```typescript
+// fragment: queries followed by the Prisma schema indexes the AI suggests
 // Query patterns analyzed:
 const usersByEmail = await prisma.user.findUnique({ where: { email } })
 const activeUsers = await prisma.user.findMany({ where: { status: 'ACTIVE' } })
@@ -138,6 +140,7 @@ model User {
 AI detects and fixes relation issues:
 
 ```typescript
+// fragment: before / after Prisma schema models (Prisma schema language, shown as a comparison)
 // Missing back-reference detected
 model User {
   id    Int     @id

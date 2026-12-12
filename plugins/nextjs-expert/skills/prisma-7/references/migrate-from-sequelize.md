@@ -207,6 +207,7 @@ await prisma.user.delete({ where: { id: 1 } });
 Sequelize uses validators in model definition. Move to application layer:
 
 ```typescript
+// fragment: a Sequelize attribute definition (not a complete file), then the Zod equivalent
 // Sequelize validators
 {
   email: {

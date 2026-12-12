@@ -104,7 +104,7 @@ Earlier versions of Prisma ORM required you to first instantiate the driver itse
 
 ```typescript
 import { createClient } from '@libsql/client'
-import { PrismaLibSQL } from '@prisma/adapter-libsql'
+import { PrismaLibSql } from '@prisma/adapter-libsql'
 import { PrismaClient } from '../prisma/generated/client'
 
 // Old way of using driver adapters (before 6.6.0)
@@ -112,7 +112,7 @@ const driver = createClient({
   url: env.LIBSQL_DATABASE_URL,
   authToken: env.LIBSQL_DATABASE_TOKEN,
 })
-const adapter = new PrismaLibSQL(driver)
+const adapter = new PrismaLibSql(driver)
 
 const prisma = new PrismaClient({ adapter })
 ```
@@ -122,10 +122,10 @@ const prisma = new PrismaClient({ adapter })
 As of the 6.6.0 release, you instantiate the driver adapter _directly_ with the options of your preferred JS-native driver.:
 
 ```typescript
-import { PrismaLibSQL } from '@prisma/adapter-libsql'
+import { PrismaLibSql } from '@prisma/adapter-libsql'
 import { PrismaClient } from '../generated/prisma/client'
 
-const adapter = new PrismaLibSQL({
+const adapter = new PrismaLibSql({
   url: env.LIBSQL_DATABASE_URL,
   authToken: env.LIBSQL_DATABASE_TOKEN,
 })

@@ -186,6 +186,8 @@ The seed command is configured in the config file (`migrations.seed`), not in `p
 
 ```typescript
 // prisma.config.ts (prisma7.config.ts on 7.10+)
+import { defineConfig } from 'prisma/config'
+
 export default defineConfig({
   migrations: { seed: 'bun run prisma/seed.ts' },
 })

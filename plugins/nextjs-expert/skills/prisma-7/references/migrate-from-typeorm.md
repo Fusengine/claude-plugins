@@ -74,6 +74,7 @@ model User {
 
 ### TypeORM Relations
 ```typescript
+// fragment: TypeORM relation decorators as written inside an entity class
 // One-to-Many
 @OneToMany(() => Post, post => post.user)
 posts: Post[];

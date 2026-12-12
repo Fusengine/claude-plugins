@@ -156,7 +156,7 @@ async function searchActiveUsers(
       ])
     )
     .groupBy("users.id")
-    .having("count(posts.id)", ">", 0)
+    .having((eb) => eb.fn.count("posts.id"), ">", 0)
     .select([
       "users.id",
       "users.email",

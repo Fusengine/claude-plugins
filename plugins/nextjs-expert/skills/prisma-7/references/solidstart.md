@@ -14,7 +14,11 @@ Prisma 7 with SolidStart (`@solidjs/start`) for full-stack Solid.js applications
 
 The old `solid-start` package (`server$`, `createServerAction$`, `solid-start/server`) is the pre-1.0 SolidStart and no longer exists: server code now uses `"use server"` functions wrapped in `query` / `action` from `@solidjs/router`.
 
-Install: `@solidjs/start` (2.x) together with `@solidjs/router@1` (the `query` / `createAsync` / `action` / `useSubmission` API below is Solid Router 1; `@solidjs/start` requires a router below 2.0, so do not install the router's `latest` tag, which is 2.x). The `docs.solidjs.com` site now documents Solid 2.0 and its own router API, which differs from this page.
+```bash
+bun add @solidjs/start @solidjs/router@1 solid-js@1
+```
+
+Use `@solidjs/start` (2.x) together with `@solidjs/router@1` and `solid-js@1` (the `query` / `createAsync` / `action` / `useSubmission` API below is Solid Router 1; `@solidjs/start` 2.2.5 peers on `solid-js` ^1.9.15 and a router below 2.0, so do not install the `latest` tag of `solid-js` or of the router, both 2.x). The `docs.solidjs.com` site now documents Solid 2.0 and its own router API, which differs from this page.
 
 Sources: https://github.com/solidjs/solid-start and https://github.com/solidjs/solid-router (package READMEs and the SolidStart data fetching / data mutation guides, read through Context7 on 2026-12-12; symbols checked against `@solidjs/start` 2.2.5 and `@solidjs/router` 1.0.3).
 
@@ -113,7 +117,9 @@ export interface CreateUserFormData {
   name: string
   email: string
 }
+```
 
+```tsx
 // src/routes/users/create.tsx
 import { action, useSubmission } from '@solidjs/router'
 import { prisma } from '~/server/db'
@@ -176,7 +182,7 @@ const getUserById = query(async (id: string) => {
 }, 'user')
 
 export default function UserPage(props: RouteSectionProps) {
-  const user = createAsync(() => getUserById(props.params.id))
+  const user = createAsync(() => getUserById(props.params.id!))
 
   return (
     <Show when={user()} fallback={<HttpStatusCode code={404} />}>

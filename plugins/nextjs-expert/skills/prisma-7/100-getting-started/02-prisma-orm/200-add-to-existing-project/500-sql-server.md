@@ -171,7 +171,7 @@ Create a utility file to instantiate Prisma Client. You need to pass an instance
 
 ```typescript file=lib/prisma.ts
 import "dotenv/config";
-import { PrismaMSSQL } from '@prisma/adapter-mssql';
+import { PrismaMssql } from '@prisma/adapter-mssql';
 import { PrismaClient } from '../generated/prisma/client';
 
 const sqlConfig = {
@@ -190,7 +190,7 @@ const sqlConfig = {
   }
 }
 
-const adapter = new PrismaMSSQL(sqlConfig)
+const adapter = new PrismaMssql(sqlConfig)
 const prisma = new PrismaClient({ adapter });
 
 export { prisma }

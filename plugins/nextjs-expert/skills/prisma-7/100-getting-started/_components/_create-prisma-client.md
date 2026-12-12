@@ -66,9 +66,9 @@ if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma`}
 <>
 <CodeBlock language="typescript" metastring="file=lib/prisma.ts">
 {`import { PrismaClient } from '../generated/prisma'
-import { PrismaBetterSQLite3 } from '@prisma/adapter-better-sqlite3'
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 
-const adapter = new PrismaBetterSQLite3({ url: process.env.DATABASE_URL })
+const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL })
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined
@@ -85,7 +85,7 @@ if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma`}
 <>
 <CodeBlock language="typescript" metastring="file=lib/prisma.ts">
 {`import { PrismaClient } from '../generated/prisma'
-import { PrismaMSSQL } from '@prisma/adapter-mssql'
+import { PrismaMssql } from '@prisma/adapter-mssql'
 
 const sqlConfig = {
   user: process.env.DB_USER,
@@ -103,7 +103,7 @@ const sqlConfig = {
   }
 }
 
-const adapter = new PrismaMSSQL(sqlConfig)
+const adapter = new PrismaMssql(sqlConfig)
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined

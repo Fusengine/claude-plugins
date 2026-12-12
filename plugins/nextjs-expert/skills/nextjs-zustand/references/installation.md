@@ -84,6 +84,7 @@ export function Counter() {
 ## v5 Syntax Change
 
 ```typescript
+// fragment: placeholder bodies show the call shape only
 // v4 (deprecated)
 const useStore = create<State>((set) => ({ ... }))
 

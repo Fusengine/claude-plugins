@@ -35,7 +35,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 ### When to Use
 
 - Deploying Astro to Cloudflare Workers with D1/KV/R2 bindings
-- Configuring Vercel Serverless or Edge runtime with image CDN
+- Configuring Vercel Serverless Functions (and optional edge middleware) with image CDN
 - Setting up Netlify Edge Functions
 - Running Astro as standalone Node.js server
 - Implementing ISR (Incremental Static Regeneration) patterns
@@ -46,7 +46,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 | Platform | Package | Runtime | Notes |
 |----------|---------|---------|-------|
 | Cloudflare | `@astrojs/cloudflare` v15 (peers `astro ^7.5.0`); v14 (peers `astro ^7.4.0`) while a project stays on Wrangler | workerd | v15 uses `cloudflare.config.ts` + `cf` (no Wrangler); `astro dev` runs on workerd since Astro 6 (v13) |
-| Vercel | `@astrojs/vercel` v12 | Node/Edge | Image CDN built-in; Node 26 is the default function runtime since v12 |
+| Vercel | `@astrojs/vercel` v12 | Node (Serverless Functions) | Image CDN built-in; Node 26 is the default function runtime since v12; only the middleware can run at the edge (`middlewareMode: 'edge'`) |
 | Netlify | `@astrojs/netlify` v8 | Edge | Deno-based edge functions |
 | Node.js | `@astrojs/node` v11 (11.2+ needs Astro 7.5+) | Node | Standalone server mode; 11.2 adds portable `dist/` builds |
 
@@ -81,7 +81,7 @@ On Vercel, enable skew protection to prevent asset mismatches between old client
 | Topic | Reference | When to Consult |
 |-------|-----------|-----------------|
 | **Cloudflare** | [cloudflare-adapter.md](references/cloudflare-adapter.md) | Workers, D1, KV, R2, `cf` CLI, v14 to v15 migration |
-| **Vercel** | [vercel-adapter.md](references/vercel-adapter.md) | Serverless, Edge, Image CDN |
+| **Vercel** | [vercel-adapter.md](references/vercel-adapter.md) | Serverless, edge middleware, Image CDN, ISR |
 | **Netlify** | [netlify-adapter.md](references/netlify-adapter.md) | Edge Functions, forms |
 | **Node.js** | [node-adapter.md](references/node-adapter.md) | Standalone, Express integration |
 | **ISR Patterns** | [isr-patterns.md](references/isr-patterns.md) | Cache strategies, revalidation |
@@ -92,7 +92,7 @@ On Vercel, enable skew protection to prevent asset mismatches between old client
 | Template | When to Use |
 |----------|-------------|
 | [cloudflare-setup.md](references/templates/cloudflare-setup.md) | Full Cloudflare config with bindings |
-| [vercel-setup.md](references/templates/vercel-setup.md) | Vercel config with Edge/Image CDN |
+| [vercel-setup.md](references/templates/vercel-setup.md) | Vercel config with edge middleware/Image CDN |
 
 ---
 

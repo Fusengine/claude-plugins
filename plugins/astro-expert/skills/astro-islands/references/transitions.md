@@ -60,12 +60,16 @@ Animates a specific element with a matching element on the next page:
 ## Built-in Animations
 
 ```astro
-import { fade, slide, none } from 'astro:transitions';
+---
+import { fade, slide } from 'astro:transitions';
+---
 
 <div transition:animate={fade({ duration: '0.3s' })}>...</div>
 <aside transition:animate={slide({ duration: '0.2s' })}>...</aside>
-<div transition:animate={none()}>...</div>
+<div transition:animate="none">...</div>
 ```
+
+`astro:transitions` exports `fade()` and `slide()` only. `none` and `initial` are string values of `transition:animate`, not functions.
 
 ## Lifecycle Events
 

@@ -6,7 +6,7 @@ versions:
   livewire: "4.4.12"
   php: "8.3"
 user-invocable: true
-references: references/components.md, references/wire-directives.md, references/lifecycle.md, references/forms-validation.md, references/events.md, references/alpine-integration.md, references/file-uploads.md, references/nesting.md, references/loading-states.md, references/navigation.md, references/testing.md, references/security.md, references/volt.md, references/folio.md, references/precognition.md, references/reverb.md, references/templates/BasicComponent.php.md, references/templates/FormComponent.php.md, references/templates/VoltComponent.blade.md, references/templates/DataTableComponent.php.md, references/templates/FileUploadComponent.php.md, references/templates/NestedComponents.php.md, references/templates/ComponentTest.php.md
+references: references/components.md, references/wire-directives.md, references/lifecycle.md, references/forms-validation.md, references/events.md, references/alpine-integration.md, references/file-uploads.md, references/nesting.md, references/loading-states.md, references/navigation.md, references/testing.md, references/security.md, references/volt.md, references/folio.md, references/precognition.md, references/reverb.md, references/templates/BasicComponent.php.md, references/templates/FormComponent.php.md, references/templates/VoltComponent.blade.md, references/templates/DataTableComponent.php.md, references/templates/FileUploadComponent.php.md, references/templates/NestedComponents.php.md, references/templates/ComponentTest.php.md, references/templates/AlpineIntegration.blade.md, references/templates/LoadingStates.blade.md, references/templates/SecureComponent.php.md
 related-skills: laravel-blade, laravel-testing, laravel-api
 ---
 
@@ -23,9 +23,9 @@ and Reverb WebSocket integration.
 
 # Laravel Livewire
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing Livewire components
 2. **fuse-ai-pilot:research-expert** - Verify Livewire 4 patterns via Context7
@@ -124,6 +124,9 @@ Binding type?
 | [FileUploadComponent.php.md](references/templates/FileUploadComponent.php.md) | File uploads |
 | [NestedComponents.php.md](references/templates/NestedComponents.php.md) | Parent-child |
 | [ComponentTest.php.md](references/templates/ComponentTest.php.md) | Testing patterns |
+| [AlpineIntegration.blade.md](references/templates/AlpineIntegration.blade.md) | Alpine `$wire`, entangle, events |
+| [LoadingStates.blade.md](references/templates/LoadingStates.blade.md) | Loading indicators, lazy components |
+| [SecureComponent.php.md](references/templates/SecureComponent.php.md) | Locked IDs, authorization, rate limiting |
 
 ---
 

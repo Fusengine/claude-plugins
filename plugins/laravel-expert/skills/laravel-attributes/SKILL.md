@@ -22,9 +22,9 @@ Factories/Test seeding (#[UseModel], #[Seed], #[Seeder]).
 
 # Laravel 13 PHP Attributes
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Scan existing models/jobs/controllers for legacy `protected $fillable / $hidden / $connection` properties to convert
 2. **fuse-ai-pilot:research-expert** - Verify Laravel 13 release notes for attribute coverage and edge cases
@@ -51,7 +51,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ## Critical Rules
 
-1. **NEVER mix attributes and legacy properties** - `#[Fillable(['name'])]` + `protected $fillable = [...]` causes Laravel to ignore the attribute silently
+1. **Never mix attributes and legacy properties** - `#[Fillable(['name'])]` + `protected $fillable = [...]` causes Laravel to ignore the attribute silently
 2. **Class-level for Eloquent / Job** - Eloquent and queue attributes apply to the class; controller `#[Middleware]` / `#[Authorize]` also work on public action methods
 3. **Single source of truth** - Choose attributes OR properties per class; refactor in one pass to avoid drift
 4. **Inheritance is additive** - Child class attributes merge with parent attributes; redeclare to override

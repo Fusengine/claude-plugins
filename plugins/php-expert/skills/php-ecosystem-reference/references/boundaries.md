@@ -12,7 +12,7 @@ Load when deciding whether a PHP task belongs here or must be handed off.
 ## What php-ecosystem-reference covers
 
 Orientation across the framework-agnostic PHP ecosystem: **which** tool fits and **where** to go
-next. It does NOT implement — it routes. Depth always comes from the research agent plus the
+next. It does not implement — it routes. Depth always comes from the research agent plus the
 matching expert.
 
 ## Routing table
@@ -32,7 +32,7 @@ There is **no dedicated agent** for deep Symfony **framework** (full-stack MVC) 
 service container / DI configuration, Doctrine ORM integration, security firewalls/voters, Twig,
 Messenger, Symfony forms, or version-specific framework upgrades.
 
-**When a task needs that depth, do NOT improvise.** State plainly to the user that:
+**When a task needs that depth, do not improvise.** State plainly to the user that:
 
 1. This skill is orientation-level for Symfony, not an implementation expert.
 2. No dedicated Symfony full-stack expert agent exists in the current setup.

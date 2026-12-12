@@ -23,9 +23,9 @@ guidance per SOLID principle (SRP/OCP/LSP/ISP/DIP).
 
 # SOLID PHP - Laravel 13 + PHP 8.3
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing architecture
 2. **fuse-ai-pilot:research-expert** - Verify Laravel/PHP docs via Context7
@@ -35,9 +35,9 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ---
 
-## DRY - Reuse Before Creating (MANDATORY)
+## DRY - Reuse Before Creating (mandatory)
 
-**Before writing ANY new code:**
+**Before writing any new code:**
 1. **Grep the codebase** for similar class names, methods, or logic
 2. Check shared locations: `FuseCore/Core/App/Services/`, `FuseCore/Core/App/Traits/`, `FuseCore/[Module]/App/Contracts/`
 3. If similar code exists → extend/reuse instead of duplicate
@@ -47,7 +47,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ---
 
-## Auto-Detection (Modular MANDATORY)
+## Auto-Detection (modular, mandatory)
 
 | Files Detected | Architecture | Interfaces Location |
 |----------------|--------------|---------------------|
@@ -89,7 +89,7 @@ New code needed?
 
 ---
 
-## Critical Rules (MANDATORY)
+## Critical Rules (mandatory)
 
 ### 1. Files within `FUSE_SOLID_MAX_LINES`
 - **Split well before the hook ceiling** - never work around it
@@ -97,7 +97,7 @@ New code needed?
 - Models: relations + casts only
 - Services: business logic only
 
-### 2. Interfaces Separated (FuseCore Modular MANDATORY)
+### 2. Interfaces Separated (FuseCore modular, mandatory)
 ```
 FuseCore/[Module]/App/Contracts/   # Module interfaces ONLY
 ├── UserRepositoryInterface.php

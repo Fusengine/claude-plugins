@@ -41,7 +41,7 @@ $result = "Hello World"
 ```
 
 Right side must be a single-parameter callable — use first-class callable syntax `f(...)`.
-An arrow function on the right MUST be wrapped in parentheses, otherwise PHP 8.5 fails at
+An arrow function on the right must be wrapped in parentheses, otherwise PHP 8.5 fails at
 compile time ("Arrow functions on the right hand side of |> must be parenthesized"):
 
 ```php

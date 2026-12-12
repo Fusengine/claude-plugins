@@ -76,9 +76,9 @@ Controller → Service → Repository → Model
 ```
 
 **Rules:**
-- Controllers ONLY call Services
-- Services ONLY call Repositories
-- Repositories ONLY use Models
+- Controllers only call Services
+- Services only call Repositories
+- Repositories only use Models
 - No layer skipping
 
 ---

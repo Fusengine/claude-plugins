@@ -29,7 +29,7 @@ Every file type (Controller, FormRequest, Action, Service, Repository, Model, DT
 
 ---
 
-## How to Split? - MODULAR PATHS (FuseCore MANDATORY)
+## How to Split? - Modular paths (FuseCore mandatory)
 
 When file approaches limit, split using FuseCore modular structure:
 

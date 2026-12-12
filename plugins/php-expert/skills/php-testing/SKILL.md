@@ -14,7 +14,7 @@ Covers testing a framework-agnostic PHP project with PHPUnit 13 (class-based, xU
 
 Includes a decision matrix for choosing between the two (team preference, not capability), plus templates for phpunit.xml, Pest.php setup, and test doubles (stubs, mocks, fixtures, coverage).
 
-Do NOT use this skill for Laravel test helpers such as RefreshDatabase or HTTP testing — those are covered by laravel-expert's laravel-testing skill. Do NOT use it for static analysis or formatting tooling — that is php-quality-tooling.
+Do not use this skill for Laravel test helpers such as RefreshDatabase or HTTP testing — those are covered by laravel-expert's laravel-testing skill. Do not use it for static analysis or formatting tooling — that is php-quality-tooling.
 </objective>
 
 
@@ -23,9 +23,9 @@ Do NOT use this skill for Laravel test helpers such as RefreshDatabase or HTTP t
 Two frameworks, one engine. Pest is a layer over PHPUnit — both need **PHP 8.4+**
 and share the same runner and assertions underneath.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Detect existing framework (phpunit.xml vs Pest.php), test layout, PHP version
 2. **fuse-ai-pilot:research-expert** - Verify latest PHPUnit 13 / Pest 5 docs via Context7/Exa

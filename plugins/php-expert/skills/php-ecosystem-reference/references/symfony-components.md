@@ -17,7 +17,7 @@ map — for exact current APIs, have the research agent verify on symfony.com/do
 |-----------|---------|-----------|
 | **Console** | `symfony/console` | Building CLI commands, arguments/options, styled output |
 | **Process** | `symfony/process` | Running and controlling sub-processes safely |
-| **HttpFoundation** | `symfony/http-foundation` | Object layer over the HTTP spec (Request/Response/Session) — NOT PSR-7 |
+| **HttpFoundation** | `symfony/http-foundation` | Object layer over the HTTP spec (Request/Response/Session) — not PSR-7 |
 | **HttpKernel** | `symfony/http-kernel` | Turning a Request into a Response (the request→response pipeline) |
 | **EventDispatcher** | `symfony/event-dispatcher` | Decoupled communication via events + listeners/subscribers |
 | **Validator** | `symfony/validator` | Constraint-based validation of objects/values |
@@ -50,7 +50,7 @@ Current line: Symfony **8.2** (v8.2.1, 2026-12-10; components require PHP `>=8.4
 
 ## Relationship to PSR
 
-- **HttpFoundation is NOT PSR-7.** It predates PSR-7 and has its own mutable `Request`/`Response`.
+- **HttpFoundation is not PSR-7.** It predates PSR-7 and has its own mutable `Request`/`Response`.
   Convert with `symfony/psr-http-message-bridge` when you need PSR-7 — see [[php-http-psr]].
 - Many components are used *inside* API Platform and other frameworks — see [api-platform.md](api-platform.md).
 

@@ -15,12 +15,12 @@ Covers the standards that shape a framework-agnostic PHP package: PSR-4 autoload
 
 Includes composer.json and project-structure templates (src/ for library code, tests/ wired via autoload-dev, PSR-4 namespace mapping), and the core PER/PSR-1 file rules (4 spaces, LF endings, no closing ?>).
 
-Do NOT use this skill for language syntax or feature questions — that is php-language-modern. Do NOT use it for Laravel-specific conventions, which live in the Laravel plugin.
+Do not use this skill for language syntax or feature questions — that is php-language-modern. Do not use it for Laravel-specific conventions, which live in the Laravel plugin.
 </objective>
 
 # PHP Standards (PSR / PER / Composer)
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 Before applying a standard, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 

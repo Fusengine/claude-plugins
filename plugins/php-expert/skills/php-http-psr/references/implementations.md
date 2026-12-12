@@ -49,7 +49,7 @@ $request = $factory->createRequest('GET', 'https://example.com');
 $response = $client->sendRequest($request);
 ```
 
-## Symfony HttpFoundation is NOT PSR-7
+## Symfony HttpFoundation is not PSR-7
 
 Symfony's `Request`/`Response` (`symfony/http-foundation`) are a **separate**, mutable model — they do not implement `Psr\Http\Message\*`. To move between the two worlds, use `symfony/psr-http-message-bridge`, which converts HttpFoundation ↔ PSR-7 in both directions. See [[php-ecosystem-reference]] for the Symfony components map.
 

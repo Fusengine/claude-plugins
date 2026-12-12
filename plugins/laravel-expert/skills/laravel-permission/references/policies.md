@@ -109,8 +109,7 @@ Gate::before runs before policies, so Super Admin bypasses all policy checks aut
 
 | Template | Purpose |
 |----------|---------|
-| [PostPolicy.php.md](templates/PostPolicy.php.md) | Complete policy example |
-| [PolicyRegistration.php.md](templates/PolicyRegistration.php.md) | Registering policies |
+| [PostPolicy.php.md](templates/PostPolicy.php.md) | Complete policy example, with registration in `AppServiceProvider` |
 
 ## Related References
 

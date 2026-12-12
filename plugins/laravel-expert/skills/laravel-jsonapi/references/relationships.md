@@ -89,7 +89,7 @@ $post = Post::with(array_filter($includes))->findOrFail($id);
 
 ## Resource identifier objects
 
-A relationship `data` is always a resource identifier - `{id, type}` - NEVER the full object. Full objects live in `included`. The base class enforces this automatically.
+A relationship `data` is always a resource identifier - `{id, type}` - never the full object. Full objects live in `included`. The base class enforces this automatically.
 
 To include every already eager-loaded relation regardless of the query string: `$post->load('author')->toResource()->includePreviouslyLoadedRelationships()`.
 

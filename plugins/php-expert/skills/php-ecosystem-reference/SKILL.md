@@ -21,7 +21,7 @@ Laravel is entirely out of scope — any Laravel task routes to the laravel-expe
 
 ## Scope (read this first)
 
-This skill is a **routing / orientation map**, NOT an implementation expert. It answers
+This skill is a **routing / orientation map**, not an implementation expert. It answers
 "which tool fits this problem, and where do I go next?" It does **not** carry deep,
 version-specific how-to knowledge for Symfony full-stack, API Platform, or Slim.
 
@@ -30,7 +30,7 @@ For actual implementation:
 - **Framework-agnostic HTTP (PSR-7/15/17/18)** → use [[php-http-psr]].
 - **Deep Symfony full-stack** → there is **no dedicated expert agent**; flag this to the user (see [boundaries.md](references/boundaries.md)).
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 Before relying on any detail here, spawn 2 agents in parallel, one `Agent` call each with a `name`:
 

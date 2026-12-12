@@ -23,9 +23,9 @@ cross-module dependency declaration.
 
 # FuseCore Modular Architecture
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation in FuseCore project, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation in FuseCore project, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing modules in `/FuseCore/`
 2. **fuse-ai-pilot:research-expert** - Verify Laravel 13 patterns via Context7

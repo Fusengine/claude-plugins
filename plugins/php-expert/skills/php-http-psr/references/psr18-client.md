@@ -31,7 +31,7 @@ interface ClientInterface
 
 | Situation | Client MUST |
 |-----------|-------------|
-| Response is 4xx or 5xx | Return it as a **normal** response — NEVER throw |
+| Response is 4xx or 5xx | Return it as a **normal** response — never throw |
 | Cannot send request at all, or response unparseable | Throw `ClientExceptionInterface` |
 | Request malformed / missing Host or Method | Throw `RequestExceptionInterface` (extends `ClientExceptionInterface`) |
 | Network failure / timeout / DNS | Throw `NetworkExceptionInterface` (extends `ClientExceptionInterface`) |

@@ -95,7 +95,7 @@ $table->foreignId('parent_id')
 
 ### DO
 - Use `foreignId()->constrained()`
-- Add `nullable()` BEFORE `constrained()`
+- Add `nullable()` before `constrained()`
 - Choose cascade carefully
 
 ### DON'T

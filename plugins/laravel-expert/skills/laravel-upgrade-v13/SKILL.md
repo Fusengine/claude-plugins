@@ -27,9 +27,9 @@ Centralized upgrade path from Laravel 12.x (latest 12.77) to Laravel 13 (13.0 re
 
 **Land on the patched minimum, not on 13.0**: `laravel/framework:^13.46` (Laravel 12: `^12.77`) and `livewire/livewire:^4.4.12`. Security advisories, per-package minimums and sources: [security-minimums.md](references/security-minimums.md).
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY upgrade, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any upgrade, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** — Audit current Laravel 12 patterns (`$fillable`, `$tries`, `VerifyCsrfToken` references)
 2. **fuse-ai-pilot:research-expert** — Verify latest Laravel 13 docs via Context7 (`/laravel/docs/13.x/upgrade`)

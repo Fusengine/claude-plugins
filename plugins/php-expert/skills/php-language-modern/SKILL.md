@@ -13,12 +13,12 @@ Covers modern PHP language features from 8.1 through 8.6 outside any framework: 
 
 Its focus is language features that LLMs frequently get wrong or write in a pre-8.0 style — most notably using docblock annotations (@Route, @ORM\Column) instead of native #[Attribute] syntax, which is the #1 mistake this skill exists to prevent.
 
-Do NOT use this skill for coding style, PSR compliance, or autoloading — that is php-standards. Do NOT use it for Laravel-specific syntax conventions — that lives in the Laravel plugin.
+Do not use this skill for coding style, PSR compliance, or autoloading — that is php-standards. Do not use it for Laravel-specific syntax conventions — that lives in the Laravel plugin.
 </objective>
 
 # Modern PHP Language (8.1 → 8.6)
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 Before writing PHP, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 

@@ -19,9 +19,9 @@ Context::add() in Laravel 13.
 
 # Laravel Internationalization
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing translation patterns
 2. **fuse-ai-pilot:research-expert** - Verify Laravel i18n best practices via Context7

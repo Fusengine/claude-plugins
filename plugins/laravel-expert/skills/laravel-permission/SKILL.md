@@ -21,9 +21,9 @@ custom models (UUID support), and testing patterns.
 
 # Laravel Permission (Spatie)
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing auth patterns
 2. **fuse-ai-pilot:research-expert** - Verify Spatie Permission docs via Context7

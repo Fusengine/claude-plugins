@@ -18,6 +18,7 @@ Temporary, non-blocking feedback. **Which component depends on the project's bas
 | Base UI (`base-*`, default) | **Toast** (Base UI primitive, added July 2026) | `bunx --bun shadcn@latest add toast` | `toast.add({ title, description, type })` from `ui/toast` |
 | Radix (`radix-*`, `new-york`) | **Sonner** | `bunx --bun shadcn@latest add sonner` | `toast("…")`, `toast.success(…)` from `sonner` |
 | React Aria (`aria-*`) | **Sonner** | `bunx --bun shadcn@latest add sonner` | same as Radix |
+| UI SDK (`ui-sdk-*`, beta) | **Toast** (UI SDK `toast`, not Sonner: `ui-sdk-nova/sonner.json` returns 404 on 2026-12-12) | `bunx --bun shadcn@latest add toast` | `<Toaster>` once at the root, then `toast("…")`, `toast.success(…)`, `toast.error(…)` from `ui/toast` (source: https://raw.githubusercontent.com/shadcn-ui/ui/main/skills/shadcn/rules/ui-sdk.md) |
 
 > **Base:** examples below the Base UI section use Sonner. Verified 2026-09: `r/styles/base-nova/toast.json`
 > exists (`@base-ui/react`), `radix-nova/toast.json` and `aria-nova/toast.json` return 404, and

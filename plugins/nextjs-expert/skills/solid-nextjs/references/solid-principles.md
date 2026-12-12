@@ -42,7 +42,7 @@ Shared code goes in:
 ```
 modules/cores/
 ├── components/             # Shared UI
-├── database/               # Prisma singleton
+├── db/                     # Prisma singleton
 ├── hooks/                  # Shared hooks
 ├── stores/                 # Global stores
 ├── lib/

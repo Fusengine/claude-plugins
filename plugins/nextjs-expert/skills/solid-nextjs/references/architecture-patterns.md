@@ -62,7 +62,7 @@ src/
 ```
 modules/cores/
 ├── components/     # Shared UI (Button, Modal, Card)
-├── database/       # Prisma singleton
+├── db/             # Prisma singleton
 ├── hooks/          # Shared hooks (useAuth, useTheme)
 ├── interfaces/     # Shared types
 ├── queries/        # Shared Prisma queries and TanStack Query definitions

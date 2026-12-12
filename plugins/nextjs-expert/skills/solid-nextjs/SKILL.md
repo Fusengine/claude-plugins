@@ -79,7 +79,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ```text
 modules/
-├── cores/                 # Shared by several modules: components/, hooks/, queries/, stores/, interfaces/, lib/, database/
+├── cores/                 # Shared by several modules: components/, hooks/, queries/, stores/, interfaces/, lib/, db/
 └── [feature]/
     ├── api/               # API route handlers
     ├── components/        # UI only

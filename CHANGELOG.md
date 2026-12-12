@@ -1,5 +1,19 @@
 # Release Notes
 
+## [1.40.13] - 12-12-2026
+
+- docs(skills): skills and agents brought up to current versions and patched minimums, DevOps included
+- docs(skills): wrong or invented code examples corrected against the published packages (Next.js, Better Auth, Prisma, React, Astro, TanStack Start and others)
+- docs(i18n): translations taught as JSON files, one per language in each module
+- docs(rules): one modular code layout, with the same interface locations, across the rules and the SOLID skills
+- docs(prisma): 414 pages copied from the Prisma site removed; `prisma-7` keeps its own references
+- feat(scripts): four checks in `scripts/check/`: `skills`, `packages`, `snippets`, `private`
+- fix(security,cartographer): correct harness path in `/scan` and `/map`
+- docs: fictional examples and generic paths in the published files; project roadmap added (`docs/roadmap.md`)
+- Bumped: fuse-ai-pilot 1.2.57, fuse-astro 1.0.19, fuse-cartographer 1.0.19, fuse-changelog 1.0.18, fuse-rules 1.0.33, fuse-commit-pro 1.2.34, core-guards 1.1.47, fuse-design 2.3.1, fuse-devops 1.0.2, fuse-go 1.0.12, fuse-hermes 1.0.3, fuse-laravel 1.2.16, fuse-motion 1.0.4, fuse-nextjs 1.1.32, fuse-php 1.0.13, fuse-react 1.0.29, fuse-rust 1.0.13, fuse-security 1.0.25, fuse-seo 1.0.20, fuse-shadcn-ui 1.0.24, fuse-solid 1.0.24, fuse-swift-apple-expert 1.2.1, fuse-tailwindcss 1.1.16, fuse-tanstack-start 1.0.13, fuse-typescript 1.0.13
+- Verified: real Claude Code 2.1.345 run loading these plugins, 7 checks of 7 pass (plugin loading, Next.js, Better Auth, Laravel and DevOps tasks, `/scan` and `/map`, hooks); `bun test` 594 pass / 0 fail
+- Not verified: Go, PHP, Swift and Rust examples are not all compiled; 74 snippets were not read; the Better Auth migration guides were not tried on the real services; the DevOps templates were not executed
+
 ## [1.40.12] - 17-11-2026
 
 - chore(deps): bump @fusengine/harness to 0.1.125 (plugins/package.json + bun.lock)

@@ -34,7 +34,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma"
 import { prisma } from "@/lib/prisma"
 
 export const auth = betterAuth({
-  database: prismaAdapter(prisma),
+  database: prismaAdapter(prisma, { provider: "postgresql" }),
   emailAndPassword: { enabled: true }
 })
 ```
@@ -105,3 +105,5 @@ export default async function proxy(request: NextRequest) {
   }
 }
 ```
+
+The proxy only redirects early. Check the session again on the server in every protected page, Server Action and route handler (`auth.api.getSession`), because a request can reach them without passing through the proxy matcher.

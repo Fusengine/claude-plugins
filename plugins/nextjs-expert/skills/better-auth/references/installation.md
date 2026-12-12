@@ -21,9 +21,8 @@ related: basic-usage.md, server-config.md, cli.md
 | Feature | Better Auth |
 |---------|-------------|
 | TypeScript | First-class |
-| Bundle size | ~50KB |
 | Plugins | 20+ |
-| OAuth providers | 40+ |
+| OAuth providers | 36 built-in, plus generic OAuth |
 | Framework lock-in | None |
 
 ## Installation
@@ -62,7 +61,8 @@ GITHUB_CLIENT_SECRET=xxx
 ## Generate DB Schema
 
 ```bash
-bunx auth@latest generate
+# The module layout is not auto-detected, so pass the config path
+bunx auth@latest generate --config ./modules/auth/src/services/auth.ts --output prisma/schema.prisma
 bunx prisma migrate dev
 ```
 

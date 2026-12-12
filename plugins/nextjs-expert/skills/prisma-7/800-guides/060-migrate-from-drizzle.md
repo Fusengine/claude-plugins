@@ -50,8 +50,8 @@ Prisma ORM lends itself really well for **incremental adoption**. This means, yo
 The first step to adopt Prisma ORM is to [install the Prisma CLI](/orm/tools/prisma-cli#installation) in your project:
 
 ```terminal copy
-npm install prisma @types/pg --save-dev
-npm install @prisma/client @prisma/adapter-pg pg
+npm install prisma@7 @types/pg --save-dev
+npm install @prisma/client@7 @prisma/adapter-pg@7 pg
 ```
 
 :::info
@@ -67,7 +67,7 @@ If you are using a different database provider (MySQL, SQL Server, SQLite), inst
 Before you can introspect your database, you need to set up your [Prisma schema](/orm/prisma-schema) and connect Prisma to your database. Run the following command in the root of your project to create a basic Prisma schema file:
 
 ```terminal copy
-npx prisma init --output ../generated/prisma
+npx prisma@7 init --output ../generated/prisma
 ```
 
 This command created a new directory called `prisma` with the following files for you:

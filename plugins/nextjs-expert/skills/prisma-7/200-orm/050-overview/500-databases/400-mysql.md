@@ -50,7 +50,7 @@ This section explains how you can use it with Prisma ORM and the `@prisma/adapte
 First, install Prisma ORM's driver adapter for `mariadb`:
 
 ```terminal
-npm install @prisma/adapter-mariadb
+npm install @prisma/adapter-mariadb@7
 ```
 
 ### 2. Instantiate Prisma Client using the driver adapter

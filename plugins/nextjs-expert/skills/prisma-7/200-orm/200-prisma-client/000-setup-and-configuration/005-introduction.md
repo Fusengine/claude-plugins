@@ -65,7 +65,7 @@ model User {
 Also make sure to [install the Prisma CLI](/orm/tools/prisma-cli#installation):
 
 ```
-npm install prisma --save-dev
+npm install prisma@7 --save-dev
 npx prisma
 ```
 
@@ -74,7 +74,7 @@ npx prisma
 Install Prisma Client in your project with the following command:
 
 ```
-npm install @prisma/client
+npm install @prisma/client@7
 ```
 
 ### 3. Importing Prisma Client

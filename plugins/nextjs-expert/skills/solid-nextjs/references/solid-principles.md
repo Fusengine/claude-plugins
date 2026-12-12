@@ -16,7 +16,7 @@ SOLID is an acronym for 5 design principles for maintainable, extensible code.
 
 ---
 
-## Modular Architecture (CRITICAL)
+## Modular Architecture (critical)
 
 All SOLID principles use this structure:
 
@@ -133,7 +133,7 @@ modules/cores/
 
 ## Global Checklist
 
-- [ ] Types in `modules/[feature]/src/interfaces/` ONLY
+- [ ] Types in `modules/[feature]/src/interfaces/` only
 - [ ] Services in `modules/[feature]/src/services/`
 - [ ] Queries in `modules/[feature]/src/queries/`
 - [ ] Hooks in `modules/[feature]/src/hooks/`

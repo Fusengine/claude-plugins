@@ -94,7 +94,7 @@ Then, add additional dependencies:
 
 ```terminal
 pnpm add typescript tsx @types/node @types/pg -D
-pnpm add @prisma/adapter-pg pg
+pnpm add @prisma/adapter-pg@7 pg
 ```
 
 :::info

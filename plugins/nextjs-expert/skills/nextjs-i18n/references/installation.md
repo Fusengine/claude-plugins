@@ -31,6 +31,8 @@ related: core-library.md, plugin.md
 bun add next-intl
 ```
 
+**Security: patched minimum.** Use `next-intl` 4.16.3 or later (current 4.17.2). 4.16.3 (advisories of 2026-12-03) fixes a denial of service through a long `Accept-Language` header in locale detection (GHSA-xg96-vg5r-gpm6, high), open redirects via the request path in the middleware (GHSA-7xw8-3j9f-x635) and via route params in the navigation APIs (GHSA-wwc5-pjwh-8r8x), and slow matching of localized pathnames (GHSA-8xj9-697w-gg46). Full list: https://github.com/amannn/next-intl/security/advisories. 4.17.1 moved precompiled messages to `@eloqnt/icu-minify` (add it to dependencies only if you precompile manually): https://github.com/amannn/next-intl/releases
+
 ## SOLID Project Structure
 
 ```

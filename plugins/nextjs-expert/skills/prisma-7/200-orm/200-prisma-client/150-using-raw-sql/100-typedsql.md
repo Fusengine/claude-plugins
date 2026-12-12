@@ -12,8 +12,8 @@ To start using TypedSQL in your Prisma project, follow these steps:
 1. Ensure you have `@prisma/client` and `prisma` installed and updated to at least version `5.19.0`.
 
    ```terminal
-   npm install @prisma/client@latest
-   npm install -D prisma@latest
+   npm install @prisma/client@7
+   npm install -D prisma@7
    ```
 
 1. Add the `typedSql` preview feature flag to your `schema.prisma` file:

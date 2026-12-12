@@ -11,7 +11,7 @@ toc: true
 To **bootstrap a new Prisma ORM project with a Prisma Postgres database**, run the following command in your terminal:
 
 ```terminal
-npx prisma init --db
+npx prisma@7 init --db
 ```
 
 After running this command, the terminal will guide you with next steps. Follow [this page](/getting-started/prisma-postgres/from-the-cli) to complete the setup for your first Prisma Postgres project.

@@ -42,7 +42,7 @@ These steps apply whether you're building a REST API (e.g., with Express, Koa, o
 Create a new Prisma schema file:
 
 ```terminal
-npx prisma init --output ../generated/prisma
+npx prisma@7 init --output ../generated/prisma
 ```
 
 This command created a new directory called `prisma` with the following files for you:
@@ -151,7 +151,7 @@ You now have a baseline for your current database schema. To make further change
 As a next step, you can install Prisma Client in your project so that you can start replacing the database queries in your project that are currently made with Sequelize:
 
 ```terminal
-npm install @prisma/client
+npm install @prisma/client@7
 ```
 
 After installing Prisma Client, you can generate the Prisma Client code:

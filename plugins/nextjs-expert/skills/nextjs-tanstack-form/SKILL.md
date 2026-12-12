@@ -21,9 +21,9 @@ Covers the Field API (state + handlers), validation timing (onChange/onBlur/onSu
 
 Type-safe, performant forms with Server Actions and signal-based reactivity.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing forms and validation patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest TanStack Form docs via Context7/Exa

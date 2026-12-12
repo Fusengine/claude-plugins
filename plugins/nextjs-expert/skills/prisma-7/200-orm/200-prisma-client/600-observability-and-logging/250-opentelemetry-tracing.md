@@ -83,8 +83,8 @@ This section explains how to install and register tracing in your application.
 Use version `6.1.0` or later of the `prisma`, `@prisma/client`, and `@prisma/instrumentation` npm packages. You will also need to install the `@opentelemetry/api` package as it's a peer dependency.
 
 ```terminal
-npm install prisma@latest --save-dev
-npm install @prisma/client@latest --save
+npm install prisma@7 --save-dev
+npm install @prisma/client@7 --save
 npm install @prisma/instrumentation@latest --save
 npm install @opentelemetry/api@latest --save
 ```

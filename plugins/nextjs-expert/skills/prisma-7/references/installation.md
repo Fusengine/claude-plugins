@@ -27,7 +27,7 @@ bun add -d @types/pg
 ## Initialize Prisma
 
 ```bash
-bunx prisma init
+bunx prisma@7 init
 ```
 
 Creates:

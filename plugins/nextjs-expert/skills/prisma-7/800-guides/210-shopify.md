@@ -143,8 +143,8 @@ model ProductNote {
 Next, Prisma will need to be updated to the latest version. Run:
 
 ```terminal
-npm install prisma @types/pg --save-dev
-npm install @prisma/client @prisma/adapter-pg pg
+npm install prisma@7 @types/pg --save-dev
+npm install @prisma/client@7 @prisma/adapter-pg@7 pg
 ```
 
 :::info
@@ -156,7 +156,7 @@ If you are using a different database provider (MySQL, SQL Server, SQLite), inst
 Prisma Postgres allows you to create a new database on the fly, you can create a new database at the same time you initialize your project by adding the `--db` flag:
 
 ```terminal
-npx prisma init --db
+npx prisma@7 init --db
 ```
 
 Once you've completed the prompts, it's time to access your new database:

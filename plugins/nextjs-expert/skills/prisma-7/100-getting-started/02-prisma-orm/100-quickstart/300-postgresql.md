@@ -36,8 +36,8 @@ If you don't already have a PostgreSQL database, follow the quickstart to set up
 Install the packages needed for this quickstart:
 
 ```terminal
-npm install prisma @types/node @types/pg --save-dev 
-npm install @prisma/client @prisma/adapter-pg pg dotenv
+npm install prisma@7 @types/node @types/pg --save-dev 
+npm install @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
 ```
 
 Here's what each package does:
@@ -87,7 +87,7 @@ npx prisma
 Next, set up your Prisma ORM project by creating your [Prisma Schema](/orm/prisma-schema) file with the following command:
 
 ```terminal
-npx prisma init --datasource-provider postgresql --output ../generated/prisma
+npx prisma@7 init --datasource-provider postgresql --output ../generated/prisma
 ```
 
 This command does a few things:

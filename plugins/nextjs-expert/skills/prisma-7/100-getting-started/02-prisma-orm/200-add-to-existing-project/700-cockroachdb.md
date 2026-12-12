@@ -20,8 +20,8 @@ import NextSteps from '../../_components/_next-steps.mdx'
 Navigate to your existing project directory and install the required dependencies:
 
 ```terminal
-npm install prisma @types/node @types/pg --save-dev
-npm install @prisma/client @prisma/adapter-pg pg dotenv
+npm install prisma@7 @types/node @types/pg --save-dev
+npm install @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
 ```
 
 Here's what each package does:
@@ -38,7 +38,7 @@ Here's what each package does:
 Set up your Prisma ORM project by creating your [Prisma Schema](/orm/prisma-schema) file with the following command:
 
 ```terminal
-npx prisma init --datasource-provider cockroachdb --output ../generated/prisma
+npx prisma@7 init --datasource-provider cockroachdb --output ../generated/prisma
 ```
 
 This command does a few things:

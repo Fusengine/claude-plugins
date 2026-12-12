@@ -78,5 +78,5 @@ bunx prisma migrate dev
 ## Recommended Dependencies
 
 ```bash
-bun add @prisma/client prisma
+bun add @prisma/client@7 prisma@7
 ```

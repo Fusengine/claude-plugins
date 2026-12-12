@@ -60,7 +60,7 @@ Multiple focused interfaces in `modules/users/src/interfaces/`:
 
 ## Interface File Location
 
-ALL interfaces go in: `modules/[feature]/src/interfaces/`
+All interfaces go in: `modules/[feature]/src/interfaces/`
 
 ```
 modules/[feature]/src/interfaces/

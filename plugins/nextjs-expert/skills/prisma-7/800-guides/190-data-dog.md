@@ -77,13 +77,13 @@ In this section, you will install Prisma, create your schema, and generate the P
 Run the following commands to install Prisma and a minimal TypeScript runner:
 
 ```terminal
-npm install -D prisma tsx
+npm install -D prisma@7 tsx
 ```
 
 Then initialize Prisma with the `--db` flag to create a [new Prisma Postgres](/postgres) instance:
 
 ```terminal
-npx prisma init --db --output ../src/generated/prisma
+npx prisma@7 init --db --output ../src/generated/prisma
 ```
 
 :::note
@@ -108,7 +108,7 @@ DATABASE_URL="postgresql://janedoe:mypassword@localhost:5432/mydb?schema=sample"
 Install the driver adapter for PostgreSQL:
 
 ```terminal
-npm i @prisma/adapter-pg pg
+npm i @prisma/adapter-pg@7 pg
 npm i -D @types/pg
 ```
 

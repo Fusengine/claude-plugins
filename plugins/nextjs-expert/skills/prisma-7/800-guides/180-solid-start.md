@@ -67,8 +67,8 @@ export default function App() {
 To get started with Prisma, you'll need to install a few dependencies:
 
 ```terminal
-npm install prisma tsx @types/pg --save-dev
-npm install @prisma/client @prisma/adapter-pg dotenv pg
+npm install prisma@7 tsx @types/pg --save-dev
+npm install @prisma/client@7 @prisma/adapter-pg@7 dotenv pg
 ```
 
 :::info
@@ -80,7 +80,7 @@ If you are using a different database provider (MySQL, SQL Server, SQLite), inst
 Once installed, initialize Prisma in your project:
 
 ```terminal
-npx prisma init --db --output ../src/generated/prisma
+npx prisma@7 init --db --output ../src/generated/prisma
 ```
 :::info
 You'll need to answer a few questions while setting up your Prisma Postgres database. Select the region closest to your location and a memorable name for your database like "My SolidStart Project"

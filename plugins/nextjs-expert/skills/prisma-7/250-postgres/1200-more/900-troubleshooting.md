@@ -16,7 +16,7 @@ This guide helps resolve common issues when working with Prisma Postgres.
 Running the following command fails because the `--db` option is not recognized:
 
 ```terminal
-npx prisma init --db
+npx prisma@7 init --db
 ```
 
 ### Cause
@@ -25,13 +25,13 @@ This can occur due to npx caching. If you've previously run `npx prisma init`, y
 
 ### Solution
 
-Explicitly run the `latest` Prisma CLI version:
+Explicitly run the Prisma 7 CLI (the npm `latest` tag now points to an 8.0 release candidate):
 
 ```terminal
-npx prisma@latest init --db
+npx prisma@7 init --db
 ```
 
-This ensures that you're using the most up-to-date CLI, preventing issues with outdated command syntax.
+This ensures that you're using a current Prisma 7 CLI, preventing issues with outdated command syntax.
 
 ## Workspace plan limit reached when running `prisma init --db`
 
@@ -40,7 +40,7 @@ This ensures that you're using the most up-to-date CLI, preventing issues with o
 When running the command:
 
 ```terminal
-npx prisma@latest init --db
+npx prisma@7 init --db
 ```
 
 You may encounter the following error message in your logs:

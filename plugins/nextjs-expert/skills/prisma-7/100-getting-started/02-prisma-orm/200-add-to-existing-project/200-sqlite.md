@@ -20,8 +20,8 @@ import NextSteps from '../../_components/_next-steps.mdx'
 Navigate to your existing project directory and install the required dependencies:
 
 ```terminal
-npm install prisma @types/node @types/better-sqlite3 --save-dev
-npm install @prisma/client @prisma/adapter-better-sqlite3 dotenv
+npm install prisma@7 @types/node @types/better-sqlite3 --save-dev
+npm install @prisma/client@7 @prisma/adapter-better-sqlite3@7 dotenv
 ```
 
 Here's what each package does:
@@ -37,7 +37,7 @@ Here's what each package does:
 Set up your Prisma ORM project by creating your [Prisma Schema](/orm/prisma-schema) file with the following command:
 
 ```terminal
-npx prisma init --datasource-provider sqlite --output ../generated/prisma
+npx prisma@7 init --datasource-provider sqlite --output ../generated/prisma
 ```
 
 This command does a few things:
@@ -283,7 +283,7 @@ This command will:
 If you don't have `node:sqlite` available in your runtime or prefer not to install `better-sqlite3` as a hard dependency (it adds ~10MB), you can use `npx` to temporarily install the required packages:
 
 ```terminal
-npx -p better-sqlite3 -p prisma prisma studio --url file:./path/to/your/database.db
+npx -p better-sqlite3 -p prisma@7 prisma studio --url file:./path/to/your/database.db
 ```
 
 This command:

@@ -20,8 +20,8 @@ import NextSteps from '../../_components/_next-steps.mdx'
 Navigate to your existing project directory and install the required dependencies:
 
 ```terminal
-npm install prisma @types/node --save-dev
-npm install @prisma/client @prisma/adapter-mariadb dotenv
+npm install prisma@7 @types/node --save-dev
+npm install @prisma/client@7 @prisma/adapter-mariadb@7 dotenv
 ```
 
 Here's what each package does:
@@ -36,7 +36,7 @@ Here's what each package does:
 Set up your Prisma ORM project by creating your [Prisma Schema](/orm/prisma-schema) file with the following command:
 
 ```terminal
-npx prisma init --datasource-provider mysql --output ../generated/prisma
+npx prisma@7 init --datasource-provider mysql --output ../generated/prisma
 ```
 
 This command does a few things:

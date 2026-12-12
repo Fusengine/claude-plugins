@@ -55,7 +55,7 @@ To set up your application, open your terminal and navigate to a location of you
 ```terminal
 mkdir prisma-deno-deploy
 cd prisma-deno-deploy
-npx prisma@latest init --db
+npx prisma@7 init --db
 ```
 
 Enter a name for your project and choose a database region.
@@ -103,8 +103,8 @@ enum Level {
 Then, install Prisma Client and the Postgres adapter:
 
 ```terminal
-deno install npm:@prisma/client
-deno install npm:@prisma/adapter-pg
+deno install npm:@prisma/client@7
+deno install npm:@prisma/adapter-pg@7
 ```
 
 Prisma Client does not read `.env` files by default on Deno, so you must also install `dotenv-cli` locally:
@@ -118,7 +118,7 @@ deno install npm:dotenv-cli
 With the data model in place and your database connection configured, you can now apply the data model to your database.
 
 ```terminal
-deno run -A npm:prisma migrate dev --name init
+deno run -A npm:prisma@7 migrate dev --name init
 ```
 
 The command does two things:
@@ -224,7 +224,7 @@ Use the GitHub repository to add your application to Deno Deploy:
 1. Go to [https://dash.deno.com/](https://dash.deno.com/).
 1. Select a GitHub organization or user and then select a repository.
 1. Select a production branch and select **Fresh (Automatic)** mode so that Deno Deploy can deploy every time you push a change to the repository.
-1. In the **Build Step** add `deno run -A npm:prisma generate` to generate the Prisma Client.
+1. In the **Build Step** add `deno run -A npm:prisma@7 generate` to generate the Prisma Client.
 1. Select `index.ts` as the entry point to your project.
 1. Click `Create & Deploy`.
 

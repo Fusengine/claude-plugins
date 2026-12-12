@@ -322,7 +322,7 @@ DATABASE_URL='mysql://johndoe:strongpassword@aws.connect.psdb.cloud/clear_nights
 Install the Prisma ORM adapter for PlanetScale, PlanetScale serverless driver and `undici` packages:
 
 ```terminal
-npm install @prisma/adapter-planetscale undici
+npm install @prisma/adapter-planetscale@7 undici
 ```
 
 :::info

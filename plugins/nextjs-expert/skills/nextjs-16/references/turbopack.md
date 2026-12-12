@@ -64,6 +64,9 @@ const nextConfig: NextConfig = {
 }
 ```
 
+## Disk Cache Garbage Collection (16.5)
+Turbopack removes unreachable work from memory and the persistent cache; enabled by default in 16.5 (experimental in 16.4) for `next dev` and `next build`, so the cache grows with app size rather than with the number of edits. Opt out with `experimental: { turbopackGc: false }`. Docs: https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackGc, https://nextjs.org/blog/next-16-5
+
 ## Sass Import Changes
 ```scss
 // ❌ Old: @import '~bootstrap/dist/css/bootstrap.min.css';

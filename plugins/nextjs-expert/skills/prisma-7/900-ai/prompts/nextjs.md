@@ -114,17 +114,17 @@ export default prisma
 
 ```bash
 # Dev dependencies
-npm install prisma tsx --save-dev
+npm install prisma@7 tsx --save-dev
 
 # Production dependencies  
-npm install @prisma/extension-accelerate @prisma/client dotenv
+npm install @prisma/extension-accelerate @prisma/client@7 dotenv
 ```
 
 ## CORRECT PRISMA INITIALIZATION
 
 ```bash
 # Initialize Prisma (creates prisma/schema.prisma and prisma.config.ts)
-npx prisma init
+npx prisma@7 init
 ```
 
 **IMPORTANT**: The init command will create `prisma.config.ts`. You MUST update it to load environment variables.
@@ -350,13 +350,13 @@ User should follow these steps (AI should provide these instructions):
 
 1. **Install dependencies**:
    ```bash
-   npm install prisma tsx --save-dev
-   npm install @prisma/extension-accelerate @prisma/client dotenv
+   npm install prisma@7 tsx --save-dev
+   npm install @prisma/extension-accelerate @prisma/client@7 dotenv
    ```
 
 2. **Initialize Prisma**:
    ```bash
-   npx prisma init
+   npx prisma@7 init
    ```
 
 3. **Update `prisma.config.ts`** - Add `import "dotenv/config"` at the top

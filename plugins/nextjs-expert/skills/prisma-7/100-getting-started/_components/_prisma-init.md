@@ -13,7 +13,7 @@ Next, set up your Prisma ORM project by creating your [Prisma Schema](/orm/prism
 {props.database === 'prisma-postgres' ? (
 <>
 <CodeBlock language="terminal">
-{`npx prisma init --db --output ../generated/prisma`}
+{`npx prisma@7 init --db --output ../generated/prisma`}
 </CodeBlock>
 
 :::info
@@ -45,7 +45,7 @@ datasource db {
 ) : (
 <>
 <CodeBlock language="terminal">
-{`npx prisma init --datasource-provider ${props.datasource?.toLowerCase() || props.database} --output ../generated/prisma`}
+{`npx prisma@7 init --datasource-provider ${props.datasource?.toLowerCase() || props.database} --output ../generated/prisma`}
 </CodeBlock>
 
 This command does a few things:

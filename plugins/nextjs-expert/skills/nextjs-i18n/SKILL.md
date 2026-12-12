@@ -2,7 +2,7 @@
 name: nextjs-i18n
 description: Use when implementing i18n in Next.js 16 — next-intl or DIY dictionaries, locale routing, language switch, or formatters.
 versions:
-  next-intl: 4.14
+  next-intl: 4.17
   nextjs: 16
 user-invocable: true
 references: references/installation.md, references/pages-router.md, references/routing-setup.md, references/routing-config.md, references/translations.md, references/formatting.md, references/navigation.md, references/server-components.md, references/client-components.md, references/middleware-proxy.md, references/error-files.md, references/configuration.md, references/plugin.md, references/extraction.md, references/messages-validation.md, references/typescript.md, references/testing.md, references/integrations.md, references/seo.md, references/core-library.md, references/runtime-requirements.md, references/diy-dictionaries.md, references/diy-locale-detection.md
@@ -19,9 +19,9 @@ Covers `[locale]`-prefixed routing, localized navigation components (Link, redir
 
 Complete i18n solution with next-intl or DIY dictionary approach.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing i18n setup and message files
 2. **fuse-ai-pilot:research-expert** - Verify latest next-intl docs via Context7/Exa

@@ -75,7 +75,7 @@ Before implementing fine-grained authorization with Prisma, make sure you have:
 Install the extension alongside Prisma Client:
 
 ```terminal
-npm install @permitio/permit-prisma @prisma/client
+npm install @permitio/permit-prisma @prisma/client@7
 ```
 
 You'll also need to sign up for a [Permit account](https://app.permit.io) to define your authorization policies.

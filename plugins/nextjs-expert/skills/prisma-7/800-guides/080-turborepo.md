@@ -93,8 +93,8 @@ Next, install the required dependencies to use Prisma ORM. Use your preferred pa
 <TabItem value="npm">
 
 ```terminal
-npm install prisma @types/pg --save-dev
-npm install @prisma/client @prisma/adapter-pg dotenv pg
+npm install prisma@7 @types/pg --save-dev
+npm install @prisma/client@7 @prisma/adapter-pg@7 dotenv pg
 ```
 
 </TabItem>
@@ -102,8 +102,8 @@ npm install @prisma/client @prisma/adapter-pg dotenv pg
 <TabItem value="yarn">
 
 ```terminal
-yarn add prisma @types/pg --dev
-yarn add @prisma/client @prisma/adapter-pg dotenv pg
+yarn add prisma@7 @types/pg --dev
+yarn add @prisma/client@7 @prisma/adapter-pg@7 dotenv pg
 ```
 
 </TabItem>
@@ -111,8 +111,8 @@ yarn add @prisma/client @prisma/adapter-pg dotenv pg
 <TabItem value="pnpm">
 
 ```terminal
-pnpm add prisma @types/pg --save-dev
-pnpm add @prisma/client @prisma/adapter-pg dotenv pg
+pnpm add prisma@7 @types/pg --save-dev
+pnpm add @prisma/client@7 @prisma/adapter-pg@7 dotenv pg
 ```
 
 </TabItem>
@@ -133,7 +133,7 @@ Inside the `database` directory, initialize prisma by running:
   <TabItem value="npm">
 
   ```terminal
-  npx prisma init --db --output ../generated/prisma
+  npx prisma@7 init --db --output ../generated/prisma
   ```
 
   </TabItem>

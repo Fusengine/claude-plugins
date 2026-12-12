@@ -84,7 +84,7 @@ TURSO_DATABASE_URL="libsql://turso-prisma-db-user.turso.io"
 To get started, install the Prisma ORM driver adapter for libSQL packages:
 
 ```terminal
-npm install @prisma/adapter-libsql
+npm install @prisma/adapter-libsql@7
 ```
 
 Update your Prisma Client instance:

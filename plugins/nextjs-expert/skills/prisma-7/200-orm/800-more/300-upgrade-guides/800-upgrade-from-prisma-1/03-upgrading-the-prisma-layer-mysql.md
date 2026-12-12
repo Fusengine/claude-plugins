@@ -33,7 +33,7 @@ Note that the former `prisma` command for Prisma 1 has been renamed to `prisma1`
 You can install the Prisma ORM 2 CLI in your Node.js project as follows (be sure to invoke this command in the directory where your `package.json` is located):
 
 ```terminal copy
-npm install prisma --save-dev
+npm install prisma@7 --save-dev
 ```
 
 > **Note**: With Prisma 1, it was usually recommended to install the CLI globally. We now recommend to [install the Prisma CLI locally](/orm/tools/prisma-cli#installation) to prevent version conflicts.
@@ -97,7 +97,7 @@ For this guide, you'll first create a new Prisma schema using the `prisma init` 
 Run the following command to create your Prisma schema (note that this throws an error if you already have a folder called `prisma`):
 
 ```terminal copy
-npx prisma init
+npx prisma@7 init
 ```
 
 If you're seeing the following error, you need to rename your current `prisma` directory:
@@ -116,7 +116,7 @@ mv prisma prisma1
 Now you can run `init` and it will succeed:
 
 ```terminal copy
-npx prisma init
+npx prisma@7 init
 ```
 
 It should print the following output:
@@ -914,7 +914,7 @@ https://pris.ly/d/upgrading-the-prisma-layer
 
 ➤ Next steps
 Otherwise you can continue your upgrade process by installing Prisma Client 2:
-npm install @prisma/client
+npm install @prisma/client@7
 
 You can find guides for different upgrade scenarios in the docs:
 https://pris.ly/d/upgrade-from-prisma-1
@@ -1028,7 +1028,7 @@ There are a few schema incompatibilities that were not yet resolved by the Upgra
 Now that you have your Prisma ORM 2 schema ready, you can install Prisma Client with the following command:
 
 ```terminal copy
-npm install @prisma/client
+npm install @prisma/client@7
 ```
 
 ## 7. Next steps

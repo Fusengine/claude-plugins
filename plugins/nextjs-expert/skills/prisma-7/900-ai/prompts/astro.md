@@ -87,16 +87,16 @@ export default prisma
 
 ```bash
 # Dev dependencies
-npm install prisma tsx --save-dev
+npm install prisma@7 tsx --save-dev
 
 # Production dependencies
-npm install @prisma/extension-accelerate @prisma/client
+npm install @prisma/extension-accelerate @prisma/client@7
 ```
 
 ## CORRECT PRISMA INITIALIZATION
 
 ```bash
-npx prisma init --db --output ../src/generated/prisma
+npx prisma@7 init --db --output ../src/generated/prisma
 ```
 
 ## CORRECT SCHEMA CONFIGURATION

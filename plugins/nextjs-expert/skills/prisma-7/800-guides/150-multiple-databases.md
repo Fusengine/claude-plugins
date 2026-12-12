@@ -61,8 +61,8 @@ In this section, you will create two separate Prisma Postgres instances—one fo
 First, install Prisma and the required dependencies:
 
 ```terminal
-npm install prisma tsx @types/pg --save-dev
-npm install @prisma/client @prisma/adapter-pg dotenv pg
+npm install prisma@7 tsx @types/pg --save-dev
+npm install @prisma/client@7 @prisma/adapter-pg@7 dotenv pg
 ```
 
 :::info
@@ -78,7 +78,7 @@ You have installed the required dependencies for the project.
 Initialize Prisma with a [Prisma Postgres](/postgres) instance by running:
 
 ```terminal
-npx prisma@latest init --db
+npx prisma@7 init --db
 ```
 
 :::info
@@ -89,7 +89,7 @@ If you are not using a Prisma Postgres database, do not use the `--db` flag. Ins
 
 Follow the prompts to name your project and choose a database region.
 
-The `prisma@latest init --db` command:
+The `prisma@7 init --db` command:
 
 - Connects your CLI to your [Prisma Data Platform](https://console.prisma.io) account. If you are not logged in or do not have an account, your browser will open to guide you through creating a new account or signing into your existing one.
 - Creates a `prisma` directory containing a `schema.prisma` file for your database models.
@@ -171,7 +171,7 @@ Your user database schema is now ready.
 Repeat the initialization for the post database:
 
 ```terminal
-npx prisma init --db
+npx prisma@7 init --db
 ```
 
 After following the prompts, rename the new `prisma` folder to `prisma-post-database`:

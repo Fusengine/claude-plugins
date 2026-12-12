@@ -107,13 +107,13 @@ Update the `dev` task in `deno.json`:
 Install the Prisma Client, PostgreSQL adapter, and development dependencies:
 
 ```terminal
-deno install npm:@prisma/client npm:@prisma/adapter-pg npm:pg npm:prisma npm:@types/pg
+deno install npm:@prisma/client@7 npm:@prisma/adapter-pg@7 npm:pg npm:prisma@7 npm:@types/pg
 ```
 
 Initialize Prisma in your project, which creates the necessary configuration files and folder structure for defining your database models.
 
 ```terminal
-npx prisma init
+npx prisma@7 init
 ```
 
 Update the Prisma schema with these changes:
@@ -155,8 +155,8 @@ enum Level {
 Migrations create the actual database tables based on your Prisma schema. This command generates SQL migration files and executes them against your database, creating the `Log` table with the specified fields.
 
 ```terminal
-deno run -A npm:prisma migrate dev --name init
-deno run -A npm:prisma generate
+deno run -A npm:prisma@7 migrate dev --name init
+deno run -A npm:prisma@7 generate
 ```
 
 ## 5. Update the application to use Prisma
@@ -232,7 +232,7 @@ The build command must generate the Prisma Client code to ensure it is available
 ### 6.1 Update build command in Deno Deploy
 
 1. Go to the application in Deno Deploy and click **Settings**
-2. Under **Build configuration**, hit **Edit** and add `deno run -A npm:prisma generate` to the build command
+2. Under **Build configuration**, hit **Edit** and add `deno run -A npm:prisma@7 generate` to the build command
 3. Click **Save**
 
 ### 6.2 Push changes to GitHub

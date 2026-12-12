@@ -27,8 +27,8 @@ In this guide, you will learn how to set up a new TypeScript project from scratc
 Install the packages needed for this quickstart:
 
 ```terminal
-npm install prisma @types/node @types/better-sqlite3 --save-dev 
-npm install @prisma/client @prisma/adapter-better-sqlite3 dotenv
+npm install prisma@7 @types/node @types/better-sqlite3 --save-dev 
+npm install @prisma/client@7 @prisma/adapter-better-sqlite3@7 dotenv
 ```
 
 :::note[pnpm users with SQLite]
@@ -81,7 +81,7 @@ npx prisma
 Next, set up your Prisma ORM project by creating your [Prisma Schema](/orm/prisma-schema) file with the following command:
 
 ```terminal
-npx prisma init --datasource-provider sqlite --output ../generated/prisma
+npx prisma@7 init --datasource-provider sqlite --output ../generated/prisma
 ```
 
 This command does a few things:
@@ -301,7 +301,7 @@ You should see the created user and all users printed to the console!
 If you don't have `node:sqlite` available in your runtime or prefer not to install `better-sqlite3` as a hard dependency (it adds ~10MB), you can use `npx` to temporarily install the required packages:
 
 ```terminal
-npx -p better-sqlite3 -p prisma prisma studio --url file:./dev.db
+npx -p better-sqlite3 -p prisma@7 prisma studio --url file:./dev.db
 ```
 
 This command:

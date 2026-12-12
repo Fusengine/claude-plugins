@@ -42,7 +42,7 @@ These steps apply whether you're building a REST API (e.g., with Express, Koa, o
 Create a new Prisma schema file:
 
 ```terminal
-npx prisma init --output ../generated/prisma
+npx prisma@7 init --output ../generated/prisma
 ```
 
 Update the `DATABASE_URL` in the `.env` file with your database connection string:
@@ -108,7 +108,7 @@ npx prisma migrate resolve --applied "baseline"
 Install the Prisma Client package:
 
 ```terminal
-npm install @prisma/client
+npm install @prisma/client@7
 ```
 
 Generate Prisma Client:

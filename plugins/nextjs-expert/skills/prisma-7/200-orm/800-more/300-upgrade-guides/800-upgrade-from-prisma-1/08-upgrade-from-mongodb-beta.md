@@ -28,8 +28,8 @@ We unfortunately can't cover all possible scenarios or changes required, but thi
 In your project directory run the following commands:
 
 ```terminal
-npm install prisma@latest && npm install @prisma/client
-npx prisma init --datasource-provider=mongodb
+npm install prisma@6.19 && npm install @prisma/client@6.19
+npx prisma@6.19 init --datasource-provider=mongodb
 ```
 
 This should create the following files:

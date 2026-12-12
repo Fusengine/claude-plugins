@@ -151,8 +151,8 @@ If you don't have that yet, you can run these commands to set up a Next.js app f
 ```terminal
 npm install -g vercel
 npx create-next-app@latest
-npm install prisma --save-dev && npm install @prisma/client
-npx prisma init --output ../app/generated/prisma
+npm install prisma@7 --save-dev && npm install @prisma/client@7
+npx prisma@7 init --output ../app/generated/prisma
 ```
 
 We'll use the default `User` model for the example below:
@@ -229,7 +229,7 @@ POSTGRES_URL_NON_POOLING="postgres://user:password@host.region.postgres.vercel-s
 Next, install the required packages:
 
 ```terminal
-npm install @prisma/adapter-neon
+npm install @prisma/adapter-neon@7
 ```
 
 #### 3. Configure `postinstall` hook
@@ -363,7 +363,7 @@ DATABASE_URL="mysql://32qxa2r7hfl3102wrccj:password@us-east.connect.psdb.cloud/d
 Next, install the required packages:
 
 ```terminal
-npm install @prisma/adapter-planetscale
+npm install @prisma/adapter-planetscale@7
 ```
 
 #### 3. Configure `postinstall` hook
@@ -496,7 +496,7 @@ DATABASE_URL="postgresql://janedoe:password@ep-nameless-pond-a23b1mdz.eu-central
 Next, install the required packages:
 
 ```terminal
-npm install @prisma/adapter-neon
+npm install @prisma/adapter-neon@7
 ```
 
 #### 3. Configure `postinstall` hook

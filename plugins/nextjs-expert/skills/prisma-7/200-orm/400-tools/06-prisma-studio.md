@@ -153,7 +153,7 @@ Prisma Studio currently supports the following databases: PostgreSQL, MySQL, and
 If you don't have `node:sqlite` available in your runtime or prefer not to install `better-sqlite3` as a hard dependency (it adds ~10MB), you can use `npx` to temporarily install the required packages:
 
 ```terminal
-npx -p better-sqlite3 -p prisma prisma studio --url file:./my_file.db
+npx -p better-sqlite3 -p prisma@7 prisma studio --url file:./my_file.db
 ```
 
 This command:

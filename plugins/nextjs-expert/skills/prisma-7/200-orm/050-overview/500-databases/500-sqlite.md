@@ -49,7 +49,7 @@ This section explains how you can use it with Prisma ORM and the `@prisma/adapte
 First, install Prisma ORM's driver adapter for `better-sqlite3`:
 
 ```terminal
-npm install @prisma/adapter-better-sqlite3
+npm install @prisma/adapter-better-sqlite3@7
 ```
 
 ### 2. Instantiate Prisma Client using the driver adapter

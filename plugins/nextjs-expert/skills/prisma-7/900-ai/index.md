@@ -23,7 +23,7 @@ In the era of AI, where code is increasingly written by agents, ensuring clarity
 Run the following command to bootstrap your database with a prompt:
 
 ```bash
-npx prisma init --prompt "Create a habit tracker application"
+npx prisma@7 init --prompt "Create a habit tracker application"
 ```
 
 ### AI Coding Tools

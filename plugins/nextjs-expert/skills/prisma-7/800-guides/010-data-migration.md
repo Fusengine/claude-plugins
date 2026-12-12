@@ -85,8 +85,8 @@ export default defineConfig({
 You'll need to install the required packages. If you haven't already, install them using your package manager:
 
 ```bash
-npm install prisma @types/pg --save-dev
-npm install @prisma/client @prisma/adapter-pg pg dotenv
+npm install prisma@7 @types/pg --save-dev
+npm install @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
 ```
 
 :::info

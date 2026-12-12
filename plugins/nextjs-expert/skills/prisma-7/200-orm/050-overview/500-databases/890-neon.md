@@ -132,7 +132,7 @@ This feature has been Generally Available since Prisma ORM [v6.16.0](https://pri
 To get started, istall the Prisma ORM adapter for Neon:
 
 ```terminal
-npm install @prisma/adapter-neon
+npm install @prisma/adapter-neon@7
 ```
 
 Update your Prisma Client instance:

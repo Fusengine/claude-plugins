@@ -36,8 +36,8 @@ You also need:
 Install the packages needed for this quickstart:
 
 ```terminal
-npm install prisma @types/node --save-dev 
-npm install @prisma/client @prisma/adapter-planetscale undici dotenv
+npm install prisma@7 @types/node --save-dev 
+npm install @prisma/client@7 @prisma/adapter-planetscale@7 undici dotenv
 ```
 
 Here's what each package does:
@@ -86,7 +86,7 @@ npx prisma
 Next, set up your Prisma ORM project by creating your [Prisma Schema](/orm/prisma-schema) file with the following command:
 
 ```terminal
-npx prisma init --datasource-provider mysql --output ../generated/prisma
+npx prisma@7 init --datasource-provider mysql --output ../generated/prisma
 ```
 
 This command does a few things:

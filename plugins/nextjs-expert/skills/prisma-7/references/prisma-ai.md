@@ -166,23 +166,14 @@ model Post {
 
 ## CLI Integration
 
-```bash
-# Get AI recommendations for current schema
-npx prisma ai schema-suggestions
+The Prisma CLI has no `prisma ai` command (`npx prisma@7 ai` answers `Unknown command "ai"` on 7.10.1). AI tooling goes through:
 
-# Optimize existing queries
-npx prisma ai query-suggestions
-
-# Performance analysis
-npx prisma ai analyze-performance
-```
+- **MCP servers** - remote (`https://mcp.prisma.io/mcp`) and local (`npx -y prisma@7 mcp`), see [mcp-server.md](mcp-server.md)
+- **Agent skills** - `prisma init` installs Prisma agent skills unless you pass `--no-skills` (`npx prisma@7 init --help`)
 
 ## VS Code Integration
 
-**With Prisma extension:**
-- Hover over relations → AI context menu
-- Right-click schema → "AI Suggestions"
-- Command Palette → "Prisma: Get AI Recommendations"
+Use the Prisma extension for schema editing (see [vscode.md](vscode.md)) and register the Prisma MCP server for AI chat: https://www.prisma.io/docs/ai/tools/mcp-server
 
 ## Best Practices
 

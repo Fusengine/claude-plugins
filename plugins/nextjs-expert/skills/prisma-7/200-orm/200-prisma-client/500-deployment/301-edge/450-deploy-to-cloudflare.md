@@ -56,7 +56,7 @@ You can use Prisma Postgres and deploy to Cloudflare Workers.
 After you create a Worker, run:
 
 ```terminal
-npx prisma@latest init --db
+npx prisma@7 init --db
 ```
 
 Enter a name for your project and choose a database region.
@@ -236,8 +236,8 @@ If you don't have that yet, you can run these commands:
 ```terminal
 npm create cloudflare@latest prisma-cloudflare-worker-example -- --type hello-world
 cd prisma-cloudflare-worker-example
-npm install prisma --save-dev && npm install @prisma/client
-npx prisma init --output ../generated/prisma
+npm install prisma@7 --save-dev && npm install @prisma/client@7
+npx prisma@7 init --output ../generated/prisma
 ```
 
 You'll further need a database instance of your database provider of choice available. Refer to the respective documentation of the provider for setting up that instance.
@@ -324,7 +324,7 @@ npm run env -- npx prisma
 Next, install the required packages:
 
 ```terminal
-npm install @prisma/adapter-pg
+npm install @prisma/adapter-pg@7
 ```
 
 #### 3. Set `node_compat = true` in `wrangler.toml`
@@ -492,7 +492,7 @@ npm run env -- npx prisma
 Next, install the required packages:
 
 ```terminal
-npm install @prisma/adapter-planetscale
+npm install @prisma/adapter-planetscale@7
 ```
 
 #### 3. Migrate your database schema (if applicable)
@@ -633,7 +633,7 @@ npm run env -- npx prisma
 Next, install the required packages:
 
 ```terminal
-npm install @prisma/adapter-neon
+npm install @prisma/adapter-neon@7
 ```
 
 #### 3. Migrate your database schema (if applicable)

@@ -354,7 +354,7 @@ CONNECT EXISTING DATABASE:
   2. Run `npx prisma db pull` to introspect your database.
 
 CREATE NEW DATABASE:
-  Local: npx prisma dev (runs Postgres locally in your terminal)
+  Local: npx prisma@7 dev (runs Postgres locally in your terminal)
   Cloud: npx create-db (creates a free Prisma Postgres database)
 
   Then, define your models in `prisma/schema.prisma` and run `npx prisma migrate dev` to apply your schema.
@@ -400,7 +400,7 @@ CONNECT EXISTING DATABASE:
   2. Run `npx prisma db pull` to introspect your database.
 
 CREATE NEW DATABASE:
-  Local: npx prisma dev (runs Postgres locally in your terminal)
+  Local: npx prisma@7 dev (runs Postgres locally in your terminal)
   Cloud: npx create-db (creates a free Prisma Postgres database)
 
   Then, define your models in `prisma/schema.prisma` and run `npx prisma migrate dev` to apply your schema.
@@ -447,7 +447,7 @@ CONNECT EXISTING DATABASE:
   2. Run `npx prisma db pull` to introspect your database.
 
 CREATE NEW DATABASE:
-  Local: npx prisma dev (runs Postgres locally in your terminal)
+  Local: npx prisma@7 dev (runs Postgres locally in your terminal)
   Cloud: npx create-db (creates a free Prisma Postgres database)
 
   Then, define your models in `prisma/schema.prisma` and run `npx prisma migrate dev` to apply your schema.
@@ -493,7 +493,7 @@ CONNECT EXISTING DATABASE:
   2. Run `npx prisma db pull` to introspect your database.
 
 CREATE NEW DATABASE:
-  Local: npx prisma dev (runs Postgres locally in your terminal)
+  Local: npx prisma@7 dev (runs Postgres locally in your terminal)
   Cloud: npx create-db (creates a free Prisma Postgres database)
 
   Then, define your models in `prisma/schema.prisma` and run `npx prisma migrate dev` to apply your schema.

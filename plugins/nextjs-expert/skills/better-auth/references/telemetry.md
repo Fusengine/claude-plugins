@@ -37,7 +37,7 @@ Better Auth collects anonymous usage data to improve the library.
 - Plugins used (names only)
 - Adapter type
 
-## What's NOT Collected
+## What's not collected
 
 - User data
 - Credentials

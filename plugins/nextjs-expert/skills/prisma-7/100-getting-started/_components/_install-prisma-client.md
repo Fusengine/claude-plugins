@@ -7,7 +7,7 @@ To get started with Prisma Client, first install the required packages:
 {props.database === 'prisma-postgres' && (
 <>
 <CodeBlock language="terminal">
-{`npm install @prisma/client @prisma/extension-accelerate`}
+{`npm install @prisma/client@7 @prisma/extension-accelerate`}
 </CodeBlock>
 </>
 )}
@@ -15,7 +15,7 @@ To get started with Prisma Client, first install the required packages:
 {props.database === 'postgresql' && (
 <>
 <CodeBlock language="terminal">
-{`npm install @prisma/client @prisma/adapter-pg`}
+{`npm install @prisma/client@7 @prisma/adapter-pg@7`}
 </CodeBlock>
 </>
 )}
@@ -23,7 +23,7 @@ To get started with Prisma Client, first install the required packages:
 {props.database === 'mysql' && (
 <>
 <CodeBlock language="terminal">
-{`npm install @prisma/client @prisma/adapter-mariadb`}
+{`npm install @prisma/client@7 @prisma/adapter-mariadb@7`}
 </CodeBlock>
 </>
 )}
@@ -31,7 +31,7 @@ To get started with Prisma Client, first install the required packages:
 {props.database === 'sqlite' && (
 <>
 <CodeBlock language="terminal">
-{`npm install @prisma/client @prisma/adapter-better-sqlite3`}
+{`npm install @prisma/client@7 @prisma/adapter-better-sqlite3@7`}
 </CodeBlock>
 </>
 )}
@@ -39,7 +39,7 @@ To get started with Prisma Client, first install the required packages:
 {props.database === 'sqlserver' && (
 <>
 <CodeBlock language="terminal">
-{`npm install @prisma/client @prisma/adapter-mssql`}
+{`npm install @prisma/client@7 @prisma/adapter-mssql@7`}
 </CodeBlock>
 </>
 )}
@@ -47,7 +47,7 @@ To get started with Prisma Client, first install the required packages:
 {props.database === 'planetscale' && (
 <>
 <CodeBlock language="terminal">
-{`npm install @prisma/client @prisma/adapter-planetscale`}
+{`npm install @prisma/client@7 @prisma/adapter-planetscale@7`}
 </CodeBlock>
 </>
 )}
@@ -55,7 +55,7 @@ To get started with Prisma Client, first install the required packages:
 {props.database === 'cockroachdb' && (
 <>
 <CodeBlock language="terminal">
-{`npm install @prisma/client @prisma/adapter-pg`}
+{`npm install @prisma/client@7 @prisma/adapter-pg@7`}
 </CodeBlock>
 </>
 )}
@@ -63,7 +63,7 @@ To get started with Prisma Client, first install the required packages:
 {props.database === 'mongodb' && (
 <>
 <CodeBlock language="terminal">
-{`npm install @prisma/client`}
+{`npm install @prisma/client@7`}
 </CodeBlock>
 </>
 )}

@@ -85,7 +85,7 @@ If you are using Prisma with PostgreSQL, there is no need for `directUrl`, as Pr
 Install the latest version of Prisma Client and Accelerate Prisma Client extension
 
 ```terminal
-npm install @prisma/client@latest @prisma/extension-accelerate
+npm install @prisma/client@7 @prisma/extension-accelerate
 ```
 
 ### 2.3. Generate Prisma Client for Accelerate

@@ -23,7 +23,7 @@ This guide assumes you set up [Prisma Postgres](/postgres) instance with `prisma
 <cmd>
 
 ```terminal
-npx prisma@latest init --db
+npx prisma@7 init --db
 ```
 
 </cmd>
@@ -54,7 +54,7 @@ Connect Prisma ORM to your Prisma Postgres database with this URL:
 Go to https://pris.ly/ppg-init for detailed instructions.
 
 1. Install the Postgres adapter
-npm install @prisma/adapter-pg
+npm install @prisma/adapter-pg@7
 
 ...and add it to your Prisma Client instance:
 
@@ -172,8 +172,8 @@ Update `package.json` to enable ESM:
 Install the required dependencies to use Prisma Postgres:
 
 ```terminal
-npm install prisma --save-dev
-npm install @prisma/client @prisma/adapter-pg pg dotenv
+npm install prisma@7 --save-dev
+npm install @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
 ```
 
 Here's what each package does:

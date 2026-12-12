@@ -155,7 +155,7 @@ prisma init
 <cmdResult>
 
 ```code no-copy wrap
-npx prisma init
+npx prisma@7 init
 
 Initialized Prisma in your project
 
@@ -170,7 +170,7 @@ CONNECT EXISTING DATABASE:
   2. Run `npx prisma db pull` to introspect your database.
 
 CREATE NEW DATABASE:
-  Local: npx prisma dev (runs Postgres locally in your terminal)
+  Local: npx prisma@7 dev (runs Postgres locally in your terminal)
   Cloud: npx create-db (creates a free Prisma Postgres database)
 
   Then, define your models in `prisma/schema.prisma` and run `npx prisma migrate dev` to apply your schema.
@@ -230,7 +230,7 @@ Connect Prisma ORM to your Prisma Postgres database with this URL:
 Go to https://pris.ly/ppg-init for detailed instructions.
 
 1. Install the Postgres adapter
-npm install @prisma/adapter-pg
+npm install @prisma/adapter-pg@7
 
 ...and add it to your Prisma Client instance:
 
@@ -830,7 +830,7 @@ false
 If you're using an older version of Prisma, you can use this command by running:
 
 ```terminal
-npx prisma@latest debug
+npx prisma@7 debug
 ```
 
 ## `dev`
@@ -864,7 +864,7 @@ prisma dev
 <cmdResult>
 
 ```terminal no-copy wrap
-$ npx prisma dev
+$ npx prisma@7 dev
 Fetching latest updates for this subcommand...
 ✔  Great Success! 😉👍
 
@@ -884,19 +884,19 @@ Fetching latest updates for this subcommand...
 Stops one or more [local Prisma Postgres](/postgres/database/local-development) databases:
 
 ```terminal
-npx prisma dev stop <glob>
+npx prisma@7 dev stop <glob>
 ```
 
 `<glob>` is a placeholder for a glob pattern to specify which local Prisma Postgres instances should be stopped, for example:
 
 ```terminal
-npx prisma dev stop mydb # stops a DB called `mydb`
+npx prisma@7 dev stop mydb # stops a DB called `mydb`
 ```
 
 To stop all databases that begin with `mydb` (e.g. `mydb-dev` and `mydb-prod`), you can use a glob:
 
 ```
-npx prisma dev stop mydb* # stops all DBs starting with `mydb`
+npx prisma@7 dev stop mydb* # stops all DBs starting with `mydb`
 ```
 
 ### `dev rm`
@@ -904,19 +904,19 @@ npx prisma dev stop mydb* # stops all DBs starting with `mydb`
 Removes the data of one or more [local Prisma Postgres](/postgres/database/local-development) databases from your file system:
 
 ```terminal
-npx prisma dev rm <glob>
+npx prisma@7 dev rm <glob>
 ```
 
 `<glob>` is a placeholder for a glob pattern to specify which local Prisma Postgres instances should be removed, for example:
 
 ```terminal
-npx prisma dev stop mydb # stops a DB called `mydb`
+npx prisma@7 dev stop mydb # stops a DB called `mydb`
 ```
 
 To stop all databases that begin with `mydb` (e.g. `mydb-dev` and `mydb-prod`), you can use a glob:
 
 ```
-npx prisma dev stop mydb* # stops all DBs starting with `mydb`
+npx prisma@7 dev stop mydb* # stops all DBs starting with `mydb`
 ```
 
 

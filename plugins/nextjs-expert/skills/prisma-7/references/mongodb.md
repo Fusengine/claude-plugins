@@ -16,7 +16,7 @@ MongoDB support status and migration guidance for Prisma 7.
 
 ## Support Status
 
-**MongoDB is NOT supported in any Prisma 7.x release (7.0 - 7.10)**
+**MongoDB is not supported in any Prisma 7.x release (7.0 - 7.10)**
 
 - Prisma v6 and earlier: Full MongoDB support ✅ (use v6.19, the latest v6 line)
 - Prisma v7.0 - v7.10: Not supported ❌

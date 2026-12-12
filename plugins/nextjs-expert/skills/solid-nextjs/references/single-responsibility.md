@@ -114,13 +114,13 @@ app/(auth)/login/page.tsx                        → Orchestrator only
 
 ### Pages (`app/*/page.tsx`)
 
-Pages should ONLY:
+Pages should only:
 - Import from `modules/`
 - Call services for data
 - Compose components
 - Handle layout
 
-Pages should NEVER:
+Pages should never:
 - Define types (→ `modules/[feature]/src/interfaces/`)
 - Contain business logic (→ `modules/[feature]/src/services/`)
 - Have complex state (→ `modules/[feature]/src/hooks/`)

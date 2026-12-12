@@ -52,42 +52,42 @@ Depending on the database you use, you need to install a different driver adapte
 <TabbedContent code>
 <TabItem value="PostgreSQL">
 ```terminal
-npm install @prisma/adapter-pg
+npm install @prisma/adapter-pg@7
 ```
 </TabItem>
 <TabItem value="SQLite">
 ```terminal
-npm install @prisma/adapter-better-sqlite3
+npm install @prisma/adapter-better-sqlite3@7
 ```
 </TabItem>
 <TabItem value="D1">
 ```terminal
-npm install @prisma/adapter-d1
+npm install @prisma/adapter-d1@7
 ```
 </TabItem>
 <TabItem value="MySQL/MariaDB">
 ```terminal
-npm install @prisma/adapter-mariadb
+npm install @prisma/adapter-mariadb@7
 ```
 </TabItem>
 <TabItem value="PlanetScale">
 ```terminal
-npm install @prisma/adapter-planetscale
+npm install @prisma/adapter-planetscale@7
 ```
 </TabItem>
 <TabItem value="MSSQL">
 ```terminal
-npm install @prisma/adapter-mssql
+npm install @prisma/adapter-mssql@7
 ```
 </TabItem>
 <TabItem value="CockroachDB">
 ```terminal
-npm install @prisma/adapter-pg
+npm install @prisma/adapter-pg@7
 ```
 </TabItem>
 <TabItem value="Neon Serverless">
 ```terminal
-npm install @prisma/adapter-neon
+npm install @prisma/adapter-neon@7
 ```
 </TabItem>
 </TabbedContent>
@@ -289,42 +289,42 @@ Depending on the database you use, you need to install a different driver adapte
 <TabbedContent code>
 <TabItem value="PostgreSQL">
 ```terminal
-npm install @prisma/adapter-pg
+npm install @prisma/adapter-pg@7
 ```
 </TabItem>
 <TabItem value="SQLite">
 ```terminal
-npm install @prisma/adapter-better-sqlite3
+npm install @prisma/adapter-better-sqlite3@7
 ```
 </TabItem>
 <TabItem value="D1">
 ```terminal
-npm install @prisma/adapter-d1
+npm install @prisma/adapter-d1@7
 ```
 </TabItem>
 <TabItem value="MySQL/MariaDB">
 ```terminal
-npm install @prisma/adapter-mariadb
+npm install @prisma/adapter-mariadb@7
 ```
 </TabItem>
 <TabItem value="PlanetScale">
 ```terminal
-npm install @prisma/adapter-planetscale
+npm install @prisma/adapter-planetscale@7
 ```
 </TabItem>
 <TabItem value="MSSQL">
 ```terminal
-npm install @prisma/adapter-mssql
+npm install @prisma/adapter-mssql@7
 ```
 </TabItem>
 <TabItem value="CockroachDB">
 ```terminal
-npm install @prisma/adapter-pg
+npm install @prisma/adapter-pg@7
 ```
 </TabItem>
 <TabItem value="Neon Serverles">
 ```terminal
-npm install @prisma/adapter-neon
+npm install @prisma/adapter-neon@7
 ```
 </TabItem>
 </TabbedContent>

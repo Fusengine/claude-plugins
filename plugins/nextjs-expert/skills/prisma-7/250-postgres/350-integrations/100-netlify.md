@@ -118,11 +118,11 @@ In this section, you are going to add Prisma Postgres to the starter project _on
 1. Navigate into the project directory, e.g.: `cd next-platform-starter`.
 1. Install the Prisma CLI as a development dependency:
     ```terminal
-    npm install prisma --save-dev
+    npm install prisma@7 --save-dev
     ```
 1. Initialize Prisma ORM to create Prisma schema, config and `.env` file:
     ```terminal
-    npx prisma init
+    npx prisma@7 init
     ```
 
 #### 3.2. Run migration and create sample data

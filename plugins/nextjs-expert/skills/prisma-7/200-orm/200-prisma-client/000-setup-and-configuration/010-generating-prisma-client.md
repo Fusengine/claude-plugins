@@ -43,7 +43,7 @@ To generate and instantiate Prisma Client:
 1. Ensure that you have [Prisma CLI installed on your machine](/orm/tools/prisma-cli#installation).
 
    ```terminal
-   npm install prisma --save-dev
+   npm install prisma@7 --save-dev
    ```
 
 1. Add the following `generator` definition to your Prisma schema:
@@ -64,7 +64,7 @@ To generate and instantiate Prisma Client:
 1. Install the `@prisma/client` npm package:
 
    ```terminal
-   npm install @prisma/client
+   npm install @prisma/client@7
    ```
 
 1. Generate Prisma Client with the following command:

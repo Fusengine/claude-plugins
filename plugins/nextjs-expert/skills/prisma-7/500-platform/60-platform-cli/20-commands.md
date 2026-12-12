@@ -21,6 +21,12 @@ To get started, ensure you have the [Prisma CLI](/orm/tools/prisma-cli) updated 
 
 :::
 
+:::warning
+
+Removed from later 7.x CLIs: the commands below only exist up to Prisma CLI 7.4 (the examples pin `prisma@7.4`). Prisma CLI 7.5.0 and 7.10.1 keep only `prisma platform status`, and Prisma 8 uses top-level commands such as `prisma auth login`. Verified with `npx prisma@7.4 platform auth show --early-access` (works) versus `npx prisma@7.5.0 platform auth show --early-access` and `npx prisma@7 platform auth show --early-access` ("Unknown command or parameter auth").
+
+:::
+
 ## Authentication
 
 ### `platform`
@@ -30,7 +36,7 @@ To get started, ensure you have the [Prisma CLI](/orm/tools/prisma-cli) updated 
 Opens a browser window that allows you to log into your Prisma Data Platform account or create a new one. Currently, GitHub is the only supported login method. We do have plan to add support for signing in with Google and email/password.
 
 ```bash
-npx prisma platform auth login --early-access
+npx prisma@7.4 platform auth login --early-access
 ```
 
 #### `auth logout`
@@ -38,7 +44,7 @@ npx prisma platform auth login --early-access
 Logs out of your Prisma Data Platform account.
 
 ```bash
-npx prisma platform auth logout --early-access
+npx prisma@7.4 platform auth logout --early-access
 ```
 
 #### `auth show`
@@ -46,7 +52,7 @@ npx prisma platform auth logout --early-access
 Displays information about the currently authenticated user.
 
 ```bash
-npx prisma platform auth show --early-access
+npx prisma@7.4 platform auth show --early-access
 ```
 
 ### Workspace Management
@@ -58,7 +64,7 @@ npx prisma platform auth show --early-access
 Lists all workspaces available to your account.
 
 ```bash
-npx prisma platform workspace show --early-access
+npx prisma@7.4 platform workspace show --early-access
 ```
 
 ### Project Management
@@ -70,7 +76,7 @@ npx prisma platform workspace show --early-access
 Lists all projects within the specified workspace.
 
 ```bash
-npx prisma platform project show \
+npx prisma@7.4 platform project show \
 --workspace $INSERT_WORKSPACE_ID \
 --early-access
 ```
@@ -86,7 +92,7 @@ npx prisma platform project show \
 Creates a new project within the specified workspace.
 
 ```bash
-npx prisma platform project create \
+npx prisma@7.4 platform project create \
 --workspace $INSERT_WORKSPACE_ID \
 --name "INSERT_PROJECT_NAME" \
 --early-access
@@ -104,7 +110,7 @@ npx prisma platform project create \
 Deletes the specified project.
 
 ```bash
-npx prisma platform project delete \
+npx prisma@7.4 platform project delete \
 --project $INSERT_PROJECT_ID \
 --early-access
 ```
@@ -124,7 +130,7 @@ npx prisma platform project delete \
 Lists all environments within the specified project.
 
 ```bash
-npx prisma platform environment show \
+npx prisma@7.4 platform environment show \
 --project $INSERT_PROJECT_ID \
 --early-access
 ```
@@ -140,7 +146,7 @@ npx prisma platform environment show \
 Creates a new environment within the specified project.
 
 ```bash
-npx prisma platform environment create \
+npx prisma@7.4 platform environment create \
 --project $INSERT_PROJECT_ID \
 --name $INSERT_ENVIRONMENT_NAME \
 --early-access
@@ -158,7 +164,7 @@ npx prisma platform environment create \
 Deletes the specified environment.
 
 ```bash
-npx prisma platform environment delete \
+npx prisma@7.4 platform environment delete \
 --environment $INSERT_ENVIRONMENT_ID \
 --early-access
 ```
@@ -178,7 +184,7 @@ npx prisma platform environment delete \
 Lists all API keys for the specified environment.
 
 ```bash
-npx prisma platform apikey show \
+npx prisma@7.4 platform apikey show \
 --environment $INSERT_ENVIRONMENT_ID \
 --early-access
 ```
@@ -194,7 +200,7 @@ npx prisma platform apikey show \
 Creates a new API key for the specified project.
 
 ```bash
-npx prisma platform apikey create \
+npx prisma@7.4 platform apikey create \
 --environment $INSERT_ENVIRONMENT_ID \
 --name $INSERT_API_KEY_NAME \
 --early-access
@@ -212,7 +218,7 @@ npx prisma platform apikey create \
 Deletes the specified API Key.
 
 ```bash
-npx prisma platform apikey delete \
+npx prisma@7.4 platform apikey delete \
 --apikey $INSERT_API_KEY_ID \
 --early-access
 ```
@@ -232,7 +238,7 @@ npx prisma platform apikey delete \
 Enables Prisma Accelerate for the specified environment.
 
 ```bash
-npx prisma platform accelerate enable \
+npx prisma@7.4 platform accelerate enable \
 --environment $INSERT_ENVIRONMENT_ID \
 --url "postgresql://username:password@host:port/database" \
 --region $INSERT_CONNECTION_POOL_REGION \
@@ -254,7 +260,7 @@ npx prisma platform accelerate enable \
 Disables Prisma Accelerate for the specified environment.
 
 ```bash
-npx prisma platform accelerate disable \
+npx prisma@7.4 platform accelerate disable \
 --environment $INSERT_ENVIRONMENT_ID \
 --early-access
 ```

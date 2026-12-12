@@ -73,7 +73,7 @@ modules/cores/
 
 ### Rules
 
-- Contains ONLY what's used by 2+ features
+- Contains only what's used by 2+ features
 - No feature-specific business logic
 - Stable, rarely changes
 - Any module can import from `cores`
@@ -117,7 +117,7 @@ modules/[feature]/
 ### Rules
 
 - Self-contained: has everything for the feature
-- Types in `src/interfaces/` ONLY
+- Types in `src/interfaces/` only
 - No imports from another feature (except cores)
 - Can be deleted without breaking the rest
 

@@ -78,8 +78,8 @@ This will generate a `package.json` file:
 Next, install the Prisma CLI as a development dependency and Express.js for the server:
 
 ```terminal
-npm install prisma @types/pg --save-dev
-npm install @prisma/client @prisma/adapter-pg pg dotenv express
+npm install prisma@7 @types/pg --save-dev
+npm install @prisma/client@7 @prisma/adapter-pg@7 pg dotenv express
 ```
 
 :::info
@@ -93,7 +93,7 @@ If you are using a different database provider (MySQL, SQL Server, SQLite), inst
 Now, initialize Prisma to generate the necessary files:
 
 ```terminal
-npx prisma init --output ../generated/prisma
+npx prisma@7 init --output ../generated/prisma
 ```
 
 This creates:  

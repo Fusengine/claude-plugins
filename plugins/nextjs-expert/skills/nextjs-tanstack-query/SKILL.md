@@ -20,9 +20,9 @@ Covers serializable query keys, `staleTime` tuning on prefetched queries to avoi
 
 TanStack Query v5 provides powerful server state management with Next.js 16 integration.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing data fetching patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest TanStack Query v5 docs

@@ -72,7 +72,7 @@ type Post = {
 }
 ```
 
-**CRITICAL**: Always include `relationMode = "prisma"` in datasource for PlanetScale.
+**Critical**: Always include `relationMode = "prisma"` in datasource for PlanetScale.
 
 ---
 

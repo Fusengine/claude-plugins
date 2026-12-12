@@ -47,8 +47,8 @@ npm init -y
 Install application and development dependencies:
 
 ```terminal
-npm install express cors dotenv @prisma/client @prisma/adapter-pg pg
-npm install -D prisma typescript tsx @types/pg
+npm install express cors dotenv @prisma/client@7 @prisma/adapter-pg@7 pg
+npm install -D prisma@7 typescript tsx @types/pg
 ```
 
 :::info
@@ -60,7 +60,7 @@ If you are using a different database provider (MySQL, SQL Server, SQLite), inst
 Then, initialize your Prisma setup:
 
 ```terminal
-npx prisma init
+npx prisma@7 init
 ```
 
 This creates:

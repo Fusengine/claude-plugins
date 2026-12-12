@@ -32,7 +32,7 @@ Prisma Optimize is intended for use in local environments. Learn more in the [FA
 Install Prisma Client and the Optimize extension:
 
 ```bash
-npm install @prisma/client@latest @prisma/extension-optimize
+npm install @prisma/client@7 @prisma/extension-optimize
 ```
 
 <details>

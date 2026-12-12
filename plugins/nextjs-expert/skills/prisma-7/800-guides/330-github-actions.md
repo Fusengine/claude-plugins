@@ -44,8 +44,8 @@ By the end of this section, your project will be fully prepared to use Prisma bo
 To get started with Prisma, install the required dependencies:
 
 ```terminal
-npm install prisma tsx @types/pg dotenv --save-dev
-npm install @prisma/client @prisma/adapter-pg pg
+npm install prisma@7 tsx @types/pg dotenv --save-dev
+npm install @prisma/client@7 @prisma/adapter-pg@7 pg
 ```
 
 :::info
@@ -57,7 +57,7 @@ If you are using a different database provider (MySQL, SQL Server, SQLite), inst
 Once installed, initialize Prisma:
 
 ```terminal
-npx prisma init --db --output ../src/generated/prisma
+npx prisma@7 init --db --output ../src/generated/prisma
 ```
 
 This creates:

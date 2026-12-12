@@ -72,7 +72,7 @@ You can also install `prisma@6` and `@prisma/client@6` to automatically get the 
 Create a new Prisma schema file:
 
 ```terminal
-npx prisma init --datasource-provider mongodb --output ../generated/prisma
+npx prisma@6.19 init --datasource-provider mongodb --output ../generated/prisma
 ```
 
 This command creates:

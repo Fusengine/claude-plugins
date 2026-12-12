@@ -62,7 +62,7 @@ npm install @prisma/ppg
 <TabItem value="With Prisma ORM">
 
 ```terminal
-npm install @prisma/ppg @prisma/adapter-ppg
+npm install @prisma/ppg @prisma/adapter-ppg@7
 ```
 
 </TabItem>

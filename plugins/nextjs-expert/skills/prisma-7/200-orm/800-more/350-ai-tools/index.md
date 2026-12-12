@@ -10,7 +10,7 @@ hide_table_of_contents: true
 Scaffold a new Prisma project with a new database using the `prisma init --prompt` command:
 
 ```terminal
-npx prisma init --prompt "Simple habit tracker application"
+npx prisma@7 init --prompt "Simple habit tracker application"
 ```
 
 This will generate a Prisma schema based on the prompt and deploy it to a fresh [Prisma Postgres](/postgres) instance.

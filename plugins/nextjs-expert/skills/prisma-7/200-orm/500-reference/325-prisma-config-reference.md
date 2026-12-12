@@ -722,7 +722,7 @@ npm exec prisma -- --config ../prisma.config.ts validate
 
 ### Global Prisma installations
 
-If Prisma is installed globally (`npm i -g prisma`), it may not find your `prisma.config.ts` or `prisma/config` module by default.
+If Prisma is installed globally (`npm i -g prisma@7`), it may not find your `prisma.config.ts` or `prisma/config` module by default.
 To avoid issues:
 
 - Prefer local Prisma installations in your project.

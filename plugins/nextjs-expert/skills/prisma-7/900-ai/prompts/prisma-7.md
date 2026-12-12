@@ -83,8 +83,8 @@ alwaysApply: false
 ## 1) Dependencies
 
 - Upgrade/install:
-    - Dev: `prisma@latest` (7.0.0), `tsx`, `dotenv` (skip if Bun).
-    - Runtime: `@prisma/client@latest` (7.0.0).
+    - Dev: `prisma@7` (7.0.0), `tsx`, `dotenv` (skip if Bun).
+    - Runtime: `@prisma/client@7` (7.0.0).
     - **One** database adapter that matches the datasource:
         - Postgres: `@prisma/adapter-ppg`
         - SQLite: `@prisma/adapter-better-sqlite3`

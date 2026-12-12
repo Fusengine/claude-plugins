@@ -18,9 +18,9 @@ Covers the full surface — 40+ OAuth providers (Google, GitHub, Discord, Apple,
 
 TypeScript-first authentication library with 40+ OAuth providers and 20+ plugins.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing auth setup and patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest Better Auth docs via Context7/Exa
@@ -62,6 +62,8 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 | 1.7 | `oidcProvider` removed; generic OAuth providers use `signIn.social` (no `genericOAuthClient`); DB joins via `advanced.database.joins`; accounts keyed on `(issuer, accountId)`; `twoFactor.enable` returns a `method`-discriminated response; MCP → `@better-auth/mcp`; SCIM decoupled from organization |
 
 After upgrading to 1.7, regenerate the schema (`npx auth@latest generate`) and follow the official 1.7 upgrade guide.
+
+**Security: patched minimum.** Pin `better-auth` (and any `@better-auth/*` package) to **1.7.16 or later**; latest at time of writing is 1.7.30. Advisories fixed on the 1.7 line: 1.7.3 (SSO provider cross-login), 1.7.7 (OAuth state used as magic link, OAuth Proxy sign-in as another user, critical/high), 1.7.16 (2026-11-03: unverified provider email treated as verified, email OTP attempt race, email-change links, revoked sessions valid with secondary storage or cookie cache, phone numbers claimed before verification, `@better-auth/expo` authorization proxy critical, `@better-auth/electron`, Stripe, passkey origin check, and more). Full list with patched versions: https://github.com/better-auth/better-auth/security/advisories. Upgrade note from 1.7.16: `/admin/update-user` changing a phone number now needs the `user:set-phone` permission, so add `set-phone` to custom admin access-control statements (https://github.com/better-auth/better-auth/releases/tag/v1.7.16). Check the advisories page for anything newer before pinning.
 
 ---
 

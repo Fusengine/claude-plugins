@@ -269,14 +269,14 @@ Use the `terminal` language meta string for CLI commands - this type of code blo
 
 ````
 ```terminal
-npm install prisma
+npm install prisma@7
 ```
 ````
 
 For example:
 
 ```terminal
-npm install prisma
+npm install prisma@7
 ```
 
 ### Use `npm` as the default package manager

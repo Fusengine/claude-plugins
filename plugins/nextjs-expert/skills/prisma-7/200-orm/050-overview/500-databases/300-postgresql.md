@@ -59,7 +59,7 @@ This section explains how you can use it with Prisma ORM and the `@prisma/adapte
 First, install Prisma ORM's driver adapter for `pg`:
 
 ```terminal
-npm install @prisma/adapter-pg
+npm install @prisma/adapter-pg@7
 ```
 
 ### 2. Instantiate Prisma Client using the driver adapter

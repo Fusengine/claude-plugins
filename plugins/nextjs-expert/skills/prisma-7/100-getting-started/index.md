@@ -36,7 +36,7 @@ import {
 [**Prisma ORM**](/orm/overview/introduction/what-is-prisma) is an open-source ORM that provides fast, type-safe access to Postgres, MySQL, SQLite, and more databases, and runs smoothly across Node.js, Bun, and Deno.
 
 ```terminal always-copy
-npx prisma init --db
+npx prisma@7 init --db
 ```
 </BorderBox >
       

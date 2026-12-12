@@ -38,13 +38,13 @@ cd d1-tutorial
 And initialize Prisma ORM in the project:
 
 ```bash
-npx prisma init --datasource-provider sqlite
+npx prisma@7 init --datasource-provider sqlite
 ```
 
 And install the Prisma ORM CLI as a development dependency:
 
 ```bash
-npm install --save-dev prisma
+npm install --save-dev prisma@7
 ```
 
 ## 2. Configure Prisma schema
@@ -76,7 +76,7 @@ model User {
 Next, install the required packages:
 
 ```terminal
-npm install @prisma/client @prisma/adapter-d1 dotenv
+npm install @prisma/client@7 @prisma/adapter-d1@7 dotenv
 ```
 
 Also, be sure to use a version of the Wrangler CLI that's above [`wrangler@^3.39.0`](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%403.39.0), otherwise the `--remote` flag that's used in the next sections won't be available.

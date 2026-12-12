@@ -39,12 +39,12 @@ To follow this guide, ensure you have the following:
 2. Navigate into the project directory and install Prisma ORM dependencies along with the PostgreSQL driver adapter:
     ```terminal
     cd hello-world
-    npm install @prisma/client @prisma/adapter-pg pg dotenv tsx
-    npm install -D prisma @types/pg
+    npm install @prisma/client@7 @prisma/adapter-pg@7 pg dotenv tsx
+    npm install -D prisma@7 @types/pg
     ```
 3. Initialize Prisma with PostgreSQL by running:
     ```terminal
-    npx prisma init --db
+    npx prisma@7 init --db
     ```
 
 ## 2. Configure Prisma

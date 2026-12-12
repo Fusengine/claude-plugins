@@ -29,13 +29,13 @@ If you already have a project using Prisma ORM, you can skip the first two steps
 Start by installing the Prisma CLI in your project:
 
 ```
-npm install prisma --save-dev
+npm install prisma@7 --save-dev
 ```
 
 Then, run the following command to initialize a new project:
 
 ```
-npx prisma init
+npx prisma@7 init
 ```
 
 This will create a new `prisma` directory with a `schema.prisma` file and add a `.env` file with the `DATABASE_URL` environment variable.

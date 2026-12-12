@@ -57,7 +57,7 @@ This section explains how you can use it with Prisma ORM and the `@prisma/adapte
 First, install Prisma ORM's driver adapter for `node-mssql`:
 
 ```terminal
-npm install @prisma/adapter-mssql
+npm install @prisma/adapter-mssql@7
 ```
 
 ### 2. Instantiate Prisma Client using the driver adapter

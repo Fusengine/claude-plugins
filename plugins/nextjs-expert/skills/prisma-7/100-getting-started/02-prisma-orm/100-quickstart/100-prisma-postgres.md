@@ -26,8 +26,8 @@ import NextSteps from '../../_components/_next-steps.mdx'
 Install the packages needed for this quickstart:
 
 ```terminal
-npm install prisma @types/node @types/pg --save-dev 
-npm install @prisma/client @prisma/adapter-pg pg dotenv
+npm install prisma@7 @types/node @types/pg --save-dev 
+npm install @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
 ```
 
 Here's what each package does:
@@ -77,7 +77,7 @@ npx prisma
 Next, set up your Prisma ORM project by creating your [Prisma Schema](/orm/prisma-schema) file with the following command:
 
 ```terminal
-npx prisma init --db --output ../generated/prisma
+npx prisma@7 init --db --output ../generated/prisma
 ```
 
 :::info

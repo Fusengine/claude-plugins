@@ -148,8 +148,9 @@ UPDATE posts SET slug = lower(replace(title, ' ', '-'));
 ## Squashing Migrations
 
 ```bash
-# 1. Backup current data
-bunx prisma db dump > backup.sql
+# 1. Backup current data with your database's own tool (Prisma CLI has no `db dump`),
+#    e.g. PostgreSQL:
+pg_dump "$DATABASE_URL" > backup.sql
 
 # 2. Delete migration folder
 rm -rf prisma/migrations

@@ -20,8 +20,8 @@ import NextSteps from '../../_components/_next-steps.mdx'
 Navigate to your existing project directory and install the required dependencies:
 
 ```terminal
-npm install prisma @types/node @types/mssql --save-dev
-npm install @prisma/client @prisma/adapter-mssql dotenv
+npm install prisma@7 @types/node @types/mssql --save-dev
+npm install @prisma/client@7 @prisma/adapter-mssql@7 dotenv
 ```
 
 Here's what each package does:
@@ -37,7 +37,7 @@ Here's what each package does:
 Set up your Prisma ORM project by creating your [Prisma Schema](/orm/prisma-schema) file with the following command:
 
 ```terminal
-npx prisma init --datasource-provider sqlserver --output ../generated/prisma
+npx prisma@7 init --datasource-provider sqlserver --output ../generated/prisma
 ```
 
 This command does a few things:

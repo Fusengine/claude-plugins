@@ -69,7 +69,7 @@ The remote Prisma MCP server follows the standard JSON-based configuration for M
 You can start the local MCP server as follows:
 
 ```terminal
-npx -y prisma mcp
+npx -y prisma@7 mcp
 ```
 
 :::tip
@@ -99,7 +99,7 @@ The local Prisma MCP server follows the standard JSON-based configuration for MC
   "mcpServers": {
     "Prisma-Local": {
       "command": "npx",
-      "args": ["-y", "prisma", "mcp"]
+      "args": ["-y", "prisma@7", "mcp"]
     }
   }
 }
@@ -151,7 +151,7 @@ If your browser blocks the link, [you can set it up manually](https://code.visua
   "servers": {
     "Prisma-Local": {
       "command": "npx",
-      "args": ["-y", "prisma", "mcp"]
+      "args": ["-y", "prisma@7", "mcp"]
     },
     "Prisma-Remote": {
       "command": "npx",
@@ -188,7 +188,7 @@ When opening the **Cursor Settings**, you can add the Prisma MCP Server as follo
       "mcpServers": {
         "Prisma-Local": {
           "command": "npx",
-          "args": ["-y", "prisma", "mcp"]
+          "args": ["-y", "prisma@7", "mcp"]
         },
         "Prisma-Remote": {
           "command": "npx",
@@ -207,7 +207,7 @@ Adding it via the  **Cursor Settings** settings will modify the global `~/.curso
   "mcpServers": {
     "Prisma-Local": {
       "command": "npx",
-      "args": ["-y", "prisma", "mcp"]
+      "args": ["-y", "prisma@7", "mcp"]
     },
     "Prisma-Remote": {
       "command": "npx",
@@ -227,7 +227,7 @@ If you want the Prisma MCP server to be available only in specific Cursor projec
   "mcpServers": {
     "Prisma-Local": {
       "command": "npx",
-      "args": ["-y", "prisma", "mcp"]
+      "args": ["-y", "prisma@7", "mcp"]
     },
     "Prisma-Remote": {
       "command": "npx",
@@ -257,7 +257,7 @@ When opening the **Windsurf Settings** (via **Windsurf - Settings** > **Advanced
       "mcpServers": {
         "Prisma-Local": {
           "command": "npx",
-          "args": ["-y", "prisma", "mcp"]
+          "args": ["-y", "prisma@7", "mcp"]
         },
         "Prisma-Remote": {
           "command": "npx",
@@ -276,7 +276,7 @@ Adding it via the  **Windsurf Settings** will modify the global `~/.codeium/wind
   "mcpServers": {
     "Prisma-Local": {
       "command": "npx",
-      "args": ["-y", "prisma", "mcp"]
+      "args": ["-y", "prisma@7", "mcp"]
     },
     "Prisma-Remote": {
       "command": "npx",
@@ -297,7 +297,7 @@ You can add the Prisma MCP to Warp as a globally available tool. First, [visit y
     "command": "npx",
     "args": [
       "-y",
-      "prisma",
+      "prisma@7",
       "mcp"
     ],
     "env": {},
@@ -313,10 +313,10 @@ To learn more about Warp's MCP integration, visit the [Warp MCP docs](https://do
 
 ### Claude Code
 
-Claude Code is a terminal-based AI tool where you can add MCP server using the `claud mcp add` command for the local MCP server:
+Claude Code is a terminal-based AI tool where you can add MCP server using the `claude mcp add` command for the local MCP server (Prisma 7 only):
 
 ```terminal
-claude mcp add prisma-local npx prisma mcp
+claude mcp add prisma-local -- npx -y prisma@7 mcp
 ```
 
 or for the remote MCP server:
@@ -341,7 +341,7 @@ Then add the JSON snippet to that configuration file:
   "mcpServers": {
     "Prisma-Local": {
       "command": "npx",
-      "args": ["-y", "prisma", "mcp"]
+      "args": ["-y", "prisma@7", "mcp"]
     },
     "Prisma-Remote": {
       "command": "npx",
@@ -386,7 +386,7 @@ async def main():
     async with MCPServerStdio(
         params={
             "command": "npx",
-            "args": ["-y", "prisma", "mcp"]
+            "args": ["-y", "prisma@7", "mcp"]
         }
     ) as local_server, MCPServerStdio(
         params={

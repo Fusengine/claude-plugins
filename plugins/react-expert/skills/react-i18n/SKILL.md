@@ -14,9 +14,9 @@ Also covers React 19 Suspense integration, the `Trans` component for JSX inside 
 
 # react-i18next for React 19
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing i18n setup and translation patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest react-i18next/i18next docs via Context7/Exa
@@ -26,9 +26,9 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ---
 
-## MANDATORY: SOLID Principles
+## SOLID Principles (mandatory)
 
-**ALWAYS apply SOLID principles from `solid-react` skill.**
+**Apply the SOLID principles from the `solid-react` skill.**
 
 → See `../solid-react/SKILL.md` for complete rules
 
@@ -60,6 +60,10 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 | `react-i18next` | React bindings | ~12KB |
 | `i18next-http-backend` | Lazy loading | ~5KB |
 | `i18next-browser-languagedetector` | Auto-detection | ~8KB |
+
+Current majors (verified 2026-12-12): `i18next` 27.x and `react-i18next` 18.x (peer `i18next >= 27.0.1`, React >= 18, Node >= 22). Keep `i18next >= 26.3.4` at minimum: earlier versions are affected by GHSA-6jcc-5g8w-32mx (`addResourceBundle` with `overwrite: true` can corrupt built-in objects, denial of service).
+
+i18next 27 breaking changes to check when upgrading (migration guide: https://www.i18next.com/misc/migration-guide): `fallbackLng` now defaults to `false` (always set it), `returnEmptyString` defaults to `false`, `strictInterpolationChecks` is `true` for typed resources (`t()` needs its options for `{{variables}}`), `compatibilityJSON` is removed.
 
 ---
 

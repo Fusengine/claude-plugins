@@ -24,7 +24,7 @@ related: templates/reset-form.md
 - Clearing multi-step form data
 
 ### Key Points
-- Resets ALL fields simultaneously
+- Resets all fields simultaneously
 - Clears touched/error state by default
 - Preserves field definitions and structure
 - Synchronous operation

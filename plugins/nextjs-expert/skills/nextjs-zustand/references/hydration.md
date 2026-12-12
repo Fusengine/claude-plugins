@@ -64,8 +64,10 @@ import { useSettingsStore } from '../stores/settings.store'
 
 export function StoreInitializer() {
   useEffect(() => {
-    // Manually rehydrate after mount
-    useSettingsStore.persist.rehydrate()
+    // Manually rehydrate after mount. Since zustand 5.1.0 rehydrate() returns
+    // a Promise<void>: await it (or chain .then) when later code needs the
+    // hydrated state, and use onFinishHydration / hasHydrated() for UI gating.
+    void useSettingsStore.persist.rehydrate()
   }, [])
 
   return null

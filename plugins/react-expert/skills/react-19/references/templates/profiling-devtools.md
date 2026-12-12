@@ -261,7 +261,7 @@ function Dashboard() {
 ## Why Did You Render (Development)
 
 ```typescript
-// wdyr.ts - import at app entry BEFORE React
+// wdyr.ts - import at app entry before React
 import React from 'react'
 
 if (process.env.NODE_ENV === 'development') {

@@ -73,7 +73,7 @@ export function UserCard({
   useTheme = true,
   useFeatureFlags = false
 }: UserCardProps) {
-  // Conditional context - NOT possible with useContext
+  // Conditional context - not possible with useContext
   const theme = useTheme ? use(ThemeContext) : null
   const flags = useFeatureFlags ? use(FeatureFlagsContext) : null
 
@@ -297,7 +297,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 ## Migration from React 18
 
 ```typescript
-// BEFORE (React 18)
+// Before (React 18)
 <ThemeContext.Provider value={{ theme, toggleTheme }}>
   {children}
 </ThemeContext.Provider>
@@ -307,7 +307,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   {children}
 </ThemeContext>
 
-// BEFORE (useContext)
+// Before (useContext)
 const theme = useContext(ThemeContext)
 
 // AFTER (use - especially for conditional)

@@ -14,9 +14,9 @@ Also documents all classic hooks (useState, useEffect, useLayoutEffect, useRef, 
 
 # React 19.3 Core Features
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing React patterns and component structure
 2. **fuse-ai-pilot:research-expert** - Verify latest React 19.3 docs via Context7/Exa
@@ -189,7 +189,7 @@ useEffect(() => {
 
 ## Best Practices
 
-1. **Data fetching**: Use `use()` + Suspense, NOT useEffect
+1. **Data fetching**: Use `use()` + Suspense, not useEffect
 2. **Forms**: Use Actions + useActionState
 3. **Optimistic UI**: Use `useOptimistic` for instant feedback
 4. **Tabs/Modals**: Use `<Activity>` to preserve state

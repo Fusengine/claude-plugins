@@ -122,7 +122,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
 ## Rules
 
 - Keep each hook within `FUSE_SOLID_MAX_LINES` and focused on one responsibility
-- Use TanStack Query for data fetching (NOT useEffect)
+- Use TanStack Query for data fetching (not useEffect)
 - Import types from `../interfaces/`
 - JSDoc for all exports
 - Single responsibility per hook

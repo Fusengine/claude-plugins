@@ -14,7 +14,7 @@ related: single-responsibility.md, templates/component.md, templates/service.md
 
 ```text
 src/
-├── modules/                    # ALL business logic here
+├── modules/                    # All business logic here
 │   ├── cores/                  # Shared (global to app)
 │   │   ├── components/         # Shared UI
 │   │   ├── lib/                # Utilities
@@ -42,7 +42,7 @@ Each feature is self-contained:
 modules/[feature]/
 ├── components/          # UI (rendering only)
 └── src/
-    ├── interfaces/      # Types ONLY
+    ├── interfaces/      # Types only
     ├── services/        # Business logic
     ├── hooks/           # React hooks
     ├── stores/          # Zustand state
@@ -106,10 +106,10 @@ import type { User } from '../src/interfaces/user.interface'
 import { useUser } from '../src/hooks/useUser'
 ```
 
-### 4. FORBIDDEN: Feature imports another Feature
+### 4. Forbidden: Feature imports another Feature
 
 ```typescript
-// ❌ NEVER DO THIS
+// ❌ Never do this
 // modules/users/components/UserCard.tsx
 import { OrderList } from '@/modules/orders/components/OrderList'
 ```
@@ -154,7 +154,7 @@ export const Route = createFileRoute('/products')({
 | URL state | TanStack Router |
 | Component state | useState |
 | Global UI state | Zustand |
-| Form state | TanStack Form / React Hook Form |
+| Form state | TanStack Form |
 
 ---
 

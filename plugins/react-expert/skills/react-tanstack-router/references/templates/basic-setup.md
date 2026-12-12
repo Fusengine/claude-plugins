@@ -82,7 +82,7 @@ export function createAppRouter() {
 
 export const router = createAppRouter()
 
-// Type registration (MANDATORY)
+// Type registration (required)
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router

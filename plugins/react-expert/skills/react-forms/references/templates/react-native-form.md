@@ -623,7 +623,7 @@ const advancedSchema = mobileFormSchema.extend({
 
 ### Keyboard Not Dismissing
 ```tsx
-// Use Keyboard.dismiss() BEFORE async operation
+// Use Keyboard.dismiss() before async operation
 Keyboard.dismiss();
 await onSubmit(data);
 ```

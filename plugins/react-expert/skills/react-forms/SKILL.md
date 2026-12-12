@@ -14,9 +14,9 @@ Also covers array/nested fields with dot notation, listeners for side effects (o
 
 # TanStack Form v1 Core Features
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing form components and validation patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest TanStack Form v1 docs via Context7/Exa
@@ -26,9 +26,9 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ---
 
-## MANDATORY: SOLID Principles
+## SOLID Principles (mandatory)
 
-**ALWAYS apply SOLID principles from `solid-react` skill.**
+**Apply the SOLID principles from the `solid-react` skill.**
 
 → See `../solid-react/SKILL.md` for complete rules
 
@@ -150,7 +150,7 @@ ArkType and Effect Schema support.
 
 ## Best Practices
 
-1. **Validation**: Use Zod/Yup/Valibot, NOT custom regex
+1. **Validation**: Use Zod/Yup/Valibot, not custom regex
 2. **Async**: Debounce server validation (300-500ms)
 3. **Errors**: Display `field.state.meta.errors`
 4. **Nested**: Use dot notation (`address.street`)

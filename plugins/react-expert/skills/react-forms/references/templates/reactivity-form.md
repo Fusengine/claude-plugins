@@ -587,7 +587,7 @@ interface PerformanceComparisonProps {
  *
  * NonOptimizedComponent uses full form state:
  * - Subscribes to entire form object
- * - Re-renders on ANY form state change
+ * - Re-renders on any form state change
  */
 function PerformanceComparison({ form }: PerformanceComparisonProps) {
   const [optimizedRenders, setOptimizedRenders] = React.useState(0);
@@ -631,7 +631,7 @@ function PerformanceComparison({ form }: PerformanceComparisonProps) {
               <div className="text-xs space-y-1">
                 <p>Renders: {nonOptimizedRenders}</p>
                 <p className="text-red-600">
-                  Re-renders on ANY form change!
+                  Re-renders on any form change!
                 </p>
               </div>
             );
@@ -806,7 +806,7 @@ function FormField({ form, name, label }) {
 <form.Subscribe
   selector={(state) => state}
   children={(state) => (
-    // Re-renders on ANY form state change
+    // Re-renders on any form state change
     // Slow with large forms!
     <div>{state.isDirty ? 'Unsaved' : 'Saved'}</div>
   )}

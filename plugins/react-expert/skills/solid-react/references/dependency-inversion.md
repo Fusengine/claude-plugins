@@ -60,9 +60,9 @@ Advantages:
 
 ---
 
-## Interface Location (CRITICAL)
+## Interface Location (critical)
 
-ALL interfaces go in: `modules/[feature]/src/interfaces/`
+All interfaces go in: `modules/[feature]/src/interfaces/`
 
 ```
 modules/[feature]/src/

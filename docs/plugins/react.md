@@ -12,8 +12,8 @@ Expert React 19 with hooks, TanStack Router, Zustand, Testing Library.
 
 | Skill | Description |
 |-------|-------------|
-| `react-19` | use(), useOptimistic, Actions, hooks, performance |
-| `react-state` | Zustand, Jotai, Context |
+| `react-19` | React 19.3: use(), useOptimistic, Actions, Activity, ViewTransition, hooks, performance |
+| `react-state` | Zustand v5 (persist, devtools, slices) |
 | `react-forms` | TanStack Form, Zod |
 | `react-tanstack-router` | Type-safe routing |
 | `react-testing` | Testing Library |
@@ -27,10 +27,12 @@ Expert React 19 with hooks, TanStack Router, Zustand, Testing Library.
 - Exa (web search)
 - Sequential Thinking
 - shadcn (component registry)
+- Gemini Design (optional, layout drafts)
+- fuse-browser (docs fast-path, runtime verification)
 
 ## SOLID Rules
 
-- Files < 100 lines
+- Files within `FUSE_SOLID_MAX_LINES` (the hook's ceiling)
 - Interfaces in `src/interfaces/`
 - JSDoc mandatory
 - Hooks separated

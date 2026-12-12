@@ -2,7 +2,7 @@
 name: react-state
 description: Zustand v5 state management for React. Use when implementing global state, stores, persist, or client-side state.
 versions:
-  zustand: 5.0
+  zustand: 5.1
   react: 19
 user-invocable: true
 references: references/installation.md, references/store-patterns.md, references/middleware.md, references/typescript.md, references/slices.md, references/auto-selectors.md, references/reset-state.md, references/subscribe-api.md, references/testing.md, references/migration-v5.md
@@ -19,9 +19,9 @@ Covers separating stores by domain (auth, cart, ui, theme) rather than one giant
 
 Minimal, scalable state management with React 18+ useSyncExternalStore.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing stores and state patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest Zustand v5 docs via Context7/Exa

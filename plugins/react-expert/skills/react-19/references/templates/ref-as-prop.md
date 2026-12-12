@@ -305,7 +305,7 @@ function ComposedInput({ ref, ...props }: InputProps) {
 ## Migration from forwardRef
 
 ```typescript
-// BEFORE (React 18)
+// Before (React 18)
 import { forwardRef } from 'react'
 
 const Input = forwardRef<HTMLInputElement, InputProps>(

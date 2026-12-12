@@ -35,7 +35,7 @@ When file approaches limit, split using this structure:
 
 ```
 modules/[feature]/src/
-├── interfaces/           # Types ONLY
+├── interfaces/           # Types only
 │   └── xxx.interface.ts
 ├── services/             # Business logic
 │   └── xxx.service.ts
@@ -101,13 +101,13 @@ modules/users/components/UserDashboard.tsx        → UI only
 
 ## React Specific Rules
 
-### Components Should ONLY:
+### Components Should Only:
 - Import from own `src/` or `cores/`
 - Use hooks for logic
 - Render UI
 - Handle events
 
-### Components Should NEVER:
+### Components Should Never:
 - Define types (→ `interfaces/`)
 - Contain business logic (→ `services/`)
 - Fetch data directly (→ use TanStack Query hooks)

@@ -1,6 +1,6 @@
 ---
 name: "Basic Form Template"
-description: "Complete login/signup form with TanStack Form (React Hook Form) + Zod validation"
+description: "Complete login/signup form with TanStack Form + Zod validation"
 tags: ["forms", "tanstack-form", "zod", "validation", "typescript"]
 difficulty: "beginner"
 ---
@@ -333,7 +333,7 @@ export function BasicForm({ isSignup = false, onSubmit }: BasicFormProps) {
 - **Accessible**: Proper labels, ARIA attributes, keyboard navigation
 
 ### Form State
-- **Controlled Inputs**: React Hook Form manages all state
+- **Controlled Inputs**: TanStack Form manages all state
 - **Default Values**: Pre-populate form fields
 - **Dirty Tracking**: Know which fields have been changed
 

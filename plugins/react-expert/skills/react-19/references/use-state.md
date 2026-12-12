@@ -40,7 +40,7 @@ Store local UI state that:
 
 ---
 
-## When NOT to Use
+## When Not to Use
 
 | Need | Use Instead |
 |------|-------------|

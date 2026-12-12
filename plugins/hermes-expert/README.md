@@ -1,6 +1,6 @@
 # fuse-hermes
 
-Expert configuration of **Nous Research Hermes Agent** (open source, MIT, [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)) — baseline version 0.23.0, with a mandatory freshness check against the latest release before any config is written. Universal Hermes knowledge lives in the skills; one owner's specifics come from the owner's own description of the organisation, turned by the agent into an internal profile.
+Expert configuration of **Nous Research Hermes Agent** (open source, MIT, [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)) — baseline version 1.0.2, with a mandatory freshness check against the latest release before any config is written. Universal Hermes knowledge lives in the skills; one owner's specifics come from the owner's own description of the organisation, turned by the agent into an internal profile.
 
 ## Agent
 
@@ -28,7 +28,7 @@ Expert configuration of **Nous Research Hermes Agent** (open source, MIT, [NousR
 
 ## Freshness
 
-Hermes ships often and its docs can lag its code. Every skill starts with the same check: `hermes --version`, `hermes update --check`, and the [latest release notes](https://github.com/NousResearch/hermes-agent/releases/latest). Newer than 0.23.0 → read every release note since before applying any guidance.
+Hermes ships often and its docs can lag its code. Every skill starts with the same check: `hermes --version`, `hermes update --check`, and the [latest release notes](https://github.com/NousResearch/hermes-agent/releases/latest). Newer than 1.0.2 → read every release note since before applying any guidance (patch tags defer their notes to the next minor release, so read that one).
 
 ## Installation
 

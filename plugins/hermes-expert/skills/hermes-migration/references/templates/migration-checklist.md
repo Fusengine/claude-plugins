@@ -7,7 +7,7 @@ the go (date, owner's words) next to each step.
 # Migration - <install label> - started <YYYY-MM-DD>
 
 Hermes installed: <hermes --version> · latest: <hermes update --check>
-Release notes read since 0.23.0: <list or "none newer">
+Release notes read since 1.0.2: <list or "none newer">
 
 ## 0. Before measures                          go: n/a (read-only)
 - [ ] prompt-size per profile saved

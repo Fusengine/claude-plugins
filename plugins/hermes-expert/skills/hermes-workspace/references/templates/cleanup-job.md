@@ -2,7 +2,7 @@
 
 One job per root, run as the chief's profile (or the profile that owns the
 root). Flags: hermes-cron owns their meaning; every flag below is in the
-official cron docs for 0.23.0. Show the command to the owner before
+official cron docs for 1.0.2. Show the command to the owner before
 creating it.
 
 ```bash

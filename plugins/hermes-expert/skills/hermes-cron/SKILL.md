@@ -2,7 +2,7 @@
 name: hermes-cron
 description: Use when scheduling Hermes Agent work - hermes cron create/edit/list/pause/resume/run/cancel/remove, schedule formats, --workdir (so .hermes.md loads), --timezone, --reasoning-effort, --catch-up, --grace-minutes, model pinning, delivery targets, preflight (blocked_config), failure alerts, daily/weekly/monthly job recipes. Not for what the jobs should say (hermes-rhythm), subagent limits (hermes-delegation) or messaging adapter setup (hermes-gateways).
 versions:
-  hermes-agent: "0.23.0"
+  hermes-agent: "1.0.2"
 user-invocable: false
 references:
   - references/cron-cli.md
@@ -19,12 +19,12 @@ related-skills:
 ---
 
 <objective>
-Create and operate scheduled jobs in Hermes Agent 0.23.0 with `hermes cron`
+Create and operate scheduled jobs in Hermes Agent 1.0.2 with `hermes cron`
 (or `/cron` in chat, or the agent's `cronjob_manage` tool): schedule syntax,
 per-job working directory, timezone, reasoning effort, model pin, missed-run
 policy, delivery targets, preflight validation, cancellation and health
 checks, plus generic daily/weekly/monthly recipes. Every flag here was read in
-the official cron docs or the v0.23.0 release notes.
+the official cron docs or the v0.23.0 / v1.0.0 release notes.
 </objective>
 
 # Hermes Cron
@@ -34,7 +34,7 @@ the official cron docs or the v0.23.0 release notes.
 Before writing or changing any Hermes config, run `hermes --version` and
 `hermes update --check`, then read
 https://github.com/NousResearch/hermes-agent/releases/latest. If the installed
-or latest version is newer than 0.23.0, read every release note since 0.23.0
+or latest version is newer than 1.0.2, read every release note since 1.0.2
 ("Upgrade notes" first) and adjust. Never apply guidance from this skill to a
 newer version without that check.
 
@@ -68,6 +68,10 @@ newer version without that check.
 7. **Deliver, don't send.** The final response goes to `--deliver`; cron
    sessions cannot create cron jobs and must not be told to message people.
 8. **Canary first:** `--paused`, then `hermes cron run <job>`, then resume.
+9. **A cron run cannot ship code.** With `approvals.cron_mode: deny` (the
+   default) a job refuses `gh pr merge`, release create/delete/edit, `gh api`
+   writes and pushes to `main`/`master`; pushes to other branches still run.
+   Do not write job prompts that depend on them (hermes-security).
 
 ## Minimal job
 
@@ -91,3 +95,4 @@ hermes cron resume <job-name>
 - https://hermes-agent.nousresearch.com/docs/reference/cli-commands (`hermes cron`)
 - https://hermes-agent.nousresearch.com/docs/user-guide/configuration (timezone)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0 (cancel, --catch-up)
+- https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Cron and Kanban; unattended turns cannot ship code)

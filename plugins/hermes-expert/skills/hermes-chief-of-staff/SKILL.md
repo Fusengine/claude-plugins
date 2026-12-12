@@ -2,7 +2,7 @@
 name: hermes-chief-of-staff
 description: Use when designing or reviewing a Hermes Agent "chief of staff" setup - one chief agent that pilots an owner's company and private life, managers per domain, temporary employees one level down, the three request paths (answer now / delegate / prepare a decision), the eight operating rules, the private vs company partition, or the profile.yaml schema the agent derives from the owner's document (hermes-deploy). Not for raw delegation keys (hermes-delegation), cron syntax (hermes-cron) or approval settings (hermes-security).
 versions:
-  hermes-agent: "0.23.0"
+  hermes-agent: "1.0.2"
 user-invocable: false
 references:
   - references/roles-topology.md
@@ -38,13 +38,13 @@ Hermes mechanics are delegated to the knowledge skills.
 Before writing or changing any Hermes config, run `hermes --version` and
 `hermes update --check`, then read
 https://github.com/NousResearch/hermes-agent/releases/latest. If the installed
-or latest version is newer than 0.23.0, read every release note since 0.23.0
+or latest version is newer than 1.0.2, read every release note since 1.0.2
 ("Upgrade notes" first) and adjust. Never apply guidance from this skill to a
 newer version without that check.
 
 ## What is native and what is a pattern
 
-| Piece | Status in Hermes 0.23.0 | Built with |
+| Piece | Status in Hermes 1.0.2 | Built with |
 |-------|------------------------|------------|
 | Chief and managers as separate agents | Native: one profile per agent | `hermes profile install` of a distribution (hermes-deploy `company-tree.md`) |
 | Durable work items ("cards") between agents | Native: Kanban board | `hermes kanban` (hermes-delegation) |

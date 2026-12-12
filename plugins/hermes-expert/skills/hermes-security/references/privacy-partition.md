@@ -13,7 +13,7 @@ multiplexed gateway each routed turn resolves from its own profile:
 - provider keys, bot tokens, `${VAR}` references, memory-provider identities;
 - allowlists and slash-command gating (a default-profile opt-in never opens a
   secondary's bot);
-- outbound egress (cron delivery and `hermes send` post through that profile's bot or fail; `send_message` is not an agent-callable tool at v0.23.0 - tools/send_message_tool.py L28-30);
+- outbound egress (cron delivery and `hermes send` post through that profile's bot or fail; `send_message` is not an agent-callable tool at v1.0.2 - tools/toolsets.py);
 - session namespace `agent:<profile>:...` and its own `state.db`;
 - `terminal.*` sandbox settings and command approvals;
 - MCP connections (separate unless entry and credentials are identical);

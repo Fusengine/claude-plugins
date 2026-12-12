@@ -4,7 +4,7 @@ Ready-to-adapt commands for the chief's profile. Fill `<...>` from
 `profile.yaml`. Flag meanings, defaults and edge cases are owned by
 **hermes-cron** - check it (and `hermes cron create --help` on the installed
 version) before running anything. Every flag below appears in the official
-cron docs or CLI reference for 0.23.0.
+cron docs or CLI reference for 1.0.2.
 
 Run as the chief's profile (`hermes -p <chief-profile> ...` or the profile's
 alias). Dry run first: generate the list, show it to the owner, run only

@@ -4,7 +4,7 @@ Expert configuration and deployment of Nous Research Hermes Agent ([NousResearch
 
 ## Overview
 
-Baseline Hermes version 0.23.0, with a mandatory freshness check against the latest release before any config is written. Universal Hermes knowledge lives in the skills; one owner's specifics come from the owner's own description of the organisation, which the agent turns into an internal profile. The reference deployment the patterns are aligned on is a live chief-of-staff install: `company/` deploy tree, `distribution.yaml`, profiles, kanban, delegation, security config and workspace filing rules.
+Baseline Hermes version 1.0.2, with a mandatory freshness check against the latest release before any config is written. Universal Hermes knowledge lives in the skills; one owner's specifics come from the owner's own description of the organisation, which the agent turns into an internal profile. The reference deployment the patterns are aligned on is a live chief-of-staff install: `company/` deploy tree, `distribution.yaml`, profiles, kanban, delegation, security config and workspace filing rules.
 
 ## Agent (1)
 
@@ -44,7 +44,7 @@ Secret values are never printed: the owner sets them, or tells the agent where t
 
 ## Freshness
 
-Every skill starts with the same check: `hermes --version`, `hermes update --check`, and the [latest release notes](https://github.com/NousResearch/hermes-agent/releases/latest). Newer than 0.23.0 → read every release note since before applying any guidance.
+Every skill starts with the same check: `hermes --version`, `hermes update --check`, and the [latest release notes](https://github.com/NousResearch/hermes-agent/releases/latest). Newer than 1.0.2 → read every release note since before applying any guidance (patch tags defer their notes to the next minor release, so read that one).
 
 ## Installation
 

@@ -234,7 +234,7 @@ export function useAutoSave(
   delay = 1000
 ) {
   const [isSaving, startTransition] = useTransition()
-  const timeoutRef = useRef<NodeJS.Timeout>()
+  const timeoutRef = useRef<NodeJS.Timeout | undefined>(undefined)
 
   useEffect(() => {
     // Clear previous timeout

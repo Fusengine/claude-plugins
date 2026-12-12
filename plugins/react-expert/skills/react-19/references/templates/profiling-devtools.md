@@ -84,7 +84,7 @@ import { Profiler, ProfilerOnRenderCallback, useCallback, useRef } from 'react'
 
 interface RenderMetrics {
   id: string
-  phase: 'mount' | 'update'
+  phase: 'mount' | 'update' | 'nested-update'
   actualDuration: number
   baseDuration: number
   timestamp: number

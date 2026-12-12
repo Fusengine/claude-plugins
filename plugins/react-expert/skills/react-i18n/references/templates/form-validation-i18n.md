@@ -204,7 +204,7 @@ export function RegistrationForm() {
             />
             {field.state.meta.errors.length > 0 && (
               <p className="mt-1 text-sm text-red-600">
-                {field.state.meta.errors[0]}
+                {field.state.meta.errors[0]?.message}
               </p>
             )}
           </div>
@@ -232,7 +232,7 @@ export function RegistrationForm() {
             />
             {field.state.meta.errors.length > 0 && (
               <p className="mt-1 text-sm text-red-600">
-                {field.state.meta.errors[0]}
+                {field.state.meta.errors[0]?.message}
               </p>
             )}
           </div>
@@ -260,7 +260,7 @@ export function RegistrationForm() {
             />
             {field.state.meta.errors.length > 0 && (
               <p className="mt-1 text-sm text-red-600">
-                {field.state.meta.errors[0]}
+                {field.state.meta.errors[0]?.message}
               </p>
             )}
           </div>
@@ -288,7 +288,7 @@ export function RegistrationForm() {
             />
             {field.state.meta.errors.length > 0 && (
               <p className="mt-1 text-sm text-red-600">
-                {field.state.meta.errors[0]}
+                {field.state.meta.errors[0]?.message}
               </p>
             )}
           </div>

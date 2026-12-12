@@ -9,7 +9,7 @@ references: references/tanstack-form-basics.md, references/zod-validation.md, re
 <objective>
 Implements TanStack Form v1 in React: core hooks (`useForm()`, `useField()`, `form.Field`, `form.Subscribe`), native Standard Schema validation (Zod ~12KB, Yup ~40KB, Valibot ~6KB, ArkType, Effect Schema — no adapter package), debounced async validation, and React 19 Server Actions integration via `useActionState`.
 
-Also covers array/nested fields with dot notation, listeners for side effects (onMount/onChange/onBlur with debouncing), linked/cross-field validation, reactivity via `useStore` selectors, the Reset API, SSR/hydration (TanStack Start), devtools, and React Native patterns. This is the React skill for TanStack Form — for the Next.js Server Actions-specific variant see nextjs-tanstack-form, and for SOLID file-organization rules see solid-react.
+Also covers array/nested fields with dot notation, listeners for side effects (onMount/onChange/onBlur with debouncing), linked/cross-field validation, reactivity via `useSelector` selectors, the Reset API, SSR/hydration (server validation with Next.js or TanStack Start), devtools, and React Native patterns. This is the React skill for TanStack Form — for the Next.js Server Actions-specific variant see nextjs-tanstack-form, and for SOLID file-organization rules see solid-react.
 </objective>
 
 # TanStack Form v1 Core Features
@@ -99,7 +99,7 @@ Cross-field validation and dependent dropdowns.
 → See `references/linked-fields.md`
 
 ### Reactivity & Performance
-useStore selectors and granular subscriptions.
+useSelector / form.Subscribe selectors and granular subscriptions.
 → See `references/reactivity.md`
 
 ### Reset API
@@ -107,7 +107,7 @@ Form and field reset with custom values.
 → See `references/reset-api.md`
 
 ### SSR & Hydration
-TanStack Start integration and server state merge.
+Server validation with createServerValidate, mergeForm and useTransform (Next.js, TanStack Start).
 → See `references/ssr-hydration.md`
 
 ### Devtools
@@ -152,8 +152,8 @@ ArkType and Effect Schema support.
 
 1. **Validation**: Use Zod/Yup/Valibot, not custom regex
 2. **Async**: Debounce server validation (300-500ms)
-3. **Errors**: Display `field.state.meta.errors`
-4. **Nested**: Use dot notation (`address.street`)
+3. **Errors**: Display `field.state.meta.errors`: strings from function validators, issue objects (`error.message`) from Standard Schema validators; never render `errors[0]` directly
+4. **Nested**: Use dot notation (`address.street`); array items use brackets (`items[0].price`)
 5. **Arrays**: Use `mode="array"` with pushValue/removeValue
 6. **TypeScript**: Infer types with `z.infer<typeof schema>`
 
@@ -163,7 +163,7 @@ ArkType and Effect Schema support.
 
 - ❌ `useState` for form state → use `useForm()`
 - ❌ Regex validation → use Zod/Yup/Valibot
-- ❌ No debounce on async → use `onChangeAsyncDebounceMs`
+- ❌ No debounce on async → use `validators.onChangeAsyncDebounceMs`
 - ❌ Validation in components → move to schema
 - ❌ Direct `onChange` → use `field.handleChange`
 - ❌ No TypeScript types → use `z.infer<typeof schema>`

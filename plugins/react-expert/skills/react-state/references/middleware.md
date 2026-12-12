@@ -87,10 +87,13 @@ const storeCreator: StateCreator<AppState> = (set) => ({
   // state and actions
 })
 
+// `enabled: false` turns the middleware into a pass-through, and the types stay valid
+// (a ternary between `devtools(...)` and `storeCreator` cannot be typed)
 export const useAppStore = create<AppState>()(
-  process.env.NODE_ENV === 'development'
-    ? devtools(storeCreator, { name: 'AppStore' })
-    : storeCreator
+  devtools(storeCreator, {
+    name: 'AppStore',
+    enabled: process.env.NODE_ENV === 'development',
+  })
 )
 ```
 

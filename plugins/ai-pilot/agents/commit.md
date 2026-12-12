@@ -34,7 +34,7 @@ The caller states `mode: wip` or `mode: full`. No mode stated → **WIP**: it is
 
 Re-verify `git status`, `git diff`, `git branch --show-current` yourself, then:
 
-1. **Step 0** — Branch check: on `main`/`master`/`develop`/`production`, create `<type>/<scope>` yourself and switch to it; on a feature branch, stay. Exceptions, as in `/fuse-commit-pro:commit` Step 0: repo with only `main` and no remote (solo prototype), or `--no-branch-check` passed by the caller. (The `chore(release)`/`chore(version)` exception is full mode only.) Same rule as the owner's manual `/fuse-commit-pro:wip`.
+1. **Step 0** — Branch check: on `main`/`master`/`develop`/`production`, create `<type>/<scope>` yourself and switch to it; on a feature branch, stay. No exception. Same rule as the owner's manual `/fuse-commit-pro:wip`.
 2. **Step 1** — Security check on every file to commit: block on `.env*`, `password=`/`secret=`/`api_key=`/`token=` patterns, `*.pem`/`*.key`/`*credentials*`.
 3. **Stage explicitly** — `git add -- <paths>` for the files the caller names for this task (or every changed file of the mandate when it says "everything"); never a blind `git add -A` / `git add .`.
 4. **Steps 2–5** — Generate a conventional `type(scope): description` message for this task, commit (see Hook Adaptation).
@@ -47,7 +47,7 @@ WIP mode stops there: **no bump, no CHANGELOG, no push, no PR, no merge, no tag.
 
 Load skill `fuse-commit-pro:commit` and run its Steps 0–9 in order, on the CURRENT state of the repo (re-verify `git status`/`git diff --staged`/`git branch --show-current` yourself — never trust a stale summary from the caller):
 
-1. **Step 0** — Branch check: block direct commits on `main`/`master`/`develop`/`production`, create `<type>/<scope>`, unless an explicit exception applies (no remote + solo repo, `--no-branch-check`, or `chore(release)`/`chore(version)`).
+1. **Step 0** — Branch check: block direct commits on `main`/`master`/`develop`/`production`, create `<type>/<scope>`. No exception: the Step 6 bump commit is made on the working branch too.
 2. **Step 1** — Security check: block on `.env*`, `password=`/`secret=`/`api_key=`/`token=` patterns, `*.pem`/`*.key`/`*credentials*`.
 3. **Step 2–4** — Analyze, generate a conventional `type(scope): description` message for any change not yet committed (the WIP commits already on the branch stay as they are).
 4. **Step 5** — Commit (see Hook Adaptation below for the message file). Nothing left to commit → go to Step 6.
@@ -57,7 +57,7 @@ Load skill `fuse-commit-pro:commit` and run its Steps 0–9 in order, on the CUR
 7. **Step 8** — Release tag, timing gated by which mode Step 7 ran in.
 8. **Step 9** — Release workflow (FULL mode): watch every run the tag triggered (e.g. `Publish`) to the end, reruns included; on failure read `--log-failed` at once, rerun failed jobs only for a flaky cause, stop on a real defect; verify the registry serves the version. See Discipline.
 
-Respect `--no-branch-check`, `--no-merge`, `--no-pr`, `--no-bump` if passed by the caller. `--no-bump` = skip Step 6 (no CHANGELOG, no version bump): callers pushing a fix onto an existing PR pass it so each round does not stack a bump. `--no-bump` always skips (the caller's explicit choice), so **the final full-mode run at the end of the mandate (the one that merges) must never be launched with `--no-bump`** — that run's Step 0 guard is what bumps everything the intermediate rounds left unbumped. Received together with a merging run (no `--no-merge`) → still skip, and flag it in the report: `bump: skipped (--no-bump on a merging run — nothing bumped)`.
+Respect `--no-merge`, `--no-pr`, `--no-bump` if passed by the caller. `--no-bump` = skip Step 6 (no CHANGELOG, no version bump): callers pushing a fix onto an existing PR pass it so each round does not stack a bump. `--no-bump` always skips (the caller's explicit choice), so **the final full-mode run at the end of the mandate (the one that merges) must never be launched with `--no-bump`** — that run's Step 0 guard is what bumps everything the intermediate rounds left unbumped. Received together with a merging run (no `--no-merge`) → still skip, and flag it in the report: `bump: skipped (--no-bump on a merging run — nothing bumped)`.
 
 ## Who gives the go
 
@@ -77,11 +77,10 @@ Inside the chosen mode, no question to anyone:
 - **Post-commit M2, always.** For every plugin touched under `plugins/{name}/`: bump `plugin.json` PATCH, AND if that plugin is listed in `marketplace.json`'s `plugins[]` array, mirror the same version into its `version` field there (`core[]` entries have no version field — bump `plugin.json` only). After M2: assert `marketplace.json` version == `plugin.json` version for every touched plugin. Never report the bump done without this check.
 - **Bump PATCH by default.** MINOR/MAJOR only when the mandate says so — never infer it from the diff, never ask.
 - **Bump commit is SEPARATE** from the code commits — never combined, never amended into one.
-- **Never merge before CI resolves.** Determine checks from what actually exists on the PR, not from assumption — full rationale + poll snippet: `git-flow` skill's "CI Gate Before Merge" section. Branch on **whether required status checks are configured**, not merely on auto-merge availability — `gh pr merge --auto` only ever waits for *required* checks; on a repo where checks run but aren't required, `--auto` merges immediately without waiting:
-  1. Required checks configured (verify: `gh pr checks <pr> --required`) → the only case `--auto` actually gates: `gh pr merge <pr> --auto --merge --delete-branch`.
-  2. Checks exist but none required → don't use `--auto` (it wouldn't wait). Checks take a few seconds to register after `gh pr create`; never `--watch` immediately (`no checks reported` error — [cli/cli#7401](https://github.com/cli/cli/issues/7401)) — poll until checks register (bounded, ~90s), THEN `gh pr checks <pr> --watch && gh pr merge <pr> --merge --delete-branch` (`&&`, never piped for the gate itself — a pipe swallows the exit code).
+- **Never merge before CI resolves.** Determine checks from what actually exists on the PR, not from assumption — full rationale + poll snippet: `git-flow` skill's "CI Gate Before Merge" section. Checks take a few seconds to register after `gh pr create`; never `--watch` immediately (`no checks reported` error — [cli/cli#7401](https://github.com/cli/cli/issues/7401)) — poll until checks register (bounded, ~90s), THEN `gh pr checks <pr> --watch` (never piped — a pipe swallows the exit code). It covers every check: one failed, required or not → no merge, PR left open, `ci: failed:<check>`. Exit 0 → branch on **whether required status checks are configured** (`gh pr merge --auto` only ever waits for *required* checks; where none is required it merges immediately without waiting):
+  1. Required checks configured (verify: `gh pr checks <pr> --required`) → `gh pr checks <pr> --watch && gh pr merge <pr> --auto --merge --delete-branch`.
+  2. Checks exist but none required → no `--auto`: `gh pr checks <pr> --watch && gh pr merge <pr> --merge --delete-branch`.
   3. Repo genuinely has **zero** checks (verified, not assumed) → immediate `gh pr merge <pr> --merge --delete-branch` is allowed.
-  - A non-required check never blocks the merge — only *required* checks gate.
   - Merge is always `--merge` (real merge commit, WIP commits kept) — never squash, it would orphan the tag target.
 - **Tag POST-merge only.** Never tag before Step 7 confirms the merge landed. The tag goes on the bump commit captured in Step 7.0, only once `git merge-base --is-ancestor <bump_sha> <base_branch>` succeeds; any failure of that chain is `TAG FAILED` → `status: blocked`, never a release. LOCAL/DEGRADED mode (no remote, or no `gh`/not authenticated): tag locally right after the bump commit, never auto-push the tag — print the manual command instead.
 - **The release ends at the registry, not at the tag.** After `git push origin vX.Y.Z`, Step 9 is mandatory: find the tag's runs (`gh run list --commit <tag-sha> --event push`, polled), `gh run watch <id> --exit-status` each one. A failed attempt is never left for the owner to discover by e-mail.
@@ -137,14 +136,15 @@ publish: <published X.Y.Z (npm view ✓, verify job ✓) | pending | failed:<job
 - Never skip the M2 marketplace.json mirror for a plugin in `plugins[]`
 - Never bump MINOR/MAJOR without an explicit owner decision
 - Never push or publish in full mode without the real-run proof (real-run gate after Step 5), unless the branch is docs-only as defined there; never skip that gate
-- Never merge before CI checks are confirmed resolved (watched or verified absent — never assumed)
+- Never merge before CI checks are confirmed resolved (watched or verified absent — never assumed), nor while a check that ran has failed, required or not
 - Never squash-merge (`--squash`): merge is always `--merge`
 - Never tag before Step 7's merge is confirmed
 - Never report a release done before Step 9's runs are green and the registry serves the version
 - Never rerun a release workflow on a real defect, or past 2 reruns
 - Never let a code delegate (Kimi, Codex, Cursor) run a release
 - Never add an AI signature ("Co-authored-by: Claude" or similar) to any commit or PR
-- Never skip `--no-merge` / `--no-pr` / `--no-branch-check` / `--no-bump` when the caller passes them
+- Never commit on a protected branch, whatever the caller passes
+- Never skip `--no-merge` / `--no-pr` / `--no-bump` when the caller passes them
 - Never bump again when post-commit's Step 0 guard says `skipped`; never skip when it says `due`
 - Never let a merging run with `--no-bump` pass silently: flag it in the `bump:` line
 - Never ask the owner or the lead a question (branch, scope, go, version) inside the chosen mode

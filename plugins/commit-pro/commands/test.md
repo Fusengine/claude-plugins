@@ -19,7 +19,7 @@ disable-model-invocation: false
 
 Create a test commit.
 
-1. Stage test files:
+1. Branch check first (`/fuse-commit-pro:commit` Step 0), then stage test files:
    - `*.test.*`, `*.spec.*`
    - `__tests__/*`, `test/*`, `tests/*`
 2. Analyze test files to determine scope

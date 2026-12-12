@@ -19,7 +19,7 @@ disable-model-invocation: false
 
 Create a quick feature commit.
 
-1. Stage all changes: `git add -A`
+1. Branch check first (`/fuse-commit-pro:commit` Step 0), then stage all changes: `git add -A`
 2. Analyze modified files to determine scope
 3. Generate commit message:
    - If `$ARGUMENTS` provided: `feat(scope): $ARGUMENTS`

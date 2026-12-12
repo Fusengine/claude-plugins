@@ -19,7 +19,7 @@ disable-model-invocation: false
 
 Create a documentation commit.
 
-1. Stage only documentation files:
+1. Branch check first (`/fuse-commit-pro:commit` Step 0), then stage only documentation files:
    - `*.md` files
    - `*.txt`, `*.rst` files
    - Files with only comment/JSDoc changes

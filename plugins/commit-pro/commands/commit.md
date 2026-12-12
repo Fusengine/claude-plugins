@@ -39,7 +39,7 @@ BLOCK direct commits and propose a feature branch:
 🌿 Branch Protection
 ───────────────────────────────
 Current: <branch>
-Issue: Direct commits to protected branches discouraged (GitHub Flow)
+Issue: Direct commits to protected branches not allowed (GitHub Flow)
 ───────────────────────────────
 
 Pre-detect commit type/scope from staged changes (Step 2 logic) to suggest branch name:
@@ -60,10 +60,7 @@ If user declines → STOP, do not commit.
 
 **If current branch already a feature branch** (e.g. `feat/*`, `fix/*`, `chore/*`, `docs/*`, `refactor/*`, `perf/*`, `test/*`, `ci/*`, `build/*`, `style/*`) → skip to Step 1 directly.
 
-**Exceptions** (allow direct commit on main):
-- Repo has only `main` branch and no remote (solo prototype)
-- User explicitly passes `--no-branch-check` in `$ARGUMENTS`
-- Commit type is `chore` AND scope is `release` or `version` (post-commit bump commits)
+**No exception** (rule `06-tooling-rules`, "Branch enforcement"): a repo without a remote also commits on a working branch, and the Step 6 bump commit lands on that branch before the merge.
 
 ### Step 1: Security Check
 
@@ -165,7 +162,7 @@ if [ -z "$base_branch" ]; then
   done
 fi
 git fetch --quiet origin "$base_branch" 2>/dev/null
-# Fork point; HEAD on the base branch itself (LOCAL solo repo) → last commit only
+# Fork point; HEAD on the base branch itself → last commit only
 fork="$(git merge-base HEAD "origin/$base_branch" 2>/dev/null || git merge-base HEAD "$base_branch" 2>/dev/null)"
 [ "$fork" = "$(git rev-parse HEAD)" ] && fork="$(git rev-parse -q --verify HEAD~1)"
 # Release target = the last bump commit in fork..HEAD only (never older history)
@@ -252,12 +249,12 @@ git remote -v
    ci_rc=$?
    ```
    `ci_rc` 0 → `ci: watched-and-passed`. Non-zero → `ci: failed:<check>` (name it from `gh pr checks "$pr"`). Poll timed out → verify zero CI (no workflow under `.github/workflows/` triggers on `pull_request`/`push`) → `ci: no-checks-verified`; otherwise report the timeout, never assume zero CI.
-4. **Merge** — skipped under `--no-merge` (stop after step 3, PR left open). Real merge commit, **never squash** (squash rewrites the branch's commits into a brand-new one on `main`; a `--merge` commit keeps them intact). The release tag points to the bump commit; merge (never squash) keeps it in main's history — squash would orphan it. Full rationale: `git-flow` skill's "CI Gate Before Merge" section. Branch on **whether required status checks are configured** (`gh pr merge --auto` only ever waits for *required* checks — on a repo where checks run but aren't required, `--auto` merges immediately without waiting):
-   1. **Required checks configured** (verify: `gh pr checks <pr> --required` returns checks, not `no required checks reported`) → the only case `--auto` actually gates, no race:
+4. **Merge** — skipped under `--no-merge` (stop after step 3, PR left open). Real merge commit, **never squash** (squash rewrites the branch's commits into a brand-new one on `main`; a `--merge` commit keeps them intact). The release tag points to the bump commit; merge (never squash) keeps it in main's history — squash would orphan it. Full rationale: `git-flow` skill's "CI Gate Before Merge" section. **A check that ran and failed stops the merge, required or not**: step 3 watches every check, and `ci_rc` non-zero → no merge command at all, PR left open, failing check reported. Then branch on **whether required status checks are configured** (`gh pr merge --auto` only ever waits for *required* checks — on a repo where checks run but aren't required, `--auto` merges immediately without waiting):
+   1. **Required checks configured** (verify: `gh pr checks <pr> --required` returns checks, not `no required checks reported`) → `--auto`, which also waits for a required check that registers late:
       ```bash
-      gh pr merge <pr> --auto --merge --delete-branch
+      [ "$ci_rc" -eq 0 ] && gh pr merge "$pr" --auto --merge --delete-branch
       ```
-   2. **Checks exist but none are required** → don't use `--auto` here (it wouldn't wait). Gate on step 3's exit code, so the merge only runs if checks passed:
+   2. **Checks exist but none are required** → don't use `--auto` here (it wouldn't wait):
       ```bash
       [ "$ci_rc" -eq 0 ] && gh pr merge "$pr" --merge --delete-branch
       ```
@@ -265,7 +262,6 @@ git remote -v
       ```bash
       gh pr merge <pr> --merge --delete-branch
       ```
-   A non-required check never blocks the merge — only *required* checks gate; mark CI checks required in branch protection so case 1 has teeth.
 5. Output PR URL + `ci:` + merge status. On successful merge, proceed to **Step 8** to create/push the release tag on the bump commit captured in Step 7.0.
 
 **Leave the PR OPEN (push + PR + CI watch, do NOT merge, skip Step 8's push) if**:

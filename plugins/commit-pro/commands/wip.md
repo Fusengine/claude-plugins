@@ -19,7 +19,7 @@ disable-model-invocation: true
 
 The owner's manual quick save: one commit on the working branch, typed by the owner as `/wip`. Agents and the lead never invoke it — every agent-side commit goes through agent `fuse-ai-pilot:commit` (rule `06-tooling-rules`). A WIP commit never leaves the machine: no push, no version bump, no CHANGELOG, no PR, no merge, no tag.
 
-1. **Branch check** (same rule as agent `fuse-ai-pilot:commit` WIP mode): on `main`, `master`, `develop` or `production`, create a working branch `<type>/<scope>` (`git checkout -b`) and commit there; on a feature branch, stay. Exceptions, as in `/fuse-commit-pro:commit` Step 0: repo with only `main` and no remote (solo prototype), or `--no-branch-check` in `$ARGUMENTS`. (The `chore(release)`/`chore(version)` exception never applies to a WIP commit.)
+1. **Branch check** (same rule as agent `fuse-ai-pilot:commit` WIP mode): on `main`, `master`, `develop` or `production`, create a working branch `<type>/<scope>` (`git checkout -b`) and commit there; on a feature branch, stay. No exception.
 2. **Security check** on every file you are about to stage (`git status --porcelain`, `git diff`): block on `.env`, `.env.*`, `*.pem`, `*.key`, `*credentials*`, and on `password=`, `secret=`, `api_key=`, `token=` patterns. A blocked file is left out and named in the output.
 3. **Stage explicitly**: `git add -- <paths>` for the files that passed the check. Never a blind `git add -A` / `git add .`.
 4. Generate the commit message:

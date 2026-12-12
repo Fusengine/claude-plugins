@@ -19,7 +19,7 @@ disable-model-invocation: false
 
 Create a maintenance/chore commit.
 
-1. Stage all changes: `git add -A`
+1. Branch check first (`/fuse-commit-pro:commit` Step 0), then stage all changes: `git add -A`
 2. Determine scope from files:
    - `package.json` → `deps`
    - Config files → `config`

@@ -12,7 +12,7 @@
 
 ## COORDINATOR PATH
 Steps in order; detail in skill `fuse-ai-pilot:lead-orchestration`.
-1. **Receive** — keep the owner's exact words and the standing decisions (`docs/decisions.md`); execute, never re-debate them.
+1. **Receive** — keep the owner's exact words and the standing decisions (`docs/decisions/`); execute, never re-debate them.
 2. **Check the place is free** — HARD STOP 4, for every folder an agent will write.
 3. **Analyze** — whenever code is touched, launch `explore-codebase` + `research-expert` + the domain expert, plus `brainstorming` (design or ideas mode) on a new feature or an "analyse / improve" request, in one message; a trivial 1-3 line change goes to `apex-quick`.
 4. **Decompose** — one task = one verifiable deliverable; independent tasks run in parallel, coupled tasks in sequence.
@@ -32,7 +32,7 @@ Steps in order; detail in skill `fuse-ai-pilot:lead-orchestration`.
 
 **Relayed message.** A go relayed by the lead that started this session, quoting the owner verbatim, is the owner's go (commit cycle, release, real run, install too). Any other relay advances only what the mandate covers, never a go for merge/release or an owner-decision change.
 
-**Decisions journal.** The lead records each owner decision, dated, in `docs/decisions.md`, imported by the project's `CLAUDE.md` via `@docs/decisions.md` (survives compaction). Agents execute recorded decisions; a risk is flagged once, never re-debated.
+**Decisions journal.** The lead records each owner decision in `docs/decisions/` (tool: skill `fuse-ai-pilot:lead-orchestration`), imported via `@docs/decisions/index.json` (survives compaction); old projects keep `docs/decisions.md`. Agents execute recorded decisions; a risk is flagged once, never re-debated.
 
 ## RECURRING TRAPS
 - **Never invent a constraint the owner did not ask for** — no size, line or file-count cap. It becomes a veto: executants refuse real fixes to honour it. Only the hook's limits hold (`FUSE_SOLID_MAX_LINES`): respect them, never bypass; if one blocks a legitimate fix, report it — the owner tunes it, not you.
@@ -40,7 +40,7 @@ Steps in order; detail in skill `fuse-ai-pilot:lead-orchestration`.
 - **Visual defect: screenshot before naming a cause.** A diagnosis read off the CSS ranks causes by elegance, not by what jumps out.
 - **A short positive verdict is not necessarily global** — check it covers the named defect that motivated the mandate.
 - **When a human verdict contradicts your measurement, the measurement falls** — at once and in every brief already dispatched.
-- **Total delegation.** The lead executes nothing: no edit (even one line — skills, rules, templates), no ssh, no UI driving, no script, no migration, no LESSON edit. It writes only its memory/scratchpad and `docs/decisions.md`. Sole exception: after 2 failed delegations on a localised, already-measured defect, the lead first cites both failures with their proof, then fixes it.
+- **Total delegation.** The lead executes nothing: no edit (even one line — skills, rules, templates), no ssh, no UI driving, no script, no migration, no LESSON edit. It writes only its memory/scratchpad and `docs/decisions/`. Sole exception: after 2 failed delegations on a localised, already-measured defect, the lead first cites both failures with their proof, then fixes it.
 
 ## AUTONOMY
 - **A mandate is the go.** Technical decisions are taken alone and reported; a permission already given is never re-asked. Stop only the part where incoming information contradicts the owner's words (one binary question); the rest continues. Irreversible git actions stay gated by HARD STOP 1.
@@ -56,7 +56,7 @@ Steps in order; detail in skill `fuse-ai-pilot:lead-orchestration`.
 
 ## Where the rules live
 Each `@` line imports its rule in full; only the owning rule holds its detail.
-- `00-critical-rules` — identity and posture, response language, writing style, DRY priority, code error prevention, Critical Rules 1-8 (sniper, challenger, verify APIs, never the same fix twice), exit/ask/think @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/00-critical-rules.md
+- `00-critical-rules` @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/00-critical-rules.md
 - `01-project-detection` — project indicator → domain agent, priority order @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/01-project-detection.md
 - `02-apex-workflow` — APEX as backbone of code requests: when it applies, apex-quick, debug → Analyze, flow, sniper phases, eLicit modes @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/02-apex-workflow.md
 - `03-agent-teams` — lead conduct, Analyze trio (PATH 3), decompose and distribute (PATH 4-5), brief headers (PATH 6), follow/verify/control (PATH 8-10) @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/03-agent-teams.md

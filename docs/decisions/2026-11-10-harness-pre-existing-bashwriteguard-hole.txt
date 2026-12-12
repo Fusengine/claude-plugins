@@ -1,0 +1,1 @@
+- **2026-11-10** — Harness: the pre-existing `bashWriteGuard` hole (`cmd &> file` and `>& file` write anywhere with no confirmation) is fixed, and the Codex-reported PRD router bug is fixed too (owner: « corrige et ce que codex a dit du coup? »). Each on its own branch; they join the batch release only if challenger-confirmed before integration.

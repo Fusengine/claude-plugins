@@ -1,0 +1,1 @@
+- **2026-11-09** — Sniper → challenger → WIP commit → release run automatically; never ask the owner a go/no-go for them (owner: « ca doit etre auto »).

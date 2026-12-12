@@ -1,0 +1,1 @@
+- **2026-11-17** — Harness frozen: no new harness corrections, proposals or study rounds (owner: « On va faire des corrections à l'infini, puis je vais bouffer tous mes tokens sur le harness »). The three open items (perf test (e), SKIP_DIRS, harness state-dir rm ask) stay parked; reopened only on the owner's explicit request.

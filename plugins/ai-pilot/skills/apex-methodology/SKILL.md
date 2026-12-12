@@ -35,7 +35,7 @@ Complete development workflow for features, fixes, and refactoring.
 
 ## Step 0: Task Tracking (MANDATORY FIRST ACTION)
 
-**BEFORE anything else**, set up tracking — see `references/init-tracking.md`. `.claude/apex/` is harness-managed and read-only: the harness maintains `.claude/apex/task.json` from the `TaskCreate`/`TaskUpdate` sync, and agents and the lead never create or write anything there. When task tools are not loaded, tracking lives in the agents' REPORTs and `docs/decisions.md`. **The PreToolUse hooks will BLOCK Write/Edit until documentation is consulted.**
+**BEFORE anything else**, set up tracking — see `references/init-tracking.md`. `.claude/apex/` is harness-managed and read-only: the harness maintains `.claude/apex/task.json` from the `TaskCreate`/`TaskUpdate` sync, and agents and the lead never create or write anything there. When task tools are not loaded, tracking lives in the agents' REPORTs and `docs/decisions/`. **The PreToolUse hooks will BLOCK Write/Edit until documentation is consulted.**
 
 ---
 

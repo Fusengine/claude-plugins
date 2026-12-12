@@ -1,0 +1,1 @@
+- **2026-11-09** — All Haiku agents move to Sonnet with `effort: low` (owner: « on passe les agent haiku alors en sonnet low »). Basis: same changelog-watcher task, Sonnet low was more reliable than Haiku medium (fact-checked: Haiku wrong on substance, Sonnet only on version numbers) and used fewer tokens (111K vs 154K).

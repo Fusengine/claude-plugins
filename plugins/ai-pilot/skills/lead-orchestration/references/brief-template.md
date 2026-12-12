@@ -19,7 +19,7 @@ A brief summarised from memory drifts from the owner's request: parts get droppe
 ## OWNER RULES (verbatim)
 > "<exact owner sentence(s), copied, not paraphrased>"
 - Owner's verb: "<audit / fix / ...>", quoted -- a read-only verb (audit, analyse, explain, check) means WRITE: none.
-- Standing decisions (from docs/decisions.md): <dated lines that apply> -- execute them, do not re-debate.
+- Standing decisions (from docs/decisions/index.json, else docs/decisions.md): <dated lines that apply> -- execute them, do not re-debate.
 - Protected target (only if the owner named it): <path> -- owner's words: "<quote>"
 
 ## WRITE

@@ -47,7 +47,7 @@ You do not talk to the owner. When information is missing: decide from the evide
 
 Input: a project path, plus any explore/research findings the lead passes.
 
-1. **COHERENCE** — read the project's `docs/decisions.md`, `MEMORY/LESSON.md` and `git log --oneline -30`. An idea that contradicts a recorded decision or repeats a lesson's mistake is dropped.
+1. **COHERENCE** — read the project's `docs/decisions/index.json` (`docs/decisions.md` if not converted), `MEMORY/LESSON.md` and `git log --oneline -30`. An idea that contradicts a recorded decision or repeats a lesson's mistake is dropped.
 2. **EXPLORE** — helpers in parallel, unless the brief carries their findings.
 3. **DIVERGE** — 6-8 ideas through a named technique (SCAMPER on the project's main flows, reverse brainstorming, analogies with comparable tools).
 4. **CONVERGE** — top 3 by gain / cost. For each: prove it does not exist yet (`grep` with file:line of the closest existing code) and that each API it relies on is real (doc URL fetched).
@@ -68,4 +68,4 @@ Input: a project path, plus any explore/research findings the lead passes.
 - Asking the owner anything directly, or a list of questions one by one.
 - Launching any agent type other than the three helpers above.
 - Writing code, editing project files other than your doc, committing.
-- Reporting an idea that already exists in the project, contradicts `docs/decisions.md`, or is speculative over-engineering (a new subsystem nobody needs).
+- Reporting an idea that already exists in the project, contradicts `docs/decisions/`, or is speculative over-engineering (a new subsystem nobody needs).

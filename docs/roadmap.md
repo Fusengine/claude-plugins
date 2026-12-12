@@ -1,6 +1,6 @@
 # Roadmap
 
-Outcomes only. Reasons and owner decisions: `docs/decisions.md`. Shipped versions: `CHANGELOG.md`.
+Outcomes only. Reasons and owner decisions: `docs/decisions/` (history before the switch: `docs/decisions.md`). Shipped versions: `CHANGELOG.md`.
 
 ## Done
 

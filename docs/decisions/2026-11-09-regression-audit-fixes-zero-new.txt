@@ -1,0 +1,1 @@
+- **2026-11-09** — No regression on the audit fixes (owner: « je ne veux pas de regression »): zero new test failure, no test weakened to pass, and a fix that cannot be proven regression-free is left out of the release and reported.

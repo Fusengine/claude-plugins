@@ -18,7 +18,7 @@ Ensures alignment between user intent and implementation plan.
 
 ## Question Categories
 
-Use these categories as a checklist of open points. Answer each from the evidence (code, `docs/decisions.md`, the brief) and record it as an explicit assumption; a point that changes the design and cannot be inferred becomes ONE binary question to the lead (`main`) via `SendMessage`. Never question the owner directly.
+Use these categories as a checklist of open points. Answer each from the evidence (code, `docs/decisions/`, the brief) and record it as an explicit assumption; a point that changes the design and cannot be inferred becomes ONE binary question to the lead (`main`) via `SendMessage`. Never question the owner directly.
 
 ### Problem-Framing (do this first)
 

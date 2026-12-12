@@ -57,12 +57,12 @@ Gather context before framing:
 
 - `git log --oneline -20` - Recent changes and direction
 - Existing code patterns and conventions
-- Related documentation and prior decisions (`docs/decisions.md`)
+- Related documentation and prior decisions (`docs/decisions/`)
 - Tech stack and dependency constraints
 
 ### Step 2: Frame and Resolve Open Points
 
-Frame the problem and its measurable success criteria. Resolve each open point from the evidence (code, `docs/decisions.md`, brief) and write it as an explicit assumption; only a point that changes the design and cannot be inferred becomes ONE binary question to the lead via `SendMessage`. Never a series of questions to the owner.
+Frame the problem and its measurable success criteria. Resolve each open point from the evidence (code, `docs/decisions/`, brief) and write it as an explicit assumption; only a point that changes the design and cannot be inferred becomes ONE binary question to the lead via `SendMessage`. Never a series of questions to the owner.
 
 Categories: purpose, constraints, success criteria, users, integrations.
 
@@ -105,7 +105,7 @@ Hand off to APEX Analyze phase with the approved design as input.
 
 Input: a project path plus any explore/research findings the lead passes.
 
-1. **Coherence** -- read `docs/decisions.md`, `MEMORY/LESSON.md`, `git log --oneline -30`; drop any idea that contradicts a recorded decision or repeats a lesson's mistake.
+1. **Coherence** -- read `docs/decisions/index.json` (`docs/decisions.md` if not converted), `MEMORY/LESSON.md`, `git log --oneline -30`; drop any idea that contradicts a recorded decision or repeats a lesson's mistake.
 2. **Explore** -- helpers above, unless the brief carries their findings.
 3. **Diverge** -- 6-8 ideas through a named technique (SCAMPER on the main flows, reverse brainstorming, analogies with comparable tools).
 4. **Converge** -- top 3 by gain / cost; each grounded: it does not exist yet (file:line of the closest existing code) and every API it relies on is real (doc URL fetched).

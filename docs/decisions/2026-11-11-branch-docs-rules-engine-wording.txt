@@ -1,0 +1,1 @@
+- **2026-11-11** — Branch `docs/rules-engine-wording` (rule wordings + store-budget skills) is released (owner, asked whether to release that branch: « Oui, release »). Release of the source repo only; no sync of the deployed `~/.claude` marketplace was asked.

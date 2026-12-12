@@ -1,0 +1,1 @@
+- **2026-11-09** — The rule sentences of commit `49e2ea35` (lead-orchestration, brief template, verification, sniper test review) are ported to the Kimi, Codex and Cursor plugin repos by their port sessions (owner: « on peut reporté ca sur les session kimi codex cursor »). Rule text only; no install or sync on the owner's machine.

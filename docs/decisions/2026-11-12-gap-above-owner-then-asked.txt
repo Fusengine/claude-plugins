@@ -1,0 +1,1 @@
+- **2026-11-12** — Gap (b) above: the owner then asked the harness session directly for the `ssh … | sh` confirmation, reduced to one rule (output of `ssh` piped to `sh`/`bash`/`zsh`, with or without `sudo` → ask). All pending harness fixes (0f5f491, 0c78291, 7315804, the ssh|sh ask) ship in ONE combined build with a single install question.

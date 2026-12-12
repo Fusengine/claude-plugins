@@ -1,0 +1,1 @@
+- **2026-11-10** — `fuse-devops` (agent + 18 skills, no hooks) is ported to Codex, Kimi and Cursor (owner: « le skill et agent devops seront porté sous codex kimi et cursor? » → « oui »). The ports start after the WIP commit of `fuse-devops` here, from that frozen and challenged version, through the three existing port sessions.

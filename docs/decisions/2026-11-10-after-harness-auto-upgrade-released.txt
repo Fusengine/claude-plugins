@@ -1,0 +1,1 @@
+- **2026-11-10** — After the harness auto-upgrade is released, the residues of this work are cleaned up (owner: « ne pas oublié après de nettoyé les residu hein »): test and stress directories left in `/tmp` and the scratchpad, stray files in the repo, the merged working branch. Named list only, moved to the Trash (never `rm`), by an agent, after the release is verified.

@@ -1,0 +1,1 @@
+- **2026-11-10** — The ~56,000 `fh-*` harness test directories (and the `motion-*` / `twin-*` ones) left in the system temp dir go to the Trash once the sessions that still create them have stopped (owner: « Oui, après l'arrêt »). Precondition measured first: no entry modified in the last 30 minutes and no `bun test` running. Never the live lock dir `fusengine-ensure-deps`.

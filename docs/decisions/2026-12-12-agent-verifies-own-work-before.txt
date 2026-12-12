@@ -1,0 +1,1 @@
+- **2026-12-12** — Every agent verifies its own work before reporting (owner: « important chaque agent doit vérifié son travail »): after its last edit, fixes made after a challenger included, it re-reads its diff, re-runs its proofs, compares each fact with its official source, and gives the evidence in its report. The lead's own check on disk, sniper and challenger stay on top.

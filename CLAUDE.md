@@ -1,4 +1,4 @@
 # Project instructions
 
-@docs/decisions.md
+@docs/decisions/index.json
 @docs/roadmap.md

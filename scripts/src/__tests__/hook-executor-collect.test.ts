@@ -2,8 +2,11 @@
  * Tests for executeHooks (parallel run + output collection, shell-free).
  */
 import { describe, expect, test } from "bun:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { executeHooks } from "../services/hook-executor";
-import { fixtureHook } from "./helpers/hook-fixture";
+import { fixtureHook, rendezvousHooks } from "./helpers/hook-fixture";
 
 describe("executeHooks", () => {
 	test("returns empty result for no hooks", async () => {
@@ -31,15 +34,17 @@ describe("executeHooks", () => {
 		expect(result.stderr).toContain("blocked reason");
 	});
 
-	test("executes multiple hooks in parallel", async () => {
-		const hooks = [fixtureHook("sleep"), fixtureHook("sleep"), fixtureHook("sleep")];
-		const start = Date.now();
-		const result = await executeHooks(hooks, "{}");
-		const duration = Date.now() - start;
-		expect(result.blocked).toBe(false);
-		// Sequential would be 150ms+; parallel ~50ms (generous CI margin).
-		expect(duration).toBeLessThan(140);
-	});
+	test("executes multiple hooks in parallel: each one sees the others started", async () => {
+		const dir = mkdtempSync(join(tmpdir(), "hook-rendezvous-"));
+		try {
+			const result = await executeHooks(rendezvousHooks(dir, 3), "{}");
+			expect(result.blocked).toBe(false);
+			for (const id of [0, 1, 2]) expect(result.output).toContain(`met-${id}`);
+			expect(result.output).not.toContain("alone");
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	}, 30_000);
 
 	test("first blocked hook stops with blocked result", async () => {
 		const hooks = [fixtureHook("stdout"), fixtureHook("block"), fixtureHook("stdout")];

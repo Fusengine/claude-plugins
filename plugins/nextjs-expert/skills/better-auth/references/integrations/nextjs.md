@@ -41,6 +41,7 @@ export const { GET, POST } = toNextJsHandler(auth)
 // app/dashboard/page.tsx
 import { auth } from "@/modules/auth/src/services/auth"
 import { headers } from "next/headers"
+import { redirect } from "next/navigation"
 
 export default async function Dashboard() {
   const session = await auth.api.getSession({ headers: await headers() })

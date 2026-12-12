@@ -11,16 +11,16 @@ related-skills: nextjs-16, prisma-7, solid-nextjs
 <objective>
 Implements Better Auth, a TypeScript-first authentication library, in a Next.js 16 App Router project: server config, client (`createAuthClient`), session management, and the `app/api/auth/[...all]/route.ts` handler, plus `proxy.ts` for route protection (replacing middleware).
 
-Covers the full surface — 40+ OAuth providers (Google, GitHub, Discord, Apple, Microsoft, and more), 20+ plugins (2FA, magic links, passkeys, organizations/multi-tenant, enterprise SSO/SAML, SCIM provisioning, Stripe/Polar billing, JWT/Bearer, API keys), and database adapters (Prisma, Drizzle, MongoDB, raw SQL). Also covers migration paths from Auth.js, Clerk, Auth0, Supabase, and WorkOS. While Better Auth itself is framework-agnostic, this skill's architecture guidance (proxy.ts, App Router API route) is Next.js-specific — for Prisma schema/query details see prisma-7.
+Covers the full surface (Better Auth 1.7.x) — 36 built-in OAuth providers plus generic OAuth (Google, GitHub, Discord, Apple, Microsoft, and more), 20+ plugins (2FA, magic links, passkeys, organizations/multi-tenant, enterprise SSO/SAML, SCIM provisioning, Stripe/Polar billing, JWT/Bearer, API keys), and database adapters (Prisma, Drizzle, MongoDB, raw SQL). Also covers migration paths from Auth.js, Clerk, Auth0, Supabase, and WorkOS. While Better Auth itself is framework-agnostic, this skill's architecture guidance (proxy.ts, App Router API route) is Next.js-specific — for Prisma schema/query details see prisma-7.
 </objective>
 
 # Better Auth - Complete Authentication
 
-TypeScript-first authentication library with 40+ OAuth providers and 20+ plugins.
+TypeScript-first authentication library with 36 built-in OAuth providers and 20+ plugins.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing auth setup and patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest Better Auth docs via Context7/Exa
@@ -51,25 +51,31 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 | Full TypeScript | End-to-end type safety, inference included |
 | Self-hosted | Your data stays on your infrastructure |
 | Database flexible | Prisma, Drizzle, MongoDB, PostgreSQL, MySQL, SQLite |
-| Enterprise ready | SSO, SCIM, organizations, audit logs |
+| Enterprise ready | SSO, SCIM, organizations |
 
 ### Version Notes (current stable: 1.7.x)
+
+This skill describes Better Auth **1.7.x**. Every import, method, option and endpoint in the references was type-checked against `better-auth` and its `@better-auth/*` packages at **1.7.30** (latest stable on 2026-12-12).
 
 | Since | Change |
 |-------|--------|
 | 1.5 | Standalone CLI `npx auth@latest` (`generate`, `migrate`, `secret`, `init`, `check`…) replaces `@better-auth/cli`; OAuth 2.1 Provider (`@better-auth/oauth-provider`) |
 | 1.6 | `session.freshAge` computed from `createdAt`; `oidcProvider` deprecated |
-| 1.7 | `oidcProvider` removed; generic OAuth providers use `signIn.social` (no `genericOAuthClient`); DB joins via `advanced.database.joins`; accounts keyed on `(issuer, accountId)`; `twoFactor.enable` returns a `method`-discriminated response; MCP → `@better-auth/mcp`; SCIM decoupled from organization |
+| 1.7 | `oidcProvider` removed; generic OAuth providers use `signIn.social` (no `genericOAuthClient`); DB joins via `advanced.database.joins`; accounts stay keyed on `(providerId, accountId)` (1.7.0 to 1.7.2 added a required `issuer` column, removed in 1.7.3); `twoFactor.enable` returns a `method`-discriminated response; MCP → `@better-auth/mcp`; SCIM decoupled from organization and rebuilt on `connections`; `SecondaryStorage` needs `getAndDelete` and `increment` |
+
+API key, passkey, SSO, SCIM and Stripe are separate packages (`@better-auth/api-key`, `/passkey`, `/sso`, `/scim`, `/stripe`), each with a `/client` entry point where it has a client plugin; they are not exported by `better-auth/plugins`.
 
 After upgrading to 1.7, regenerate the schema (`npx auth@latest generate`) and follow the official 1.7 upgrade guide.
+
+**Security: patched minimum.** Pin `better-auth` (and any `@better-auth/*` package) to **1.7.16 or later**; latest at time of writing is 1.7.30. Advisories fixed on the 1.7 line: 1.7.3 (SSO provider cross-login), 1.7.7 (OAuth state used as magic link, OAuth Proxy sign-in as another user, critical/high), 1.7.16 (2026-11-03: unverified provider email treated as verified, email OTP attempt race, email-change links, revoked sessions valid with secondary storage or cookie cache, phone numbers claimed before verification, `@better-auth/expo` authorization proxy critical, `@better-auth/electron`, Stripe, passkey origin check, and more). Full list with patched versions: https://github.com/better-auth/better-auth/security/advisories. Upgrade note from 1.7.16: `/admin/update-user` changing a phone number now needs the `user:set-phone` permission, so add `set-phone` to custom admin access-control statements (https://github.com/better-auth/better-auth/releases/tag/v1.7.16). Check the advisories page for anything newer before pinning.
 
 ---
 
 ## Coverage
 
-### OAuth Providers (40+)
+### OAuth Providers (36 built-in)
 
-Google, GitHub, Discord, Apple, Microsoft, Slack, Spotify, Twitter/X, Facebook, LinkedIn, GitLab, Bitbucket, Dropbox, Twitch, Reddit, TikTok, and 25+ more documented in [providers/](references/providers/).
+Google, GitHub, Discord, Apple, Microsoft, Slack, Spotify, Twitter/X, Facebook, LinkedIn, GitLab, Dropbox, Twitch, Reddit, TikTok, and 21 more documented in [providers/](references/providers/); anything else goes through generic OAuth.
 
 ### Plugins (20+)
 
@@ -122,7 +128,7 @@ Components organized in `modules/auth/` following separation of concerns:
 
 1. **Plugins on demand** - Only add plugins you actually need
 2. **Type-safe client** - Use generated types from server config
-3. **Session caching** - Enable session caching for performance
+3. **Session cache** - Off by default; turning it on delays revocation by `maxAge` (a revoked session keeps working), see `references/session.md`
 4. **Rate limiting** - Configure rate limits for auth endpoints
 5. **Secure cookies** - Use secure, httpOnly, sameSite cookies
 6. **Database indexes** - Add indexes on user lookup fields

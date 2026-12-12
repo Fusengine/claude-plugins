@@ -36,18 +36,22 @@ Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each wit
 
 ---
 
-## Architecture (Modules MANDATORY)
+## Architecture
 
-| Layer | Location |
-|-------|----------|
-| Controllers | `modules/[feature]/controllers/` |
-| Services | `modules/[feature]/services/` |
-| Repositories | `modules/[feature]/repositories/` |
-| Interfaces | `modules/[feature]/interfaces/` |
-| Models/DTOs | `modules/[feature]/models/` |
-| Shared | `modules/core/{services,interfaces,models}/` |
+```text
+modules/                   # Under src/main/java/<base package>/
+├── core/                  # Shared by several modules: services/, interfaces/, models/, exceptions/
+└── [feature]/
+    ├── controllers/       # HTTP, thin
+    ├── services/          # Business logic
+    ├── repositories/      # Data access
+    ├── interfaces/        # Interfaces only
+    ├── models/            # Entities, DTOs
+    ├── exceptions/
+    └── config/
+```
 
-**NEVER use flat `src/` structure - always `modules/[feature]/`**
+A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).
 
 ---
 
@@ -98,5 +102,5 @@ Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each wit
 | Files over `FUSE_SOLID_MAX_LINES` | Split by responsibility |
 | Interfaces in impl files | Move to `interfaces/` directory |
 | `new ConcreteClass()` in services | Use dependency injection |
-| Flat `src/` structure | Use `modules/[feature]/` |
+| Flat packages in a new project | Use `modules/[feature]/` |
 | God classes | Split by responsibility |

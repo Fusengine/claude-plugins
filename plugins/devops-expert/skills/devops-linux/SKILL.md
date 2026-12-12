@@ -2,9 +2,9 @@
 name: devops-linux
 description: Use when administering a Debian/Ubuntu or RHEL-family server - systemd units, timers, journald, sandboxing and resource limits, apt/dnf and unattended upgrades, users/groups/sudo, sshd and ssh client config, partitions/LVM/filesystems/fstab, sysctl and limits, SELinux or AppArmor operation, time sync, CPU/memory/disk/network troubleshooting with the USE method, or robust bash scripts. Not for firewall/DNS/TLS/VPN (devops-networking), ZFS/Ceph/backups (devops-storage-backup), KVM/LXC (devops-virtualization), Ansible (devops-ansible), or security audits and hardening benchmarks (fuse-security:security-expert).
 versions:
-  debian: "13.7 (trixie)"
+  debian: "13.8 (trixie, 2026-11-21)"
   ubuntu: "26.04.1 LTS (resolute)"
-  rhel: "10.2 / 9.8"
+  rhel: "10.3 / 9.9 (both 2026-11-10)"
   systemd-man-pages: "262 (freedesktop latest; shipped versions differ)"
   bash-manual: "5.3"
 user-invocable: true
@@ -71,8 +71,8 @@ After file changes, run **fuse-ai-pilot:sniper**.
 | Admin group (convention - read `/etc/sudoers`) | `sudo` | `wheel` |
 | Services, logs, timers | systemd + journald (both) | systemd + journald (both) |
 
-Releases verified 2026-11-10: Debian 13.7 "trixie" (https://www.debian.org/releases/),
-Ubuntu 26.04.1 LTS (https://releases.ubuntu.com/), RHEL 10.2 and 9.8
+Releases verified 2026-12-12: Debian 13.8 "trixie" (https://www.debian.org/releases/),
+Ubuntu 26.04.1 LTS (https://releases.ubuntu.com/; 26.10 is a non-LTS release), RHEL 10.3 and 9.9
 (https://access.redhat.com/articles/3078). systemd man pages are read at
 https://www.freedesktop.org/software/systemd/man/latest/ (systemd 262); every
 directive there carries "Added in version N" - compare with `systemctl --version`.

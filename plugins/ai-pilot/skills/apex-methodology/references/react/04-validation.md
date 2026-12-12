@@ -153,13 +153,14 @@ bun run build
 ```typescript
 // ESLint: react-hooks/exhaustive-deps
 useEffect(() => {
-  fetchUser(userId) // userId missing from deps
+  document.title = `User ${userId}` // userId missing from deps
 }, []) // Add userId
 
 // Fix:
 useEffect(() => {
-  fetchUser(userId)
+  document.title = `User ${userId}`
 }, [userId])
+// Loading server data is not an effect: use TanStack Query with the id in the queryKey
 ```
 
 ### Type Errors

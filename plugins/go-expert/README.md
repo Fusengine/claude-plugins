@@ -20,6 +20,10 @@ Expert **simple, idiomatic Go** development — CLI tools, libraries, concurrent
 
 SOLID principles are provided by the shared **`fuse-solid:solid-go`** skill (files within `FUSE_SOLID_MAX_LINES`, interfaces separated, modular architecture) — no local duplicate.
 
+## Toolchain
+
+Build with a patched Go release: **1.27.5** or **1.26.12** and newer. The 2026-12-08 releases fix `net/http`, `mime` and `mime/multipart` on both lines and `encoding/json` on 1.27 only; earlier 1.27.x releases fixed `crypto/tls` and `crypto/x509`. Declare the minimum with `go get toolchain@go1.27.5` (CI must also install that version, see `go-tooling-security`). Source: https://go.dev/doc/devel/release. Details and current tool releases (golangci-lint v2.16.0, `golang.org/x/vuln` v1.11.0) are in the `go-tooling-security` skill.
+
 ## Architecture
 
 ```
@@ -27,7 +31,7 @@ cmd/<binary>/main.go     # program entrypoints
 internal/                # private packages (not importable externally)
 ├── <domain>/            # feature packages (one concern per package)
 └── ...
-pkg/                     # optional exported library packages
+pkg/                     # not an official convention: only when another module imports it
 go.mod                   # module path + Go version directive
 go.sum                   # toolchain-managed — never hand-edit
 ```

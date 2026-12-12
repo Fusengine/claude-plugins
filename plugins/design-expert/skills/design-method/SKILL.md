@@ -1,7 +1,7 @@
 ---
 name: design-method
 description: "Use when starting any design task — resolves register, sets the 3 dials, locks Gate 0, and routes to the right move and target skill."
-when-to-use: "Start of any design task, before picking a move or writing/editing a single line of HTML/CSS/tokens."
+when_to_use: "Start of any design task, before picking a move or writing/editing a single line of HTML/CSS/tokens."
 keywords: register, brand, product, dials, gate-0, absolute-bans, anti-slop, routing, moves, method
 priority: critical
 related: design-system, design-web, design-webapp, design-ios, design-android, design-review, ux-copy

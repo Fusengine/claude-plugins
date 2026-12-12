@@ -68,7 +68,7 @@ related: single-responsibility.md, open-closed.md, dependency-inversion.md
 | Anti-Pattern | Detection | Fix |
 |--------------|-----------|-----|
 | Protocols mixed with impl | Same file | Separate to `Protocols/` dir |
-| Flat `Sources/` structure | No `Features/` dir | Migrate to `Features/[Feature]/` |
+| Flat `Sources/` in a new project | No `Features/` dir | Use `Features/[Feature]/` |
 | Shared code in feature | Import from another feature | Move to `Core/` |
 | Feature-to-feature import | Cross-feature dependency | Extract to `Core/` |
 

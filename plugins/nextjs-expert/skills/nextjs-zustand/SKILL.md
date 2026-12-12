@@ -2,7 +2,7 @@
 name: nextjs-zustand
 description: Use when implementing global state, stores, persist, or hydration in Next.js 16 App Router Client Components with Zustand v5.
 versions:
-  zustand: 5.0
+  zustand: 5.1
   react: 19
   nextjs: 16
 user-invocable: true
@@ -20,9 +20,9 @@ Covers `skipHydration` with the persist middleware plus manual rehydration in `u
 
 Minimal, scalable state management with React 18+ useSyncExternalStore.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing stores and state patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest Zustand v5 docs via Context7/Exa
@@ -57,7 +57,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ## Critical Rules
 
-1. **Client Components ONLY** - Never use Zustand in Server Components
+1. **Client Components only** - Never use Zustand in Server Components
 2. **Context pattern for App Router** - Avoid global stores (request isolation)
 3. **useShallow for arrays/objects** - Prevent unnecessary re-renders
 4. **skipHydration with persist** - Required for SSR compatibility

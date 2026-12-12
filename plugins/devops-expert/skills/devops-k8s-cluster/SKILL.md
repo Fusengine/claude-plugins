@@ -2,12 +2,12 @@
 name: devops-k8s-cluster
 description: Use when building, upgrading, repairing or choosing the Kubernetes cluster itself - kubeadm, k3s or Talos (RKE2 and Cluster API as pointers), HA control plane and API endpoint, etcd health/backup/restore, version skew and upgrade order, node join/drain/replace/remove, certificate expiry, Cilium as CNI (kube-proxy replacement, Gateway API support), bare-metal LoadBalancer IPs (Cilium LB IPAM and L2 announcements, MetalLB, kube-vip) and cluster-level troubleshooting (NotReady nodes, etcd quorum loss, API server down, CNI broken). Not for workloads, Services, Gateway resources, RBAC or day-to-day kubectl (devops-kubernetes), Helm/Kustomize/Argo CD/Flux (devops-gitops-packaging), CSI backend internals (devops-storage-backup) or VM provisioning (devops-proxmox, devops-virtualization).
 versions:
-  kubernetes: "1.37.2 (supported minors 1.37, 1.36, 1.35)"
-  k3s: "v1.37.2+k3s1"
-  talos: "v1.14.5"
-  cilium: "1.20.4"
+  kubernetes: "1.37.4 (patched minimum 1.37.4 / 1.36.8, none on 1.35; supported minors 1.37, 1.36, 1.35)"
+  k3s: "v1.37.3+k3s1 (bundles Kubernetes 1.37.3, one patch behind upstream)"
+  talos: "v1.14.8"
+  cilium: "1.20.5"
   metallb: "v0.16.2"
-  etcd: "v3.7.3 (GitHub tag, single source)"
+  etcd: "v3.7.4 (2026-11-18, GitHub tag, single source; bumps golang.org/x/net to v0.62.0 for CVE-2026-78661 and CVE-2026-97045, patched minimum v3.7.4; 3.6.17 and 3.5.36 on the older lines)"
   kubeadm-config-api: "kubeadm.k8s.io/v1beta4"
 user-invocable: true
 references:
@@ -69,7 +69,7 @@ Then inspect read-only first (`kubectl get nodes -o wide`, `kubectl version`, et
 
 ## Versions (checked 2026-11-10)
 
-Kubernetes v1.37.2 / v1.36.6 / v1.35.10 are the latest patches; supported minors are 1.37, 1.36, 1.35 (https://kubernetes.io/releases/version-skew-policy/). k3s v1.37.2+k3s1, Talos v1.14.5 (docs.siderolabs.com/talos/v1.14), Cilium 1.20.4, MetalLB v0.16.2. etcd v3.7.3 comes from a GitHub tag only; the Kubernetes etcd page names 3.4.29+ and 3.5.11+ as the minimum for production. Cilium documents Gateway API CRDs v1.6.3 although Gateway API v1.7.0 exists: install the version Cilium documents. Kubernetes 1.37 kubelet defaults to cgroup v2 only (`FailCgroupV1: true`).
+Kubernetes v1.37.4 / v1.36.8 / v1.35.12 are the latest patches (2026-12-09); v1.37.4 and v1.36.8 are the **patched minimum** (`golang.org/x/net` v0.62.0 CVE fixes, see devops-kubernetes); 1.35 has no patched release (v1.35.12 builds with `x/net` v0.56.0); supported minors are 1.37, 1.36, 1.35 (https://kubernetes.io/releases/version-skew-policy/). k3s v1.37.3+k3s1 (2026-12-02, https://github.com/k3s-io/k3s/releases/tag/v1.37.3%2Bk3s1) bundles Kubernetes v1.37.3 and Gateway API 1.7.0 and has no 1.37.4 build yet; Talos v1.14.8 (2026-12-09, https://github.com/siderolabs/talos/releases/tag/v1.14.8; docs.siderolabs.com/talos/v1.14); Cilium 1.20.5 (2026-11-17, dependency security bumps, https://github.com/cilium/cilium/releases/tag/v1.20.5); MetalLB v0.16.2. etcd v3.7.4 (patched minimum on the 3.7 line, with v3.6.17 and v3.5.36 on the older lines) comes from a GitHub tag only; the Kubernetes etcd page names 3.4.29+ and 3.5.11+ as the minimum for production. Cilium documents Gateway API CRDs v1.6.3 although Gateway API v1.7.0 exists: install the version Cilium documents. Kubernetes 1.37 kubelet defaults to cgroup v2 only (`FailCgroupV1: true`).
 
 ## Overview
 

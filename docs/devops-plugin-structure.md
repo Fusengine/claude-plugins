@@ -102,7 +102,7 @@ Run from repo root (all green today):
 | `plugins/go-expert/skills/go-tooling-security/` (`references/templates/ci-workflow.md`) | Go CI quality gate, govulncheck |
 | `plugins/astro-expert/skills/astro-deployment/` | Astro to Cloudflare/Vercel/Netlify/Node adapters, ISR, edge middleware |
 | `plugins/tanstack-start-expert/skills/start-deployment/` | TanStack Start deployment (Cloudflare, Netlify, Vercel/Node/Bun, env vars) |
-| `plugins/nextjs-expert/skills/nextjs-16/references/deployment.md`, `prisma-7/references/docker.md`, `prisma-7/800-guides/130-docker.md` | Next.js deployment, Prisma in Docker (app-level) |
+| `plugins/nextjs-expert/skills/nextjs-16/references/deployment.md`, `prisma-7/references/docker.md` | Next.js deployment, Prisma in Docker (app-level) |
 | `plugins/commit-pro/skills/git-flow/`, `post-commit/` | Git flow, PR/merge/tag release flow |
 | `plugins/ai-pilot/skills/web-performance/` | Web performance (not infra) |
 

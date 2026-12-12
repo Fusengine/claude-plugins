@@ -48,6 +48,15 @@ Also: `plugins.clone_timeout_seconds` (300), `plugins.hook_callback_timeout`
 `install <source> --force --ref <new-sha>`. Private repos authenticate with
 `GITHUB_TOKEN`/`GH_TOKEN`, the `gh` login, or your git credential helper.
 
+The catalog grew from 1,051 entries at v0.23.0 to 2,918 at v1.0.0 and the
+Verified tier from 9 to 20. Also new: `hermes plugins config <name>` edits the
+settings a plugin declares (masked key prompts; `install` ends by offering it),
+catalog plugins marked default install and enable themselves on install, update
+and profile creation (a plugin you remove stays removed), and a plugin disabled
+for missing Python packages is named in the first chat with `hermes pm repair`.
+Feishu/Lark, Weixin, QQ Bot (official) and DingTalk, WeCom, Yuanbao (Hermes Labs)
+are platform plugins now (hermes-gateways).
+
 Catalog tiers: Official, Verified (built by the vendor), Community. Known
 catalog names used elsewhere in this plugin: `hermes-session-reset-policy`
 (time-based context resets, hermes-core), `advanced-delegation`
@@ -63,10 +72,13 @@ memories each turn, syncs turns, extracts on session end, mirrors built-in
 writes and adds its own tools. Everything sent to it passes the same secret
 scrub as chat delivery.
 
-- Shipped in core: `retaindb`, `byterover`.
+- Shipped in core: none. Since v1.0.0 `byterover` and `retaindb` are Hermes Labs
+  plugins too (built by Nous, unsupported); existing users are switched over with
+  a one-time notice, new users run `hermes plugins install byterover` (or
+  `retaindb`).
 - Catalog plugins: `honcho`, `hindsight`, `supermemory`, `mem0`, `openviking`,
-  `holographic` (install with `hermes plugins install <name>` first), plus newer
-  catalog entries listed in the v0.23.0 notes.
+  `holographic`, `byterover`, `retaindb` (install with
+  `hermes plugins install <name>` first), plus newer catalog entries.
 
 ```bash
 hermes memory setup          # picker + provider-specific setup
@@ -92,3 +104,6 @@ Related gates: `memory.write_approval: true` stages memory writes
 - https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers
 - https://hermes-agent.nousresearch.com/docs/user-guide/multi-profile-gateways (per-profile memory-provider credentials)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0 (auto-update, catalog growth, Verified tier)
+- https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Upgrade notes: ByteRover and RetainDB moved to plugins; Plugin catalog; Plugins from the terminal)
+- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.2/plugin-catalog/retaindb.yaml and byterover.yaml (Hermes Labs plugins)
+- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.2/plugin-catalog/hermes-session-reset-policy.yaml (community, opt-in idle/daily reset)

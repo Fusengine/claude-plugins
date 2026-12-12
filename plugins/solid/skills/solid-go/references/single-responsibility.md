@@ -46,7 +46,7 @@ Is it domain entity/struct? (data holder)
 
 ---
 
-## Modular Structure (MANDATORY)
+## Modular Structure
 
 ```
 internal/modules/users/
@@ -60,13 +60,13 @@ internal/modules/users/
 ├── repositories/
 │   ├── repository.go     # DB queries
 │   └── repository_test.go
-├── ports/
+├── interfaces/
 │   └── repository.go     # Repository interface
 └── models/
     └── user.go           # User struct
 ```
 
-**NEVER use flat `internal/` - always nest under `internal/modules/[feature]/`**
+New project: nest under `internal/modules/[feature]/`, never flat in `internal/`.
 
 ---
 
@@ -170,7 +170,7 @@ If 2+ features need shared logic:
 internal/core/
 ├── services/
 │   └── email_service.go    # Used by multiple features
-├── ports/
+├── interfaces/
 │   └── mailer.go           # Mailer interface
 └── models/
     └── pagination.go       # Shared pagination logic

@@ -12,7 +12,7 @@ related-skills: swift-core, swiftui-core, solid-swift, ios, ipados, macos, watch
 ---
 
 <objective>
-Covers the media, vision, speech and on-device ML surface of the Apple SDKs, verified against Apple's documentation JSON on 2026-11-13: AVFoundation capture (AVCaptureDeviceDirectionCoordinator 27.1 and its beta tvOS/visionOS 27.3 availability), the Now Playing framework (MediaSession, RemoteMediaSession), MediaDevice and AVSystemRouting (27.0), AVKit, PhotoKit (PHAssetResource.filename replacing the deprecated originalFilename in 27.0), Vision (RecognizeDocumentsRequest 26.0, GenerateIterativeSegmentationRequest 27.0, Vision on watchOS 27.0), Speech (SpeechAnalyzer and SpeechTranscriber 26.0, input providers 27.0), Core ML, Create ML, Translation, Natural Language, MusicUnderstanding (27.0), and Core Location, WeatherKit and EventKit briefly (no Apple-dated 2025-2026 change found).
+Covers the media, vision, speech and on-device ML surface of the Apple SDKs, verified against Apple's documentation JSON on 2026-11-13: AVFoundation capture (AVCaptureDeviceDirectionCoordinator 27.1 and its tvOS/visionOS 27.3 availability, 27.3 being a release candidate), the Now Playing framework (MediaSession, RemoteMediaSession), MediaDevice and AVSystemRouting (27.0), AVKit, PhotoKit (PHAssetResource.filename replacing the deprecated originalFilename in 27.0), Vision (RecognizeDocumentsRequest 26.0, GenerateIterativeSegmentationRequest 27.0, Vision on watchOS 27.0), Speech (SpeechAnalyzer and SpeechTranscriber 26.0, input providers 27.0), Core ML, Create ML, Translation, Natural Language, MusicUnderstanding (27.0), and Core Location, WeatherKit and EventKit briefly (no Apple-dated 2025-2026 change found).
 
 Every symbol cites its availability; facts known only from a WWDC26 session are labelled session claims. Foundation Models and the Core AI language model stay in the existing apple-intelligence skill and are linked, not repeated.
 </objective>
@@ -21,9 +21,9 @@ Every symbol cites its availability; facts known only from a WWDC26 session are 
 
 Capture, playback, photos, image analysis, speech and language for iOS, iPadOS, macOS, watchOS, visionOS and tvOS.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, run these three steps in parallel (steps 1 and 2 are `Agent` calls, each with a `name`; step 3 is a direct tool call):
 
 1. **fuse-ai-pilot:explore-codebase** - Find existing capture, playback, Vision and Speech usage and the deployment targets
 2. **fuse-ai-pilot:research-expert** - Re-verify every symbol on its Apple JSON page (`https://developer.apple.com/tutorials/data/documentation/<path>.json`); the apple-docs MCP search is unreliable, never conclude absence from it
@@ -55,7 +55,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 ## Key Concepts
 
 ### Availability gates
-New frameworks (NowPlaying, MediaDevice, AVSystemRouting, MusicUnderstanding) are 27.0; the direction coordinator is 27.1 and beta on tvOS and visionOS 27.3. Gate with `#available`, never assume.
+New frameworks (NowPlaying, MediaDevice, AVSystemRouting, MusicUnderstanding) are 27.0; the direction coordinator is 27.1 and arrives on tvOS and visionOS with 27.3 (a release candidate, not final). Gate with `#available`, never assume.
 
 ### Swift-native Vision and Speech
 Vision requests are structs with async `perform(on:orientation:)`; Speech uses an analyzer actor plus modules and input providers.

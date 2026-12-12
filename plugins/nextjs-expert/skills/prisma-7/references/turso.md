@@ -35,7 +35,7 @@ Turso requires the libSQL driver adapter:
 
 ```bash
 # bundles @libsql/client
-npm install @prisma/adapter-libsql
+npm install @prisma/adapter-libsql@7
 ```
 
 ```prisma

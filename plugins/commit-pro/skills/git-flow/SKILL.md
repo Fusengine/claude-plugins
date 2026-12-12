@@ -41,7 +41,7 @@ Format: `<type>/<scope-or-summary>` (kebab-case).
 **Rules**:
 - kebab-case only (no underscores, no spaces, no caps)
 - < 50 chars total
-- No personal prefix (`bruno/...`) — collaborators don't know who you are 6 months later
+- No personal prefix (`alex/...`) — collaborators don't know who you are 6 months later
 - No issue number alone (`fix/123`) — meaningless once issue closed
 
 ## Protected Branches

@@ -9,7 +9,7 @@ related: architecture.md, testing.md, performance.md
 
 # Swift 6.4 Concurrency
 
-## Swift 6.4 New Features (Xcode 27, current 6.4.2)
+## Swift 6.4 New Features (Xcode 27.2 bundles 6.4.2; swift.org has 6.4.3)
 
 Language, tooling and library additions beyond concurrency (Swift Build default in SwiftPM, Subprocess 1.0, SE-0521/0522/0491, SE-0508 source break): see [swift-6-4.md](swift-6-4.md).
 

@@ -58,11 +58,12 @@ import { createUser, type CreateUserInput } from "./user.ts"; // inline type mar
 `strict` (hence `noImplicitAny`) is the default since 6.0 (kept in 7.0). Untyped parameters error. Prefer real
 types or `unknown` + narrowing over `any`.
 
-## 5. Import assertions `asserts` → `with`
+## 5. Import assertions `assert` → `with`
 
 ```typescript
+// fragment: the first import is the old syntax, shown as the error (error TS2880 in TypeScript 7)
 // ❌ Now an error
-import data from "./d.json" asserts { type: "json" };
+import data from "./d.json" assert { type: "json" };
 // ✅ Import attributes
 import data from "./d.json" with { type: "json" };
 ```
@@ -77,5 +78,5 @@ All are deprecated/removed in 6.0 and hard errors in 7.0 — see the ts-config s
 - [ ] No `enum` / `const enum` / `namespace` with runtime code
 - [ ] Every type-only import uses `import type` (or inline `type`)
 - [ ] No `any` where a concrete type or `unknown` fits
-- [ ] `with`, not `asserts`, for import attributes
+- [ ] `with`, not `assert`, for import attributes
 - [ ] tsconfig uses `bundler`/`nodenext`, never `node`/`node10`

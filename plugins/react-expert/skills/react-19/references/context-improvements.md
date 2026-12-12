@@ -39,7 +39,7 @@ Use `<Context value={}>` directly - Context IS the provider.
 
 ## Reading Context with use()
 
-The `use()` hook can read context conditionally - NOT possible with `useContext`.
+The `use()` hook can read context conditionally - not possible with `useContext`.
 
 This is unique to `use()`:
 - Can be called inside conditions

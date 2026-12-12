@@ -2,7 +2,7 @@
 name: hermes-security
 description: Use when securing a Hermes Agent setup - what Hermes asks a human to approve natively (approvals.mode, dangerous commands, untrusted MCP calls, spend limits, write approvals), approvals.deny and the hardline blocklist, YOLO, terminal backends and sandboxes, file write safety, secrets in .env and secret managers, the go gate so nothing leaves without the owner's go (native config + exact preview + audit of the server's existing send mechanism), or sealing private and company profiles from each other. Not for messaging adapter setup (hermes-gateways), plugin/MCP installation (hermes-extend) or outbound wording rules (hermes-outbound).
 versions:
-  hermes-agent: "0.23.0"
+  hermes-agent: "1.0.2"
 user-invocable: false
 references:
   - references/approval-model.md
@@ -22,7 +22,7 @@ related-skills:
 
 <objective>
 Make a Hermes Agent profile safe to let act for an owner: know exactly which
-actions Hermes 0.23.0 gates with a human approval and which it does not, block
+actions Hermes 1.0.2 gates with a human approval and which it does not, block
 what must never run, choose a sandbox that matches the risk, keep credentials
 out of reach of the model, enforce "nothing is sent without the owner's go"
 with the go gate (not a native feature; the plugin ships no send script), and keep private and company
@@ -37,13 +37,13 @@ labelled **Pattern**.
 Before writing or changing any Hermes config, run `hermes --version` and
 `hermes update --check`, then read
 https://github.com/NousResearch/hermes-agent/releases/latest. If the installed
-or latest version is newer than 0.23.0, read every release note since 0.23.0
+or latest version is newer than 1.0.2, read every release note since 1.0.2
 ("Upgrade notes" first) and adjust. Never apply guidance from this skill to a
 newer version without that check.
 
 ## Native vs pattern
 
-| Need | Status in 0.23.0 | Where |
+| Need | Status in 1.0.2 | Where |
 |------|------------------|-------|
 | Human approval of dangerous terminal commands | Native (`approvals.mode`) | [approval-model.md](references/approval-model.md) |
 | Never-run list that survives YOLO | Native (`approvals.deny` + hardline blocklist) | [approval-model.md](references/approval-model.md#floors-that-nothing-overrides) |
@@ -59,8 +59,8 @@ newer version without that check.
 1. **Never tell an owner "Hermes will ask before sending".** Sending
    (`hermes send` from the terminal, cron delivery, the Email adapter's
    replies) is not an approval-gated action. Enforce it with the go gate
-   ([locked-send-pattern.md](references/locked-send-pattern.md)). (`send_message` is not registered as a model tool at v0.23.0:
-   tools/send_message_tool.py L28-30, toolsets.py L186-187.)
+   ([locked-send-pattern.md](references/locked-send-pattern.md)). (`send_message` is not registered as a model tool at v1.0.2:
+   `tools/toolsets.py` says there is deliberately no agent-callable send_message tool.)
 2. **A rule the model can break is a wish.** Enforcement lives in OS
    permissions, missing credentials, `approvals.deny` and sandbox mounts -
    SOUL.md rules only explain the intent.
@@ -105,3 +105,5 @@ newer version without that check.
 - https://hermes-agent.nousresearch.com/docs/user-guide/multi-profile-gateways (per-profile isolation)
 - https://hermes-agent.nousresearch.com/docs/user-guide/features/cron (script credentials)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0
+- https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (unattended turns cannot ship code; `/yolo` admin-only, private chat only)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/tools/toolsets.py

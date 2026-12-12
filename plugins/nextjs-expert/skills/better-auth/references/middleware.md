@@ -63,13 +63,33 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/settings/:path*", "/login", "/signup"]
+  matcher: ["/dashboard/:path*", "/settings/:path*", "/profile/:path*", "/login", "/signup"]
 }
 ```
 
-## With Cookie Cache
+`getSessionCookie` only checks that a cookie with the right name exists. It does not check that the session is real, unexpired or unrevoked: anyone can send a made-up cookie and pass this proxy. Treat it as a redirect for a better user experience, never as protection. The page or route itself must check the session on the server:
 
 ```typescript
+// app/dashboard/page.tsx
+import { headers } from "next/headers"
+import { redirect } from "next/navigation"
+import { auth } from "@/modules/auth/src/services/auth"
+
+export default async function DashboardPage() {
+  const session = await auth.api.getSession({ headers: await headers() })
+  if (!session) redirect("/login")
+  return <h1>Welcome {session.user.name}</h1>
+}
+```
+
+Do the same in every protected Server Action and route handler. Every path listed in `protectedRoutes` must also appear in `matcher`, or the proxy never runs for it.
+
+## With Cookie Cache
+
+`getCookieCache` reads the signed session copy from the cookie without a database call, so it is only as fresh as the cache (`maxAge`): a revoked session still passes until it expires. Use it for redirects only; the page check above stays.
+
+```typescript
+import { NextRequest, NextResponse } from "next/server"
 import { getCookieCache } from "better-auth/cookies"
 
 export async function proxy(request: NextRequest) {

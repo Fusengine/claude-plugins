@@ -26,14 +26,14 @@ related: open-closed.md, templates/view.md, templates/viewmodel.md, templates/se
 
 ---
 
-## Layer Responsibilities (Features Modular MANDATORY)
+## Layer Responsibilities
 
 | Layer | Location | Responsibility |
 |-------|----------|----------------|
 | View | `Features/[Feature]/Views/` | UI rendering only |
 | ViewModel | `Features/[Feature]/ViewModels/` | State + user actions |
 | Service | `Features/[Feature]/Services/` | Business logic + API |
-| Model | `Core/Models/` | Data structure only |
+| Model | `Features/[Feature]/Models/`, shared: `Core/Models/` | Data structure only |
 | Protocol | `Features/[Feature]/Protocols/` | Contract definition |
 
 Every file stays within the hook ceiling `FUSE_SOLID_MAX_LINES`.
@@ -89,7 +89,7 @@ New code needed?
 ├── UI rendering       -> View (Features/[Feature]/Views/)
 ├── State management   -> ViewModel (Features/[Feature]/ViewModels/)
 ├── Business logic     -> Service (Features/[Feature]/Services/)
-├── Data structure     -> Model (Core/Models/)
+├── Data structure     -> Model (Features/[Feature]/Models/)
 ├── Contract           -> Protocol (Features/[Feature]/Protocols/)
 ├── Type enhancement   -> Extension (Core/Extensions/)
 ├── Reusable utility   -> Utility (Core/Utilities/)

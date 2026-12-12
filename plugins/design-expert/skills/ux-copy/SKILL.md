@@ -1,7 +1,7 @@
 ---
 name: ux-copy
 description: "Use when writing or reviewing any visible copy — headlines, buttons, body, errors, empty states — inside a design-method move or standalone."
-when-to-use: "Any time visible copy is written or reviewed — headlines, subheads, buttons, body, captions, errors, empty states — inside any design-method move, or standalone copy work."
+when_to_use: "Any time visible copy is written or reviewed — headlines, subheads, buttons, body, captions, errors, empty states — inside any design-method move, or standalone copy work."
 keywords: copy, microcopy, ban-list, register, tone, error-messages, self-audit
 priority: critical
 related: design-method, design-review, design-web, design-webapp

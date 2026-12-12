@@ -2,7 +2,7 @@
 name: hermes-rhythm
 description: Use when giving a Hermes Agent chief of staff a fixed rhythm - morning brief, daytime piloting check, evening review, weekly review, monthly dashboard, a commitments registry that resurfaces every open promise and "Go?" until closed, notifications to a dedicated decisions channel, and a daily fresh context. Not for cron flag syntax (hermes-cron), session internals (hermes-core) or adapter setup (hermes-gateways).
 versions:
-  hermes-agent: "0.23.0"
+  hermes-agent: "1.0.2"
 user-invocable: false
 references:
   - references/rituals.md
@@ -34,7 +34,7 @@ hermes-cron owns the flags.
 Before writing or changing any Hermes config, run `hermes --version` and
 `hermes update --check`, then read
 https://github.com/NousResearch/hermes-agent/releases/latest. If the installed
-or latest version is newer than 0.23.0, read every release note since 0.23.0
+or latest version is newer than 1.0.2, read every release note since 1.0.2
 ("Upgrade notes" first) and adjust. Never apply guidance from this skill to a
 newer version without that check.
 

@@ -3,10 +3,10 @@ name: laravel-livewire
 description: Livewire 4 reactive components on Laravel 13 - wire:model, actions, events, Volt, Folio. Use when building reactive UI without JavaScript.
 versions:
   laravel: "13.0"
-  livewire: "4.4"
+  livewire: "4.4.12"
   php: "8.3"
 user-invocable: true
-references: references/components.md, references/wire-directives.md, references/lifecycle.md, references/forms-validation.md, references/events.md, references/alpine-integration.md, references/file-uploads.md, references/nesting.md, references/loading-states.md, references/navigation.md, references/testing.md, references/security.md, references/volt.md, references/folio.md, references/precognition.md, references/reverb.md, references/templates/BasicComponent.php.md, references/templates/FormComponent.php.md, references/templates/VoltComponent.blade.md, references/templates/DataTableComponent.php.md, references/templates/FileUploadComponent.php.md, references/templates/NestedComponents.php.md, references/templates/ComponentTest.php.md
+references: references/components.md, references/wire-directives.md, references/lifecycle.md, references/forms-validation.md, references/events.md, references/alpine-integration.md, references/file-uploads.md, references/nesting.md, references/loading-states.md, references/navigation.md, references/testing.md, references/security.md, references/volt.md, references/folio.md, references/precognition.md, references/reverb.md, references/templates/BasicComponent.php.md, references/templates/FormComponent.php.md, references/templates/VoltComponent.blade.md, references/templates/DataTableComponent.php.md, references/templates/FileUploadComponent.php.md, references/templates/NestedComponents.php.md, references/templates/ComponentTest.php.md, references/templates/AlpineIntegration.blade.md, references/templates/LoadingStates.blade.md, references/templates/SecureComponent.php.md
 related-skills: laravel-blade, laravel-testing, laravel-api
 ---
 
@@ -23,9 +23,9 @@ and Reverb WebSocket integration.
 
 # Laravel Livewire
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing Livewire components
 2. **fuse-ai-pilot:research-expert** - Verify Livewire 4 patterns via Context7
@@ -124,6 +124,9 @@ Binding type?
 | [FileUploadComponent.php.md](references/templates/FileUploadComponent.php.md) | File uploads |
 | [NestedComponents.php.md](references/templates/NestedComponents.php.md) | Parent-child |
 | [ComponentTest.php.md](references/templates/ComponentTest.php.md) | Testing patterns |
+| [AlpineIntegration.blade.md](references/templates/AlpineIntegration.blade.md) | Alpine `$wire`, entangle, events |
+| [LoadingStates.blade.md](references/templates/LoadingStates.blade.md) | Loading indicators, lazy components |
+| [SecureComponent.php.md](references/templates/SecureComponent.php.md) | Locked IDs, authorization, rate limiting |
 
 ---
 
@@ -193,17 +196,19 @@ $increment = fn() => $this->count++;
 ## Laravel 13 Notes
 
 ### Livewire 4 on Laravel 13
-Livewire 4 (current 4.4) is the current major, used by the L13 Livewire starter kit. Key points:
+Livewire 4 (current 4.4.12) is the current major, used by the L13 Livewire starter kit. Key points:
+
+- **Require `livewire/livewire:^4.4.12`**: `#[Authorize]` bypass via reordered parameter keys fixed in 4.4.8 ([GHSA-mhf7-xp6r-6qrc](https://github.com/livewire/livewire/security/advisories/GHSA-mhf7-xp6r-6qrc)), persistent middleware bypass by changing the `Host` fixed in 4.4.9 ([GHSA-vw9g-2c4c-g767](https://github.com/livewire/livewire/security/advisories/GHSA-vw9g-2c4c-g767)), further security fixes in 4.4.11 and 4.4.12 ([releases](https://github.com/livewire/livewire/releases)). On Livewire 3 use `^3.8.14`. Refresh already-open pages after deploying
 
 - Livewire 4 requirements: PHP 8.1+ / Laravel 10+ (Laravel 13 requires PHP 8.3 anyway)
 - `#[Locked]`, `#[Computed]`, `#[On]` still supported
-- Native single-file / multi-file components (`make_command.type` = `sfc` by default); Volt stays on 1.x (current 1.11), Folio on 1.x (current 1.2)
+- Native single-file / multi-file components (`make_command.type` = `sfc` by default); Volt stays on 1.x (current 1.11), Folio on 1.x (current 1.4)
 - Pages: `Route::livewire('/dashboard', Dashboard::class)` is now the recommended method (mandatory for single/multi-file components)
 - Hashed endpoints: `/livewire-{hash}/update` (derived from `APP_KEY`) instead of `/livewire/update` — update firewall/CDN/middleware rules that target `/livewire/`
 - `wire:model.live`: parallel requests; `wire:poll` is non-blocking
 
 ### Migrating from Livewire 3
-- `composer require livewire/livewire:^4.0` then `php artisan optimize:clear`
+- `composer require livewire/livewire:^4.4.12` then `php artisan optimize:clear`
 - Renamed config: `layout` → `component_layout` (`layouts::app`), `lazy_placeholder` → `component_placeholder`; `smart_wire_keys` = `true` by default
 - **4.1+**: `.blur` / `.change` also control client-side sync → for the old behavior (network request on blur) write `wire:model.live.blur`
 - `wire:model` ignores events from children (add `.deep` if needed); `<livewire:x />` tags must be closed

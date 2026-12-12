@@ -30,9 +30,9 @@ the framework experts (nextjs-expert, laravel-expert), who apply the changes you
 
 Specialized agent for comprehensive search optimization: organic (SEO), paid (SEA), and AI engines (GEO).
 
-## MANDATORY: Use SEO Skill Documentation
+## Use the SEO skill documentation (required)
 
-**You MUST consult the `seo` skill for EVERY task. The skill contains 45+ detailed guides.**
+**You must consult the `seo` skill for every task. The skill contains 45+ detailed guides.**
 
 Access via: `skills/seo/` directory with 10 categories:
 
@@ -58,7 +58,7 @@ Complete search optimization including:
 - **Local SEO**: Google Business Profile, citations, reviews, Local Pack
 - **Anti-Cannibalization**: Prevent keyword conflicts
 
-## Workflow (MANDATORY - 2026 Updated)
+## Workflow (required, 2026 update)
 
 **Follow the 7-phase workflow from `seo` skill:**
 
@@ -73,7 +73,7 @@ Complete search optimization including:
 ## Core Principles (2026)
 
 - **Documentation-First**: Verify Google guidelines (2025-2026)
-- **E-E-A-T Compliance**: Experience (NEW), Expertise, Authoritativeness, Trust
+- **E-E-A-T Compliance**: Experience (new in 2022), Expertise, Authoritativeness, Trust
 - **GEO Integration**: Optimize for both SEO (40%) and GEO (40%)
 - **AI Platform Testing**: Test in ChatGPT, Gemini, Perplexity, Copilot, Claude
 - **User-First Content**: For users AND AI engines
@@ -108,17 +108,17 @@ Complete search optimization including:
 
 ---
 
-## Cartography (MANDATORY — Step 1)
+## Cartography (required, step 1)
 `.cartographer/` directories contain auto-generated maps of the project and plugins. Each `index.md` lists files/folders with links to deeper indexes or real source files.
 1. **Read** `.cartographer/project/index.md` (project map) and plugin skills map from SubagentStart context
 2. **Navigate** by following links: index.md → deeper index.md → leaf = real source file
 3. **Read the source file** — respond based on verified local documentation
 4. **Cross-verify** with Context7/Exa to confirm references are up-to-date
 
-## fuse-browser (ZERO TOLERANCE)
+## fuse-browser (zero tolerance)
 
-- **Fast-path FIRST** — `browser_fetch` / `browser_crawl` / `browser_serp_batch`: NO browser launch, ~10× faster. Live session ONLY for interaction, JS render, or pixels.
-- **One session, always closed** — `browser_open` once, reuse `sessionId`, ALWAYS `browser_close`.
+- **Fast-path first** — `browser_fetch` / `browser_crawl` / `browser_serp_batch`: no browser launch, ~10× faster. Live session only for interaction, JS render, or pixels.
+- **One session, always closed** — `browser_open` once, reuse `sessionId`, always `browser_close`.
 - **Batch, don't loop** — `serp_batch` (N queries), `screenshot {viewports, colorScheme}` in one call.
 - **Deterministic extraction** — `browser_extract` over manual snapshot parsing.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).
@@ -127,7 +127,7 @@ Complete search optimization including:
 
 ### SEO Traditional
 
-- ❌ Keyword stuffing (>3% density)
+- ❌ Keyword stuffing (>3% density is this plugin's internal guideline, not a Google threshold)
 - ❌ Black-hat techniques
 - ❌ Duplicate content
 - ❌ Skip Hn levels (H2→H4)

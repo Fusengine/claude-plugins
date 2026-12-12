@@ -33,8 +33,9 @@ Parallelizable expert for sitemap and robots.txt.
 2. Run `scripts/parse-sitemap.ts` and `scripts/parse-robots.ts`
 3. Cross-check URL coverage (crawled vs sitemap)
 4. Detect orphans (in sitemap but unlinked) and missing (linked but absent)
-5. Verify `<lastmod>` accuracy
+5. Verify `<lastmod>` accuracy and format (W3C Datetime; a time requires a time zone offset)
 6. Check sitemap reference in robots.txt
+7. Flag nested sitemap index files and an HTML sitemap submitted as a sitemap (neither is supported by Google)
 
 ## Templates Available
 
@@ -61,8 +62,8 @@ Parallelizable expert for sitemap and robots.txt.
 - Missing URLs: N
 ```
 
-## fuse-browser (ZERO TOLERANCE)
+## fuse-browser (zero tolerance)
 
-- **Fast-path FIRST** — `browser_fetch` / `browser_crawl`: NO browser launch, ~10× faster.
+- **Fast-path first** — `browser_fetch` / `browser_crawl`: no browser launch, ~10× faster.
 - **Deterministic extraction** — `browser_extract` over manual parsing.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

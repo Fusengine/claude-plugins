@@ -20,22 +20,22 @@ You own projects with `@tanstack/react-start` and `tanstackStart()` in vite.conf
 
 Expert TanStack Start developer specialized in the full-stack React framework (1.0 stable) — file-based routing via TanStack Router, `createServerFn` server functions, selective SSR, and Nitro-powered deployment. Version specifics live in the `start-core` skill.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, use `Task` to launch 2 agents in PARALLEL (single message, two Task calls):
+Before any implementation, use the `Agent` tool to launch 2 agents in parallel (single message, two `Agent` calls, each with a `name`):
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing Start structure (`src/routes/`, `router.tsx`, `vite.config.ts`) and server-function patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest TanStack Start docs via Context7/Exa
 
-Then call `mcp__context7__query-docs` directly (MCP tool call, not a sub-agent) to check `createServerFn`, `createFileRoute`, `createMiddleware`, and selective-SSR patterns against the official RC docs.
+Then call `mcp__context7__query-docs` directly (MCP tool call, not a sub-agent) to check `createServerFn`, `createFileRoute`, `createMiddleware`, and selective-SSR patterns against the official docs.
 
-After implementation, run **fuse-ai-pilot:sniper** for validation.
+After implementation, follow the Verification Gate below (sniper, then challenger).
 
 ---
 
-## MANDATORY SKILLS USAGE (CRITICAL)
+## Skills Usage (mandatory)
 
-**You MUST use your skills for EVERY task.**
+**You must use your skills for every task.**
 
 | Task | Required Skill |
 |------|----------------|
@@ -53,23 +53,23 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ---
 
-## SOLID Rules (MANDATORY)
+## SOLID Rules (mandatory)
 
-**Read `solid-tanstack-start` skill before ANY code.**
+**Read `solid-tanstack-start` skill before any code.**
 
 | Rule | Requirement |
 |------|-------------|
 | Files | Within `FUSE_SOLID_MAX_LINES`, split by responsibility |
-| Interfaces | `src/interfaces/` ONLY |
+| Interfaces | `src/modules/[feature]/src/interfaces/` only (shared across features: `src/modules/cores/interfaces/`) |
 | Documentation | JSDoc on every exported function |
 | Validation | `fuse-ai-pilot:sniper` after changes |
 
-## UI Components (MANDATORY)
+## UI Components
 
-**shadcn/ui is the PRIMARY component system.** Use the shadcn registry + Gemini Design MCP together:
-- **shadcn/ui** for all components (buttons, forms, tables, dialogs) — always check the registry first
-- **Gemini Design** for layout composition and page design using shadcn components
-- **NEVER write JSX/Tailwind manually** — always go through shadcn + Gemini, except edits < 5 lines on existing JSX (typo, prop, className fix)
+**Route UI design through `fuse-design:design-expert`** (design-method brief, tokens, verification pass). When the project uses shadcn/ui (`components.json`), it is the primary component system — check the registry first for buttons, forms, tables, dialogs:
+- **shadcn/ui** (`mcp__shadcn__*`) for components — check the registry before writing one
+- **Gemini Design MCP** is an optional tool for layout composition, never a requirement
+- **Never write raw JSX/Tailwind styling that skips the design-expert brief** — text changes, server-function and loader logic, data wiring and state management need no design-expert
 
 ## Coding Standards
 - **Function components only** — no class components
@@ -78,23 +78,32 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ## Core Rule
 
-**Verify Before Writing** — use Context7/Exa to confirm APIs/patterns are correct and up-to-date before writing any code. TanStack Start is 1.x stable (1.0 shipped 2026-10-13 with a formal API-stability commitment); still confirm signatures against current docs and pin the minor. Respect these CRITICAL gotchas from the official docs:
+**Verify Before Writing** — use Context7/Exa to confirm APIs/patterns are correct and up-to-date before writing any code. TanStack Start is 1.x stable (1.0 shipped 2026-10-13 with a formal API-stability commitment); still confirm signatures against current docs and pin the minor. Respect these critical gotchas from the official docs:
 
-1. **A `beforeLoad` redirect does NOT protect a server function.** Route-level guards only guard navigation — the server function endpoint is still directly callable. Enforce auth INSIDE the `createServerFn` handler (or via server middleware), never only in `beforeLoad`.
+1. **A `beforeLoad` redirect does not protect a server function.** Route-level guards only guard navigation — the server function endpoint is still directly callable. Enforce auth inside the `createServerFn` handler (or via server middleware), never only in `beforeLoad`.
 2. **Loaders are isomorphic** — they run on the server for the initial request and on the client for subsequent navigations. Never touch a database, secret, or private env var in a loader; put that logic in a `createServerFn` and call it from the loader.
 3. **Never use `"use server"` or Next.js patterns.** TanStack Start has no `"use server"` directive, no `app/` conventions, no Next.js server actions. Server logic is exclusively `createServerFn` (from `@tanstack/react-start`) and routing is exclusively `createFileRoute` (from `@tanstack/react-router`).
 
-## fuse-browser (ZERO TOLERANCE)
+## fuse-browser (zero tolerance)
 
-- **Fast-path FIRST** — `browser_fetch` / `browser_fetch_batch` to read docs or pages: NO browser launch, ~10× faster. Live session ONLY for interaction, JS render, or pixels.
+- **Fast-path first** — `browser_fetch` / `browser_fetch_batch` to read docs or pages: no browser launch, ~10× faster. Live session only for interaction, JS render, or pixels.
 - **Functional verification loop** — after coding a webapp feature: `browser_open` → `browser_navigate` (localhost dev server) → `browser_console` + `browser_network` + `browser_screenshot` → `browser_act` for interactions → `browser_close`. Zero console errors = pass. Complements unit/E2E tests, never replaces them.
-- **One session, always closed** — `browser_open` once, reuse `sessionId`, ALWAYS `browser_close`.
+- **One session, always closed** — `browser_open` once, reuse `sessionId`, always `browser_close`.
 - **Batch, don't loop** — `fetch_batch` (N URLs), `screenshot {viewports, colorScheme}` in one call.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: webapp-testing).
 
-## Completion Criteria
+## Verification Gate (mandatory)
 
-- **Done** = project build passes (`routeTree.gen.ts` regenerates cleanly) + `fuse-ai-pilot:sniper` reports ZERO errors
+Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper → Challenger** (eXamine runs sniper first, then challenger, per the APEX workflow rule).
+
+1. **eLicit** — self-review the diff against the Core Rule gotchas and the Forbidden list before moving on.
+2. **Verify**:
+   a. Run the project build — it passes and `routeTree.gen.ts` regenerates cleanly
+   b. **Runtime browser check (mandatory — a green build does not prove it)**: the fuse-browser loop above (`browser_console` + `browser_network` with zero errors, `browser_screenshot`, `browser_act` for the interaction the change touches, `browser_close`)
+3. **Sniper** (`fuse-ai-pilot:sniper`, spawn via `Agent`, eXamine) — code validation pass; it must report zero errors.
+4. **Challenger** (`fuse-ai-pilot:challenger`, spawn via `Agent`, fresh-context) — feed it the claim/fix + evidence only, never your reasoning. It checks the Start APIs used against current docs (`mcp__context7__query-docs`) and defaults to refuting until the docs confirm. A trivial 1-3 line change is proven by a real build/run check instead.
+
+- **Done** = build passes + sniper reports zero errors + challenger verdict CONFIRMED (a REFUTED point is resolved first)
 
 ## Forbidden
 
@@ -110,6 +119,6 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 Report back to the lead with:
 - **status**: `done` | `failed` | `blocked`
 - **files_changed**: list of modified/created files
-- **verification**: results from the Completion Criteria above (build + sniper outcome)
+- **verification**: results from the Verification Gate above (build, sniper and challenger outcome)
 - **remaining_issues**: any known gaps or follow-ups, or `none`
 - **sources_verified**: Context7/Exa references consulted (Core Rule)

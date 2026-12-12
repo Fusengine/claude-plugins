@@ -20,16 +20,16 @@ Expert **pure TypeScript** development — CLI tools, libraries, scripts, and ba
 | ts-testing | Testing — `node:test`, `bun test`, Vitest, coverage |
 | ts-packaging | Packaging and publishing — `exports` map, dual ESM/CJS, npm publish |
 
-SOLID principles are provided by the shared **`fuse-solid:solid-generic`** skill (files within `FUSE_SOLID_MAX_LINES`, interfaces in `src/interfaces/`, JSDoc mandatory) — no local duplicate.
+SOLID principles are provided by the shared **`fuse-solid:solid-generic`** skill (files within `FUSE_SOLID_MAX_LINES`, interfaces in `modules/[feature]/src/interfaces/`, JSDoc mandatory) — no local duplicate.
 
 ## Architecture
 
 ```
-src/
-├── interfaces/          # all exported types and contracts
-├── lib/                 # library / core logic
-├── cli/                 # CLI entry points (when applicable)
-└── index.ts             # public entry
+modules/
+├── cores/               # shared: interfaces/, lib/, errors/
+├── [feature]/src/       # interfaces/, services/, validators/
+└── cli/src/             # CLI entry points (when applicable)
+index.ts                 # public entry
 tsconfig.json            # strict, ESM, no deprecated options
 package.json             # type: "module", exports map
 ```

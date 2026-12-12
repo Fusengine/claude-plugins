@@ -79,7 +79,9 @@ export async function createUser(data: {
     },
   })
 }
+```
 
+```tsx
 // app/page.tsx (Server Component)
 import { getUsers } from '@/app/actions'
 
@@ -155,6 +157,9 @@ export async function POST(request: Request): Promise<Response> {
   }
 }
 
+```
+
+```tsx
 // app/users/page.tsx (Client Component)
 'use client'
 
@@ -344,7 +349,7 @@ export function UserCard({ userId }: { userId: string }) {
 | **Server Actions** | 0 bytes | Excellent | Preferred |
 | **API Routes** | 0 bytes | Good | Fallback |
 | **Edge Runtime** | ~2-3KB | Very Good | Specialized |
-| **Client Import** | ~5MB | Terrible | NEVER |
+| **Client Import** | ~5MB | Terrible | never |
 
 ### SOLID Compliance
 - **S**: Separate server actions, API routes, components

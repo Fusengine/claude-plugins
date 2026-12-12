@@ -2,7 +2,7 @@
 name: hermes-mail-triage
 description: Use when a Hermes Agent must sort an owner's mailboxes - who writes, what they want, where it goes; bulk/newsletter detection, sender authenticity (SPF/DKIM/DMARC alignment), public blocklists, scam and phishing heuristics, learning each sender from the owner's corrections, a deliberate ignore list, and the rule that nothing is moved, marked read or deleted without the owner's ok. Not for email adapter setup or multi-mailbox wiring (hermes-gateways) or sending (hermes-outbound, hermes-security).
 versions:
-  hermes-agent: "0.23.0"
+  hermes-agent: "1.0.2"
 user-invocable: false
 references:
   - references/pipeline.md
@@ -35,13 +35,13 @@ the never-move-alone rule are patterns this skill defines.
 Before writing or changing any Hermes config, run `hermes --version` and
 `hermes update --check`, then read
 https://github.com/NousResearch/hermes-agent/releases/latest. If the installed
-or latest version is newer than 0.23.0, read every release note since 0.23.0
+or latest version is newer than 1.0.2, read every release note since 1.0.2
 ("Upgrade notes" first) and adjust. Never apply guidance from this skill to a
 newer version without that check.
 
 ## Native vs pattern
 
-| Piece | Status in 0.23.0 | Where |
+| Piece | Status in 1.0.2 | Where |
 |-------|------------------|-------|
 | Reading a mailbox | Native: email adapter (IMAP/SMTP, **one account per adapter per profile**) or the bundled Himalaya email skill (terminal `himalaya` CLI) | [mailbox-topology.md](references/mailbox-topology.md), hermes-gateways |
 | Several mailboxes in one agent | **Not documented as native** - several profiles, or Himalaya / an MCP mail tool with several accounts | [hermes-gateways #several-mailboxes](../hermes-gateways/references/messaging-adapters.md#several-mailboxes) |

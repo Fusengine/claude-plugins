@@ -11,7 +11,7 @@ Monitor Claude Code releases and verify plugin ecosystem compatibility.
 
 - `/watch` - Technical changelog scan + compatibility check
 - `/watch --pulse` - Full scan + community sentiment analysis
-- `/watch --since 1.5.0` - Check changes since specific version
+- `/watch --since 2.1.300` - Check changes since specific version
 
 ## Modes
 
@@ -25,8 +25,8 @@ Monitor Claude Code releases and verify plugin ecosystem compatibility.
 ### Pulse Mode (--pulse)
 
 Everything in default mode, plus:
-1. **Search** community feedback via Exa web_search
-2. **Analyze** sentiment via Exa deep_researcher
+1. **Search** community feedback via Exa `web_search_exa`
+2. **Analyze** sentiment from the pages read
 3. **Gather** real-world usage patterns
 4. **Compare** with competitor tools
 
@@ -34,12 +34,11 @@ Everything in default mode, plus:
 
 | Source | Method | Mode |
 |--------|--------|------|
-| Changelog | WebFetch code.claude.com | Default |
-| Docs index | WebFetch llms.txt | Default |
-| Hook/Plugin API | Grep local files | Default |
-| Community blogs | Exa web_search | --pulse |
-| Deep analysis | Exa deep_researcher | --pulse |
-| Code patterns | Exa get_code_context | --pulse |
+| Changelog | Harness CLI `changelog`, then the `changelog-scan` fallback | Default |
+| Docs pages and index | fuse-browser `browser_fetch_batch`, or WebFetch | Default |
+| Hook/Plugin API | Search local files | Default |
+| Community blogs, code patterns | Exa `web_search_exa` | --pulse |
+| Deep analysis | Full-page reads: Exa `web_fetch_exa`, else `browser_fetch_batch` | --pulse |
 
 ## Report Format
 

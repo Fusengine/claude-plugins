@@ -30,7 +30,7 @@ It reports; it never fixes. Verified findings, each with a re-test check, go bac
    `Gemfile`, `pom.xml`, `build.gradle*`, `*.csproj`) and from the file extensions actually present
    (`git ls-files | rg -o '\.[A-Za-z0-9]+$' | sort | uniq -c`).
 3. **Automated first pass:**
-   `bun ${CLAUDE_PLUGIN_ROOT}/../node_modules/@fusengine/harness/dist/cli/bin.mjs scan <dir>`
+   `bun $HOME/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/dist/cli/bin.mjs scan <dir>`
    This is a first-pass pattern scanner (one regex per line), not a complete audit. It prints one
    JSON report and always exits 0. Since `@fusengine/harness` 0.1.115 the report ends with a
    `coverage` block: that block is the coverage summary. The top-level `language` field is the

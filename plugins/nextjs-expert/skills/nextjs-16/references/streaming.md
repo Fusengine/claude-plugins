@@ -59,7 +59,7 @@ export async function GET() {
 
 ## Client EventSource
 ```typescript
-// modules/ui/components/StreamClient.tsx
+// modules/cores/components/StreamClient.tsx
 'use client'
 import { useEffect, useState } from 'react'
 
@@ -80,17 +80,19 @@ export default function StreamClient() {
 ## Streaming with AI
 ```typescript
 // app/api/chat/route.ts
-import { streamText } from 'ai'
+import { convertToModelMessages, streamText, type UIMessage } from 'ai'
+import { openai } from '@ai-sdk/openai'
 
 export async function POST(req: Request) {
-  const { messages } = await req.json()
+  const { messages }: { messages: UIMessage[] } = await req.json()
 
   const result = streamText({
-    model: openai('gpt-4'),
-    messages,
+    model: openai('gpt-4o'),
+    messages: await convertToModelMessages(messages),
   })
 
-  return result.toDataStreamResponse()
+  // `toDataStreamResponse()` no longer exists: the UI message stream is what `useChat` reads
+  return result.toUIMessageStreamResponse()
 }
 ```
 

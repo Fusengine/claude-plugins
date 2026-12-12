@@ -12,7 +12,7 @@ Security guards and SOLID enforcement hooks for Claude Code.
 | **install-guard** | Asks confirmation before package installations (npm, pip, brew, etc.) |
 | **security-guard** | Validates dangerous bash commands via security rules |
 | **pre-commit-guard** | Runs linters (ESLint, TypeScript, Prettier, Ruff) before git commit |
-| **enforce-interfaces** | Blocks interfaces/types in component files - must be in `src/interfaces/` |
+| **enforce-interfaces** | Blocks interfaces/types in component files - must be in an `interfaces/` folder (rule `04-solid-dry-rules`) |
 
 **Cache hooks** (context reduction):
 

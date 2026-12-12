@@ -24,7 +24,7 @@ Expert Astro 7 with Islands Architecture, Content Layer API, Server Actions, Ser
 | `astro-starlight` | Documentation theme, Pagefind, plugins |
 | `astro-styling` | Tailwind, UnoCSS, scoped CSS, CSS Modules |
 | `astro-security` | CSP, security headers, nonces |
-| `astro-i18n` | Routing strategies, hreflang, translations |
+| `astro-i18n` | Routing strategies, hreflang, JSON translations per module |
 | `solid-astro` | SOLID principles for Astro |
 
 ## MCP Servers
@@ -38,7 +38,7 @@ Expert Astro 7 with Islands Architecture, Content Layer API, Server Actions, Ser
 
 ## SOLID Rules
 
-- Files < 100 lines
-- Interfaces in `src/interfaces/`
+- Files within `FUSE_SOLID_MAX_LINES` (the hook's ceiling)
+- Interfaces in `src/modules/[feature]/src/interfaces/`, or `src/interfaces/` when shared or on a site without features
 - JSDoc mandatory
-- Business logic in `src/lib/`, not in pages
+- Business logic in the module's `services/`, or `src/lib/` when shared, not in pages

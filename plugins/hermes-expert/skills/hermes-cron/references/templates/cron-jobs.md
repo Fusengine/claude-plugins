@@ -1,4 +1,4 @@
-# Cron job recipes (Hermes 0.23.0)
+# Cron job recipes (Hermes 1.0.2)
 
 Generic, copy-paste-ready. Replace every `<PLACEHOLDER>`. Run them under the
 right profile (`hermes -p <PROFILE> cron create ...`). Each job is created

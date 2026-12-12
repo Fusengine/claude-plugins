@@ -195,7 +195,7 @@ Google searches:
 
 ### Relocation
 
-1. Update GBP FIRST
+1. Update GBP first
 2. Wait for Google validation
 3. Update Tier 1 (48h)
 4. Update Tier 2 (1 week)

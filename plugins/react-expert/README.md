@@ -11,9 +11,9 @@ Expert React 19 development with TanStack Router, TanStack Form, Zustand, Testin
 | Skill | Description |
 |-------|-------------|
 | solid-react | SOLID principles for React 19 with modular architecture |
-| react-19 | React 19 features: `use()`, `useOptimistic`, `useActionState`, custom hooks patterns |
+| react-19 | React 19.3 features: `use()`, `useOptimistic`, `useActionState`, `Activity`, `ViewTransition`, custom hooks patterns |
 | react-tanstack-router | File-based routing with type-safe search params |
-| react-state | State management with Zustand and Jotai |
+| react-state | Global state management with Zustand v5 (persist, devtools, slices) |
 | react-forms | TanStack Form with Zod validation |
 | react-testing | Testing Library with Vitest |
 | react-shadcn | shadcn/ui components with TanStack Form integration |
@@ -34,6 +34,7 @@ src/
 │       └── src/
 │           ├── interfaces/
 │           ├── services/
+│           ├── queries/
 │           ├── hooks/
 │           └── stores/
 ├── routes/

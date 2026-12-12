@@ -41,8 +41,16 @@ export const config = {
 
 ## Middleware Options
 
+`createMiddleware` takes only the routing config (next-intl 4): detection, cookie and prefix
+options live in `defineRouting`, shared by the proxy and the navigation APIs.
+
 ```typescript
-export default createMiddleware(routing, {
+// modules/cores/i18n/src/config/routing.ts
+import { defineRouting } from 'next-intl/routing'
+
+export const routing = defineRouting({
+  locales: ['en', 'es', 'de'],
+  defaultLocale: 'en',
   localeDetection: true,
   localeCookie: { name: 'NEXT_LOCALE', maxAge: 60 * 60 * 24 * 365 },
   localePrefix: 'as-needed'
@@ -83,24 +91,32 @@ export const config = {
 ## Matcher Patterns
 
 ```typescript
+// All pages except static files
 export const config = {
-  // All pages except static files
   matcher: ['/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)'],
+}
+```
 
-  // Only specific locales
+```typescript
+// Or only specific locales
+export const config = {
   matcher: ['/', '/(en|es|de)/:path*'],
 }
 ```
 
 ## Domain-Based Routing
 
+Each domain lists the `locales` it serves (required).
+
 ```typescript
-export default createMiddleware({
-  locales: ['en', 'es'],
-  defaultLocale: 'en',
-  domains: [
-    { domain: 'example.com', defaultLocale: 'en' },
-    { domain: 'example.es', defaultLocale: 'es' }
-  ]
-})
+export default createMiddleware(
+  defineRouting({
+    locales: ['en', 'es'],
+    defaultLocale: 'en',
+    domains: [
+      { domain: 'example.com', defaultLocale: 'en', locales: ['en'] },
+      { domain: 'example.es', defaultLocale: 'es', locales: ['es'] }
+    ]
+  })
+)
 ```

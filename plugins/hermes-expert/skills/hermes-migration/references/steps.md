@@ -2,7 +2,7 @@
 
 Run on the server only after the owner's go for that step. Replace
 `<profile>` for each profile (`hermes profile list`). Commands are from the
-0.23.0 CLI reference; confirm with `--help` on the installed version.
+1.0.2 CLI reference; confirm with `--help` on the installed version.
 
 ## 1. Backup
 

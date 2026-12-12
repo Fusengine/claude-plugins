@@ -14,7 +14,7 @@ All branches: 0 commits ahead of origin/main (97ceb21d).
 ## Scratch
 
 - 69 session subfolders, all files older than 60 min, moved to `~/.Trash/claude-plugins-scratch-2026-11-16/` (40K total).
-- Protected and untouched: `2723977a-...` and `928c2cb8-...`. The 2.6 GB is entirely inside them: scratch is still 2.6G after the move.
+- Protected and untouched: `<session-id-1>` and `<session-id-2>`. The 2.6 GB is entirely inside them: scratch is still 2.6G after the move.
 
 ## wt-loader triage (nothing touched)
 

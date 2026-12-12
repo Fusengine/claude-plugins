@@ -38,6 +38,13 @@ npx next@canary upgrade apps/web --agent=latest # from a workspace root, pass th
 ```
 Picks the target release and prepares migration guides, codemods and verification steps for the coding agent. `next@canary` runs the newest upgrade tooling even on older apps. Cannot be combined with `--revision`; without `--agent`, `next upgrade` runs the interactive codemod flow. Reminders during `next dev`/`next build`: `experimental: { agentUpgrade: 'security' | 'latest' | false }` (default `'security'`). Cache Components / Partial Prefetching adoption Skills: https://nextjs.org/docs/app/guides/ai-agents
 
+## Scheduled Upgrades in CI (16.5)
+```bash
+npx next@canary upgrade --ci            # prompts for policy: security | latest
+npx next@canary upgrade --ci security   # security advisories only
+```
+Opens a pull request that adds a GitHub Actions workflow and helps store the agent credentials (Codex or Claude Code) as repository secrets; the workflow then checks daily for a release matching the policy and opens an upgrade pull request for review. Cannot be combined with `--agent` or `--revision`. Docs: https://nextjs.org/docs/app/api-reference/cli/next (`next upgrade options`) and https://nextjs.org/docs/app/guides/upgrading/agent-upgrade
+
 ## Manual Upgrade
 ```bash
 bun add next@latest react@latest react-dom@latest
@@ -118,7 +125,11 @@ const nextConfig = {
 }
 ```
 
-## Minor Releases 16.1 – 16.4
+## Security: patched minimum
+
+Upgrade to 16.4.5 or later (15.5.29 or later on 15.x): https://nextjs.org/blog/november-2026-security-release (Cache Components cross-tenant and cross-user disclosures, GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-rhh4-g77r-r9qj, plus other fixes). A further security release is announced for 2026-12-15 on the 16.5.x line (https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026): check https://github.com/vercel/next.js/security/advisories for the newest patched version before pinning.
+
+## Minor Releases 16.1 – 16.5
 
 | Version | Change |
 |---------|--------|
@@ -126,6 +137,19 @@ const nextConfig = {
 | 16.2 | `<Link transitionTypes={['slide']}>` (App Router, View Transitions); `next start --inspect`; Adapters API (`adapterPath`) stable; Server Function logging + hydration diff in dev overlay; experimental `unstable_catchError` / `unstable_retry` |
 | 16.3 | `catchError` (from `next/error`) and the `retry()` prop in `error.tsx` stable; `next/root-params`; `import.meta.glob` in Turbopack; Turbopack filesystem cache on by default for `next build`; `next build` can type-check with TypeScript 7; opt-in Instant Navigations (`partialPrefetching`, requires `cacheComponents`); experimental `turbopackRustReactCompiler` and `useOffline` |
 | 16.4 | Cache Components recommended for every app (`create-next-app` default, Next.js 17 default); `ensureStatic` segment config; `navigation()` / `prefetch()` (`next/cache`); `next upgrade --agent` and `experimental.agentUpgrade`; React 19.3; lazy server HMR, 20–25% smaller Turbopack disk cache, shorter production CSS Module class names and export mangling; experimental agent feedback, lazy dynamic imports, worker threads, disk cache GC |
+| 16.5 | Faster Turbopack builds (Vercel dashboard benchmark: cold compile ~4.2x faster, 38% less peak memory, 14% smaller disk cache); `'use cache: remote'` entries reused across deployments; `next build --analyze`; Turbopack disk-cache GC on by default (`experimental.turbopackGc`); `<Link prefetch="navigation">`; `next upgrade --ci`; experimental `requestInsights`, `imgOptSafeMode`, Go Route Handlers (`goRoutes`). Source: https://nextjs.org/blog/next-16-5 |
+
+### Bundle report during builds (16.5)
+```bash
+npx next build --analyze   # bundle report from the production build, no second compilation
+npx next analyze --output  # standalone: writes the report to .next/diagnostics/analyze
+```
+
+### Per-link navigation prefetch (16.5)
+```tsx
+<Link href="/message/42" prefetch="navigation">Next unread</Link>
+```
+Prefetches the content of the target page that `await navigation()` defers (see [cache-components.md](cache-components.md)); needs `partialPrefetching: true`, otherwise it behaves like `prefetch={true}`.
 
 ### Root params (16.3)
 ```typescript

@@ -2,7 +2,7 @@
 name: hermes-delegation
 description: Use when configuring how a Hermes Agent spawns subagents - delegation.* keys (model, provider, max_spawn_depth, max_concurrent_children, reasoning_effort, timeouts), delegation.backend with the advanced-delegation plugin (model_map, profile_routes), manager/worker topologies and their cost. Not for scheduled jobs (hermes-cron), separate long-lived agents on their own channels (hermes-core profiles, hermes-gateways), or approval policy (hermes-security).
 versions:
-  hermes-agent: "0.23.0"
+  hermes-agent: "1.0.2"
 user-invocable: false
 references:
   - references/delegation-keys.md
@@ -19,9 +19,10 @@ related-skills:
 ---
 
 <objective>
-Configure Hermes Agent 0.23.0 subagent delegation (`delegate_task`): which
+Configure Hermes Agent 1.0.2 subagent delegation (`delegate_task`): which
 model and provider children run on, how deep and how wide the tree may grow,
-how a manager spawns temporary workers, the v0.23.0 pluggable backends
+how a manager spawns temporary workers, how stopped children are continued
+(`action="continue"`, `delegation.auto_resume`), the pluggable backends
 (`delegation.backend`, official `advanced-delegation` plugin with `model_map`
 and `profile_routes`), and what each choice costs. Flags every place where the
 docs and the source disagree so the reader sets the value explicitly.
@@ -34,7 +35,7 @@ docs and the source disagree so the reader sets the value explicitly.
 Before writing or changing any Hermes config, run `hermes --version` and
 `hermes update --check`, then read
 https://github.com/NousResearch/hermes-agent/releases/latest. If the installed
-or latest version is newer than 0.23.0, read every release note since 0.23.0
+or latest version is newer than 1.0.2, read every release note since 1.0.2
 ("Upgrade notes" first) and adjust. Never apply guidance from this skill to a
 newer version without that check.
 
@@ -55,20 +56,28 @@ newer version without that check.
 2. **Default is flat.** `delegation.max_spawn_depth` defaults to `1`: children
    are leaves and cannot delegate. One level (manager -> temporary workers) is
    the recommended pattern.
-3. **Set limits explicitly.** `max_concurrent_children` is 10 in code and in
-   `features/delegation.md`, but 3 in `configuration.md`; `max_spawn_depth` has
-   no ceiling in code but "1-3, clamped" in `configuration.md` and the example
-   file. Write the values you want.
-4. **`delegation.reasoning_effort` is code-only** (present in
-   `tools/delegate_tool_config.py`, undocumented). Use it, but say so, and
-   verify with `hermes config get delegation.reasoning_effort`.
+3. **Set limits explicitly.** At 1.0.2 the docs agree: `max_concurrent_children`
+   defaults to 10 and `max_spawn_depth` to 1 (no ceiling). **`max_iterations` is
+   unlimited by default since v1.0.0** (the 250-turn cap is gone): set a positive
+   integer if a child must be capped. Write the values you want so they stay
+   yours when defaults move.
+4. **Stopped children can be continued.** `delegate_task(action="continue",
+   subagent_id=..., message=...)` follows up a finished or stopped child on its
+   own transcript and worktree; `delegation.auto_resume: true` (default off)
+   makes the gateway do it for children stopped by a restart, crash or limit,
+   at most twice each. It spends tokens unattended: opt in per profile.
+   `delegation.reasoning_effort` is supported at 1.0.2 (code default `""` =
+   inherit) but missing from the documented delegation key list; a `model_map`
+   option's `reasoning_effort` wins over it. Verify with
+   `hermes config get delegation.reasoning_effort`.
 5. **Backends fail closed.** A `delegation.backend` whose plugin is missing
    returns a tool error; no child starts on another route.
 6. **`profile_routes` lends credentials.** A listed profile's keys, SOUL.md and
    terminal policy are used by this profile's children. List only profiles you
    accept to share.
 7. **Leaves cannot** call `delegate_task`, `clarify`, `memory`,
-   `send_message`, `cronjob`. Both roles keep `execute_code`.
+   `send_message`, `cronjob_manage`. Both roles keep `execute_code`. There is no
+   `role` parameter: the runtime decides from depth.
 
 ## Quick start
 
@@ -87,7 +96,8 @@ their transcripts under `~/.hermes/cache/delegation/live/` (kept 7 days).
 
 - https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation
 - https://hermes-agent.nousresearch.com/docs/user-guide/configuration (Delegation)
-- https://raw.githubusercontent.com/NousResearch/hermes-agent/main/cli-config.yaml.example (`delegation:`)
-- https://github.com/NousResearch/hermes-agent/blob/main/tools/delegate_tool_config.py
+- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.2/cli-config.yaml.example (`delegation:`)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/tools/delegate_task_tool.py (legacy `role` ignored)
 - https://hermes-agent.nousresearch.com/docs/developer-guide/delegation-provider-plugin
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0 (pluggable delegation)
+- https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Upgrade notes: no step cap; Subagents survive restarts and crashes)

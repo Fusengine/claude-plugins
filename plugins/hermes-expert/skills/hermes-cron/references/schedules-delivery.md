@@ -47,12 +47,25 @@ Common cadences:
 | `discord:#<channel>` | a Discord channel by name |
 | `slack:<CHANNEL_ID>` | a Slack channel id (format seen in the docs' delivery examples, e.g. `slack:C0123456`) |
 | `bot-chat`, `bot-chat:<profile>` | this or another local profile's Bot Chat |
-| `room:<id>@<profile>` | a Bot Mode group-chat room (v0.23.0) |
+| `inbox` | the Desktop/Web Inbox: the run's own session, unread, continuable (v1.0.0; default for jobs created from a Desktop or Web chat, no longer a note posted into that chat) |
+| `room:<room_id>[@profile]` | a Group Chat room; wakes only the Bots it @mentions (v0.23.0; in the 1.0.2 `hermes cron create --deliver` help, `hermes_cli/subcommands/cron.py`; not in the cron page's target table) |
 | `all` | every connected home channel |
 | `telegram,discord`, `origin,all` | comma-separated fan-out |
 
 Home channels come from env vars such as `TELEGRAM_HOME_CHANNEL`,
 `DISCORD_HOME_CHANNEL` (Slack home channel setup: hermes-gateways).
+
+Threads: on thread-capable platforms (Telegram topics, Discord/Slack/Matrix
+threads) each delivery opens its own thread and seeds the brief into that
+thread's session, so a reply continues with context. A job created inside a
+Telegram topic keeps delivering to that topic; to give it a fresh thread per
+run, set `platforms.telegram.extra.cron_fresh_thread_per_run: true` (v1.0.0;
+Telegram forum topics only; an explicit `chat_id:thread_id` target is never
+overridden). Jobs can also post to a named Telegram DM topic.
+
+Wrapper: delivered output carries a "Cronjob Response" header and footer unless
+`cron.wrap_response: false` or the job uses `--no-wrap-response`
+(cron-cli.md). Unwrapped deliveries carry no marker.
 
 Delivered output is secret-redacted on every lane even if
 `security.redact_secrets: false`. The run document under
@@ -70,3 +83,5 @@ Delivered output is secret-redacted on every lane even if
 - https://hermes-agent.nousresearch.com/docs/user-guide/features/cron (Schedule formats, Per-job timezone, Delivery options, Silent suppression, Declaring a failed run)
 - https://hermes-agent.nousresearch.com/docs/user-guide/configuration (timezone, HERMES_TIMEZONE)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0 (`room:<id>@<profile>`)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/apps/docs/content/en/user-guide/features/cron.md (Delivery options, `inbox`, thread-preferred delivery, Response wrapping)
+- https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Cron and Kanban; Upgrade notes: jobs created from a Desktop or Web chat deliver to the Inbox)

@@ -22,7 +22,7 @@ related: single-responsibility.md, open-closed.md, liskov-substitution.md, inter
 
 ---
 
-## Architecture Rules (Modules MANDATORY)
+## Architecture Rules
 
 ```
 app/
@@ -41,7 +41,7 @@ app/
 └── config/
 ```
 
-**NEVER use flat `app/` structure - always `app/modules/[feature]/`**
+A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).
 
 ---
 

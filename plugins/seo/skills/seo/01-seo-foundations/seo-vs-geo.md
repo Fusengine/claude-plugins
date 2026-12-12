@@ -72,7 +72,7 @@ and AI-parseable content.
 
 ### Citation-Worthy Elements
 
-Add to EVERY page:
+Add to every page:
 1. **Statistics** with sources (increases citation by 40%)
 2. **Expert quotes** with attribution (increases citation by 30%)
 3. **Authoritative references** (increases citation by 30%)

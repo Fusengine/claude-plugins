@@ -3,8 +3,8 @@ name: react-testing
 description: Testing Library for React 19 - render, screen, userEvent, waitFor, Suspense. Use when writing tests for React components with Vitest.
 versions:
   "@testing-library/react": 16.3.3
-  "@testing-library/user-event": 14.6.8
-  vitest: 5.1.0
+  "@testing-library/user-event": 14.6.15
+  vitest: 5.1.2
   msw: 2.15.0
   react: 19
 user-invocable: true
@@ -22,9 +22,9 @@ Also covers testing React 19 features (`useActionState`, `use()`), custom hooks,
 
 Test React components the way users interact with them.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing test patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest Testing Library docs via Context7/Exa
@@ -118,7 +118,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 ```bash
 npm install -D vitest @testing-library/react \
   @testing-library/user-event @testing-library/jest-dom \
-  jsdom msw
+  jsdom msw@^2.15
 ```
 
 → See `templates/basic-setup.md` for complete configuration

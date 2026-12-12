@@ -1,4 +1,4 @@
-# hermes cron - commands and flags (0.23.0)
+# hermes cron - commands and flags (1.0.2)
 
 Three equivalent doors: the CLI (`hermes cron ...`), chat (`/cron add|edit|list|pause|resume|run|remove`),
 and the agent tool `cronjob_manage` (old name `cronjob` still works). Jobs are
@@ -40,6 +40,7 @@ hermes pause [--reason "..."] / hermes resume           # global emergency stop 
 | `--grace-minutes <0-1440>` | catch-up window for cron expressions; `0` = never catch up; `""` restores the computed window |
 | `--continuity` / `--no-continuity` | recurring jobs: each run sees the previous run's output and is told not to repeat it; `--no-continuity` toggles it off on edit (official cron page; code: hermes_cli/cron.py L780, L795) |
 | `--deliver <target[,target]>` | where the final response goes (see schedules-delivery.md) |
+| `--no-wrap-response` | deliver this job's output raw, without the "Cronjob Response" header/footer; `edit` also takes `--wrap-response` (force the wrapper) and `--inherit-wrap-response` (follow `cron.wrap_response` again). Global default: `cron.wrap_response: true`. The `cronjob_manage` tool takes `wrap_response: on\|off\|inherit` (v1.0.0, cron page) |
 | `--paused [--paused-reason "..."]` | create disabled (safe canary) |
 | `--script <file>` | script under `$HERMES_HOME/scripts/` (file, never a command line) |
 | `--no-agent` | script-only job: stdout delivered verbatim, zero LLM calls, empty stdout = silent |
@@ -62,6 +63,11 @@ hermes config set cron.model "<CRON_MODEL_ID>"   # fleet default for unpinned jo
 ## Limits that matter
 
 - Cron sessions cannot create cron jobs (management tools disabled inside a run).
+- A cron run is an unattended turn: since v1.0.0 it cannot `gh pr merge`,
+  create/delete releases, write through `gh api`, or push to `main`/`master`
+  while `approvals.cron_mode` is `deny` (hermes-security approval-model.md).
+- A run that spans a gateway restart delivers once; `hermes cron run` exits
+  non-zero for a known synchronous failure (cron page, v1.0.0).
 - The agent does not send messages from a cron prompt; the final response is
   delivered to `--deliver`.
 - Script jobs get a sanitized environment: provider keys are **not** inherited.
@@ -73,3 +79,5 @@ hermes config set cron.model "<CRON_MODEL_ID>"   # fleet default for unpinned jo
 - https://hermes-agent.nousresearch.com/docs/reference/cli-commands (`hermes cron`, `hermes pause`)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0 (Stop a running cron job, `--catch-up on|off`)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.22.0 (`cronjob` -> `cronjob_manage`)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/apps/docs/content/en/user-guide/features/cron.md (`--no-wrap-response`, `cron.wrap_response`)
+- https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Cron and Kanban: `--no-wrap-response`, `cron_fresh_thread_per_run`; unattended turns cannot ship code)

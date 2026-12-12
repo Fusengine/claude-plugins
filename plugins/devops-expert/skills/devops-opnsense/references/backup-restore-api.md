@@ -29,7 +29,7 @@ related: safe-opnsense-changes.md, upgrade-rollback.md
 | Route | Maintainer / state | Notes |
 |-------|--------------------|-------|
 | Ansible collection `oxlorg.opnsense` | O-X-L (repo github.com/O-X-L/ansible-opnsense; formerly ansibleguy) - third party, not OPNsense project | Uses the API via python `httpx` or `requests`; install `ansible-galaxy collection install oxlorg.opnsense`; module list not read |
-| Terraform/OpenTofu provider `browningluke/opnsense` | Third party (browningluke); README: under active development, schemas break until v1.0, "not recommended ... in production"; README shows `~> 0.16` | Credentials via `OPNSENSE_API_KEY` / `OPNSENSE_API_SECRET`; uses core API; example resource `opnsense_firewall_filter` |
+| Terraform/OpenTofu provider `browningluke/opnsense` | Third party (browningluke); README: under active development, schemas break until v1.0, "not recommended ... in production"; README shows `~> 0.16`; latest release v0.27.0 (2026-12-11), whose `opnsense_firewall_filter` docs match the template | Credentials via `OPNSENSE_API_KEY` / `OPNSENSE_API_SECRET`; uses core API; example resource `opnsense_firewall_filter` |
 Treat both as pre-production helpers; apply with plan/check mode first (`devops-iac`, `devops-ansible`). Templates: templates/opentofu-opnsense.tf, templates/requirements.yml.
 
 ## Not verified

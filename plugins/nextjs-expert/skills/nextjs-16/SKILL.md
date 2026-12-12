@@ -10,7 +10,7 @@ related-skills: nextjs-i18n, better-auth, tailwindcss-core, solid-nextjs, nextjs
 ---
 
 <objective>
-Covers Next.js 16 core framework mechanics (current stable: 16.4): Turbopack (default bundler; Webpack remains available via the `--webpack` opt-out flag), the App Router (nested layouts, parallel/intercepting routes, file conventions like page.tsx/layout.tsx/loading.tsx/error.tsx/not-found.tsx), Cache Components (`use cache`, `cacheTag()`, `cacheLife()`, `revalidateTag()`), `proxy.ts` (full Node.js runtime, replaces Edge middleware), and React 19 integration (View Transitions, new hooks).
+Covers Next.js 16 core framework mechanics (current stable: 16.5): Turbopack (default bundler; Webpack remains available via the `--webpack` opt-out flag), the App Router (nested layouts, parallel/intercepting routes, file conventions like page.tsx/layout.tsx/loading.tsx/error.tsx/not-found.tsx), Cache Components (`use cache`, `cacheTag()`, `cacheLife()`, `revalidateTag()`), `proxy.ts` (full Node.js runtime, replaces Edge middleware), and React 19 integration (View Transitions, new hooks).
 
 Documents the critical v15→v16 breaking changes: proxy.ts replacing middleware.ts, Turbopack as the default for `next dev`/`next build`, `cacheComponents` replacing the removed `experimental.ppr` flag, required React 19, and async `params`/`searchParams`. This skill covers core framework APIs only — for assembling a full production stack (Prisma, Better Auth, shadcn/ui, Zustand together) use nextjs-stack instead; for a pure React SPA without `next.config.*` use the react-expert skills instead.
 </objective>
@@ -19,9 +19,9 @@ Documents the critical v15→v16 breaking changes: proxy.ts replacing middleware
 
 Production-ready React framework with Server Components, streaming, and Turbopack.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing routes, components, and patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest Next.js 16 docs via Context7/Exa
@@ -69,12 +69,15 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 Since 16.4 Cache Components is recommended for **every** Next.js app, `create-next-app` enables it by default, and it becomes the default in Next.js 17. Data fetching is dynamic by default; opt in to caching per component/function with `'use cache'`. Use the two-flag setup (`cacheComponents: true` + `partialPrefetching: true`, set `partialPrefetching` explicitly) for new code and when touching caching/data fetching; see [cache-components.md](references/cache-components.md). Existing apps: `npx next@canary upgrade --agent=latest` (see [upgrade.md](references/upgrade.md)).
 
-### New in 16.1 – 16.4 (see [upgrade.md](references/upgrade.md))
+**Patched minimum (security).** Run Next.js 16.4.5 or later (15.5.29 or later on the 15.x line). 16.4.5 (2026-11-03) fixes three Cache Components disclosures: cross-tenant leak when the same `use cache` function is called directly and from inside `unstable_cache` (GHSA-mfr8-8qww-v76h), cross-root-parameter leak in nested `use cache` functions (GHSA-vc7v-qv4w-wrv8) and cache-identity collisions for binary `use cache` arguments (GHSA-rhh4-g77r-r9qj), plus self-hosted shell-cache poisoning and other fixes: https://nextjs.org/blog/november-2026-security-release. A further security release is announced for 2026-12-15 on the 16.5.x line (https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026). Before installing or deploying, check the Next.js security advisories (https://github.com/vercel/next.js/security/advisories) and blog (https://nextjs.org/blog) for the newest patched version and pin to it; do not assume 16.4.5 is still enough.
+
+### New in 16.1 – 16.5 (see [upgrade.md](references/upgrade.md))
 
 - **16.1** - Turbopack filesystem cache on by default for `next dev`; `next dev --inspect`
 - **16.2** - `transitionTypes` prop on `<Link>`, `next start --inspect`, Adapters API stable
 - **16.3** - `catchError` + `retry()` error recovery (stable), `next/root-params`, `import.meta.glob`, Turbopack build cache on by default, opt-in Instant Navigations (`partialPrefetching` with `cacheComponents`)
 - **16.4** - Cache Components recommended for all apps (on by default in `create-next-app`, default in Next.js 17); `ensureStatic` route segment config; `navigation()` / `prefetch()` from `next/cache`; `next upgrade --agent` + `experimental.agentUpgrade`; React 19.3 (stable View Transitions, Fragment Refs, `browser()`); lazy server HMR, smaller Turbopack disk cache and production bundles
+- **16.5** (2026-12-02, [blog](https://nextjs.org/blog/next-16-5)) - faster Turbopack builds (cold compile ~4.2x faster, 38% less peak memory in Vercel's benchmark); `'use cache: remote'` entries reused across deployments when code, dependencies and the env vars read are unchanged (not with dynamic `process.env` access or webpack builds); `next build --analyze` bundle report from the production build; Turbopack disk-cache garbage collection on by default (`experimental.turbopackGc`); `<Link prefetch="navigation">` per-link prefetch of content deferred by `navigation()` (see [navigation.md](references/navigation.md)); `next upgrade --ci` scheduled agent upgrades on GitHub Actions; experimental: `experimental.requestInsights`, `experimental.imgOptSafeMode`, Go Route Handlers (`experimental.goRoutes`)
 
 ---
 

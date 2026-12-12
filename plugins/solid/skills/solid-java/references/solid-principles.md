@@ -22,7 +22,7 @@ related: single-responsibility.md, open-closed.md, liskov-substitution.md, inter
 
 ---
 
-## Architecture Rules (Modules MANDATORY)
+## Architecture Rules
 
 ```
 src/main/java/com/app/
@@ -40,7 +40,7 @@ src/main/java/com/app/
 └── Application.java
 ```
 
-**NEVER use flat package structure - always `modules/[feature]/`**
+A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).
 
 ---
 

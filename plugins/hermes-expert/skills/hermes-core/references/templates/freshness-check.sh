@@ -4,7 +4,7 @@
 # Requires: hermes on PATH, curl, jq.
 set -euo pipefail
 
-SKILL_VERSION="0.23.0"   # version the skills were written for
+SKILL_VERSION="1.0.2"   # version the skills were written for
 API="https://api.github.com/repos/NousResearch/hermes-agent/releases"
 
 echo "== Installed"

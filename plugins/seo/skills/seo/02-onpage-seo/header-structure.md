@@ -16,12 +16,12 @@ description: Header structure and hierarchy guide
 
 ---
 
-## The Rules (MANDATORY)
+## The Rules (required)
 
 ### ✅ DO
 
 1. **One H1 per page** (page title)
-2. **Logical hierarchy** (H1 → H2 → H3 → H4, NO SKIPPING)
+2. **Logical hierarchy** (H1 → H2 → H3 → H4, no skipping)
 3. **Include keywords** in H2/H3 (natural placement)
 4. **Descriptive text** (not "Introduction", but "What is SEO?")
 5. **Short and scannable** (3-10 words)

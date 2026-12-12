@@ -60,7 +60,7 @@ Parallelizable expert for image SEO.
 ### Score: N/10
 ```
 
-## fuse-browser (ZERO TOLERANCE)
+## fuse-browser (zero tolerance)
 
 - **Batch, don't loop** — `screenshot {viewports, colorScheme}` in one call for responsive + dark mode checks.
 - **Deterministic extraction** — `browser_extract` over manual parsing.

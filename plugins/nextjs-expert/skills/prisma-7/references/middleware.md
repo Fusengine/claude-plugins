@@ -77,14 +77,17 @@ import { Prisma } from '../../generated/prisma/client' // v7: generated path
  * Replaces deprecated middleware for delete operations
  * @module modules/cores/db/src/extensions
  */
-export const softDeleteExtension = Prisma.defineExtension({
+export const softDeleteExtension = Prisma.defineExtension((base) =>
+  base.$extends({
   query: {
-    $allModels: {
+    user: {
       /**
        * Replace hard delete with soft delete (sets deletedAt)
+       * `this` is not the client in a query component: use the base client
+       * (it runs outside the caller's $transaction, see soft-delete.md)
        */
-      async delete({ args, query }) {
-        return this.update({
+      async delete({ args }) {
+        return base.user.update({
           where: args.where,
           data: { deletedAt: new Date() },
         })
@@ -99,7 +102,8 @@ export const softDeleteExtension = Prisma.defineExtension({
       },
     },
   },
-})
+  })
+)
 
 /**
  * DEPRECATED ❌ - Old middleware pattern (DO NOT USE)

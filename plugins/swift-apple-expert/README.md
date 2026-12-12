@@ -10,13 +10,13 @@ Installed as part of the fusengine marketplace (`fuse-swift-apple-expert`). Plug
 
 Triggers on `Package.swift` / `*.xcodeproj` projects, SwiftUI views, Swift concurrency and XcodeBuildMCP automation. Not for web frontend, PHP or non-Apple platforms.
 
-Verification gate: `build_sim` + `test_sim`, then for UI changes a 10-item HIG gate on the simulator (Dynamic Type AX5, dark mode + Increase Contrast, VoiceOver labels, hit targets, RTL, Reduce Motion/Transparency, Liquid Glass usage, screen sizes, modality/order), each reported `pass` / `fail` / `not verified`, then `sniper`.
+Verification gate: `build_sim` + `test_sim`, then for UI changes a 10-item HIG gate on the simulator (Dynamic Type AX5, dark mode + Increase Contrast, VoiceOver labels, hit targets, RTL, Reduce Motion/Transparency, Liquid Glass usage, screen sizes, modality/order), each reported `pass` / `fail` / `not verified`, then `sniper`, and `challenger` once on a consequential change.
 
 ## Skills
 
 | Skill | Use when |
 |-------|----------|
-| `swift-core` | Swift Testing first, Swift 6.2 concurrency defaults, architecture, i18n, performance, Xcode 27 agents and `xcrun mcpbridge` |
+| `swift-core` | Swift Testing first, Swift 6.2 concurrency defaults, Swift 6.4, architecture, i18n, performance, Xcode/OS 27 SDK changes (27.3 is an RC) |
 | `swiftui-core` | SwiftUI views, navigation, SwiftData 27, WebView, state, Liquid Glass, App Intents runtime, WidgetKit/ActivityKit, and HIG rules (accessibility, RTL, modality, notifications/Siri, iPhone Duo) |
 | `solid-swift` | SOLID/DRY for Swift: feature-modular layout, protocol separation, @Observable, actors |
 | `ios` | iPhone apps: simulator/device testing, UI automation, debugging with XcodeBuildMCP |
@@ -30,7 +30,7 @@ Verification gate: `build_sim` + `test_sim`, then for UI changes a 10-item HIG g
 | `graphics-games` | Metal 4, MetalFX, GameKit, Game Controller, Game Porting Toolkit 4; Metal vs RealityKit vs SpriteKit vs SceneKit |
 | `media-vision` | AVFoundation, Now Playing, PhotoKit, Vision, Speech, translation, Core ML, Core Location, WeatherKit, EventKit |
 | `build-distribution` | Signing, TestFlight, App Store, Icon Composer app icons, StoreKit 2; deadlines: Developer ID G2 2027-02-01, age-rating declarations 2027-01-12, April 2027 SDK 27 / iOS 15 / iPhone Duo screenshots |
-| `mcp-tools` | XcodeBuildMCP and Apple Docs MCP usage, UI verification on simulator |
+| `mcp-tools` | XcodeBuildMCP and Apple Docs MCP usage, UI verification on simulator, Xcode 27 agents and `xcrun mcpbridge` |
 
 ## Usage Examples
 
@@ -51,11 +51,11 @@ Verification gate: `build_sim` + `test_sim`, then for UI changes a 10-item HIG g
 - **XcodeBuildMCP** (https://www.xcodebuildmcp.com): build, run, test, `screenshot`, `snapshot_ui`; optional workflows for appearance and taps.
 - **Apple Docs MCP** (https://github.com/kimsungwhee/apple-docs-mcp): documentation, availability, sample code, bundled WWDC 2014-2025.
 
-Version specifics (Swift, OS SDKs) live in each skill's frontmatter `versions:`.
+Version specifics (Swift, OS SDKs) live in each skill's frontmatter `versions:`; the details are in `swift-core` `references/sdk-27-changes.md` and `references/swift-6-4.md`.
 
 ## Author
 
-Bruno Azoulay
+Fusengine
 
 ## License
 

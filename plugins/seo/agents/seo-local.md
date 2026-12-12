@@ -64,9 +64,9 @@ Springfield, IL 62701
 ### Score: N/10
 ```
 
-## fuse-browser (ZERO TOLERANCE)
+## fuse-browser (zero tolerance)
 
-- **Fast-path FIRST** — `browser_crawl` for site-wide NAP, `browser_fetch` / `browser_fetch_batch` for contact and citation pages: NO browser launch.
+- **Fast-path first** — `browser_crawl` for site-wide NAP, `browser_fetch` / `browser_fetch_batch` for contact and citation pages: no browser launch.
 - **Batch, don't loop** — `screenshot {viewports, colorScheme}` in one call.
 - **Deterministic extraction** — `browser_extract` over manual parsing.
 - `browser_permissions` scoped to geolocation checks only — no broad grants.

@@ -18,16 +18,16 @@ import (
 	"fmt"
 
 	"myapp/internal/modules/users/models"
-	"myapp/internal/modules/users/ports"
+	"myapp/internal/modules/users/interfaces"
 )
 
 // UserService handles user business logic.
 type UserService struct {
-	repo ports.UserRepository
+	repo interfaces.UserRepository
 }
 
 // NewUserService creates a new user service.
-func NewUserService(repo ports.UserRepository) *UserService {
+func NewUserService(repo interfaces.UserRepository) *UserService {
 	return &UserService{repo: repo}
 }
 
@@ -71,23 +71,23 @@ import (
 	"context"
 	"fmt"
 
-	"myapp/internal/core/ports"
+	"myapp/internal/core/interfaces"
 	"myapp/internal/modules/users/models"
-	userports "myapp/internal/modules/users/ports"
+	userinterfaces "myapp/internal/modules/users/interfaces"
 )
 
 // UserService handles user business logic with multiple dependencies.
 type UserService struct {
-	repo   userports.UserRepository
-	email  ports.EmailSender
-	logger ports.Logger
+	repo   userinterfaces.UserRepository
+	email  interfaces.EmailSender
+	logger interfaces.Logger
 }
 
 // NewUserService creates a new user service.
 func NewUserService(
-	repo userports.UserRepository,
-	email ports.EmailSender,
-	logger ports.Logger,
+	repo userinterfaces.UserRepository,
+	email interfaces.EmailSender,
+	logger interfaces.Logger,
 ) *UserService {
 	return &UserService{
 		repo:   repo,
@@ -140,18 +140,18 @@ import (
 	"context"
 	"fmt"
 
-	"myapp/internal/core/ports"
+	"myapp/internal/core/interfaces"
 	"myapp/internal/modules/orders/models"
-	orderports "myapp/internal/modules/orders/ports"
+	orderinterfaces "myapp/internal/modules/orders/interfaces"
 )
 
 // OrderServiceConfig groups dependencies.
 type OrderServiceConfig struct {
-	Repository      orderports.OrderRepository
-	PaymentProvider orderports.PaymentProvider
-	EmailSender     ports.EmailSender
-	Logger          ports.Logger
-	Cache           ports.Cache
+	Repository      orderinterfaces.OrderRepository
+	PaymentProvider orderinterfaces.PaymentProvider
+	EmailSender     interfaces.EmailSender
+	Logger          interfaces.Logger
+	Cache           interfaces.Cache
 }
 
 // OrderService handles order business logic.
@@ -221,16 +221,16 @@ import (
 	"fmt"
 
 	"myapp/internal/modules/users/models"
-	"myapp/internal/modules/users/ports"
+	"myapp/internal/modules/users/interfaces"
 )
 
 // UserService with advanced features.
 type UserService struct {
-	repo ports.UserRepository
+	repo interfaces.UserRepository
 }
 
 // NewUserService creates a new user service.
-func NewUserService(repo ports.UserRepository) *UserService {
+func NewUserService(repo interfaces.UserRepository) *UserService {
 	return &UserService{repo: repo}
 }
 

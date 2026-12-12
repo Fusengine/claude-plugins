@@ -31,7 +31,7 @@ ssh <alias> 'hermes gateway status'
 ```
 
 Then read https://github.com/NousResearch/hermes-agent/releases/latest
-locally. Newer than 0.23.0 → read every release note since and adjust the
+locally. Newer than 1.0.2 → read every release note since and adjust the
 dry run. `hermes` not found on the server → stop: first install is
 hermes-core, with its own go.
 

@@ -2,7 +2,7 @@
 name: rust-error-handling
 description: Use when designing Rust error handling — thiserror vs anyhow, typed error enums, #[from] conversions, or recoverable errors vs panics. Not for ownership/borrowing (rust-core-language).
 versions:
-  rust: "1.99.1"
+  rust: "1.100.1"
   thiserror: "2"
   anyhow: "1"
 references: references/thiserror-libraries.md, references/anyhow-applications.md, references/error-design.md, references/templates/library-error.md, references/templates/application-error.md
@@ -29,7 +29,7 @@ The consensus split: **thiserror for libraries, anyhow for applications.** A lib
 exposes a typed error its callers can `match`; an application wants one ergonomic error
 type and rich context. Getting this boundary right is the whole discipline.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 1. **fuse-ai-pilot:explore-codebase** — is this crate a library (published API, other
    code depends on it) or a binary/application? That answer picks the tool.

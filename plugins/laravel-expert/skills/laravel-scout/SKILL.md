@@ -3,7 +3,7 @@ name: laravel-scout
 description: Implement full-text search with Laravel Scout. Use when adding search to Eloquent models with Meilisearch, Algolia, or database driver.
 versions:
   laravel: "13.0"
-  scout: "11.9"
+  scout: "11.11"
   php: "8.3"
 user-invocable: false
 references: references/searchable.md, references/drivers.md
@@ -22,9 +22,9 @@ search.
 
 # Laravel Scout
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing model and search patterns
 2. **fuse-ai-pilot:research-expert** - Verify Scout docs via Context7
@@ -119,7 +119,7 @@ $keyword = Post::search($query)->get();
 $semantic = Post::whereVectorSimilarTo('embedding', $embedding, minSimilarity: 0.4)->limit(10)->get();
 ```
 
-### Scout 11 (current 11.9, L13 compatible)
+### Scout 11 (current 11.11, L13 compatible)
 - `where()` accepts comparison operators: `User::search('*')->where('age', '>', 30)->get()`
 - Custom engines: `$builder->wheres` becomes a list of `['field', 'operator', 'value']`
 - Algolia uses `filters` (instead of `numericFilters`); `scout:delete-all-indexes` (Meilisearch) only deletes indexes with the `SCOUT_PREFIX` prefix

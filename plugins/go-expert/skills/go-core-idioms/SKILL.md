@@ -21,15 +21,16 @@ new(expr), and go fix modernizers. Does not cover goroutines/channels/errgroup/c
 Idiomatic sequential Go for 1.27. For anything touching goroutines, channels,
 `errgroup`, or `context` cancellation, use **go-concurrency** instead.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, launch two agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Map existing error/logging/interface patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest Go docs via Context7/Exa
-3. **mcp__context7__query-docs** - Confirm stdlib signatures (errors, log/slog)
 
-After implementation, run **fuse-ai-pilot:sniper** for validation.
+Then call `mcp__context7__query-docs` directly (an MCP tool call, not an agent) to confirm stdlib signatures (errors, log/slog).
+
+After implementation, follow the Verification Gate of the `go-expert` agent: `go vet`, `golangci-lint run` and `go test -race` first, then **fuse-ai-pilot:sniper**, then the challenger.
 
 ---
 
@@ -49,7 +50,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 1. **Explicit `if err != nil`** - No sugar exists; never discard with `_ = err`
 2. **Wrap with `%w`, not `%v`** - Preserves the chain for `errors.Is`/`As`/`AsType`
-3. **Accept interfaces, return structs** - Define interfaces where consumed, not where produced
+3. **Accept interfaces, return structs** - Shape interfaces for the consumer, in an `interfaces` package, never beside the producer
 4. **Value receivers by default** - Use pointer receivers only for mutation or large structs
 5. **Run `go fix` + `go vet`** - Let modernizers migrate to current idioms (1.26+)
 
@@ -62,7 +63,9 @@ internal/
 ├── user/
 │   ├── user.go          # struct + value-receiver methods
 │   ├── errors.go        # sentinel + typed errors
-│   └── repository.go    # consumer-side interface, concrete struct returned
+│   └── repository.go    # concrete struct returned
+├── interfaces/
+│   └── user_store.go    # narrow interface the consumer needs
 └── platform/
     └── logging/
         └── logger.go    # slog setup, one *slog.Logger injected downward

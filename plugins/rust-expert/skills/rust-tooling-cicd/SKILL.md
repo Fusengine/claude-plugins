@@ -2,9 +2,9 @@
 name: rust-tooling-cicd
 description: Use when structuring a Cargo workspace or building a Rust CI pipeline — fmt, clippy, cargo-deny/audit, nextest, coverage, MSRV. Not for writing the tests themselves (rust-testing-quality).
 versions:
-  cargo: "1.9x (edition 2024)"
-  cargo-deny: "0.20"
-  cargo-nextest: "0.9"
+  cargo: "1.100 (edition 2024)"
+  cargo-deny: "0.22"
+  cargo-nextest: "0.9.150"
 user-invocable: false
 references: references/workspaces-features.md, references/ci-gate.md, references/templates/ci-workflow.md, references/templates/deny-toml.md
 related-skills: rust-testing-quality, solid-rust
@@ -26,9 +26,9 @@ rust-testing-quality; non-Rust CI pipelines are not covered.
 
 # Rust Tooling & CI/CD
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY tooling/CI work, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any tooling/CI work, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Inspect existing `Cargo.toml`, workspace layout, `.github/workflows`
 2. **fuse-ai-pilot:research-expert** - Verify current cargo / cargo-deny / nextest docs via Context7/Exa
@@ -48,6 +48,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 | **Supply chain** | `cargo deny`, `cargo audit` | Licenses, bans, duplicate/yanked/vulnerable crates |
 | **Test** | `cargo nextest`, `cargo test --doc` | Fast parallel run + doc-tests |
 | **Coverage/MSRV** | `cargo llvm-cov`, `cargo hack` | Line coverage, minimum-supported-Rust matrix |
+| **Cargo 1.100** | `[lints.cargo]`, `registry.global-min-publish-age` | Built-in unused-dependency lint, dependency cooldown (details and MSRV caveat: `rust-core-language/references/rust-1-100.md`) |
 
 ---
 
@@ -128,13 +129,13 @@ serde = { workspace = true }
 
 ## Best Practices
 
-### DO
+### Do
 - Fail fast: run `fmt` and `clippy` before the expensive test/coverage steps
 - Keep one `[workspace.dependencies]` as the version source of truth
 - Run `cargo hack --feature-powerset check` to catch broken feature combinations
 - Run `cargo machete` to prune unused dependencies
 
-### DON'T
+### Don't
 - Let clippy warnings pass CI (use `-D warnings`)
 - Duplicate crate versions across members instead of inheriting
 - Skip `cargo deny` because "audit already ran" — they check different things

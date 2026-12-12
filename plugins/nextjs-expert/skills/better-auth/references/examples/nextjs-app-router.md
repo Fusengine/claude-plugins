@@ -51,7 +51,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma"
 import { prisma } from "@/lib/prisma"
 
 export const auth = betterAuth({
-  database: prismaAdapter(prisma),
+  database: prismaAdapter(prisma, { provider: "postgresql" }),
   emailAndPassword: { enabled: true },
   socialProviders: {
     google: {
@@ -86,6 +86,7 @@ export const { useSession, signIn, signOut } = authClient
 
 ```typescript
 // proxy.ts
+import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/modules/auth/src/services/auth"
 
 export default async function proxy(request: NextRequest) {
@@ -108,7 +109,7 @@ export default function LoginPage() {
     <form onSubmit={(e) => {
       e.preventDefault()
       const form = new FormData(e.currentTarget)
-      signIn.email({ email: form.get("email"), password: form.get("password") })
+      signIn.email({ email: String(form.get("email")), password: String(form.get("password")) })
     }}>
       <input name="email" type="email" required />
       <input name="password" type="password" required />

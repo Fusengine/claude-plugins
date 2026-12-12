@@ -50,6 +50,6 @@ keywords: migration, breaking, upgrade, compatibility, guide
 - [ ] All hooks.json files updated
 - [ ] Agent frontmatter matches new schema
 - [ ] Scripts use correct CLI flags
-- [ ] Plugin manifests valid
+- [ ] Plugin manifests valid (`claude plugin validate <plugin-dir>`)
 - [ ] Run sniper validation on changed files
 ```

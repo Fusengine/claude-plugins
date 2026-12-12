@@ -182,13 +182,16 @@ export default async function Page() {} // ERROR
 // Correct - use Server Component
 export default async function Page() {} // No 'use client'
 
-// OR use useEffect in Client Component
+// OR use TanStack Query in a Client Component (never useEffect for fetching)
 'use client'
+import { useQuery } from '@tanstack/react-query'
+
 export function DataComponent() {
-  const [data, setData] = useState(null)
-  useEffect(() => {
-    fetch('/api/data').then(r => r.json()).then(setData)
-  }, [])
+  const { data } = useQuery({
+    queryKey: ['data'],
+    queryFn: () => fetch('/api/data').then((r) => r.json()),
+  })
+  return <pre>{JSON.stringify(data)}</pre>
 }
 ```
 

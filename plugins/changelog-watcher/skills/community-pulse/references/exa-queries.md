@@ -9,50 +9,52 @@ related: templates/pulse-report.md
 
 # Exa Query Reference
 
+`web_search_exa` takes a `query` that describes the page you want, and an `objective` that says which results rank first, which to exclude and what to extract. It is not a keyword engine: write a sentence, not `OR` lists.
+Replace `{month} {year}` with the current ones.
+
 ## Update Tracking
 
 ```
-"Claude Code" changelog OR release OR "new version" 2026
-"Claude Code" update announcement Anthropic
-"Claude Code" breaking change OR migration
+article announcing or explaining a recent Claude Code release, {month} {year}
+Anthropic announcement of a Claude Code update, {month} {year}
+post explaining a Claude Code breaking change and how to migrate
 ```
 
 ## Bug Reports
 
 ```
-"Claude Code" bug OR issue OR "doesn't work" OR regression
-"Claude Code" hooks broken OR "stopped working"
-"Claude Code" plugin error OR "not loading"
+GitHub issue or forum post about a Claude Code bug or regression, {month} {year}
+developer explaining that Claude Code hooks stopped working after an update
+Claude Code plugin that fails to load, with the error message
 ```
 
 ## Community Experience
 
 ```
-"Claude Code" review OR experience OR workflow
-"Claude Code" plugin development tips
-"Claude Code" hooks tutorial OR guide
-"Claude Code" agent teams OR delegation
+developer review of Claude Code after daily use
+lessons learned from developing a Claude Code plugin
+tutorial on writing Claude Code hooks
+experience report on Claude Code agent teams and subagents
 ```
 
 ## Feature Requests
 
 ```
-"Claude Code" feature request OR "wish it could"
-"Claude Code" missing feature OR limitation
-"Claude Code" roadmap OR "coming soon"
+feature request for Claude Code with user discussion
+post about limitations or missing features in Claude Code
 ```
 
 ## Competitor Comparison
 
 ```
-"Claude Code" vs Cursor comparison 2026
-"Claude Code" vs Windsurf vs Copilot
-"switched from" OR "switched to" "Claude Code"
+comparison of Claude Code and Cursor, {year}
+comparison of Claude Code, Windsurf and GitHub Copilot
+developer explaining why they switched to or from Claude Code
 ```
 
-## Deep Research Prompts
+## Deep Mode Prompt
 
-For Exa deep_researcher_start:
+Use it as the `objective` of several `web_search_exa` calls, one per topic:
 ```
 Analyze recent community feedback about Claude Code CLI tool.
 Focus on: plugin system changes, hooks API stability,
@@ -62,7 +64,6 @@ developer satisfaction trends in the last 30 days.
 
 ## Query Tips
 
-- Always include current year for freshness
-- Use quotes around "Claude Code" (exact match)
-- Combine with OR for broader coverage
-- Add site-specific filters for quality sources
+- Include the current month and year when freshness matters, then check the date on the page
+- One topic per query; run several queries rather than one broad one
+- Name preferred sources in `objective` (GitHub issues, Hacker News, Reddit, engineering blogs)

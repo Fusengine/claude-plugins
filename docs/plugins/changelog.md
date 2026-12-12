@@ -30,14 +30,14 @@ Monitors Claude Code releases, detects breaking changes affecting the plugin eco
 
 - `/watch` - Technical: changelog + API diff + compatibility check
 - `/watch --pulse` - Full: adds community sentiment + real-world usage
-- `/watch --since 1.5.0` - Filter changes since specific version
+- `/watch --since 2.1.300` - Filter changes since specific version
 
 ## Workflow
 
 ```
-Phase 1: FETCH   → WebFetch changelog, docs index, Exa search
+Phase 1: FETCH   → Harness changelog command, docs pages, Exa search
 Phase 2: DIFF    → Compare against api-surface.md
-Phase 3: IMPACT  → Grep plugins for affected APIs
+Phase 3: IMPACT  → Search plugins for affected APIs
 Phase 4: REPORT  → [BREAKING], [DEPRECATED], [NEW], [COMMUNITY]
 ```
 
@@ -45,15 +45,16 @@ Phase 4: REPORT  → [BREAKING], [DEPRECATED], [NEW], [COMMUNITY]
 
 | Source | Method | Mode |
 |--------|--------|------|
-| Official changelog | WebFetch | Default |
-| Docs index (llms.txt) | WebFetch | Default |
-| Local plugin files | Grep | Default |
-| Community blogs/forums | Exa web_search | --pulse |
-| Deep analysis | Exa deep_researcher | --pulse |
+| Official changelog | Harness CLI `changelog`, direct page read as fallback | Default |
+| Docs pages and index (llms.txt) | fuse-browser fetch or WebFetch | Default |
+| Local plugin files | Text search | Default |
+| Community blogs/forums | Exa `web_search_exa` | --pulse |
+| Deep analysis | Full-page reads: Exa `web_fetch_exa`, else `browser_fetch_batch` | --pulse |
 
 ## MCP Servers
 
-- **Exa** - Web search, deep research, code context
+- **Exa** - Web search, page reads
+- **fuse-browser** - Official docs pages (fast-path fetch)
 - **Sequential Thinking** - Structured analysis
 
 ## Hooks

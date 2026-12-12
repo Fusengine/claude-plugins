@@ -65,7 +65,11 @@ Each turn resolves the routed profile's config, skills, memory, SOUL and
 provider keys; credentials are never shared across profiles. `hermes update`
 folds old per-profile gateways into the multiplexed default when nothing
 conflicts. Since v0.23.0 that gateway also owns every local session (CLI, TUI,
-Desktop, ACP editors, bots, cron).
+Desktop, ACP editors, bots, cron). Since v1.0.0 `hermes profile create` goes
+through the running gateway, the old `hermes dashboard` / `hermes serve`
+backends are deprecated in favour of the gateway's Webapp (`hermes webapp`) and
+Desktop, and `hermes doctor` / `hermes status` show which process owns your chat
+sessions when an old standalone serve or dashboard is still running.
 
 | Key | Value |
 |-----|-------|
@@ -93,7 +97,7 @@ Messaging adapters, voice and per-channel overrides: see hermes-gateways.
 ## Sources
 
 - https://hermes-agent.nousresearch.com/docs/user-guide/profiles
-- `hermes profile install|update|describe --help` and `hermes_cli/profile_distribution.py` on 0.23.0
+- `hermes profile install|update|describe --help` and `hermes_cli/profile_distribution.py` on 0.23.0; https://hermes-agent.nousresearch.com/docs/reference/cli-commands (`hermes profile`, 1.0.2)
 - https://hermes-agent.nousresearch.com/docs/user-guide/multi-profile-gateways
 - https://hermes-agent.nousresearch.com/docs/user-guide/configuration (Environment Variable Substitution)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.22.0 (one gateway per machine)

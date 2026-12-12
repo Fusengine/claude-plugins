@@ -7,7 +7,7 @@ alwaysApply: true
 
 ## Core Principles
 
-1. **Read-only** - NEVER modify plugin files during watch
+1. **Read-only** - Never modify plugin files during watch
 2. **Source-backed** - Every finding must include a URL
 3. **Versioned state** - Track what was last checked
 4. **Actionable output** - Clear next steps per finding
@@ -29,23 +29,22 @@ The `api-surface.md` file is the single source of truth for:
 - Frontmatter fields in agent .md files
 - Plugin manifest schema (plugin.json)
 - Skill SKILL.md format and frontmatter
-- MCP server configuration format
+- Built-in tool names we rely on
 - CLI flags used in scripts
 
-After each watch, update api-surface.md if new APIs discovered.
+When a watch finds API changes, the report lists the api-surface.md lines to update. The update itself is a separate, delegated edit.
 
 ## Exa Query Best Practices
 
-- Always include year in queries (2025, 2026)
-- Use quotes around "Claude Code" for exact match
-- Combine with specific terms (hooks, plugins, breaking)
-- Limit deep_researcher to --pulse mode (expensive)
+- Describe the page you want in a sentence, and state the goal in `objective`
+- Name "Claude Code", the topic (hooks, plugins, breaking changes) and the current month and year
+- Read the best results in full before quoting them (`web_fetch_exa`, or `browser_fetch_batch` when the connection does not offer it)
 
 ## Report Requirements
 
-Every report MUST include:
+Every report must include:
 1. Current Claude Code version detected
-2. Number of new versions since last check
+2. Number of new versions since the last known version
 3. Breaking changes with affected file list
 4. New features with adoption recommendation
 5. Source URLs for every finding

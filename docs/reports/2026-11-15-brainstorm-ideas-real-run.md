@@ -3,7 +3,7 @@
 ## Method
 
 - Definition under test: the edited `plugins/ai-pilot/agents/brainstorming.md` body plus the edited `plugins/ai-pilot/skills/brainstorming/SKILL.md` body, loaded through `claude -p --agent brainstorming-upgraded --agents ./agents.json` (Claude Code 2.1.325) in a throwaway scratchpad directory. Nothing was written under `~/.claude`. The `skills:` field was left out so the installed, older `brainstorming` skill could not shadow the edited text; the edited skill body was appended to the prompt instead.
-- Project: `/Users/brunoazoulay/Labo/docker-lab/dev.local/Dev-ai/claude-code/fuse-harness`, passed with `--add-dir`, declared read-only in the prompt because it has uncommitted work by others. The ideas doc was redirected to the scratchpad. Only that path differs from the agent's default `<project>/docs/plans/`.
+- Project: `<workspace>/fuse-harness`, passed with `--add-dir`, declared read-only in the prompt because it has uncommitted work by others. The ideas doc was redirected to the scratchpad. Only that path differs from the agent's default `<project>/docs/plans/`.
 - Prompt: "Ideas mode. Project: <path> (READ-ONLY …). No explore/research findings are provided: launch the helpers yourself. Write your ideas doc to <scratchpad>/docs/plans/2026-11-15-fuse-harness-ideas.md … End with the 3 Suggestion lines."
 - Known artifact: the definition was snapshotted before the challenger's fixes, so the run's prompt still had two stray closing-tag lines at the end, and the "one binary question to the lead" wording came later. Neither affects ideas mode.
 

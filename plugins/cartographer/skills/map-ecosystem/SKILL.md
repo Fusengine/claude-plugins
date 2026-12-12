@@ -26,7 +26,7 @@ Enrich the auto-generated `.cartographer/` index.md files with complete descript
 
 ## Steps
 
-1. **Read** the ecosystem index: `${CLAUDE_PLUGIN_ROOT}/../.cartographer/index.md`
+1. **Read** the ecosystem index: `$HOME/.claude/plugins/marketplaces/fusengine-plugins/plugins/.cartographer/index.md`
 2. **For each plugin** listed, read its `.cartographer/index.md`
 3. **For each linked file** (agents/*.md, skills/*/SKILL.md):
    - Read the source file

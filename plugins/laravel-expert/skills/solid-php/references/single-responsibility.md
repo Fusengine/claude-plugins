@@ -29,7 +29,7 @@ Every file type (Controller, FormRequest, Action, Service, Repository, Model, DT
 
 ---
 
-## How to Split? - MODULAR PATHS (FuseCore MANDATORY)
+## How to Split? - Modular paths (FuseCore; plain Laravel: the same folders under `app/`)
 
 When file approaches limit, split using FuseCore modular structure:
 
@@ -111,6 +111,6 @@ Events/UserCreated.php                 -> Domain event
 - [ ] Services: logic only
 - [ ] Repositories: queries only
 - [ ] Models: relations + casts only
-- [ ] Interfaces in `FuseCore/[Module]/App/Contracts/` only
+- [ ] Interfaces in `Contracts/` only, shared ones in `FuseCore/Core/App/Contracts/`
 - [ ] Validation in FormRequests only
 - [ ] No business logic in Controllers

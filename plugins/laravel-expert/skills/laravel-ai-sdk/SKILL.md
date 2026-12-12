@@ -4,7 +4,7 @@ description: Use when integrating AI agents, tool calling, embeddings, structure
 versions:
   laravel: "13.0"
   php: "8.3"
-  laravel/ai: "^1.0"
+  laravel/ai: "^1.3"
 user-invocable: true
 references: references/installation.md, references/agents.md, references/tools.md, references/embeddings.md, references/streaming.md, references/structured-output.md, references/templates/Agent.php.md, references/templates/Tool.php.md, references/templates/EmbeddingService.php.md, references/templates/StreamingController.php.md
 related-skills: laravel-attributes, laravel-vector-search
@@ -22,9 +22,9 @@ TypeSafe, VoyageAI, OpenRouter.
 
 # Laravel AI SDK
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Map existing AI usage (custom HTTP clients, OpenAI PHP, etc.) to migrate
 2. **fuse-ai-pilot:research-expert** - Verify provider model IDs and pricing on the official Laravel AI SDK docs

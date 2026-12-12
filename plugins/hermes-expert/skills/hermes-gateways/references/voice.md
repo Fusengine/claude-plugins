@@ -65,7 +65,8 @@ persona prompts (`tts.gemini.persona_prompt_file`).
 
 ## Backup voice pattern
 
-**Not a built-in.** Hermes 0.23.0 has no TTS provider fallback chain: the only
+**Not a built-in.** Hermes 1.0.2 has no TTS provider fallback chain (the Voice &
+TTS page documents none): the only
 automatic switch is at install level (Edge library missing -> NeuTTS, in
 `tools/tts_tool.py`), and `fallback_providers` / `hermes fallback` cover LLMs,
 not voice. A provider outage (for example the Edge token change fixed in

@@ -24,6 +24,10 @@ Expert Laravel 13 development plugin for Claude Code with comprehensive document
 | `laravel-migrations` | Schema builder, indexes, foreign keys, seeders |
 | `laravel-billing` | Stripe Cashier, Paddle, subscriptions, invoices |
 
+## Security Minimums
+
+Pin the patched floors, not `^13.0`: `laravel/framework ^13.46` (Laravel 12: `^12.77`), `livewire/livewire ^4.4.12`, `laravel/reverb ^1.14`, `laravel/cashier ^16.12`, `laravel/fortify ^1.45`, `laravel/octane ^2.27`, `laravel/ai ^1.3`. Sources and advisories: `skills/laravel-upgrade-v13/references/security-minimums.md`. Laravel 13 supports PHP 8.3 to 8.6.
+
 ## Usage
 
 ```bash

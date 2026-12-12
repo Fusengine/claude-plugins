@@ -31,7 +31,7 @@ Expert TanStack Start — the full-stack React framework with file-based routing
 
 ## SOLID Rules
 
-- Files < 100 lines
-- Interfaces in `src/interfaces/`
+- Source files within `FUSE_SOLID_MAX_LINES` (the hook's ceiling), split by responsibility
+- Interfaces in `src/modules/[feature]/src/interfaces/`
 - JSDoc mandatory
 - Never hand-edit `routeTree.gen.ts`

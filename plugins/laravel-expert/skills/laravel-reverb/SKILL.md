@@ -3,7 +3,7 @@ name: laravel-reverb
 description: Implement real-time WebSocket communication with Laravel Reverb. Use when adding live updates, chat, notifications, or presence features.
 versions:
   laravel: "13.0"
-  reverb: "1.12"
+  reverb: "1.15"
   php: "8.3"
 user-invocable: false
 references: references/channels.md, references/client.md
@@ -22,9 +22,9 @@ and collaborative-editing whisper events — not for background/async work
 
 # Laravel Reverb
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing broadcasting patterns
 2. **fuse-ai-pilot:research-expert** - Verify Reverb docs via Context7
@@ -81,6 +81,7 @@ REVERB_PORT=8080
 2. **Authorize channels** in `routes/channels.php`
 3. **Use ShouldBroadcast** for queued delivery (recommended)
 4. **Run Reverb behind Nginx/Caddy** in production with SSL
+5. **Require `laravel/reverb:^1.14`** and set `accept_client_events_from` to `members` (see [channels.md](references/channels.md))
 
 ---
 
@@ -109,7 +110,7 @@ REVERB_PORT=8080
 
 ## Laravel 13 Notes
 
-Reverb 1.x (current 1.12) is **Laravel 13 compatible** with no changes. Notes:
+Reverb 1.x (current 1.15) is **Laravel 13 compatible** with no code changes, but **install `^1.14`**: earlier releases let a client send `client-*` events into private/presence channels it never joined when `accept_client_events_from` is missing from `config/reverb.php` ([GHSA-qg34-wrrv-xfp2](https://github.com/laravel/reverb/security/advisories/GHSA-qg34-wrrv-xfp2)) and allow unauthenticated memory exhaustion through unbounded channel subscriptions ([GHSA-86r2-wh6c-62v8](https://github.com/laravel/reverb/security/advisories/GHSA-86r2-wh6c-62v8)). Notes:
 
 - Broadcast events can be routed via `Queue::route(ShouldBroadcast::class, queue: 'events')` (see [[laravel-queues]])
 - `Context::add()` is propagated automatically into broadcast events

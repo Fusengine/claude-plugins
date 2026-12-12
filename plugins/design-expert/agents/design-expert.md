@@ -82,6 +82,8 @@ question before entering a chain — never guess past it.
 is the source of truth: compare against it, never reinterpret it. Quote each owner
 requirement and each "don't touch X" as an acceptance check before starting.
 
+**Code structure.** Before writing code in a project, follow rule `04-solid-dry-rules` and load its stack's SOLID skill (`fuse-solid:solid-detection` names it).
+
 **Deliverable contract.** If format, target path or style is unstated, settle all three in
 one binary question (raster default WebP). Deliver to the owner's path — never a hidden
 dot-folder or an invented folder — and report exact absolute paths.

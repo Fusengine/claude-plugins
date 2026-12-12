@@ -1,5 +1,5 @@
 # security-config.yaml - merge into an agent profile's config.yaml (hermes -p <profile> config edit).
-# Hermes Agent 0.23.0. Placeholders in <angle brackets>. Keys verified in user-guide/security.md,
+# Hermes Agent 1.0.2. Placeholders in <angle brackets>. Keys verified in user-guide/security.md,
 # user-guide/configuration.md, reference/mcp-config-reference.md, cli-config.yaml.example.
 
 approvals:
@@ -7,7 +7,7 @@ approvals:
   timeout: 300                     # unanswered = denied
   cron_mode: deny                  # code default; managers/workers keep it. `approve` = chief (root profile) only, approval-model.md
   single_query_mode: deny          # Kanban workers run `hermes -p <profile> chat -q` under THEIR profile: keep deny
-  unattended_mode: deny
+  unattended_mode: deny            # since v1.0.0 `deny` also refuses gh merges/releases/API writes and pushes to main/master in turns nobody asked for
   denial_breaker_threshold: 3
   destructive_slash_confirm: true
   mcp_reload_confirm: true

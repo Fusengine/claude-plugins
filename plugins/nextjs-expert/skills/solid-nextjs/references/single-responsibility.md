@@ -39,7 +39,7 @@ modules/[feature]/src/
 │   └── xxx.interface.ts
 ├── services/             # Business logic
 │   └── xxx.service.ts
-├── queries/              # Database queries
+├── queries/              # Prisma queries, TanStack Query definitions
 │   └── xxx.queries.ts
 ├── hooks/                # State/Effects
 │   └── useXxx.ts
@@ -51,8 +51,9 @@ modules/[feature]/src/
 │   └── xxx.actions.ts
 ├── constants/            # Constants
 │   └── xxx.constants.ts
-└── i18n/                 # Feature translations
-    └── en.json
+└── i18n/                 # Feature text: one <lang>.json per language
+    ├── en.json
+    └── fr.json
 ```
 
 ### Split Example
@@ -80,13 +81,13 @@ app/(auth)/login/page.tsx                        → Orchestrator only
 |--------------|----------|
 | Types/Interfaces | `modules/[feature]/src/interfaces/` |
 | Business logic | `modules/[feature]/src/services/` |
-| Database queries | `modules/[feature]/src/queries/` |
-| React hooks | `modules/[feature]/src/hooks/` |
+| Prisma queries, TanStack Query definitions | `modules/[feature]/src/queries/` |
+| Other React hooks | `modules/[feature]/src/hooks/` |
 | Zustand stores | `modules/[feature]/src/stores/` |
 | Validation | `modules/[feature]/src/validators/` |
 | Server Actions | `modules/[feature]/src/actions/` |
 | Constants | `modules/[feature]/src/constants/` |
-| Translations | `modules/[feature]/src/i18n/` |
+| Visible text | `modules/[feature]/src/i18n/<lang>.json` |
 | UI Components | `modules/[feature]/components/` |
 | Pages | `app/` (orchestrator only) |
 
@@ -114,13 +115,13 @@ app/(auth)/login/page.tsx                        → Orchestrator only
 
 ### Pages (`app/*/page.tsx`)
 
-Pages should ONLY:
+Pages should only:
 - Import from `modules/`
 - Call services for data
 - Compose components
 - Handle layout
 
-Pages should NEVER:
+Pages should never:
 - Define types (→ `modules/[feature]/src/interfaces/`)
 - Contain business logic (→ `modules/[feature]/src/services/`)
 - Have complex state (→ `modules/[feature]/src/hooks/`)
@@ -149,12 +150,12 @@ One action = One operation:
 ## SRP Checklist
 
 - [ ] Source file stays within `FUSE_SOLID_MAX_LINES`
-- [ ] Types in `modules/[feature]/src/interfaces/` only
+- [ ] Types only in `modules/[feature]/src/interfaces/`, or `modules/cores/interfaces/` when shared
 - [ ] Services in `modules/[feature]/src/services/`
 - [ ] Queries in `modules/[feature]/src/queries/`
 - [ ] Hooks in `modules/[feature]/src/hooks/`
 - [ ] Stores in `modules/[feature]/src/stores/`
 - [ ] Validators in `modules/[feature]/src/validators/`
-- [ ] Translations in `modules/[feature]/src/i18n/`
+- [ ] Visible text in `modules/[feature]/src/i18n/<lang>.json`, none in the code
 - [ ] Components in `modules/[feature]/components/`
 - [ ] Pages only orchestrate, no logic

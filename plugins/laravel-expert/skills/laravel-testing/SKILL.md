@@ -3,7 +3,7 @@ name: laravel-testing
 description: Use when testing controllers, services, or models, or implementing TDD on Laravel 13 with Pest 5 / PHPUnit 13 (or Pest 4 / PHPUnit 12 on PHP 8.3).
 versions:
   laravel: "13.0"
-  pest: "5.3"
+  pest: "5.4"
   phpunit: "13.4"
   php: "8.3"
 user-invocable: false
@@ -23,9 +23,9 @@ tests; and PHPUnit-attribute-based seeding (#[Seed], #[Seeder]).
 
 # Laravel Testing
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing test patterns
 2. **fuse-ai-pilot:research-expert** - Verify Pest/PHPUnit docs via Context7

@@ -1,6 +1,6 @@
 # Fusengine Claude Code Plugins
 
-![version](https://img.shields.io/badge/version-v1.40.12-blue?style=flat-square) ![plugins](https://img.shields.io/badge/plugins-28-brightgreen?style=flat-square) ![agents](https://img.shields.io/badge/agents-42-blueviolet?style=flat-square) ![skills](https://img.shields.io/badge/skills-240-orange?style=flat-square) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square) ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-soon-orange?style=flat-square)
+![version](https://img.shields.io/badge/version-v1.40.13-blue?style=flat-square) ![plugins](https://img.shields.io/badge/plugins-28-brightgreen?style=flat-square) ![agents](https://img.shields.io/badge/agents-42-blueviolet?style=flat-square) ![skills](https://img.shields.io/badge/skills-240-orange?style=flat-square) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square) ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-soon-orange?style=flat-square)
 
 > A plugin ecosystem that turns Claude Code into a supervised, multi-agent development environment. Expert agents write code, hooks enforce quality in real-time, skills inject framework-specific knowledge, and **intelligent cartography auto-maps plugins and projects** — so Claude never guesses, never duplicates, and always follows your architecture.
 
@@ -17,7 +17,7 @@
 **With Fusengine plugins:**
 
 - **Expert agents** detect your project type (Next.js, Laravel, React, Astro, Swift...) and load framework-specific documentation via MCP servers before writing a single line
-- **60+ hook checks** intercept Write/Edit/Bash **and** agent/session lifecycle events to enforce file-size limits (<100 lines), block code duplication (DRY), require SOLID reference reads, gate documentation lookup, and block destructive shell commands
+- **60+ hook checks** intercept Write/Edit/Bash **and** agent/session lifecycle events to enforce the file-size ceiling (`FUSE_SOLID_MAX_LINES`), block code duplication (DRY), require SOLID reference reads, gate documentation lookup, and block destructive shell commands
 - **240 skills** inject copy-paste-ready templates, architecture patterns, and best practices directly into agent context — no hallucination needed
 - **APEX workflow** structures every task through Analyze → Plan → Execute (TDD) → Review → Validate — preventing the "just write code and hope" approach
 - **Sniper agent** — a 7-phase post-edit quality check (explore → research → grep usages → lint → fix → zero errors) the APEX workflow invokes after every modification
@@ -66,14 +66,14 @@ Each plugin provides an **expert agent** that auto-activates when it detects the
 | [fuse-react](docs/plugins/react.md) | `package.json` + React | React 19 hooks, TanStack Router/Form, Zustand stores |
 | [fuse-astro](docs/plugins/astro.md) | `astro.config.*` | Islands, Content Layer, Actions, SEO, Starlight, i18n |
 | [fuse-swift-apple-expert](docs/plugins/swift.md) | `Package.swift` | SwiftUI, concurrency, Apple Intelligence, system frameworks, Metal, media; all Apple platforms (iOS → visionOS) |
-| [fuse-tailwindcss](docs/plugins/tailwindcss.md) | `tailwind.config.*` | v4.1 CSS-first config, @theme, @utility, OKLCH colors |
-| [fuse-design](docs/plugins/design.md) | Any UI task | Gemini Design MCP + shadcn/ui + WCAG 2.2 accessibility |
-| [fuse-shadcn-ui](docs/plugins/shadcn.md) | `components.json` | Radix/Base UI detection, registry, theming, migration |
+| [fuse-tailwindcss](docs/plugins/tailwindcss.md) | `tailwind.config.*` | v4 CSS-first config, @theme, @utility, OKLCH colors |
+| [fuse-design](docs/plugins/design.md) | Any UI task | Design method, direct HTML/CSS generation (Gemini Design MCP, Magic and shadcn optional), WCAG 2.2 accessibility |
+| [fuse-shadcn-ui](docs/plugins/shadcn.md) | `components.json` | Base UI / Radix / React Aria detection, registry, theming, migration |
 | [fuse-tanstack-start](docs/plugins/tanstack-start.md) | `@tanstack/react-start` | Server functions, selective SSR, middleware, server routes, Nitro deploy |
-| [fuse-typescript](docs/plugins/typescript.md) | `tsconfig.json` (no framework) | Pure TS 6.0, Node 24 LTS / Bun 1.3, strict typing, ESM packaging |
-| [fuse-php](docs/plugins/php.md) | `composer.json` (no `artisan`) | PHP 8.5, PER-CS 3.0, PHPStan, PSR, Slim / Symfony components |
-| [fuse-rust](docs/plugins/rust.md) | `Cargo.toml` | Rust 1.96+, 2024 edition, ownership, tokio / axum, clippy-clean |
-| [fuse-go](docs/plugins/go.md) | `go.mod` | Go 1.26+, concurrency, backend services, golangci-lint v2 |
+| [fuse-typescript](docs/plugins/typescript.md) | `tsconfig.json` (no framework) | Pure TypeScript, Node LTS / Bun, strict typing, ESM packaging |
+| [fuse-php](docs/plugins/php.md) | `composer.json` (no `artisan`) | Modern PHP, PER-CS, PHPStan, PSR, Slim / Symfony components |
+| [fuse-rust](docs/plugins/rust.md) | `Cargo.toml` | Rust 2024 edition, ownership, tokio / axum, clippy-clean |
+| [fuse-go](docs/plugins/go.md) | `go.mod` | Go concurrency, backend services, golangci-lint v2 |
 
 ### Quality & Security — Automated Enforcement
 
@@ -81,7 +81,7 @@ Each plugin provides an **expert agent** that auto-activates when it detects the
 |--------|-----------------|
 | [fuse-ai-pilot](docs/plugins/ai-pilot.md) | APEX workflow orchestration, 7-phase sniper validation, DRY detection via jscpd, 4-level cache (60-75% token savings) |
 | [fuse-security](docs/plugins/security.md) | OWASP Top 10 scanning, CVE research via NVD/OSV.dev, dependency audit, secrets detection, auth patterns audit |
-| [fuse-solid](docs/plugins/solid.md) | Files < 100 lines, interface separation, JSDoc mandatory — auto-detected for TypeScript, PHP, Swift, Go, Java, Ruby, Rust |
+| [fuse-solid](docs/plugins/solid.md) | Files within `FUSE_SOLID_MAX_LINES`, interface separation, JSDoc mandatory — auto-detected for TypeScript, PHP, Swift, Go, Java, Ruby, Rust |
 
 ### Productivity — Automation
 
@@ -116,7 +116,7 @@ Each plugin provides an **expert agent** that auto-activates when it detects the
 | **APEX Workflow** | Forces Analyze before coding — no more "let me just write this real quick" |
 | **[Agent Teams](docs/workflow/agent-teams.md)** | Parallel agents with exclusive file ownership — no merge conflicts |
 | **DRY Detection** | Blocks Write/Edit if function/class name already exists — forces import or shared extraction |
-| **SOLID Hooks** | Denies file save if >100 lines or missing SOLID reference read |
+| **SOLID Hooks** | Denies file save above `FUSE_SOLID_MAX_LINES` or missing SOLID reference read |
 | **Sniper Validation** | 7-phase post-edit check: explore → research → grep → lint → fix → zero errors |
 | **[4-Level Cache](docs/reference/cache-system.md)** | Caches exploration, docs, lessons, tests — 60-75% token savings |
 | **Token-efficient by default** | Caps MCP verbosity (Context7/Exa `numResults≤3`, `tokens≤2000`), disk cache for MCP results + WebFetch with TTL (48h / 24h) and ripgrep lookup, auto-cleanup at SessionStart — typically saves ~150-200 KB per research-heavy session |

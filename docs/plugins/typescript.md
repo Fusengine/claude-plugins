@@ -30,7 +30,7 @@ SOLID principles are provided by the shared `fuse-solid:solid-generic` skill.
 
 ## SOLID Rules
 
-- Files < 100 lines
-- Interfaces in `src/interfaces/`
+- Files within `FUSE_SOLID_MAX_LINES` (the hook's ceiling)
+- Interfaces in `modules/[feature]/src/interfaces/`
 - JSDoc mandatory
 - `type: "module"`, no deprecated compiler options

@@ -72,7 +72,7 @@ export function AuthStoreProvider({
   children,
   initialState,
 }: AuthStoreProviderProps) {
-  const storeRef = useRef<AuthStore>()
+  const storeRef = useRef<AuthStore | null>(null)
 
   if (!storeRef.current) {
     storeRef.current = createAuthStore(initialState)

@@ -101,7 +101,8 @@ import { cacheLife } from 'next/cache'
 async function getData() {
   'use cache'
   cacheLife('hours')  // 'seconds' | 'minutes' | 'hours' | 'days' | 'weeks' | 'max'
-  return await fetch(url)
+  const res = await fetch(url)
+  return res.json() // return serializable data, never the Response
 }
 ```
 
@@ -116,8 +117,8 @@ export async function refreshProducts() {
 }
 
 // Immediate refresh (read-your-writes)
-export async function updateProduct(id: string) {
-  await db.product.update(...)
+export async function updateProduct(id: string, name: string) {
+  await db.product.update({ where: { id }, data: { name } })
   updateTag(`product-${id}`)  // Immediate consistency
 }
 ```

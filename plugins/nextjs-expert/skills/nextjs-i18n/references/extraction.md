@@ -75,6 +75,7 @@ await unstable_extractMessages({
 
 ```typescript
 // scripts/merge-messages.ts
+import fs from 'node:fs/promises'
 import extracted from './messages/extracted.json'
 import en from './messages/en.json'
 
@@ -83,7 +84,7 @@ const merged = {
   ...en  // Translated values override defaults
 }
 
-await fs.writeFile('messages/en.json', JSON.stringify(merged, null, 2))
+await fs.writeFile('messages/en.json', JSON.stringify(merged, null, 2), 'utf8')
 ```
 
 ## CI Integration

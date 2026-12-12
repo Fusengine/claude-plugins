@@ -86,10 +86,9 @@ const nextConfig: NextConfig = {
 
 ## Environment Variables
 ```typescript
+// `turbopack` has no `env` option: use the top-level `env` (inlined in the JS bundle at build time, same on Webpack: never put secrets there)
 const nextConfig: NextConfig = {
-  turbopack: {
-    env: { MY_VAR: 'value' }
-  }
+  env: { MY_VAR: 'value' }
 }
 ```
 

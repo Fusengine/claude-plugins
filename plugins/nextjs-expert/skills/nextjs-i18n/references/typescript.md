@@ -80,10 +80,22 @@ export default async function Page({ params }: PageProps) {
 
 ```typescript
 // modules/cores/i18n/src/services/request.ts
-export default getRequestConfig(async ({ requestLocale }) => {
+import * as rootParams from 'next/root-params'
+import { getRequestConfig } from 'next-intl/server'
+import { hasLocale } from 'next-intl'
+import { notFound } from 'next/navigation'
+import { routing } from '../config/routing'
+
+export default getRequestConfig(async ({ locale }) => {
+  if (!locale) {  // `requestLocale` is deprecated: read the root param instead (Next.js 16.3+)
+    const paramValue = await rootParams.locale()
+    if (!hasLocale(routing.locales, paramValue)) notFound()
+    locale = paramValue
+  }
+
   return {
     locale,
-    messages,
+    messages: (await import(`../../messages/${locale}.json`)).default,
     onError(error) {
       console.error(error)
     },

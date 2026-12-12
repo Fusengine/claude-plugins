@@ -278,11 +278,11 @@ type FormValues = z.infer<typeof formSchema>
  * Form with toast notifications on submit using TanStack Form
  */
 export function FormWithToast() {
-  const form = useForm<FormValues>({
+  const form = useForm({
     defaultValues: {
       email: '',
       password: '',
-    },
+    } as FormValues,
     onSubmit: async ({ value }) => {
       const toastId = toast.loading('Signing in...')
 

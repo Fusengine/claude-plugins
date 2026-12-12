@@ -61,18 +61,18 @@ async function getProducts() {
 'use server'
 import { revalidateTag, updateTag, revalidatePath } from 'next/cache'
 
-export async function updateProduct(id: string) {
-  await db.product.update(...)
+export async function updateProduct(id: string, name: string) {
+  await db.product.update({ where: { id }, data: { name } })
   revalidateTag('products', 'max')  // Background refresh (single-arg form deprecated in v16)
 }
 
-export async function updateProfile(userId: string) {
-  await db.user.update(...)
+export async function updateProfile(userId: string, name: string) {
+  await db.user.update({ where: { id: userId }, data: { name } })
   updateTag(`user-${userId}`)  // Immediate refresh
 }
 
-export async function createPost() {
-  await db.post.create(...)
+export async function createPost(title: string) {
+  await db.post.create({ data: { title } })
   revalidatePath('/blog')  // Revalidate page
 }
 ```

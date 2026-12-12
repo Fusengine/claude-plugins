@@ -39,7 +39,12 @@ const schema = z.object({
   email: z.string().email(),
 })
 
-export async function createUser(prevState: any, formData: FormData) {
+export type UserFormState = {
+  message?: string
+  errors?: { name?: string[]; email?: string[] }
+}
+
+export async function createUser(prevState: UserFormState, formData: FormData): Promise<UserFormState> {
   const validation = schema.safeParse(Object.fromEntries(formData))
 
   if (!validation.success) {
@@ -57,10 +62,11 @@ export async function createUser(prevState: any, formData: FormData) {
 // modules/auth/users/src/components/UserForm.tsx
 'use client'
 import { useActionState } from 'react'
-import { createUser } from '../services/actions'
+import { createUser, type UserFormState } from '../services/actions'
+import { SubmitButton } from '@/modules/ui/components/SubmitButton'
 
 export function UserForm() {
-  const [state, formAction] = useActionState(createUser, { message: '' })
+  const [state, formAction] = useActionState<UserFormState, FormData>(createUser, {})
 
   return (
     <form action={formAction}>
@@ -99,23 +105,32 @@ export function SubmitButton() {
 'use client'
 import { useOptimistic } from 'react'
 
-export function TodoList({ todos, addTodo }) {
+type Todo = { id: number; title: string; pending?: boolean }
+
+export function TodoList({ todos, addTodo }: { todos: Todo[]; addTodo: (formData: FormData) => Promise<void> }) {
   const [optimisticTodos, addOptimisticTodo] = useOptimistic(
     todos,
-    (state, newTodo) => [...state, { ...newTodo, pending: true }]
+    (state, newTodo: Todo) => [...state, { ...newTodo, pending: true }]
   )
 
   async function handleSubmit(formData: FormData) {
     const title = formData.get('title') as string
-    addOptimisticTodo({ title, id: Date.now() })
+    addOptimisticTodo({ title, id: Date.now() }) // a form action runs in a transition
     await addTodo(formData)
   }
 
   return (
-    <form action={handleSubmit}>
-      <input name="title" />
-      <button type="submit">Add</button>
-    </form>
+    <>
+      <ul>
+        {optimisticTodos.map((t) => (
+          <li key={t.id} style={{ opacity: t.pending ? 0.5 : 1 }}>{t.title}</li>
+        ))}
+      </ul>
+      <form action={handleSubmit}>
+        <input name="title" />
+        <button type="submit">Add</button>
+      </form>
+    </>
   )
 }
 ```

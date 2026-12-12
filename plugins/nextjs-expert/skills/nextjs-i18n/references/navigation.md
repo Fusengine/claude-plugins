@@ -46,8 +46,14 @@ export const { Link, redirect, usePathname, useRouter, getPathname } =
 ```typescript
 import { Link } from '@/modules/cores/i18n/src/config/routing'
 
-<Link href="/about">About</Link>                    // Preserves locale
-<Link href="/about" locale="es">Acerca de</Link>    // Explicit locale
+export function Nav() {
+  return (
+    <>
+      <Link href="/about">About</Link>{/* Preserves locale */}
+      <Link href="/about" locale="es">Acerca de</Link>{/* Explicit locale */}
+    </>
+  )
+}
 ```
 
 ## useRouter Hook

@@ -67,13 +67,19 @@ src/
 
 ```typescript
 // modules/cores/i18n/src/services/request.ts
+// Reads the `[locale]` root segment with next/root-params (Next.js 16.3+, root layout at
+// app/[locale]/layout.tsx). The old `requestLocale` parameter is deprecated in next-intl 4.
+import * as rootParams from 'next/root-params'
 import { getRequestConfig } from 'next-intl/server'
+import { hasLocale } from 'next-intl'
+import { notFound } from 'next/navigation'
 import { routing } from '../config/routing'
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  let locale = await requestLocale
-  if (!locale || !routing.locales.includes(locale as any)) {
-    locale = routing.defaultLocale
+export default getRequestConfig(async ({ locale }) => {
+  if (!locale) {  // an explicit override from the caller wins
+    const paramValue = await rootParams.locale()
+    if (!hasLocale(routing.locales, paramValue)) notFound()
+    locale = paramValue
   }
   return {
     locale,

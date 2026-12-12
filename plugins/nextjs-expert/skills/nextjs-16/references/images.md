@@ -116,7 +116,9 @@ Hardens optimization of untrusted images; may be ignored in production when the 
 
 ## Loader Custom
 ```typescript
-const cloudinaryLoader = ({ src, width, quality }) => {
+import Image, { type ImageLoaderProps } from 'next/image'
+
+const cloudinaryLoader = ({ src, width, quality }: ImageLoaderProps) => {
   return `https://res.cloudinary.com/demo/image/upload/w_${width},q_${quality || 75}/${src}`
 }
 

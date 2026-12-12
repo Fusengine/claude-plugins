@@ -85,20 +85,20 @@ async function handler(locale: string) {
 ## API Reference
 
 ```typescript
-// Translator
-createTranslator({
+// Translator — `namespace`, `onError` and `getMessageFallback` are optional
+const t = createTranslator({
   locale,
   messages,
-  namespace?,
-  onError?,
-  getMessageFallback?
+  namespace,
+  onError,
+  getMessageFallback
 })
 
-// Formatter
-createFormatter({
+// Formatter — `timeZone`, `now` and `formats` are optional
+const format = createFormatter({
   locale,
-  timeZone?,
-  now?,
-  formats?
+  timeZone,
+  now,
+  formats
 })
 ```

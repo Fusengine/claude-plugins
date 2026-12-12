@@ -84,11 +84,12 @@ const messages = {
 ## Timezone Support
 
 ```typescript
-// Set timezone globally
-<NextIntlClientProvider timeZone="Europe/Paris">
+// Set timezone globally (app/[locale]/layout.tsx)
+<NextIntlClientProvider timeZone="Europe/Paris">{children}</NextIntlClientProvider>
 
-// Or per-request
+// Or per-request (request.ts)
 getRequestConfig(async () => ({
+  locale: 'en', // `locale` is required in the returned config
   timeZone: 'America/New_York'
 }))
 ```

@@ -107,10 +107,7 @@ import {
 import { Button } from '@/modules/cores/shadcn/components/ui/button'
 import { cn } from '@/modules/cores/lib/utils'
 
-interface DateRange {
-  from?: Date
-  to?: Date
-}
+import type { DateRange } from 'react-day-picker' // `from` is required (may be undefined), `to` optional
 
 /** Two-month range picker in a popover. */
 export function DateRangePicker() {

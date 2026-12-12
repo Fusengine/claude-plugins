@@ -140,7 +140,9 @@ export async function createOrderWithItems(data: CreateOrderInput) {
 ```typescript
 // modules/analytics/src/queries/analytics.queries.ts
 import { prisma } from '@/modules/cores/database/prisma'
-import { getOrderStats } from '@prisma/client/sql'
+// With the custom generator `output` of Prisma 7 the TypedSQL functions are generated next to the client,
+// in `<output>/sql` (`@prisma/client/sql` only works without a custom output) (run `prisma generate --sql`, with `previewFeatures = ["typedSql"]`)
+import { getOrderStats } from '@/modules/cores/database/generated/prisma/sql'
 
 /**
  * Get order statistics using TypedSQL

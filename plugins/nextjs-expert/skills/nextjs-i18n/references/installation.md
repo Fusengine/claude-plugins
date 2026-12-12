@@ -35,33 +35,92 @@ bun add next-intl
 
 ## SOLID Project Structure
 
+Visible text never sits in the code. Each module owns one JSON file per language, next to its code;
+shared text (buttons, generic errors) lives in the shared module. The languages are the project's:
+`en` and `fr` below are an example.
+
 ```
-src/
-├── app/[locale]/
-│   ├── layout.tsx
-│   └── page.tsx
-├── modules/cores/i18n/
-│   ├── src/
-│   │   ├── config/
-│   │   │   └── routing.ts
-│   │   ├── interfaces/
-│   │   │   └── i18n.interface.ts
-│   │   └── services/
-│   │       └── request.ts
-│   └── messages/
-│       ├── en.json
-│       └── es.json
-└── proxy.ts
+app/[locale]/
+├── layout.tsx
+└── page.tsx
+modules/
+├── cores/i18n/
+│   ├── en.json                  # shared text -> namespace "common"
+│   ├── fr.json
+│   └── src/
+│       ├── config/routing.ts
+│       ├── interfaces/messages.interface.ts   # MessageLoader
+│       └── services/
+│           ├── load-messages.ts # merges the files of the current language
+│           └── request.ts
+└── shop/src/i18n/               # one folder per module: <lang>.json
+    ├── en.json
+    └── fr.json
+global.d.ts                      # typed keys (project level: may import every module)
+proxy.ts
 ```
 
-## 1. Messages (JSON)
+## 1. Messages (JSON, one file per language per module)
 
 ```json
-// modules/cores/i18n/messages/en.json
-{
-  "HomePage": { "title": "Hello world!", "about": "Go to the about page" }
+// modules/shop/src/i18n/en.json
+{ "title": "Our shop", "items": "{count, plural, one {# item} other {# items}}" }
+```
+
+```json
+// modules/shop/src/i18n/fr.json  (same keys)
+{ "title": "Notre boutique", "items": "{count, plural, one {# article} other {# articles}}" }
+```
+
+The namespace is the module name (`shop`), so two modules can use the same key without collision.
+Check that every language holds the same keys with
+[messages-validation.md](messages-validation.md) (`scripts/check/i18n-keys.ts`).
+
+## 1b. Merge the module files
+
+`import.meta.glob` (Next.js 16.3 or later, Turbopack only, not available with webpack or on 16.0 to 16.2;
+introduced in the 16.3 release, https://nextjs.org/blog/next-16-3#built-in-glob-imports) finds
+every module file at build time, so the loader never names a module and `cores` never imports a
+feature. Each file is its own lazy chunk; only the current language is loaded.
+
+```typescript
+// modules/cores/i18n/src/services/load-messages.ts
+import type { MessageLoader } from '../interfaces/messages.interface'
+
+const files = import.meta.glob<unknown>(['/modules/*/src/i18n/*.json', '/modules/cores/i18n/*.json'], {
+  import: 'default',
+})
+
+/** `<namespace>/<lang>` -> loader. Namespace = module folder; the shared module is `common`. */
+const loaders = new Map<string, MessageLoader>()
+for (const [path, load] of Object.entries(files)) {
+  const match = /^\/modules\/([^/]+)\/(?:src\/)?i18n\/([^/]+)\.json$/.exec(path)
+  if (match) loaders.set(`${match[1] === 'cores' ? 'common' : match[1]}/${match[2]}`, load)
+}
+
+/** Messages of one language, one namespace per module. Only this language is imported. */
+export async function loadMessages(locale: string): Promise<Record<string, unknown>> {
+  const entries = await Promise.all(
+    [...loaders]
+      .filter(([key]) => key.endsWith(`/${locale}`))
+      .map(async ([key, load]) => [key.split('/')[0], await load()] as const),
+  )
+  return Object.fromEntries(entries)
 }
 ```
+
+```typescript
+// modules/cores/i18n/src/interfaces/messages.interface.ts
+/** Loads the JSON file of one module for one language. */
+export type MessageLoader = () => Promise<unknown>
+```
+
+A new module needs only its JSON files. For typed keys add one line to `global.d.ts`
+([typescript.md](typescript.md)). Below 16.3, or under webpack, the glob is not available: list the
+modules by hand, one loader each with a static path and one variable:
+`` shop: (l) => import(`@/modules/shop/src/i18n/${l}.json`) `` (worked in a Turbopack `next build`
+16.5; not run under webpack). Do not build the module name into the path (`@/modules/${name}/...`):
+that made `next build` fail with "Cannot find module".
 
 ## 2. Request Config
 
@@ -74,6 +133,7 @@ import { getRequestConfig } from 'next-intl/server'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { routing } from '../config/routing'
+import { loadMessages } from './load-messages'
 
 export default getRequestConfig(async ({ locale }) => {
   if (!locale) {  // an explicit override from the caller wins
@@ -81,12 +141,12 @@ export default getRequestConfig(async ({ locale }) => {
     if (!hasLocale(routing.locales, paramValue)) notFound()
     locale = paramValue
   }
-  return {
-    locale,
-    messages: (await import(`../../messages/${locale}.json`)).default
-  }
+  return { locale, messages: await loadMessages(locale) }
 })
 ```
+
+The provider in the layout needs no `messages` prop: `<NextIntlClientProvider>{children}</NextIntlClientProvider>`
+passes the current language only. Typed keys: [typescript.md](typescript.md).
 
 ## 3. next.config.ts
 
@@ -103,11 +163,18 @@ export default withNextIntl({
 ## 4. Minimal Example
 
 ```typescript
-// app/[locale]/page.tsx
+// modules/shop/src/components/ShopList.tsx
 import { useTranslations } from 'next-intl'
 
-export default function HomePage() {
-  const t = useTranslations('HomePage')
-  return <h1>{t('title')}</h1>
+export function ShopList({ count }: { count: number }) {
+  const t = useTranslations('shop') // namespace = module name
+  return (
+    <section>
+      <h2>{t('title')}</h2>
+      <p>{t('items', { count })}</p>
+    </section>
+  )
 }
 ```
+
+`app/[locale]/page.tsx` only composes module components. Shared text: `useTranslations('common')`.

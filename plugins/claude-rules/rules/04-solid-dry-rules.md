@@ -3,10 +3,11 @@ SOLID/DRY → **consult the SOLID skills** (`solid-*`, table below).
 1. **File size** — the only authority is the hook's ceiling (`FUSE_SOLID_MAX_LINES`, owner-tunable); split well before it. Never set your own cap, never bypass the hook's; a legitimate fix that cannot fit is never skipped — report it to the owner (template RECURRING TRAPS).
 2. **Modular code** — one module = one role behind a clear interface. A feature's folder holds everything it needs, sorted by role; shared code goes to the shared folder (`00-critical-rules` DRY Priority). Each SOLID skill shows the tree with its language's names.
 3. **Interfaces separated** — an interface used by one module stays in that module; used by several, it goes to the shared folder (table below).
-4. **An existing project keeps its own layout** — the trees are for new projects; move only what a hook blocks.
-5. **Research first** - `research-expert` before any code
-6. **Validate after** - sniper per `00-critical-rules` Critical Rule 4
-7. **JSDoc/PHPDoc** - Every exported function documented
+4. **Translations in JSON** — visible text never sits in the code. One JSON file per language in each module (`i18n/<lang>.json`, the same keys in every language); text shared by several modules goes in the shared module. The languages are the project's. Exceptions: Laravel's own framework files (`validation.php`…), Apple `.xcstrings` and Android `strings.xml` (the tools require them).
+5. **An existing project keeps its own layout and its own translation format** — the trees are for new projects; move only what a hook blocks.
+6. **Research first** - `research-expert` before any code
+7. **Validate after** - sniper per `00-critical-rules` Critical Rule 4
+8. **JSDoc/PHPDoc** - Every exported function documented
 
 ## SOLID Skill per Stack (read before coding)
 

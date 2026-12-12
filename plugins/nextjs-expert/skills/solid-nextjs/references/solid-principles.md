@@ -35,7 +35,7 @@ modules/[feature]/
     ├── validators/         # Zod schemas
     ├── actions/            # Server actions
     ├── constants/          # Constants
-    └── i18n/               # Feature translations
+    └── i18n/               # Feature text: one <lang>.json per language
 ```
 
 Shared code goes in:
@@ -48,7 +48,7 @@ modules/cores/
 ├── lib/
 │   └── factories/          # DI factories
 ├── middleware/             # Auth, rate-limit
-└── i18n/                   # Global translations
+└── i18n/                   # Shared text: <lang>.json
 ```
 
 ---
@@ -141,7 +141,7 @@ modules/cores/
 - [ ] Hooks in `modules/[feature]/src/hooks/`
 - [ ] Stores in `modules/[feature]/src/stores/`
 - [ ] Validators in `modules/[feature]/src/validators/`
-- [ ] Translations in `modules/[feature]/src/i18n/`
+- [ ] Visible text in `modules/[feature]/src/i18n/<lang>.json`, none in the code
 - [ ] Factories in `modules/[feature]/src/factories/`
 - [ ] Source files within `FUSE_SOLID_MAX_LINES`
 - [ ] All exports have JSDoc

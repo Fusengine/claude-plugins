@@ -70,7 +70,7 @@ modules/cores/
 ├── lib/            # Utilities, helpers
 │   └── factories/  # DI factories
 ├── middleware/     # Auth middleware, rate-limit
-└── i18n/           # Global translations
+└── i18n/           # Shared text: <lang>.json (en.json, fr.json...), plus routing and load-messages
 ```
 
 ### Rules
@@ -116,7 +116,7 @@ modules/[feature]/
     │   └── feature.actions.ts
     ├── constants/          # Feature constants
     │   └── feature.constants.ts
-    └── i18n/               # Feature translations
+    └── i18n/               # Feature text: one <lang>.json per language, same keys in each
         ├── en.json
         └── fr.json
 ```
@@ -189,8 +189,8 @@ import { authService } from '@/modules/auth/src/services'
 | Validation | `modules/[feature]/src/validators/` |
 | Server Action | `modules/[feature]/src/actions/` |
 | API Route | `modules/[feature]/api/` |
-| Feature translations | `modules/[feature]/src/i18n/` |
-| Global translations | `modules/cores/i18n/` |
+| Feature text (visible strings, never in the code) | `modules/[feature]/src/i18n/<lang>.json` |
+| Shared text | `modules/cores/i18n/<lang>.json` |
 | Shared utility | `modules/cores/lib/` |
 | DI Factory | `modules/[feature]/src/factories/`, or `modules/cores/lib/factories/` for implementations of `cores/` |
 | Prisma client | `modules/cores/database/` |
@@ -227,7 +227,7 @@ Don't anticipate: start in feature, move if reused.
 - [ ] One feature = one self-contained folder
 - [ ] Types in `src/interfaces/` only
 - [ ] Stores in `src/stores/` (feature) or `cores/stores/` (global)
-- [ ] Translations in `src/i18n/` (feature) or `cores/i18n/` (global)
+- [ ] Visible text in `src/i18n/<lang>.json` (feature) or `cores/i18n/<lang>.json` (shared), none in the code
 - [ ] No imports between features
 - [ ] Sharing via `cores` only
 - [ ] Imports with `@/modules/...` alias

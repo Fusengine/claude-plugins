@@ -24,7 +24,7 @@ Expert Astro 7 with Islands Architecture, Content Layer API, Server Actions, Ser
 | `astro-starlight` | Documentation theme, Pagefind, plugins |
 | `astro-styling` | Tailwind, UnoCSS, scoped CSS, CSS Modules |
 | `astro-security` | CSP, security headers, nonces |
-| `astro-i18n` | Routing strategies, hreflang, translations |
+| `astro-i18n` | Routing strategies, hreflang, JSON translations per module |
 | `solid-astro` | SOLID principles for Astro |
 
 ## MCP Servers

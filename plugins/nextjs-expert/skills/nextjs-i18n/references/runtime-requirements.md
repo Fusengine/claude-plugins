@@ -77,7 +77,7 @@ import '@formatjs/intl-datetimeformat/polyfill'
 // Lazy load specific namespace
 const messages = {
   ...baseMessages,
-  Dashboard: await import('./dashboard.json')
+  dashboard: (await import(`@/modules/dashboard/src/i18n/${locale}.json`)).default
 }
 ```
 

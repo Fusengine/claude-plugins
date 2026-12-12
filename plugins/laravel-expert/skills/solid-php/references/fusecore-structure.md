@@ -43,7 +43,7 @@ FuseCore/
 │       ├── interfaces/                # TypeScript interfaces
 │       ├── stores/                    # Zustand stores
 │       ├── api/                       # API calls
-│       ├── i18n/                      # Translations
+│       ├── i18n/                      # Shared front text: <lang>.json
 │       ├── lib/                       # Utilities
 │       └── main.tsx                   # Entry point
 │
@@ -55,10 +55,12 @@ FuseCore/
     │   ├── Http/Requests/             # Validation
     │   ├── Http/Resources/            # API transform
     │   └── Models/                    # Eloquent (relations + casts only)
+    ├── Resources/lang/                # Backend visible text: <lang>.json (en.json, fr.json...), keys prefixed by module
     ├── Resources/react/src/           # React Frontend
     │   ├── components/                # Module components
     │   ├── pages/                     # Module pages
     │   ├── hooks/                     # Module hooks
+    │   ├── i18n/                      # Front text: <lang>.json
     │   └── interfaces/                # Module TS interfaces
     ├── Database/migrations/
     ├── Routes/api.php
@@ -81,7 +83,7 @@ Resources/react/src/
 │   └── layout/                # RootLayout, PageBreadcrumb
 ├── contexts/                  # LocaleContext, ThemeContext
 ├── hooks/                     # useAuth, useApi, useForm
-├── i18n/                      # locales, translations
+├── i18n/                      # <lang>.json, one per language (same keys)
 ├── interfaces/                # User, ApiResponse, FormData
 ├── lib/                       # utils, cn(), formatters
 ├── pages/                     # Route pages (Dashboard, Profile...)

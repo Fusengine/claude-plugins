@@ -18,7 +18,7 @@ Expert React 19 with hooks, TanStack Router, Zustand, Testing Library.
 | `react-tanstack-router` | Type-safe routing |
 | `react-testing` | Testing Library |
 | `react-shadcn` | shadcn/ui components |
-| `react-i18n` | react-i18next |
+| `react-i18n` | react-i18next, one JSON file per language in each module |
 | `solid-react` | SOLID principles |
 
 ## MCP Servers

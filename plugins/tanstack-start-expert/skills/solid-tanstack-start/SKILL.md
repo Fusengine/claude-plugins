@@ -69,7 +69,8 @@ src/modules/
         ├── queries/       # TanStack Query: queryOptions, useQuery and useMutation hooks
         ├── hooks/         # Other client hooks
         ├── stores/        # Zustand
-        └── validators/    # Zod schemas
+        ├── validators/    # Zod schemas
+        └── i18n/          # Visible text: one <lang>.json per language, same keys (Vite import.meta.glob, as react-i18n)
 ```
 
 A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).

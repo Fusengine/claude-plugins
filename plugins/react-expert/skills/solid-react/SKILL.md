@@ -68,7 +68,8 @@ modules/
         ├── stores/        # Zustand
         ├── adapters/      # Wrap external SDKs and APIs
         ├── factories/     # Choose and build implementations
-        └── validators/    # Zod schemas
+        ├── validators/    # Zod schemas
+        └── i18n/          # Visible text: one <lang>.json per language, same keys (react-i18n skill)
 ```
 
 A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).

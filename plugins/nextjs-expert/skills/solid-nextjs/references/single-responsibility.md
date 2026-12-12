@@ -51,8 +51,9 @@ modules/[feature]/src/
 │   └── xxx.actions.ts
 ├── constants/            # Constants
 │   └── xxx.constants.ts
-└── i18n/                 # Feature translations
-    └── en.json
+└── i18n/                 # Feature text: one <lang>.json per language
+    ├── en.json
+    └── fr.json
 ```
 
 ### Split Example
@@ -86,7 +87,7 @@ app/(auth)/login/page.tsx                        → Orchestrator only
 | Validation | `modules/[feature]/src/validators/` |
 | Server Actions | `modules/[feature]/src/actions/` |
 | Constants | `modules/[feature]/src/constants/` |
-| Translations | `modules/[feature]/src/i18n/` |
+| Visible text | `modules/[feature]/src/i18n/<lang>.json` |
 | UI Components | `modules/[feature]/components/` |
 | Pages | `app/` (orchestrator only) |
 
@@ -155,6 +156,6 @@ One action = One operation:
 - [ ] Hooks in `modules/[feature]/src/hooks/`
 - [ ] Stores in `modules/[feature]/src/stores/`
 - [ ] Validators in `modules/[feature]/src/validators/`
-- [ ] Translations in `modules/[feature]/src/i18n/`
+- [ ] Visible text in `modules/[feature]/src/i18n/<lang>.json`, none in the code
 - [ ] Components in `modules/[feature]/components/`
 - [ ] Pages only orchestrate, no logic

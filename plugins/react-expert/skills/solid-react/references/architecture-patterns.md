@@ -43,7 +43,8 @@ modules/[feature]/
     ├── stores/          # Zustand state
     ├── adapters/        # Wrap external SDKs and APIs
     ├── factories/       # Choose and build implementations
-    └── validators/      # Zod schemas
+    ├── validators/      # Zod schemas
+    └── i18n/            # Visible text: one <lang>.json per language, same keys
 ```
 
 → See `templates/` for each file type

@@ -74,11 +74,12 @@ format.dateTime(new Date())  // "1/15/2024"
 
 ```typescript
 import { createTranslator } from 'use-intl'
+import { loadMessages } from '@/modules/cores/i18n/src/services/load-messages'
 
 async function handler(locale: string) {
-  const messages = await import(`./messages/${locale}.json`)
-  const t = createTranslator({ locale, messages: messages.default })
-  return { message: t('greeting') }
+  const messages = await loadMessages(locale) // merged module files, see installation.md
+  const t = createTranslator({ locale, messages, namespace: 'shop' })
+  return { message: t('title') }
 }
 ```
 

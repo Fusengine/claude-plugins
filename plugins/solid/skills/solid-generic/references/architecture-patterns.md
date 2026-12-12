@@ -29,6 +29,7 @@ modules/
 |     |- validators/           # Feature schemas
 |     |- utils/                # Feature helpers
 |     |- errors/               # Feature errors
+|     |- i18n/                 # Visible text of a translated tool: <lang>.json, same keys
 |     \- constants/            # Feature constants
 \- [feature-b]/
    \- src/

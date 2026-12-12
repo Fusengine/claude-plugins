@@ -5,7 +5,7 @@ versions:
   laravel: "13.0"
   php: "8.3"
 user-invocable: true
-references: references/localization.md, references/pluralization.md, references/blade-translations.md, references/middleware.md, references/formatting.md, references/packages.md, references/best-practices.md, references/templates/SetLocaleMiddleware.php.md, references/templates/lang-files.md, references/templates/LocaleServiceProvider.php.md, references/templates/LocaleRoutes.php.md
+references: references/modules.md, references/localization.md, references/pluralization.md, references/blade-translations.md, references/middleware.md, references/formatting.md, references/packages.md, references/best-practices.md, references/templates/SetLocaleMiddleware.php.md, references/templates/lang-files.md, references/templates/LocaleServiceProvider.php.md, references/templates/LocaleRoutes.php.md
 related-skills: laravel-blade, laravel-api
 ---
 
@@ -33,11 +33,17 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ## Overview
 
-| Feature | PHP Files | JSON Files |
-|---------|-----------|------------|
-| Keys | Short (`messages.welcome`) | Full text |
-| Nesting | Supported | Flat only |
-| Best for | Structured translations | Large apps |
+Visible text is JSON: one `<lang>.json` per language in each module (`Resources/lang/`), flat keys
+prefixed by the module (`orders.title`), the same keys in every language, shared text in the shared
+module. Only Laravel's own framework files (`validation.php`, `auth.php`...) stay PHP. An existing
+project keeps its PHP arrays until its owner asks otherwise. Setup, provider and key check:
+[modules.md](references/modules.md).
+
+| Feature | JSON (default) | PHP Files (framework files, existing projects) |
+|---------|----------------|-----------------------------------------------|
+| Keys | Flat, prefixed `orders.title` | Short with nesting (`messages.welcome`) |
+| Where | One file per language in each module | `lang/<lang>/<group>.php` |
+| Collisions | Prefix by module, last registered wins | One file per group |
 
 ---
 
@@ -45,8 +51,8 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 1. **Never concatenate strings** - Use `:placeholder` replacements
 2. **Always handle zero** in pluralization
-3. **Group by feature** - `auth.login.title`, `auth.login.button`
-4. **Extract strings early** - No hardcoded text in views
+3. **Prefix keys by module** - `orders.title`, `orders.save`: JSON keys are one flat list for the app
+4. **No visible text in code or views** - every string is a key in the module's JSON files
 5. **Validate locales** - Use enum or whitelist
 
 ---
@@ -55,7 +61,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ```
 Translation task?
-├── Basic string → __('key')
+├── Basic string → __('orders.title')  (key from the module's JSON)
 ├── With variables → __('key', ['name' => $value])
 ├── Pluralization → trans_choice('key', $count)
 ├── In Blade → @lang('key') or {{ __('key') }}
@@ -72,6 +78,7 @@ Translation task?
 
 | Topic | Reference | When to Consult |
 |-------|-----------|-----------------|
+| **JSON per module** | [modules.md](references/modules.md) | Where the text lives, provider, key check |
 | **Setup** | [localization.md](references/localization.md) | Initial configuration |
 | **Pluralization** | [pluralization.md](references/pluralization.md) | Count-based translations |
 | **Blade** | [blade-translations.md](references/blade-translations.md) | View translations |
@@ -94,14 +101,14 @@ Translation task?
 ## Quick Reference
 
 ```php
-// Basic translation
-__('messages.welcome')
+// Basic translation (orders/Resources/lang/en.json: "orders.title": "Orders")
+__('orders.title')
 
-// With replacement
-__('Hello :name', ['name' => 'John'])
+// With replacement ("profile.hello": "Hello :name")
+__('profile.hello', ['name' => 'John'])
 
-// Pluralization
-trans_choice('messages.items', $count)
+// Pluralization ("orders.items": "{0} No orders|{1} One order|[2,*] :count orders")
+trans_choice('orders.items', $count)
 
 // Runtime locale
 App::setLocale('es');
@@ -115,13 +122,13 @@ App::currentLocale();  // 'es'
 ### DO
 - Use `:placeholder` for dynamic values
 - Handle zero case in pluralization
-- Group keys by feature module
+- Keep text in the module's JSON files, keys prefixed by module
 - Use Locale enum for type safety
 - Set Carbon locale in middleware
 
 ### DON'T
 - Concatenate translated strings
-- Hardcode text in views
+- Hardcode visible text in views or code, or keep a PHP array catalogue in a new project
 - Accept any locale without validation
 - Create DB-based translations (use files)
 

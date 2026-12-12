@@ -94,7 +94,7 @@ modules/
         ├── validators/    # Zod schemas
         ├── actions/       # Server Actions
         ├── constants/
-        └── i18n/
+        └── i18n/          # Visible text: one <lang>.json per language, same keys (templates/i18n.md)
 ```
 
 A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).

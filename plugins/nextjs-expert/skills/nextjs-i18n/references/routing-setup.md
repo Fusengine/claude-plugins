@@ -34,7 +34,7 @@ import { defineRouting } from 'next-intl/routing'
 import { createNavigation } from 'next-intl/navigation'
 
 export const routing = defineRouting({
-  locales: ['en', 'es', 'de'],
+  locales: ['en', 'fr'], // the project's languages: one <lang>.json per module for each
   defaultLocale: 'en'
 })
 
@@ -70,7 +70,7 @@ import { routing } from '@/modules/cores/i18n/src/config/routing'
 export default createMiddleware(routing)
 
 export const config = {
-  matcher: ['/', '/(es|en|de)/:path*']
+  matcher: ['/', '/(en|fr)/:path*']
 }
 ```
 

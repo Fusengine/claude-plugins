@@ -83,10 +83,13 @@ function Component() {
 ## redirect (Server)
 
 ```typescript
+import { getLocale } from 'next-intl/server'
 import { redirect } from '@/modules/cores/i18n/src/config/routing'
 
 async function serverAction() {
-  redirect('/dashboard')  // Preserves locale
+  const locale = await getLocale()
+  // next-intl 4: the Server Component `redirect` takes the locale explicitly
+  redirect({ href: '/dashboard', locale })
 }
 ```
 

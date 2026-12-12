@@ -20,6 +20,7 @@ form in the next section. It remains for projects that still use `setRequestLoca
 import { getRequestConfig } from 'next-intl/server'
 import { hasLocale } from 'next-intl'
 import { routing } from '../config/routing'
+import { loadMessages } from './load-messages'
 
 export default getRequestConfig(async ({ requestLocale }) => {
   // `requestLocale` can be undefined (no [locale] segment): validate it, then fall back
@@ -28,7 +29,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    messages: await loadMessages(locale), // merges the JSON files of every module (installation.md)
 
     // Timezone
     timeZone: 'Europe/Paris',
@@ -62,6 +63,7 @@ import { getRequestConfig } from 'next-intl/server'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { routing } from '../config/routing'
+import { loadMessages } from './load-messages'
 
 export default getRequestConfig(async ({ locale }) => {
   if (!locale) {  // explicit override from callers (e.g. Server Actions) wins
@@ -69,7 +71,7 @@ export default getRequestConfig(async ({ locale }) => {
     if (!hasLocale(routing.locales, paramValue)) notFound()
     locale = paramValue
   }
-  return { locale, messages: (await import(`../../messages/${locale}.json`)).default }
+  return { locale, messages: await loadMessages(locale) }
 })
 ```
 

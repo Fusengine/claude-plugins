@@ -60,17 +60,19 @@ Before writing any new code:
 
 ### Feature modules
 
-A site with features (shop, account, booking) gets one folder per feature. A site made only of pages and content, blog included, keeps just `src/{components,lib,interfaces}/`.
+A site with features (shop, account, booking) gets one folder per feature. A site made only of pages and content, blog included, keeps just `src/{components,lib,interfaces}/` (plus `src/i18n/` when translated).
 
 ```text
 src/
 ├── pages/  layouts/  content/  styles/
 ├── components/  lib/  interfaces/   # Shared by several modules
+├── i18n/                            # Shared visible text: <lang>.json (translated sites)
 └── modules/[feature]/
     ├── components/                  # .astro components and islands, UI only
     └── src/
         ├── interfaces/              # Types only
         ├── services/                # Data fetching, business logic
+        ├── i18n/                    # Visible text: one <lang>.json per language, same keys
         └── hooks/ queries/ stores/  # Only with framework islands
 ```
 

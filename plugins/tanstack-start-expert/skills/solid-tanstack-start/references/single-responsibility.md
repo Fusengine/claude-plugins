@@ -39,6 +39,7 @@ src/modules/[feature]/
     ├── hooks/                # other client hooks  →  useXxx.ts
     ├── stores/               # Zustand stores  →  xxx.store.ts
     ├── validators/           # Zod schemas  →  xxx.validator.ts
+    ├── i18n/                 # visible text  →  <lang>.json (en.json, fr.json...)
     └── constants/            # xxx.constants.ts
 ```
 
@@ -74,6 +75,7 @@ src/routes/dashboard.tsx                                     → loader + orches
 | Other client hooks | `src/modules/[feature]/src/hooks/` |
 | Zustand stores | `src/modules/[feature]/src/stores/` |
 | Validation | `src/modules/[feature]/src/validators/` |
+| Visible text | `src/modules/[feature]/src/i18n/<lang>.json` (shared: `src/modules/cores/i18n/<lang>.json`) |
 | UI Components | `src/modules/[feature]/components/` |
 | Routes | `src/routes/` (orchestrator only) |
 

@@ -10,6 +10,12 @@ related: messages-validation.md
 
 # next-intl Message Extraction
 
+**Not the default of this stack.** `useExtracted` keeps the source-language text inside the code and
+writes one catalogue into a single folder, which breaks the rule "visible text never in the code,
+one JSON file per language in each module". Use manual keys with the module files
+([installation.md](installation.md)). Read this page only for an existing project that already
+extracts, and keep its format.
+
 ## useExtracted Hook (Experimental)
 
 Inline source messages; keys are auto-generated and extracted during `next dev` / `next build`
@@ -102,7 +108,7 @@ jobs:
 ## Alternative: Manual Keys
 
 ```typescript
-// Define keys manually in messages/*.json
+// Define keys manually in modules/<module>/src/i18n/<lang>.json
 // Reference in code with t('key')
 const t = useTranslations('Namespace')
 t('title')  // Must exist in messages

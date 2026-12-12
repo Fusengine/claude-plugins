@@ -211,7 +211,7 @@ Route::middleware(['api', 'auth:sanctum'])->group(function () {
 - [ ] Models in `/App/Models/`
 - [ ] Controllers in `/App/Http/Controllers/`
 - [ ] React in `/Resources/React/` (if needed)
-- [ ] i18n in `/Resources/React/i18n/locales/`
+- [ ] Visible text in JSON: `/Resources/lang/<lang>.json` (backend), `/Resources/React/i18n/<lang>.json` (front), same keys in every language
 
 ---
 

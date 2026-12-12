@@ -10,7 +10,7 @@ src/
 │   └── layout.tsx         # Root layout
 ├── modules/
 │   ├── cores/             # Shared infrastructure
-│   │   ├── i18n/          # Internationalization
+│   │   ├── i18n/          # Shared text <lang>.json, routing, loader (nextjs-i18n)
 │   │   ├── shadcn/        # UI components
 │   │   ├── lib/           # Utilities (cn, etc.)
 │   │   └── db/            # Prisma client
@@ -28,3 +28,4 @@ Each feature module contains:
 - **src/hooks/** - Other React hooks
 - **components/** - UI components
 - **src/interfaces/** - TypeScript types
+- **src/i18n/** - Visible text: one `<lang>.json` per language, same keys

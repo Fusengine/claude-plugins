@@ -22,7 +22,7 @@ Pin the patched minimums, not `^13.0`: `laravel/framework ^13.46` (Laravel 12: `
 | `laravel-queues` | Jobs, workers, batches |
 | `laravel-testing` | Pest/PHPUnit, mocking |
 | `laravel-migrations` | Schema, indexes, seeders |
-| `laravel-i18n` | Localization, trans() |
+| `laravel-i18n` | Localization, JSON translations per module |
 | `laravel-billing` | Cashier, Stripe, Paddle |
 | `laravel-permission` | Spatie roles/permissions |
 | `laravel-architecture` | Services, Actions, DDD |

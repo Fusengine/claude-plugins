@@ -59,7 +59,8 @@ src/modules/[feature]/
     ├── queries/         # TanStack Query definitions wrapping server functions
     ├── hooks/           # other client hooks
     ├── stores/          # Zustand stores
-    └── validators/      # Zod schemas (client-safe)
+    ├── validators/      # Zod schemas (client-safe)
+    └── i18n/            # Visible text: one <lang>.json per language, same keys
 ```
 
 The `functions/` vs `server/` split mirrors the official Start convention:

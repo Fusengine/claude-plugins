@@ -54,6 +54,7 @@ modules/
    |- validators/     # Schemas
    |- utils/          # Pure helpers
    |- errors/         # Error classes
+   |- i18n/           # Visible text of a translated tool: <lang>.json, same keys (shared: cores/i18n/)
    \- constants/
 ```
 Interfaces never go in implementation files. With a UI, add the folders of `solid-react` (`components/`, `hooks/`, `queries/`, `stores/`).

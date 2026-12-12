@@ -14,7 +14,10 @@ src/
 │       ├── components/      # ProductCard.astro, Cart.tsx
 │       └── src/
 │           ├── interfaces/  # product.interface.ts
-│           └── services/    # product.service.ts (data fetching)
+│           ├── services/    # product.service.ts (data fetching)
+│           └── i18n/        # visible text: en.json, fr.json (one per language, same keys)
+│
+├── i18n/                    # Shared visible text: en.json, fr.json (namespace "common")
 │
 ├── components/              # Shared UI and page sections (one UI concern each)
 │   ├── common/              # Button, Card, etc.
@@ -38,7 +41,7 @@ src/
 ├── lib/                     # Shared utilities and data services
 │   ├── blog.ts              # Blog data fetching
 │   ├── utils.ts             # Shared helpers
-│   └── i18n/                # i18n utilities (if applicable)
+│   └── i18n/                # i18n code: translate.ts merges the JSON files (astro-i18n skill)
 │
 ├── interfaces/              # Types shared by several modules
 │   ├── content.interface.ts

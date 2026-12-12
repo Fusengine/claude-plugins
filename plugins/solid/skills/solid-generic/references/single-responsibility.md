@@ -77,6 +77,7 @@ modules/cores/errors/config.error.ts               -> Error classes (shared)
 | Feature validation | `modules/[feature]/src/validators/` |
 | Feature helpers | `modules/[feature]/src/utils/` |
 | Feature constants | `modules/[feature]/src/constants/` |
+| Visible text (translated tool) | `modules/[feature]/src/i18n/<lang>.json`, shared in `modules/cores/i18n/<lang>.json` |
 | Shared types | `modules/cores/interfaces/` |
 | Shared utils | `modules/cores/lib/` |
 | Shared errors | `modules/cores/errors/` |

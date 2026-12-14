@@ -309,6 +309,8 @@ func (s *UserService) CreateUser(ctx context.Context, email string) (*User, erro
 package repositories
 
 import (
+	"context"
+	"errors"
 	"fmt"
 	"myapp/internal/modules/users/models"
 )

@@ -23,12 +23,16 @@ mkdir -p internal/modules/[feature]/{handlers,services,repositories,interfaces,m
 ```go
 package interfaces
 
-import "context"
+import (
+	"context"
+
+	"myapp/internal/modules/[feature]/models"
+)
 
 // [Feature]Repository defines the data access contract.
 type [Feature]Repository interface {
-	Get(ctx context.Context, id string) (*[Model], error)
-	Save(ctx context.Context, m *[Model]) error
+	Get(ctx context.Context, id string) (*models.[Model], error)
+	Save(ctx context.Context, m *models.[Model]) error
 	Delete(ctx context.Context, id string) error
 }
 ```
@@ -64,12 +68,18 @@ func (m *[Model]) IsValid() error {
 ```go
 package models
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 var (
 	ErrMissingID = errors.New("missing required ID")
 	ErrNotFound  = errors.New("model not found")
 	ErrInvalid   = errors.New("invalid model")
+
+	// ErrInvalidEmail wraps ErrInvalid, so errors.Is(err, ErrInvalid) is true.
+	ErrInvalidEmail = fmt.Errorf("%w: email", ErrInvalid)
 )
 ```
 
@@ -294,6 +304,7 @@ package main
 
 import (
 	"database/sql"
+	"net/http"
 
 	"myapp/internal/modules/[feature]/handlers"
 	"myapp/internal/modules/[feature]/repositories"

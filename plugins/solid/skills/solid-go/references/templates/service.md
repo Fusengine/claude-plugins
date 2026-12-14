@@ -16,6 +16,7 @@ package services
 import (
 	"context"
 	"fmt"
+	"net/mail"
 
 	"myapp/internal/modules/users/models"
 	"myapp/internal/modules/users/interfaces"
@@ -52,10 +53,10 @@ func (s *UserService) GetUser(ctx context.Context, id string) (*models.User, err
 
 // validateEmail checks email format.
 func validateEmail(email string) error {
-	if email == "" {
+	// The comparison rejects the "Bob <bob@example.com>" form, which ParseAddress accepts.
+	if addr, err := mail.ParseAddress(email); err != nil || addr.Address != email {
 		return models.ErrInvalidEmail
 	}
-	// Add email validation logic
 	return nil
 }
 ```
@@ -70,6 +71,8 @@ package services
 import (
 	"context"
 	"fmt"
+	"net/mail"
+	"time"
 
 	"myapp/internal/core/interfaces"
 	"myapp/internal/modules/users/models"
@@ -109,10 +112,13 @@ func (s *UserService) CreateUser(ctx context.Context, email string) (*models.Use
 		return nil, fmt.Errorf("save failed: %w", err)
 	}
 
-	// Send welcome email asynchronously
+	// Send welcome email asynchronously. The request ctx is cancelled when the
+	// handler returns, so detach it (values kept) and bound the send with a timeout.
+	mailCtx := context.WithoutCancel(ctx)
 	go func() {
-		err := s.email.Send(ctx, email, "Welcome", "Thanks for signing up!")
-		if err != nil {
+		mailCtx, cancel := context.WithTimeout(mailCtx, 10*time.Second)
+		defer cancel()
+		if err := s.email.Send(mailCtx, email, "Welcome", "Thanks for signing up!"); err != nil {
 			s.logger.Error(fmt.Sprintf("email send failed: %v", err))
 		}
 	}()
@@ -122,7 +128,7 @@ func (s *UserService) CreateUser(ctx context.Context, email string) (*models.Use
 
 // validateEmail checks email format.
 func validateEmail(email string) error {
-	if email == "" {
+	if addr, err := mail.ParseAddress(email); err != nil || addr.Address != email {
 		return models.ErrInvalidEmail
 	}
 	return nil

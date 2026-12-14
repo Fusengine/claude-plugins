@@ -135,13 +135,15 @@ class TeamSeatService
             return ['change' => 0, 'amount' => 0];
         }
 
-        $invoice = \Stripe\Invoice::upcoming([
+        $invoice = $team->stripe()->invoices->createPreview([
             'customer' => $team->stripe_id,
             'subscription' => $subscription->stripe_id,
-            'subscription_items' => [[
-                'id' => $subscription->items->first()->stripe_id,
-                'quantity' => $newQuantity,
-            ]],
+            'subscription_details' => [
+                'items' => [[
+                    'id' => $subscription->items->first()->stripe_id,
+                    'quantity' => $newQuantity,
+                ]],
+            ],
         ]);
 
         return [
@@ -165,6 +167,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\Team;
+use App\Models\User;
 use App\Services\TeamSeatService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;

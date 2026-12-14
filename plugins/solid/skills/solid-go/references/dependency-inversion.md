@@ -65,7 +65,10 @@ Location: `internal/modules/users/repositories/postgres.go`
 ```go
 package repositories
 
-import "context"
+import (
+    "context"
+    "database/sql"
+)
 
 type PostgresRepository struct {
     db *sql.DB

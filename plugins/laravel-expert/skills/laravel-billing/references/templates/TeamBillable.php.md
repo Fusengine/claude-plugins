@@ -204,8 +204,11 @@ class TeamController extends Controller
             'email' => ['required', 'email', 'exists:users,email'],
         ]);
 
-        $team = $request->user()->team;
-        $user = User::where('email', $validated['email'])->first();
+        $team = $this->ownedTeam($request);
+        $user = User::where('email', $validated['email'])->firstOrFail();
+
+        // Never take a user away from another team
+        abort_if($user->team_id !== null, 422, 'User already belongs to a team');
 
         if (!$team->canAddMember()) {
             return response()->json([
@@ -225,7 +228,10 @@ class TeamController extends Controller
 
     public function removeMember(Request $request, User $user): JsonResponse
     {
-        $team = $request->user()->team;
+        $team = $this->ownedTeam($request);
+
+        // Only a member of this same team can be removed
+        abort_unless($user->team_id === $team->id, 404);
 
         $this->seatService->removeMember($team, $user);
 
@@ -245,6 +251,18 @@ class TeamController extends Controller
         $preview = $this->seatService->previewSeatChange($team, $validated['seats']);
 
         return response()->json($preview);
+    }
+
+    /**
+     * The caller's team, only when the caller is its owner.
+     */
+    private function ownedTeam(Request $request): Team
+    {
+        $team = $request->user()->team;
+
+        abort_unless($team?->owner_id === $request->user()->id, 403);
+
+        return $team;
     }
 }
 ```

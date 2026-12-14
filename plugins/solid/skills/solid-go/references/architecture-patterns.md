@@ -146,21 +146,25 @@ import (
     "context"
 
     "myapp/internal/modules/orders/interfaces"
+    "myapp/internal/modules/orders/models"
 )
 
 type OrderService struct {
-    repo   interfaces.OrderRepository  // Interface only
+    repo    interfaces.OrderRepository // Interface only
     payment interfaces.PaymentProvider // Interface only
 }
 
-func (s *OrderService) CreateOrder(ctx context.Context, items []*Item) (*Order, error) {
+func (s *OrderService) CreateOrder(ctx context.Context, items []*models.Item) (*models.Order, error) {
     total := s.calculateTotal(items)
     // Business logic - no DB, no HTTP
-    order := &Order{Items: items, Total: total}
-    return s.repo.Save(ctx, order)  // Delegates to adapter
+    order := &models.Order{Items: items, Total: total}
+    if err := s.repo.Save(ctx, order); err != nil { // Delegates to adapter
+        return nil, err
+    }
+    return order, nil
 }
 
-func (s *OrderService) calculateTotal(items []*Item) int {
+func (s *OrderService) calculateTotal(items []*models.Item) int {
     total := 0
     for _, item := range items {
         total += item.Price * item.Quantity
@@ -174,13 +178,21 @@ func (s *OrderService) calculateTotal(items []*Item) int {
 // internal/modules/orders/interfaces/repository.go
 package interfaces
 
+import (
+    "context"
+
+    "myapp/internal/modules/orders/models"
+)
+
 type OrderRepository interface {
-    Save(ctx context.Context, order *Order) error
-    Get(ctx context.Context, id string) (*Order, error)
+    Save(ctx context.Context, order *models.Order) error
+    Get(ctx context.Context, id string) (*models.Order, error)
 }
 
 // internal/modules/orders/interfaces/payment.go
 package interfaces
+
+import "context"
 
 type PaymentProvider interface {
     Charge(ctx context.Context, amount int, token string) error
@@ -192,20 +204,42 @@ type PaymentProvider interface {
 // internal/modules/orders/repositories/postgres.go
 package repositories
 
+import (
+    "context"
+    "database/sql"
+
+    "myapp/internal/modules/orders/models"
+)
+
 type PostgresRepository struct {
     db *sql.DB
 }
 
-func (r *PostgresRepository) Save(ctx context.Context, order *Order) error {
+func (r *PostgresRepository) Save(ctx context.Context, order *models.Order) error {
     // Actual DB code
     _, err := r.db.ExecContext(ctx,
-        "INSERT INTO orders (id, total) VALUES (?, ?)",
+        "INSERT INTO orders (id, total) VALUES ($1, $2)",
         order.ID, order.Total)
     return err
 }
 
+func (r *PostgresRepository) Get(ctx context.Context, id string) (*models.Order, error) {
+    order := &models.Order{}
+    row := r.db.QueryRowContext(ctx, "SELECT id, total FROM orders WHERE id = $1", id)
+    if err := row.Scan(&order.ID, &order.Total); err != nil {
+        return nil, err
+    }
+    return order, nil
+}
+
 // internal/modules/orders/repositories/stripe.go (adapter)
 package repositories
+
+import (
+    "context"
+
+    "myapp/internal/platform/stripe" // project wrapper around the Stripe SDK
+)
 
 type StripePaymentAdapter struct {
     apiKey string
@@ -221,6 +255,18 @@ func (s *StripePaymentAdapter) Charge(ctx context.Context, amount int, token str
 ```go
 // internal/modules/orders/handlers/create.go
 package handlers
+
+import (
+    "encoding/json"
+    "net/http"
+
+    "myapp/internal/modules/orders/models"
+    "myapp/internal/modules/orders/services"
+)
+
+type CreateOrderRequest struct {
+    Items []*models.Item `json:"items"`
+}
 
 type CreateOrderHandler struct {
     service *services.OrderService

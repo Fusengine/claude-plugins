@@ -1,6 +1,6 @@
 ---
 name: verdict-format
-description: The fixed verdict block for a film review — verdict word, hard-fails FIRST (F, M, D, L, X, S), rejected flag candidates, restatement, ffprobe line, 9 scores with frame refs, a Frame/Symptom/Cause/Fix findings table, one explicit verdict word
+description: The fixed verdict block for a film review — verdict word, hard-fails first (F, M, D, L, X, S), rejected flag candidates, restatement, ffprobe line, 9 scores with frame refs, a Frame/Symptom/Cause/Fix findings table, one explicit verdict word
 when-to-use: Writing the final output of any critic pass on a draft or master
 keywords: verdict, format, pass, revise, fail, uncertain, hard-fails, findings table, frame refs, genre
 priority: high

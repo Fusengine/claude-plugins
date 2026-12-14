@@ -40,7 +40,7 @@ description: Local reviews strategy for local SEO
 
 ## Review Acquisition (Ethical)
 
-### What is ALLOWED
+### What is allowed
 
 ```text
 ✅ Ask verbally after positive service
@@ -51,7 +51,7 @@ description: Local reviews strategy for local SEO
 ✅ Incentivize EMPLOYEES (not customers)
 ```
 
-### What is PROHIBITED
+### What is prohibited
 
 ```text
 ❌ Buying reviews

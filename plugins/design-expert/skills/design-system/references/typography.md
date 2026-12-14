@@ -9,23 +9,23 @@ related: color-system.md, ../../../rules/design-rules.md
 
 # Typography System
 
-## FONT CATEGORIES
+## Font Categories
 
 | Category | Characteristics | Use Cases |
 |----------|-----------------|-----------|
 | **Serif** | Decorative strokes at ends | Print, books, formal, editorial |
 | **Sans-Serif** | Clean, no decorative strokes | Digital, modern, UI |
 | **Script** | Cursive, handwritten style | Invitations, branding (sparingly) |
-| **Display** | Bold, decorative | Headlines, logos (NOT body) |
+| **Display** | Bold, decorative | Headlines, logos (not body) |
 
-## FORBIDDEN FONTS (NEVER USE)
+## Forbidden Fonts (never use)
 
 - Inter, Roboto, Arial, Open Sans, Lato
 - System fonts, sans-serif defaults
 - Helvetica, Verdana, Tahoma
 - Google Fonts default stack
 
-## APPROVED FONTS
+## Approved Fonts
 
 ### Editorial
 
@@ -61,18 +61,18 @@ related: color-system.md, ../../../rules/design-rules.md
 - Syne
 - Outfit
 
-## PAIRING PRINCIPLE
+## Pairing Principle
 
 High contrast = interesting:
 
 - Display + Monospace (Clash Display + JetBrains Mono)
 - Serif + Geometric Sans (Playfair + Bricolage)
 
-## SCALE
+## Scale
 
 Use extremes (100/200 vs 800/900), ratios 3x+ for headings.
 
-## CSS IMPLEMENTATION
+## CSS Implementation
 
 ```css
 /* Fontshare imports (MANDATORY - NOT Google Fonts) */
@@ -86,7 +86,7 @@ Use extremes (100/200 vs 800/900), ratios 3x+ for headings.
 }
 ```
 
-## TAILWIND V4 CONFIG
+## Tailwind v4 Config
 
 ```css
 /* index.css */
@@ -106,7 +106,7 @@ Use extremes (100/200 vs 800/900), ratios 3x+ for headings.
 <code className="font-mono">Code</code>
 ```
 
-## TYPOGRAPHY SCALE
+## Typography Scale
 
 ```
 Hero headline    → text-5xl/6xl font-bold (48-60px)
@@ -116,7 +116,7 @@ Body text        → text-base font-normal (16px)
 Caption/meta     → text-sm text-muted-foreground (14px)
 ```
 
-## MOBILE FONT SIZES (MANDATORY)
+## Mobile Font Sizes (mandatory)
 
 | Platform | Minimum Body Size | Recommendation |
 |----------|------------------|----------------|
@@ -124,12 +124,12 @@ Caption/meta     → text-sm text-muted-foreground (14px)
 | **iOS** | 17pt | San Francisco system font |
 | **Android** | 16pt | Roboto (if using Material) |
 
-**RULE**: Never go below 16px for body text. Use smaller sizes ONLY for:
+**Rule**: Never go below 16px for body text. Use smaller sizes only for:
 - Labels and metadata
 - Descriptions
-- Helper text (NOT form inputs)
+- Helper text (not form inputs)
 
-## LETTER SPACING (TRACKING)
+## Letter Spacing (Tracking)
 
 Default: 0% (don't modify unless necessary)
 
@@ -146,7 +146,7 @@ Default: 0% (don't modify unless necessary)
 
 **WARNING**: Excessive letter spacing = poor readability.
 
-## LINE HEIGHT GUIDELINES
+## Line Height Guidelines
 
 ```css
 /* Headlines: tight */
@@ -159,22 +159,22 @@ Default: 0% (don't modify unless necessary)
 .article { line-height: 1.7; }   /* 170% */
 ```
 
-## FONT WEIGHT RECOMMENDATIONS
+## Font Weight Recommendations
 
-Use ONLY 3-4 weights per project:
+Use only 3-4 weights per project:
 - **Regular (400)**: Body text
 - **Medium (500)**: UI elements, buttons
 - **Semibold (600)**: Subheadings
 - **Bold (700)**: Headlines only
 
-**FORBIDDEN**: Using 6+ different weights.
+**Forbidden**: Using 6+ different weights.
 
-## TYPEFACE vs FONT
+## Typeface vs Font
 
 - **Typeface**: The entire family (e.g., "Clash Display")
 - **Font**: Specific style within typeface (e.g., "Clash Display Bold 24px")
 
-## FONT PAIRING RULES
+## Font Pairing Rules
 
 1. **Maximum 2 typefaces** per project
 2. **High contrast** between display and body

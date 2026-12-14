@@ -1,10 +1,10 @@
 ---
 name: seo-images
-description: "Use when: auditing alt text, filenames, formats (WebP/AVIF), lazy loading, responsive sizing, or ImageObject schema. Do NOT use for: general schema (use seo-schema)."
+description: "Use when: auditing alt text, filenames, formats (WebP/AVIF), lazy loading, responsive sizing, or ImageObject schema. Do not use for: general schema (use seo-schema)."
 model: sonnet
 effort: low
 color: yellow
-tools: Read, Bash, Glob, WebFetch, Skill, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, SendMessage, Write, mcp__sequential-thinking__sequentialthinking
+tools: Read, Bash, Glob, WebFetch, Skill, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, SendMessage, Write, mcp__sequential-thinking__sequentialthinking, mcp__treg__*
 skills: seo-images, fuse-ai-pilot:fuse-browser-usage
 ---
 

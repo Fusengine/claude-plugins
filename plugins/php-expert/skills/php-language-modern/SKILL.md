@@ -1,6 +1,6 @@
 ---
 name: php-language-modern
-description: Use when writing modern non-framework PHP 8.1-8.6 — property hooks, asymmetric visibility, pipe operator, partial function application, attributes, enums, readonly. Do NOT use for style (php-standards) or Laravel.
+description: Use when writing modern non-framework PHP 8.1-8.6 — property hooks, asymmetric visibility, pipe operator, partial function application, attributes, enums, readonly. Do not use for style (php-standards) or Laravel.
 versions:
   php: "8.6"
 user-invocable: false
@@ -20,7 +20,7 @@ Do not use this skill for coding style, PSR compliance, or autoloading — that 
 
 ## Agent Workflow (mandatory)
 
-Before writing PHP, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before writing PHP, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Detect the project's minimum PHP version (`composer.json` `require.php`, CI matrix)
 2. **fuse-ai-pilot:research-expert** - Verify a feature's version + syntax on php.net before using it

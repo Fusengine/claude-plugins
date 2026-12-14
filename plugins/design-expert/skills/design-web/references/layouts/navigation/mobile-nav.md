@@ -17,7 +17,7 @@ related: sidebar.md, navbar.md
 | Items | 3-5 tab icons with labels | Equal width distribution |
 | Safe area | Bottom padding for notch | env(safe-area-inset-bottom) |
 
-**Research:** Fitts's Law - bottom of screen is the most accessible area for thumb. Maximum 5 items to avoid overcrowding. Active state needs both filled icon AND label for clarity.
+**Research:** Fitts's Law - bottom of screen is the most accessible area for thumb. Maximum 5 items to avoid overcrowding. Active state needs both filled icon and label for clarity.
 
 ## Components (shadcn/ui)
 

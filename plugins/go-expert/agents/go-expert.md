@@ -1,6 +1,6 @@
 ---
 name: go-expert
-description: "Use when: go.mod present. Do NOT use for: JS/TS (typescript-expert), Rust (rust-expert), frontend apps (framework experts)."
+description: "Use when: go.mod present. Do not use for: JS/TS (typescript-expert), Rust (rust-expert), frontend apps (framework experts)."
 model: sonnet
 effort: medium
 color: cyan

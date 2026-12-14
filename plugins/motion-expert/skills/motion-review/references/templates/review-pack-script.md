@@ -17,7 +17,7 @@ Filters checked on ffmpeg 9.0.2 (`ffmpeg -filters` + real runs): `tile`, `select
 | Role | How |
 |------|-----|
 | `motion-expert` (builder) | Writes `.motion/review-pack.sh` and `.motion/review-pack-lib.sh` (same folder), then `bash .motion/review-pack.sh .motion/out/draft.mp4` before calling the critic, and again on the master |
-| `motion-critic` | Never runs it. Its sandbox has no `tile`/`tblend`/`signalstats`/`freezedetect`/`lutyuv`/`geq`, no pipes, no quoted graphs — every number below MUST come from this script; the critic confirms on frames ([review-pack.md](../review-pack.md) §Critic-safe checks) |
+| `motion-critic` | Never runs it. Its sandbox has no `tile`/`tblend`/`signalstats`/`freezedetect`/`lutyuv`/`geq`, no pipes, no quoted graphs — every number below must come from this script; the critic confirms on frames ([review-pack.md](../review-pack.md) §Critic-safe checks) |
 
 ## Outputs
 

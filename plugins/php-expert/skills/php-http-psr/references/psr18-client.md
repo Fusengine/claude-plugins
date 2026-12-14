@@ -39,7 +39,7 @@ interface ClientInterface
 ```php
 try {
     $response = $client->sendRequest($request);
-    // 404 and 500 land HERE, not in catch
+    // 404 and 500 land here, not in catch
     if ($response->getStatusCode() >= 400) {
         // application-level handling
     }

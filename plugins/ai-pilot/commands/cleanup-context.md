@@ -15,7 +15,7 @@ Run complete cleanup:
 ~/.claude/scripts/cleanup-context.sh
 ```
 
-## What Gets Cleaned (PERMANENT DELETION):
+## What Gets Cleaned (permanent deletion):
 
 1. **file-history/** - Files >7 days deleted
 2. **history.jsonl** - Deleted and reset
@@ -31,9 +31,9 @@ Run complete cleanup:
 ## Cleanup Report
 
 The script displays:
-- BEFORE state (number of files, lines, size)
+- Before state (number of files, lines, size)
 - Actions performed
-- AFTER state
+- After state
 - Summary of deletions/archives
 
 ## Example output:

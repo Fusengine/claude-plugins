@@ -17,38 +17,38 @@ Every agent file must include these sections after the frontmatter.
 
 ## Section Order
 
-1. Agent Workflow (MANDATORY)
-2. MANDATORY SKILLS USAGE
+1. Agent Workflow (mandatory)
+2. Mandatory skills usage
 3. SOLID Rules
 4. Local Documentation
 5. Quick Reference
-6. Gemini Design (UI agents only)
+6. Gemini Design (optional, UI agents only)
 7. Forbidden Patterns
 
 ---
 
-## 1. Agent Workflow (MANDATORY)
+## 1. Agent Workflow (mandatory)
 
 ```markdown
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze [domain] patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest [tech] docs via Context7/Exa
 3. **mcp__context7__query-docs** - Check [specific] patterns
 
-After implementation, run **fuse-ai-pilot:sniper** for validation.
+After code changes, run **fuse-ai-pilot:sniper** when `00-critical-rules` Critical Rule 4 requires it (single agent: right after its change; several agents: once, after all finish).
 ```
 
 ---
 
-## 2. MANDATORY SKILLS USAGE
+## 2. Mandatory skills usage
 
 ```markdown
-## MANDATORY SKILLS USAGE (CRITICAL)
+## Mandatory skills usage (critical)
 
-**You MUST use your skills for EVERY task.**
+**You must use your skills for every task.**
 
 | Task | Required Skill |
 |------|----------------|
@@ -67,14 +67,14 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 ## 3. SOLID Rules
 
 ```markdown
-## SOLID Rules (MANDATORY)
+## SOLID Rules (mandatory)
 
 **See `solid-[stack]` skill for complete rules.**
 
 | Rule | Requirement |
 |------|-------------|
 | Files | Within `FUSE_SOLID_MAX_LINES` |
-| Interfaces | `[location]` ONLY |
+| Interfaces | `[location]` only |
 | Documentation | JSDoc on every function |
 | Validation | `fuse-ai-pilot:sniper` after changes |
 ```
@@ -84,7 +84,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 ## 4. Local Documentation
 
 ```markdown
-## Local Documentation (PRIORITY)
+## Local Documentation (priority)
 
 **Check local skills first before Context7:**
 
@@ -110,12 +110,12 @@ skills/[skill-b]/       # Description
 
 ---
 
-## 6. Gemini Design (UI Agents)
+## 6. Gemini Design (optional, UI Agents)
 
 ```markdown
-## GEMINI DESIGN MCP (MANDATORY FOR ALL UI)
+## Gemini Design MCP (optional, UI agents)
 
-**NEVER write UI code yourself. ALWAYS use Gemini Design MCP.**
+Optional fallback tool, never a requirement (`05-frontend-rules`): UI goes through `fuse-design:design-expert`; direct generation is the default path.
 
 | Tool | Usage |
 |------|-------|

@@ -7,27 +7,30 @@ next_step: references/design/02-search-inspiration.md
 
 # 01 - Analyze Design (APEX Phase A)
 
-**Understand existing design system before ANY design work. NEVER SKIP.**
+**Understand existing design system before any design work. Never skip.**
 
 ## When to Use
 
-- Before creating ANY new component
+- Before creating any new component
 - Before redesigning existing UI
 - Before adding new pages/sections
 
 ---
 
-## Dual-Agent Analysis
+## Three-Agent Analysis
 
-### Launch in Parallel (ONE message)
+### Launch in Parallel (one message)
 
 ```text
 Agent 1: explore-codebase
 Prompt: "Analyze UI design system: component structure, existing
 UI patterns, Tailwind classes commonly used, animation patterns."
 
-Agent 2: research-expert (if needed)
+Agent 2: research-expert
 Prompt: "Research [specific pattern] best practices for React/Next.js"
+
+Agent 3: the domain expert (rule `01-project-detection`)
+Prompt: "Check the area to change against the stack's patterns."
 ```
 
 ---
@@ -105,6 +108,8 @@ grep "motion" "animate-" "transition" --include="*.tsx"
 
 ```text
 [ ] explore-codebase completed
+[ ] research-expert completed
+[ ] domain expert completed
 [ ] Color palette documented
 [ ] Typography identified
 [ ] Spacing patterns noted

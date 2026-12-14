@@ -69,7 +69,7 @@ Examples:
 feat(UserCard): add user profile display component
 fix(useAuth): resolve token refresh race condition
 refactor(forms): extract validation to custom hook
-ui(Button): add loading state variant
+feat(Button): add loading state variant
 test(UserProfile): add integration tests
 ```
 
@@ -161,11 +161,13 @@ Phase: `create-pr`. `.claude/apex/task.json` is read-only for agents and the lea
 00-init-branch    -> Created feature branch
 01-analyze-code   -> Understood React codebase
 02-features-plan  -> Planned components/hooks
+07-add-test       -> Wrote the failing Vitest tests first
 03-execution      -> Wrote React 19 code
+03.5-elicit       -> Self-reviewed by the domain expert
+03.7-verification -> Checked that the feature works
 04-validation     -> Verified with sniper
 05-review         -> Self-reviewed patterns
 06-fix-issue      -> Fixed any issues
-07-add-test       -> Added Vitest tests
 08-check-test     -> Verified tests pass
 09-create-pr      -> Checks green, handed off to the commit agent (PR, CI, merge, tag)
 ```

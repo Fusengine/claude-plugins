@@ -62,7 +62,7 @@ final class CalculatorTest extends TestCase
         $this->assertSame($expected, $a + $b);
     }
 
-    // Data providers MUST be public AND static
+    // Data providers must be public and static
     public static function additionProvider(): array
     {
         return [[0, 0, 0], [1, 1, 2]];
@@ -85,7 +85,7 @@ Tests can also be plain `public function test*()` methods without `#[Test]`.
 
 ```php
 $this->expectException(InvalidArgumentException::class);
-// call the code that should throw AFTER expectException()
+// call the code that should throw after expectException()
 ```
 
 `expectExceptionMessage()` does a **contains** match, not exact. It is soft-deprecated

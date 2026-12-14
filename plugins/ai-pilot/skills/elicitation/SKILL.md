@@ -105,11 +105,11 @@ Full catalog: `references/techniques-catalog.md`
 ## Integration with APEX
 
 ```
-A-nalyze → P-lan → E-xecute → [ELICIT] → X-amine
-                       │          │           │
-                       ▼          ▼           ▼
-                    Expert    Expert       sniper
-                     code    self-review   (final)
+A-nalyze → P-lan → E-xecute → [ELICIT] → V-erify → X-amine
+                       │          │           │         │
+                       ▼          ▼           ▼         ▼
+                    Expert    Expert      real check  sniper
+                     code    self-review  (build/run) (final)
 ```
 
 **Benefits:**

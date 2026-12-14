@@ -25,7 +25,7 @@ related: middleware.md, rate-limiting.md, concepts/security.md
 Built-in via non-simple headers, origin validation, SameSite=Lax cookies.
 
 ```typescript
-// Disable (NOT recommended)
+// Disable (not recommended)
 advanced: { disableCSRFCheck: true }
 ```
 

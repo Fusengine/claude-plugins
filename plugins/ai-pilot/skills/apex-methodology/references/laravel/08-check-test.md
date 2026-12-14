@@ -1,7 +1,7 @@
 ---
 name: 08-check-test
 description: Run and verify all Laravel tests pass
-prev_step: references/laravel/07-add-test.md
+prev_step: references/laravel/06-fix-issue.md
 next_step: references/laravel/09-create-pr.md
 ---
 

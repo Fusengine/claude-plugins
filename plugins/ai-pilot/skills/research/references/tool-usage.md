@@ -22,7 +22,7 @@ mcp__context7__query-docs({
 ```
 
 **Best Practices**:
-- Always `resolve-library-id` BEFORE `query-docs`
+- Always `resolve-library-id` before `query-docs`
 - Specify `topic` parameter to focus retrieval
 - Start with 5000 tokens, increase to 10000 if needed
 - Handle variations: "nextjs" vs "/vercel/next.js"

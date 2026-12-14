@@ -16,7 +16,7 @@ related: ["migrate-from-typeorm", "migrate-from-sequelize"]
 npm install @prisma/client@7 @prisma/adapter-pg@7 dotenv
 npm install -D prisma@7
 npx prisma@7 init   # creates a `prisma-client` generator with `output` + the config file:
-                  # 7.10+ → prisma7.config.ts (7.0–7.9 → prisma.config.ts) — edit THAT file
+                  # 7.10+ → prisma7.config.ts (7.0–7.9 → prisma.config.ts) — edit that file
 ```
 
 ## Step 2: Database Introspection or Manual Schema

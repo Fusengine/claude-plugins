@@ -105,12 +105,12 @@ modules/cores/errors/config.error.ts               -> Error classes (shared)
 
 ## Module-Specific Rules
 
-### Entry Points Should ONLY:
+### Entry Points Should Only:
 - Import and wire dependencies
 - Export public API
 - Parse CLI arguments (if applicable)
 
-### Entry Points Should NEVER:
+### Entry Points Should Never:
 - Define types (-> `interfaces/`)
 - Contain business logic (-> `services/`)
 - Validate data (-> `validators/`)

@@ -241,6 +241,6 @@ Generate structured report with:
 
 **Notes**:
 
-- Command analyzes ALL Prisma files in the project
+- Command analyzes all Prisma files in the project
 - Recommendations based on official 2024-2025 documentation
 - Installing `@prisma/sqlcommenter-query-insights` is optional (Prisma Postgres only)

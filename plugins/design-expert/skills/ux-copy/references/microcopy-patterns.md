@@ -52,7 +52,7 @@ related: voice-tone-sectors.md, empty-states-copy.md, templates/cta-patterns.md
 | Rule | Do | Don't |
 |------|-----|-------|
 | Always visible label | `<label>` above input | Placeholder-only |
-| Helper text = WHY | "Used to send password resets" | "Enter email" |
+| Helper text = why | "Used to send password resets" | "Enter email" |
 | Helper text position | Above input, before typing | Shown only on error |
 | Validation trigger | On blur (field exit) | On submit only |
 | Success format | Green check + "Looks good!" | Silent |

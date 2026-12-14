@@ -2,7 +2,7 @@
 name: 02-features-plan
 description: Create detailed implementation plan for Next.js features
 prev_step: references/nextjs/01-analyze-code.md
-next_step: references/nextjs/03-execution.md
+next_step: references/nextjs/07-add-test.md
 ---
 
 # 02 - Features Plan (Next.js)
@@ -37,7 +37,7 @@ modules/[feature]/
 │   ├── FeatureForm.tsx     # Client Component
 │   └── FeatureList.tsx     # Server Component
 └── src/
-    ├── interfaces/         # Types ONLY
+    ├── interfaces/         # Types only
     │   └── feature.interface.ts
     ├── services/           # Business logic
     │   └── feature.service.ts
@@ -71,7 +71,7 @@ app/
 ### Route File Template
 
 ```typescript
-// app/(dashboard)/users/page.tsx - ONLY orchestration
+// app/(dashboard)/users/page.tsx - orchestration only
 import { UserList } from '@/modules/users/components/UserList'
 import { getUsers } from '@/modules/users/src/services/user.service'
 
@@ -120,24 +120,24 @@ export async function loginAction(input: LoginInput) {
 ### 1. Interfaces (~20 lines)
 - [ ] Create modules/[feature]/src/interfaces/feature.interface.ts
 
-### 2. Service (~40 lines)
-- [ ] Create modules/[feature]/src/services/feature.service.ts
-
-### 3. Server Actions (~30 lines)
-- [ ] Create modules/[feature]/src/actions/feature.actions.ts
-
-### 4. Server Component (~60 lines)
-- [ ] Create modules/[feature]/components/FeatureList.tsx
-
-### 5. Client Component (~50 lines)
-- [ ] Create modules/[feature]/components/FeatureForm.tsx
-
-### 6. Page (~30 lines)
-- [ ] Create app/(dashboard)/feature/page.tsx
-
-### 7. Tests (~80 lines split)
+### 2. Tests first, RED (~80 lines split)
 - [ ] Create modules/[feature]/components/Feature.test.tsx
 - [ ] Create modules/[feature]/src/services/feature.service.test.ts
+
+### 3. Service (~40 lines)
+- [ ] Create modules/[feature]/src/services/feature.service.ts
+
+### 4. Server Actions (~30 lines)
+- [ ] Create modules/[feature]/src/actions/feature.actions.ts
+
+### 5. Server Component (~60 lines)
+- [ ] Create modules/[feature]/components/FeatureList.tsx
+
+### 6. Client Component (~50 lines)
+- [ ] Create modules/[feature]/components/FeatureForm.tsx
+
+### 7. Page (~30 lines)
+- [ ] Create app/(dashboard)/feature/page.tsx
 
 ## File Structure
 ```
@@ -201,4 +201,4 @@ Phase: `features-plan`. `.claude/apex/task.json` is read-only for agents and the
 
 ## Next Phase
 
-Proceed to `03-execution.md`
+Proceed to `07-add-test.md` (write the failing test, RED)

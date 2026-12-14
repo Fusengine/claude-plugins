@@ -12,14 +12,14 @@ next_step: references/react/02-features-plan.md
 ## When to Use
 
 - After creating feature branch
-- Before writing ANY code
+- Before writing any code
 - When unfamiliar with affected areas
 
 ---
 
-## Dual-Agent Analysis
+## Three-Agent Analysis
 
-### Launch in Parallel (ONE message)
+### Launch in Parallel (one message)
 
 ```text
 Agent 1: explore-codebase
@@ -31,6 +31,9 @@ Agent 2: research-expert
 -> Verify React 19 APIs
 -> Check TanStack Router/Query patterns
 -> Confirm shadcn/ui usage
+
+Agent 3: the domain expert (rule `01-project-detection`)
+-> Check the area to change against the stack's patterns
 ```
 
 ---
@@ -137,6 +140,7 @@ src/
 ```text
 [ ] explore-codebase completed
 [ ] research-expert completed
+[ ] domain expert completed
 [ ] Module structure understood
 [ ] Component patterns documented
 [ ] APIs verified with docs

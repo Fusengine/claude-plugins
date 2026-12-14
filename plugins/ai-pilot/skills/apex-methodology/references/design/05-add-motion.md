@@ -114,7 +114,7 @@ transition={{ duration: 0.5, ease: "anticipate" }}
 
 ## Anti-Patterns
 
-### NEVER
+### Never
 
 ```tsx
 // ❌ Random bouncing
@@ -128,7 +128,7 @@ whileHover={{ scale: 1.2, rotate: 5, boxShadow: "..." }}
 transition={{ duration: 1.5 }}
 ```
 
-### INSTEAD
+### Instead
 
 ```tsx
 // ✅ Purposeful, subtle

@@ -76,7 +76,7 @@ function Component() {
 import { usePathname } from '@/modules/cores/i18n/src/config/routing'
 
 function Component() {
-  const pathname = usePathname()  // Returns path WITHOUT locale prefix
+  const pathname = usePathname()  // Returns path without locale prefix
 }
 ```
 

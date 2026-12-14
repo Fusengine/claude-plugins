@@ -11,7 +11,7 @@ next_step: references/laravel/05-review.md
 
 ## Gate — Required Proof Artefacts
 
-**Validation does NOT start** without both proofs for the current task, each carried by the agent REPORT or by its optional record under `docs/verify/` (slug from the git branch, per the `verification` skill — never under `.claude/`, which the harness protects):
+**Validation does not start** without both proofs for the current task, each carried by the agent REPORT or by its optional record under `docs/verify/` (slug from the git branch, per the `verification` skill — never under `.claude/`, which the harness protects):
 - **eLicit** — the Step 5 report (techniques, verdicts, evidence), or `docs/verify/elicit-<branch-slug>.json`.
 - **Verify** — one evidence item per criterion, or `docs/verify/<branch-slug>.md`.
 
@@ -270,7 +270,7 @@ public function find(int $id): ?User
 
 ### Fix Discipline (Hypothesis-Driven)
 
-**Fix discipline (hypothesis-driven).** One candidate cause documented before any edit → one atomic change → retest immediately. If it still fails, the hypothesis was wrong: the same fix is FORBIDDEN — run a fresh research round (Context7 → Exa) for a new hypothesis. Cap: 3 cycles per error; at the 3rd failure STOP and escalate (`status: fail` + root-cause: what was tried, sources, why each failed). Never stack two unverified corrections. Canonical implementation: sniper's Fix Retry Loop.
+**Fix discipline (hypothesis-driven).** One candidate cause documented before any edit → one atomic change → retest immediately. If it still fails, the hypothesis was wrong: the same fix is forbidden — run a fresh research round (fuse-browser fast-path → Context7 → Exa, cross-checked) for a new hypothesis. Cap: 3 cycles per error; at the 3rd failure stop and escalate (`status: fail` + root-cause: what was tried, sources, why each failed). Never stack two unverified corrections. Canonical implementation: sniper's Fix Retry Loop.
 
 ---
 
@@ -323,4 +323,4 @@ Phase: `validation`. `.claude/apex/task.json` is read-only for agents and the le
 ## Next Phase
 
 Proceed to `05-review.md` (self-review)
-Or `07-add-test.md` (if tests needed first)
+Or `08-check-test.md` (run the tests)

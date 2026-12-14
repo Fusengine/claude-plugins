@@ -114,7 +114,7 @@ shared anchor point outside the frame:
 ```
 
 Seven angles from -46° to -99° open the fan to the right. **The sign matters**: in CSS a
-positive rotation tips the body of the ellipse to the LEFT, since `rotate(θ)` sends the
+positive rotation tips the body of the ellipse to the left, since `rotate(θ)` sends the
 vector (0, 1) to (-sinθ, cosθ) in a frame whose y axis points down. A first version in
 positive angles produced a fan entirely off-frame to the left, invisible under the mask.
 
@@ -472,7 +472,7 @@ What can be read in it:
 2. **The h1 is written twice.** The `--background` layer carries a keying colour,
    the `--foreground` layer carries `mix-blend-mode: hard-light` and a blue colour at
    50 % alpha.
-3. **The keying layer passes UNDER the gradient**, which is at `z-index: 1` while the
+3. **The keying layer passes under the gradient**, which is at `z-index: 1` while the
    layer is at `z-index` auto. The front layer, at `z-index: 2`, therefore blends against
    the gradient where it covers, and against the keying colour elsewhere. That is what
    makes the text's hue shift along the line.
@@ -480,7 +480,7 @@ What can be read in it:
    opaque colour on both sides (`neutral-900` behind, `#2d2564` in front), which gives an
    almost neutral blue-black after `hard-light`. It is the reading anchor.
 
-**Reproduction: point 1 is taken over, points 2 to 4 are NOT.** It is an owned deviation,
+**Reproduction: point 1 is taken over, points 2 to 4 are not.** It is an owned deviation,
 and here is the full reasoning.
 
 The size and the measure are taken over as they are, with the language nuance: French
@@ -737,7 +737,7 @@ image; here two CSS properties are enough.
 
 ## 6. Images
 
-**Unlike the ten historical references, the images are LOCAL**, in
+**Unlike the ten historical references, the images are local**, in
 `img/`, and not remote URLs.
 
 | path | dimensions | weight | role |
@@ -769,7 +769,7 @@ recreated in CSS.
 
 ---
 
-## 7. What is NOT reproduced
+## 7. What is not reproduced
 
 Mandatory section of the corpus. Nine owned deviations, from the most to the least visible.
 

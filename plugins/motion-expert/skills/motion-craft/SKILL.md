@@ -16,7 +16,7 @@ It does not own UI motion tokens: easing curves and the glossary live in `fuse-d
 
 # Motion Craft
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 | Step | Who | What |
 |------|-----|------|

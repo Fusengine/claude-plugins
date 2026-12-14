@@ -1,6 +1,6 @@
 # Phase C - apply, verify, roll back
 
-Runs only after the owner's ONE go on the checklist of Phase B (relayed by
+Runs only after the owner's one go on the checklist of Phase B (relayed by
 the lead when the agent runs as a sub-agent). The go covers that checklist
 only. Every command runs over `ssh <alias>`, in the checklist order, and its
 exit status is recorded in `<staging>/APPLY.log` (no secret values).

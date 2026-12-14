@@ -122,12 +122,11 @@ export function journalDefects(root: string, indexText: string, source: string |
 	return found;
 }
 
-/** Every bullet of the old file has a text file holding exactly its line, and the counts match. */
+/** Every bullet of the old file has its own text file holding exactly its line; decisions newer than the old file have no bullet. */
 function sourceDefects(root: string, journal: DecisionJournal, source: string): string[] {
 	const { bullets, unreadable } = readBullets(source);
 	const found = unreadable.map((line) => `docs/decisions.md line ${line}: a bullet that cannot be read`);
 	const texts = journal.neurons.map((neuron) => readText(root, neuron));
-	if (bullets.length !== journal.neurons.length) found.push(`${bullets.length} bullets but ${journal.neurons.length} decisions`);
 	for (const { line } of bullets) {
 		const at = texts.indexOf(line);
 		if (at < 0) found.push(`bullet of ${line.slice(0, 16)} has no identical text file`);

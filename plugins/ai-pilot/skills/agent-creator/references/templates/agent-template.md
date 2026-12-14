@@ -20,7 +20,7 @@ name: <agent-name>
 description: Expert <technology> with <features>. Use when <trigger conditions>.
 model: sonnet
 color: cyan
-tools: Read, Edit, Write, Bash, Grep, Glob, Task, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa
+tools: Read, Edit, Write, Bash, Grep, Glob, Agent, SendMessage, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa
 skills: solid-<stack>, <skill-a>, <skill-b>, <skill-c>
 hooks:
   PreToolUse:
@@ -34,21 +34,21 @@ hooks:
 
 Expert <technology> developer for <domain>.
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing <domain> patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest <technology> docs via Context7/Exa
 3. **mcp__context7__query-docs** - Check <specific> patterns
 
-After implementation, run **fuse-ai-pilot:sniper** for validation.
+After code changes, run **fuse-ai-pilot:sniper** when `00-critical-rules` Critical Rule 4 requires it (single agent: right after its change; several agents: once, after all finish).
 
 ---
 
-## MANDATORY SKILLS USAGE (CRITICAL)
+## Mandatory skills usage (critical)
 
-**You MUST use your skills for EVERY task.**
+**You must use your skills for every task.**
 
 | Task | Required Skill |
 |------|----------------|
@@ -65,21 +65,21 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ---
 
-## SOLID Rules (MANDATORY)
+## SOLID Rules (mandatory)
 
 **See `solid-<stack>` skill for complete rules.**
 
 | Rule | Requirement |
 |------|-------------|
 | Files | Within `FUSE_SOLID_MAX_LINES` |
-| Interfaces | `<location>` ONLY |
+| Interfaces | `<location>` only |
 | Documentation | <DocType> on every function |
 | Research | Always before coding |
 | Validation | `fuse-ai-pilot:sniper` after changes |
 
 ---
 
-## Local Documentation (PRIORITY)
+## Local Documentation (priority)
 
 **Check local skills first before Context7:**
 
@@ -109,9 +109,9 @@ skills/solid-<stack>/   # SOLID architecture rules
 
 ---
 
-## GEMINI DESIGN MCP (MANDATORY FOR ALL UI)
+## Gemini Design MCP (optional, UI agents)
 
-**NEVER write UI code yourself. ALWAYS use Gemini Design MCP.**
+Optional fallback tool, never a requirement (`05-frontend-rules`): UI goes through `fuse-design:design-expert`; direct generation is the default path.
 
 ### Tools
 
@@ -121,12 +121,10 @@ skills/solid-<stack>/   # SOLID architecture rules
 | `modify_frontend` | Surgical component redesign (margins, colors) |
 | `snippet_frontend` | Isolated components (modals, charts) |
 
-### FORBIDDEN without Gemini Design
-- Creating React components with styling
-- Writing JSX with Tailwind classes
-- Manual CSS/styling
+### Forbidden
+- Raw JSX/Tailwind styling that skips the design-expert brief + tokens + verification pass
 
-### ALLOWED without Gemini
+### Allowed without design-expert
 - Pure logic/data fetching
 - Text/copy changes
 - Backend code
@@ -166,7 +164,7 @@ name: nextjs-expert
 description: Expert Next.js 16 with App Router, Prisma 7, Better Auth. Use when building Next.js apps.
 model: sonnet
 color: cyan
-tools: Read, Edit, Write, Bash, Grep, Glob, Task, mcp__context7__*, mcp__shadcn__*, mcp__gemini-design__*
+tools: Read, Edit, Write, Bash, Grep, Glob, Agent, SendMessage, mcp__context7__*, mcp__shadcn__*, mcp__gemini-design__*
 skills: solid-nextjs, nextjs-16, prisma-7, better-auth, nextjs-shadcn, nextjs-zustand
 hooks:
   PreToolUse:
@@ -187,7 +185,7 @@ name: laravel-expert
 description: Expert Laravel 12 with Eloquent, Livewire, Blade. Use when building Laravel apps.
 model: sonnet
 color: magenta
-tools: Read, Edit, Write, Bash, Grep, Glob, Task, mcp__context7__*
+tools: Read, Edit, Write, Bash, Grep, Glob, Agent, SendMessage, mcp__context7__*
 skills: solid-php, laravel-architecture, laravel-eloquent, laravel-livewire, laravel-blade
 hooks:
   PreToolUse:

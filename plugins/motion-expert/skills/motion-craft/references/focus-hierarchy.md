@@ -29,7 +29,7 @@ seen 2026-10-11 ([prompt-patterns.md](../../motion-art-direction/references/prom
 
 | Role | What | Rule |
 |------|------|------|
-| **Primary** | The beat's one meaningful move: a word slamming in, letters staggering, the actor wiping, an object assembling, a 3D turn | ONE at a time; never two primaries overlapping; never the same behaviour on consecutive beats |
+| **Primary** | The beat's one meaningful move: a word slamming in, letters staggering, the actor wiping, an object assembling, a 3D turn | One at a time; never two primaries overlapping; never the same behaviour on consecutive beats |
 | **Secondary** | Rules, underlines, counters, frame indices, motion paths, a cursor's press | Smaller and thinner than the primary, one colour, flat, hard-edged; starts and lands within one beat; never a loop running through a hold |
 | **Still** | Everything else on screen | Settled, cut away or wiped away — never dimmed to a mid-tone, never faded |
 
@@ -60,7 +60,7 @@ If rank 1 and rank 2 point at different elements, the beat has two foci — fix 
 | Previous focus | Settled and static, or already cut/wiped away |
 | UI chrome | Static; no idle shimmer |
 | Ground | Flat paper / ink / accent field — it changes only as a beat (a flip, the actor flooding it), never as ambient motion |
-| Camera | Still, or the beat's primary when the camera IS the move — never a slow push during a hold (drift is banned) |
+| Camera | Still, or the beat's primary when the camera is the move — never a slow push during a hold (drift is banned) |
 
 A camera move or a field flip is a primary: while it runs, nothing inside the frame takes
 another primary gesture (details may still draw). When it lands, the next gesture starts

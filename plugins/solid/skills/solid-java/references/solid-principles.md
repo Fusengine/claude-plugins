@@ -50,13 +50,13 @@ Every file stays within the hook ceiling `FUSE_SOLID_MAX_LINES`. One purpose per
 
 ---
 
-## Interface Location (CRITICAL)
+## Interface Location (critical)
 
 | Scope | Location |
 |-------|----------|
 | Feature interfaces | `modules/[feature]/interfaces/` |
 | Shared interfaces | `modules/core/interfaces/` |
-| **FORBIDDEN** | Interfaces in implementation files |
+| **Forbidden** | Interfaces in implementation files |
 
 ---
 

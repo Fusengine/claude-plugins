@@ -2,7 +2,7 @@
 name: 02-features-plan
 description: Create detailed implementation plan for React features
 prev_step: references/react/01-analyze-code.md
-next_step: references/react/03-execution.md
+next_step: references/react/07-add-test.md
 ---
 
 # 02 - Features Plan (React/Vite)
@@ -28,17 +28,17 @@ next_step: references/react/03-execution.md
 - File: modules/[feature]/src/interfaces/[name].interface.ts
 - Dependencies: None
 
-### Task 2: Create hook (~30 lines)
-- File: modules/[feature]/src/hooks/use[Name].ts
+### Task 2: Tests first, RED (~40 lines)
+- File: modules/[feature]/components/[Name].test.tsx
 - Dependencies: Task 1
 
-### Task 3: Create component (~50 lines)
-- File: modules/[feature]/components/[Name].tsx
+### Task 3: Create hook (~30 lines)
+- File: modules/[feature]/src/hooks/use[Name].ts
 - Dependencies: Task 1, 2
 
-### Task 4: Add tests (~40 lines)
-- File: modules/[feature]/components/[Name].test.tsx
-- Dependencies: Task 3
+### Task 4: Create component (~50 lines)
+- File: modules/[feature]/components/[Name].tsx
+- Dependencies: Task 1, 2, 3
 ```
 
 ---
@@ -51,7 +51,7 @@ next_step: references/react/03-execution.md
 | --- | --- |
 | Well within `FUSE_SOLID_MAX_LINES` | Single component OK |
 | Logic mixed into JSX | Extract logic to a hook |
-| Approaching `FUSE_SOLID_MAX_LINES` | MUST split (hook + component) |
+| Approaching `FUSE_SOLID_MAX_LINES` | Must split (hook + component) |
 | Over `FUSE_SOLID_MAX_LINES` | Split into multiple components |
 
 ### Split Strategy
@@ -69,7 +69,7 @@ Large feature -> Split into:
 
 ## Interface-First Design
 
-### Create Interfaces FIRST
+### Create Interfaces First
 
 ```typescript
 // modules/users/src/interfaces/user.interface.ts
@@ -92,8 +92,8 @@ export interface UserCardProps {
 
 ```text
 - modules/[feature]/src/interfaces/
-- NEVER in component files
-- NEVER inline in hooks
+- Never in component files
+- Never inline in hooks
 ```
 
 ---
@@ -103,11 +103,11 @@ export interface UserCardProps {
 ```text
 interfaces/[name].interface.ts
     |
+components/[Name].test.tsx
+    |
 hooks/use[Name].ts
     |
 components/[Name].tsx
-    |
-components/[Name].test.tsx
 ```
 
 ---
@@ -125,14 +125,14 @@ components/[Name].test.tsx
 ### 1. Interfaces (~20 lines)
 - [ ] Create modules/[feat]/src/interfaces/[name].interface.ts
 
-### 2. Hook (~25 lines)
+### 2. Tests first, RED (~40 lines)
+- [ ] Create modules/[feat]/components/[Name].test.tsx
+
+### 3. Hook (~25 lines)
 - [ ] Create modules/[feat]/src/hooks/use[Name].ts
 
-### 3. Component (~45 lines)
+### 4. Component (~45 lines)
 - [ ] Create modules/[feat]/components/[Name].tsx
-
-### 4. Tests (~40 lines)
-- [ ] Create modules/[feat]/components/[Name].test.tsx
 
 ## File Structure
 ```
@@ -153,7 +153,7 @@ modules/[feature]/
 ```text
 [ ] TaskCreate plan created
 [ ] Every task fits within `FUSE_SOLID_MAX_LINES`
-[ ] Interfaces planned FIRST
+[ ] Interfaces planned first
 [ ] Hooks separated from components
 [ ] File splits pre-planned
 [ ] Dependencies mapped
@@ -169,4 +169,4 @@ Phase: `features-plan`. `.claude/apex/task.json` is read-only for agents and the
 
 ## Next Phase
 
--> Proceed to `03-execution.md`
+-> Proceed to `07-add-test.md` (write the failing test, RED)

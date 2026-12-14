@@ -20,7 +20,7 @@ Dial back exactly these 4 axes, one at a time, verifying after each that the sig
 2. **Motion** — cut simultaneous animated elements per viewport; keep only entrance/state-change motion the interaction actually needs, drop decorative loops; re-check `design-motion/references/motion-performance.md` and confirm `prefers-reduced-motion` still holds.
 3. **Density** — increase whitespace/section spacing per `design-system/references/spacing-density.md`; reduce element count per section toward the layout-discipline hero/bento caps (`design-web/references/layout-discipline.md`) rather than shrinking everything uniformly.
 4. **Typographic loudness** — reduce weight/size contrast and uppercase-tracking label usage (eyebrow restraint, `layout-discipline.md` rule 2) on non-signature headings; keep the signature element's typographic treatment as the one loud voice left standing.
-5. Re-run Signature Dominance (`design-method/SKILL.md` Step 2, `brand` register only) after all 4 axes — quieting everything else should make the signature MORE dominant by contrast, not less; if it got weaker too, step 4 over-corrected.
+5. Re-run Signature Dominance (`design-method/SKILL.md` Step 2, `brand` register only) after all 4 axes — quieting everything else should make the signature more dominant by contrast, not less; if it got weaker too, step 4 over-corrected.
 
 #### Report template
 

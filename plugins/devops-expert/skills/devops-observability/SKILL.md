@@ -67,9 +67,9 @@ manifests (devops-kubernetes) or SaaS vendor products.
 
 # DevOps Observability
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY monitoring config or change, spawn in parallel, one `Agent` call each with a `name`:
+Before any monitoring config or change, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find existing `prometheus.yml`, rule files, Alertmanager/Loki/Alloy/Collector configs, Helm values, dashboards, ServiceMonitors
 2. **fuse-ai-pilot:research-expert** - verify option names for the deployed version at prometheus.io, grafana.com/docs, opentelemetry.io (the OpenTelemetry Collector renames components between 0.x releases)
@@ -86,7 +86,7 @@ Prometheus 3.17.0 (2026-12-11) is latest; **LTS 3.13** (3.13.7) is the conservat
 | Need | Decision in one line |
 |------|----------------------|
 | **What to instrument** | USE for resources, RED for services, golden signals at the edge; plus a blackbox probe of every user-facing URL |
-| **Metrics store** | Prometheus (local TSDB, retention by time AND size flags); long-term via remote write to Mimir/Thanos/VictoriaMetrics only when needed |
+| **Metrics store** | Prometheus (local TSDB, retention by time and size flags); long-term via remote write to Mimir/Thanos/VictoriaMetrics only when needed |
 | **Alerts** | Symptom-based, `for:` + `keep_firing_for`, severity `page`/`ticket`, every alert has `runbook_url`; routing and inhibition in Alertmanager |
 | **Kubernetes** | kube-prometheus-stack; ServiceMonitor/PodMonitor/PrometheusRule; check the `release` label selectors and PVCs |
 | **Logs** | Loki + Alloy; few static labels, rest in structured metadata; retention by the compactor |

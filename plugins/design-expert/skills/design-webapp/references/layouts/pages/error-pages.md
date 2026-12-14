@@ -11,7 +11,7 @@ related: ../../../../design-web/references/layouts/navigation/navbar.md, ../patt
 
 ## Core Rule
 
-**No dead-ends.** Every error page MUST have at least one actionable CTA.
+**No dead-ends.** Every error page must have at least one actionable CTA.
 
 ## 404 - Not Found
 
@@ -66,7 +66,7 @@ related: ../../../../design-web/references/layouts/navigation/navbar.md, ../patt
 
 ### Content
 
-- Explain WHY access was denied (role, permissions)
+- Explain why access was denied (role, permissions)
 - Offer "Request access" if applicable
 - Always provide "Go back" or "Go home" option
 

@@ -1,7 +1,7 @@
 ---
 name: 08-check-test
 description: Run and verify all Vitest tests pass
-prev_step: references/react/07-add-test.md
+prev_step: references/react/06-fix-issue.md
 next_step: references/react/09-create-pr.md
 ---
 

@@ -20,7 +20,7 @@ app/
 │   └── Resources/        # API transformations
 ├── Models/               # Relations + casts only
 ├── Services/             # Business logic
-├── Contracts/            # Interfaces ONLY
+├── Contracts/            # Interfaces only
 ├── Repositories/         # Data access
 ├── Actions/              # Single-purpose
 ├── DTOs/                 # Data transfer objects

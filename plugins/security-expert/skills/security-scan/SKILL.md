@@ -71,7 +71,7 @@ It reports; it never fixes. Verified findings, each with a re-test check, go bac
      empty `languages` means nothing was scanned (also the output for a wrong or missing path), never
      "clean". "Scanned" with no finding means no pattern matched, not "clean": the manual pass still
      applies. A language or extension found in step 2 but absent from `languages`
-     was NOT scanned: other extensions (`.md`, `.html`, `.sql`, `.css`, ...) are ignored without
+     was not scanned: other extensions (`.md`, `.html`, `.sql`, `.css`, ...) are ignored without
      being counted; `unsupported` lists only known code extensions with no rules (`.c .cpp .m
      .dart .lua .scala ...`, at most 10). `skipped` counts what was not scanned, by reason:
      excluded directories (`excludedDirs`), files (`binary`, `minified`, `oversize`, `unreadable`,

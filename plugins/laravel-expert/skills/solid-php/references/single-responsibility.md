@@ -20,7 +20,7 @@ related: decision-guide.md, templates/code-templates.md, templates/controller-te
 
 1. **Class approaches `FUSE_SOLID_MAX_LINES`** -> Trigger a split
 2. **Controller has business logic** -> Extract to Service
-3. **Model has queries AND business logic** -> Split
+3. **Model has queries and business logic** -> Split
 4. **Service handles validation + logic + notifications** -> Extract each
 
 ### Size Ceiling
@@ -35,7 +35,7 @@ When file approaches limit, split using FuseCore modular structure:
 
 ```
 FuseCore/[Module]/App/
-|- Contracts/               # Module interfaces ONLY
+|- Contracts/               # Module interfaces only
 |  \- UserRepositoryInterface.php
 |- Services/                # Module business logic
 |  \- UserService.php

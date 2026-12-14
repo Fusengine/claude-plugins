@@ -16,7 +16,7 @@ related: critique.md, polish.md, ../../design-review/references/anti-ai-slop-aud
 
 ### Steps
 1. Resolve target files (HTML/CSS or component tree).
-2. **Contrast** — recompute every foreground/background pair, light AND dark, against `design-system/references/contrast-ratios.md` (4.5:1 normal text, 3:1 large text/UI components) — canonical thresholds, not restated here.
+2. **Contrast** — recompute every foreground/background pair, light and dark, against `design-system/references/contrast-ratios.md` (4.5:1 normal text, 3:1 large text/UI components) — canonical thresholds, not restated here.
 3. **Forbidden fonts** — grep `font-family` against `design-system/references/forbidden-fonts.md`'s canonical list: hard-forbidden tier (`Inter`, `Roboto`, `Arial`, `Open Sans`, `Lato`, `Poppins`) auto-fails; flag-when-undeclared tier (`Fraunces`, `Instrument Serif`, `Playfair Display`, `Geist`, `Space Grotesk`) only fails if used without a declared signature-element rationale.
 4. **OKLCH-only** — grep for hex/`rgb()`/`hsl()`; every color must resolve through `oklch()` per `design-system/references/oklch-system.md`.
 5. **Em-dash discipline** — grep `—`; not a hard-fail on a single occurrence, flags when it reads as a repeated crutch (2+ occurrences in the artifact) — shared gate with `ux-copy`, same rule as `design-review/references/review-procedure.md` item 4.

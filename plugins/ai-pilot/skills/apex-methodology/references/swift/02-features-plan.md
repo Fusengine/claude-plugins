@@ -2,7 +2,7 @@
 name: 02-features-plan
 description: Plan Swift features with MVVM architecture
 prev_step: references/swift/01-analyze-code.md
-next_step: references/swift/03-execution.md
+next_step: references/swift/07-add-test.md
 ---
 
 # Swift Features Planning
@@ -24,11 +24,11 @@ Features/UserProfile/
 ## Feature: User Profile
 1. [ ] Create `UserProfile` model
 2. [ ] Define `ProfileServiceProtocol`
-3. [ ] Implement `ProfileService`
-4. [ ] Create `ProfileViewModel` (@Observable)
-5. [ ] Build `ProfileView` with subviews
-6. [ ] Add navigation route
-7. [ ] Write unit tests
+3. [ ] Tests first (RED): write the failing unit tests
+4. [ ] Implement `ProfileService`
+5. [ ] Create `ProfileViewModel` (@Observable)
+6. [ ] Build `ProfileView` with subviews
+7. [ ] Add navigation route
 8. [ ] Localize strings
 ```
 
@@ -92,4 +92,4 @@ Phase: `features-plan`. `.claude/apex/task.json` is read-only for agents and the
 
 ## Next Phase
 
-→ Proceed to `03-execution.md`
+→ Proceed to `07-add-test.md` (write the failing test, RED)

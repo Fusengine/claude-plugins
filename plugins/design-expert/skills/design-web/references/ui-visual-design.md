@@ -16,9 +16,9 @@ related: design-patterns.md, layout-discipline.md
 
 ---
 
-## PART 1: Visual Hierarchy
+## Part 1: Visual Hierarchy
 
-### Size Hierarchy (MANDATORY)
+### Size Hierarchy (mandatory)
 
 ```
 1. Hero headline     → text-5xl/6xl font-bold (48-60px)
@@ -76,7 +76,7 @@ related: design-patterns.md, layout-discipline.md
 
 ---
 
-## PART 2: Typography System
+## Part 2: Typography System
 
 ### Font Pairing (2026 Standards)
 
@@ -134,7 +134,7 @@ PARAGRAPH SPACING:
 
 ---
 
-## PART 3: Spacing System (8px Grid)
+## Part 3: Spacing System (8px Grid)
 
 ### Base Scale
 
@@ -201,7 +201,7 @@ SPACIOUS (Marketing, landing)
 
 ---
 
-## PART 4: Color System (OKLCH 2026)
+## Part 4: Color System (OKLCH 2026)
 
 ### Semantic Color Tokens
 
@@ -256,7 +256,7 @@ const CHART_COLORS = [
 
 ---
 
-## PART 5: Modern UI Patterns (2026)
+## Part 5: Modern UI Patterns (2026)
 
 ### Glassmorphism (Use Sparingly)
 
@@ -399,7 +399,7 @@ const item = {
 
 ---
 
-## PART 6: Responsive Design
+## Part 6: Responsive Design
 
 ### Breakpoint System
 
@@ -452,7 +452,7 @@ xl:  1280px  Desktop
 
 ---
 
-## PART 7: 2026 Emerging Trends
+## Part 7: 2026 Emerging Trends
 
 Sources: [NN/g State of UX 2026](https://www.nngroup.com/articles/state-of-ux-2026/), [UX Collective](https://uxdesign.cc/10-ux-design-shifts-you-cant-ignore-in-2026-8f0da1c6741d), [DEV.to](https://dev.to/pixel_mosaic/top-uiux-design-trends-for-2026-ai-first-context-aware-interfaces-spatial-experiences-166j)
 
@@ -692,9 +692,9 @@ function useDensity(userActivity: 'browsing' | 'focused' | 'scanning') {
 
 ---
 
-## PART 8: Loading Patterns (2026)
+## Part 8: Loading Patterns (2026)
 
-### Skeleton Screens (PREFERRED)
+### Skeleton Screens (preferred)
 
 Perceived 9-12% faster load time (Nielsen Norman Group).
 
@@ -754,7 +754,7 @@ const optimisticUpdate = (newItem) => {
 
 ---
 
-## CHECKLIST: Visual Design
+## Checklist: Visual Design
 
 ### Typography
 - [ ] Clear size hierarchy (5-6 levels)

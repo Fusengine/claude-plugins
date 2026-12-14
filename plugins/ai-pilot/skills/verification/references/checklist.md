@@ -77,7 +77,7 @@ For **each** modified file, confirm:
 
 Before marking complete, answer these questions:
 
-1. **Does this solve the ORIGINAL problem?** (not a related problem)
+1. **Does this solve the original problem?** (not a related problem)
 2. **Would the requester accept this?** (meets their expectations)
 3. **Is the evidence documented?** (test output, logs, screenshots)
 4. **Are there any known limitations?** (if yes, document them)

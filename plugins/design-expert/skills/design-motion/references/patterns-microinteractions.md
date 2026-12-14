@@ -107,7 +107,7 @@ const item = {
 
 ---
 
-## CHECKLIST: Micro-Interactions
+## Checklist: Micro-Interactions
 
 - [ ] Subtle hover effects
 - [ ] Spring-based animations

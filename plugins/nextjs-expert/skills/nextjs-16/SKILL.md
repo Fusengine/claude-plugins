@@ -21,7 +21,7 @@ Production-ready React framework with Server Components, streaming, and Turbopac
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing routes, components, and patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest Next.js 16 docs via Context7/Exa

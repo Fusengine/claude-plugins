@@ -20,7 +20,7 @@ Framework-agnostic: use React, Vue, Svelte, Solid, and more in the same Astro pr
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing integrations and astro.config.ts
 2. **fuse-ai-pilot:research-expert** - Verify latest integration docs via Context7/Exa

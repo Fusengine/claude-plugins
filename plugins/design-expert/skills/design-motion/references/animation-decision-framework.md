@@ -1,7 +1,7 @@
 ---
 name: animation-decision-framework
-description: The 4-question gate to answer BEFORE writing any animation — should it exist, what purpose, what easing, what duration
-when-to-use: Before adding ANY animation. Run every candidate motion through this gate first.
+description: The 4-question gate to answer before writing any animation — should it exist, what purpose, what easing, what duration
+when-to-use: Before adding any animation. Run every candidate motion through this gate first.
 keywords: decision, framework, gate, frequency, purpose, easing, duration, taste, when-not-to-animate
 priority: high
 related: motion-tokens.md, motion-physics.md, reduced-motion.md
@@ -11,7 +11,7 @@ related: motion-tokens.md, motion-physics.md, reduced-motion.md
 
 Adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) (`review-animations/STANDARDS.md`, `emil-design-eng/SKILL.md`). Distilled from Emil Kowalski's design-engineering philosophy ([animations.dev](https://animations.dev/)).
 
-Run EVERY candidate animation through these four questions, in order, before writing a line of motion code. Most "let's animate this" ideas die at question 1 — that is the point. Taste is knowing what *not* to animate.
+Run every candidate animation through these four questions, in order, before writing a line of motion code. Most "let's animate this" ideas die at question 1 — that is the point. Taste is knowing what *not* to animate.
 
 ## 1. Should this animate at all?
 

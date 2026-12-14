@@ -68,7 +68,7 @@ template: title-action / paragraph duo, one visual piece, three icon columns.
 Source: https://stripe.com/fr for the survey, https://stripe.com for the English copy (Next.js, compiled `mkt-ssr-statics` sheets, `--hds-*`
 tokens).
 
-**The palette is KEPT, unlike the four other references added at the same time**
+**The palette is kept, unlike the four other references added at the same time**
 (`mosa-recode`, `stash-recode`, `parley-recode`, `dispatch-recode`), which change theirs.
 Explicit decision by the owner: the source's multi-hue gradient system is precisely what
 this reference brings to the corpus, and it does not survive a substitution of hues. Every

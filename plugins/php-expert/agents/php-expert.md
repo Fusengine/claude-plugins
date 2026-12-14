@@ -1,6 +1,6 @@
 ---
 name: php-expert
-description: "Use when: composer.json present WITHOUT an artisan file. Do NOT use for: Laravel apps (composer.json + artisan → laravel-expert), frontend (framework experts)."
+description: "Use when: composer.json present without an artisan file. Do not use for: Laravel apps (composer.json + artisan → laravel-expert), frontend (framework experts)."
 model: sonnet
 effort: medium
 color: purple

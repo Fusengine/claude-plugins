@@ -25,7 +25,7 @@ import { PrismaPg } from '@prisma/adapter-pg' // ❌ Node driver in bundle!
  * @returns Promise<User[]>
  */
 export async function getData() {
-  // This bundles Prisma in client code - VERY BAD!
+  // This bundles Prisma in client code - very bad!
   const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) })
   return await prisma.user.findMany()
 }

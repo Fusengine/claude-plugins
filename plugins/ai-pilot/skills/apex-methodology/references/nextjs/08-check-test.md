@@ -1,7 +1,7 @@
 ---
 name: 08-check-test
 description: Run and verify all Next.js tests pass
-prev_step: references/nextjs/07-add-test.md
+prev_step: references/nextjs/06-fix-issue.md
 next_step: references/nextjs/09-create-pr.md
 ---
 

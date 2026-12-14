@@ -47,7 +47,7 @@ hooks:
 | Pattern | Matches |
 |---------|---------|
 | `Write` | Write tool only |
-| `Write\|Edit` | Write OR Edit |
+| `Write\|Edit` | Write or Edit |
 | `Read` | Read tool only |
 | `Bash` | Bash tool only |
 
@@ -103,7 +103,7 @@ PostToolUse:
 
 ## Best Practices
 
-| DO | DON'T |
+| Do | Don't |
 |----|-------|
 | Use `$CLAUDE_PLUGIN_ROOT` | Hard-code paths |
 | Keep scripts fast | Long-running validations |

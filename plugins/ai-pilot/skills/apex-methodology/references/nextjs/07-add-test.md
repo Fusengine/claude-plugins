@@ -1,8 +1,8 @@
 ---
 name: 07-add-test
 description: Write tests for Next.js features using Vitest and Playwright
-prev_step: references/nextjs/06-fix-issue.md
-next_step: references/nextjs/08-check-test.md
+prev_step: references/nextjs/02-features-plan.md
+next_step: references/nextjs/03-execution.md
 ---
 
 # 07 - Add Test (Next.js)
@@ -11,7 +11,7 @@ next_step: references/nextjs/08-check-test.md
 
 ## When to Use
 
-- After implementation complete
+- First step of Execute: the failing test before the code (RED)
 - Before creating PR
 - When fixing bugs (TDD approach)
 
@@ -292,4 +292,4 @@ Phase: `add-test`. `.claude/apex/task.json` is read-only for agents and the lead
 
 ## Next Phase
 
-Proceed to `08-check-test.md`
+Proceed to `03-execution.md` (write the code that passes, GREEN)

@@ -1,6 +1,6 @@
 ---
 name: php-ecosystem-reference
-description: Use when picking a non-Laravel PHP tool — Symfony components, API Platform, or Slim — and routing to implementation. Do NOT use for Laravel (laravel-expert).
+description: Use when picking a non-Laravel PHP tool — Symfony components, API Platform, or Slim — and routing to implementation. Do not use for Laravel (laravel-expert).
 versions:
   api-platform: "5.0"
   slim: "4.16"
@@ -55,7 +55,7 @@ This skill orients; the research agent supplies verified specifics before any co
 ## Critical Rules
 
 1. **Orientation only** - Never present ecosystem details as authoritative; the research agent verifies before code.
-2. **Standalone ≠ framework** - Symfony components run WITHOUT the Symfony framework; `composer require symfony/console` is enough.
+2. **Standalone ≠ framework** - Symfony components run without the Symfony framework; `composer require symfony/console` is enough.
 3. **HttpFoundation is not PSR-7** - Symfony's HTTP model differs from PSR-7; bridge via `symfony/psr-http-message-bridge` ([[php-http-psr]]).
 4. **Laravel is out of scope** - Any Laravel task routes to `laravel-expert`.
 5. **No deep Symfony expert exists** - For full-stack Symfony depth, tell the user explicitly rather than improvising.

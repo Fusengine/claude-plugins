@@ -39,7 +39,7 @@ Memoize values to avoid recomputation on every render.
 |----------|-----------|
 | Truly expensive computations | >100ms measured |
 | Stable references for React.memo | Only if child is memoized |
-| Large array filter/sort | >5000 items AND profiled as slow |
+| Large array filter/sort | >5000 items and profiled as slow |
 
 **Rule**: Profile first. If computation takes <50ms, skip `useMemo`.
 

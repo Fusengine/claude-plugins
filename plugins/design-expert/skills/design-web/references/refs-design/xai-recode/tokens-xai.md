@@ -422,7 +422,7 @@ pill, separated by a hairline. The whole procedure comes down to
 needing to be sized. Measured at 138×36.
 
 **The footer has nine categories across five columns.** Each column is a
-`flex flex-col gap-10` containing one OR two stacked categories — hence
+`flex flex-col gap-10` containing one or two stacked categories — hence
 the two uneven rows, and the fact that "Solutions" has no neighbor below
 it. Reproducing a grid of nine equal columns gives a footer twice too
 wide; a grid of five columns with one category each loses four of them.

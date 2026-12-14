@@ -12,7 +12,7 @@ related: dials.md, reference-board.md, templates/look.md, bans.md
 ## Overview
 
 Mirrors `fuse-design:design-method` SKILL.md §Gate 0. It is a **present/absent check**:
-every field below exists in `.motion/look.md`, in writing, AND the owner approved it in
+every field below exists in `.motion/look.md`, in writing, and the owner approved it in
 their own message. One field missing ⇒ no scene file (`.motion/scene/*`) is written.
 
 G0 is an owner step, **not enforced by the harness yet**: the `motion` scope gates G1/G2
@@ -31,7 +31,7 @@ Brief and beat map (`motion-method`) come first. Then:
 | 2 | Challenger locks the tone blind | One sketch + its tone, quote kept for look.md |
 | 3 | Reference board for the locked tone | `.motion/refs/board.png` + `refs.md` ([reference-board.md](reference-board.md)) |
 | 4 | look.md + 3 key frames | Every field of [templates/look.md](templates/look.md); key frames in words with px and grid positions |
-| 5 | Owner sees the key frames, STOP | Paths of look.md + board shown; owner approves in their own message |
+| 5 | Owner sees the key frames, stop | Paths of look.md + board shown; owner approves in their own message |
 | 6 | Scene code | Only now may a file under `.motion/scene/` exist |
 
 **Hard rule:** no `.motion/scene/*` file is written before look.md and the 3 key frames
@@ -52,7 +52,7 @@ Each sketch is **text-only** (no HTML, no frames) and states:
 
 | Axis | What the sketch writes |
 |------|------------------------|
-| Tone | ONE extreme, not an adjective a competitor shares ("percussive, one word per beat, no breath until the CTA" — not "bold and modern") |
+| Tone | One extreme, not an adjective a competitor shares ("percussive, one word per beat, no breath until the CTA" — not "bold and modern") |
 | Signature device | One move the film does ≥ 2× and nobody else in its category does (e.g. the product name as a 400 px word-object that the camera pans across; every beat change is an ink↔paper inversion) |
 | Colour roles family | ink / paper / accent direction, not final values |
 | Kinetic set | The letter/word behaviours from [type-as-image.md](type-as-image.md) and the actor's jobs ([objects.md](objects.md)) |

@@ -1,7 +1,7 @@
 ---
 name: 03-execution
 description: Implement Laravel features following SOLID principles
-prev_step: references/laravel/02-features-plan.md
+prev_step: references/laravel/07-add-test.md
 next_step: references/laravel/03.5-elicit.md
 ---
 
@@ -13,7 +13,7 @@ next_step: references/laravel/03.5-elicit.md
 
 - After planning phase complete
 - When implementing the planned feature
-- Follow order: Migration -> Model -> Service -> Controller
+- Follow order: Failing test -> Migration -> Model -> Service -> Controller
 
 ---
 
@@ -302,18 +302,19 @@ final class PostResource extends JsonResource
 ## Execution Order
 
 ```text
-1. Run migration
-2. Create Enum (if needed)
-3. Create Model
-4. Create DTO
-5. Create Interface (Contracts/)
-6. Create Repository/Service
-7. Register bindings
-8. Create FormRequest
-9. Create Resource
-10. Create Controller
-11. Add routes
-12. Create Policy
+1. Write the failing tests (RED)
+2. Run migration
+3. Create Enum (if needed)
+4. Create Model
+5. Create DTO
+6. Create Interface (Contracts/)
+7. Create Repository/Service
+8. Register bindings
+9. Create FormRequest
+10. Create Resource
+11. Create Controller
+12. Add routes
+13. Create Policy
 ```
 
 ---
@@ -339,4 +340,4 @@ Phase: `execution`. `.claude/apex/task.json` is read-only for agents and the lea
 
 ## Next Phase
 
-Proceed to `04-validation.md`
+Proceed to `03.5-elicit.md`

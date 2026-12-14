@@ -51,7 +51,7 @@ actually does, for whom, with what real entities.
 | Furniture | Default (generic) form | Fix |
 |---|---|---|
 | **Generic KPI ribbon** | 4 cards: "Total Users / Revenue / Growth / Active", arrow-up icon, no context | use the product's real entities and the metric that actually matters to this user role first — not a demo-template quartet picked for symmetry |
-| **Marketing triad reused in-app** | the 3-feature-card block from the landing page pasted into the app shell (onboarding, empty states) | write for the state the user is actually in — what to do next with THIS data, not a restated value prop |
+| **Marketing triad reused in-app** | the 3-feature-card block from the landing page pasted into the app shell (onboarding, empty states) | write for the state the user is actually in — what to do next with this data, not a restated value prop |
 | **Cookie-cutter empty state** | centered icon + "No data yet" + generic "Get started" CTA, identical across every list/table in the app | name the actual object type and the actual first action ("No invoices yet — create one from a quote" beats "No data yet") |
 | **Undifferentiated settings list** | a flat list of `Switch` rows with no grouping logic, generic labels ("Notifications", "Preferences") | group by the domain's real concerns, label with the actual behavior each toggle controls |
 | **Generic nav vocabulary** | sidebar reading `Dashboard / Analytics / Settings / Team` with zero product-specific terms | use the product's actual object names where they exist (e.g. "Deals" not "Records", "Shipments" not "Items") |

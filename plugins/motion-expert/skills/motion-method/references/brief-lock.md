@@ -22,13 +22,13 @@ The six-block shape below is the one every prompt on prompt-motion.com (the owne
 | Block | Contains | Gate / stage |
 |-------|----------|--------------|
 | **`<inputs>`** | What to ask the owner — each with an explicit **default if skipped** (message, genre, product visuals, a royalty-free track ~120 BPM or none, accent, brand mark) | Stage 1 (this file) |
-| **`<direction>`** | Format WxH, fps, duration, loop?, film type (**cut-based edit** or **one continuous object**), the look summary (ink / paper / one accent, font, the actor, objects, 3D intent), ONE transition curve, **Banned** = pointer to `motion-craft` → anti-slop-video | Feeds G0 (`look.md` wins on conflict) |
+| **`<direction>`** | Format WxH, fps, duration, loop?, film type (**cut-based edit** or **one continuous object**), the look summary (ink / paper / one accent, font, the actor, objects, 3D intent), one transition curve, **Banned** = pointer to `motion-craft` → anti-slop-video | Feeds G0 (`look.md` wins on conflict) |
 | **`<structure>`** | BPM, bars or beats counted, **"something happens on every beat"** (≤ 0.75 s gesture-free, CTA still ≤ 1.2 s), and the **ordered state chain** written with arrows (`hook word → slam → split → actor floods → … → CTA`); the key action lands on the drop | Becomes the beat map (stage 2) |
 | **`<build>`** | Numbered technical steps: classic-script scene with pure `seek(t)`, closed-form springs summed per retarget, beat grid measured from the song, stills one per beat, master subframes | Points to `motion-render`; no restating |
 | **`<gotchas>`** | Known failure modes for this film (text swapping inside a morphing container, no `will-change` on scaled layers, floods past the corners, loop velocity) | Prevents pops/smears (`motion-craft` → continuous-take) |
-| **`<start>`** | "Ask the inputs → show the state list on the beat grid → STOP" — no code before it | **= G0**: the state list and look.md are what the owner approves before any scene code |
+| **`<start>`** | "Ask the inputs → show the state list on the beat grid → stop" — no code before it | **= G0**: the state list and look.md are what the owner approves before any scene code |
 
-Plus the plugin's own fields, kept in `<inputs>` / `<direction>`: **`genre: ad | demo`**, audience, ONE-sentence message, named reference style, surfaces + byte budgets, sensitive-data list, facts file.
+Plus the plugin's own fields, kept in `<inputs>` / `<direction>`: **`genre: ad | demo`**, audience, one-sentence message, named reference style, surfaces + byte budgets, sensitive-data list, facts file.
 
 The `<direction>` look line is a summary; the locked visual system lives in `.motion/look.md` (G0, `motion-art-direction`) and wins on conflict.
 
@@ -39,7 +39,7 @@ The `<direction>` look line is a summary; the locked visual system lives in `.mo
 | Genre | Viewer | Consequence |
 |-------|--------|-------------|
 | `demo` (default for README/landing) | Chose to watch | Pipeline as written |
-| `ad` (paid/social spot) | Scrolling, will skip | Apply [ad-genre.md](ad-genre.md): hook (0-3 s, the pain in their words) → pain → solution → ONE CTA, tempo grid; owner confirms the message |
+| `ad` (paid/social spot) | Scrolling, will skip | Apply [ad-genre.md](ad-genre.md): hook (0-3 s, the pain in their words) → pain → solution → one CTA, tempo grid; owner confirms the message |
 
 ---
 
@@ -48,10 +48,10 @@ The `<direction>` look line is a summary; the locked visual system lives in `.mo
 | Input | Typical default if skipped |
 |-------|----------------------------|
 | Genre | `demo` for README/landing surfaces; `ad` for any paid or social-feed surface |
-| Message (ONE sentence) | None — ask; it cannot be defaulted |
+| Message (one sentence) | None — ask; it cannot be defaulted |
 | Reference style | None — ask with 2-3 named options ([reference-styles.md](reference-styles.md)) |
 | Product visuals | Real screenshots captured by `motion-assets` |
-| Music | `ad` and any surface where sound plays: the agent **sources the track itself** — 3 royalty-free candidates matching the tone, license page checked, offered as ONE pick question (`motion-render` audio.md "Sourcing"); never ask the owner to find one. Silent cut on a 120 BPM grid only when the owner says "no music" or every surface is muted-only (README GIF). Never a track without a license; its beat grid is measured |
+| Music | `ad` and any surface where sound plays: the agent **sources the track itself** — 3 royalty-free candidates matching the tone, license page checked, offered as one pick question (`motion-render` audio.md "Sourcing"); never ask the owner to find one. Silent cut on a 120 BPM grid only when the owner says "no music" or every surface is muted-only (README GIF). Never a track without a license; its beat grid is measured |
 | Logo / wordmark | Product name set in the brief's font |
 | Accent | The product's own primary color from its tokens |
 
@@ -104,10 +104,10 @@ Locked when every section is filled (or defaulted and marked) and the owner has 
 
 | Mistake | Fix |
 |---------|-----|
-| "Show everything the product does" | ONE message; other features become another film |
+| "Show everything the product does" | One message; other features become another film |
 | Style "clean, modern, premium" | A named reference the owner can open |
 | Input skipped, value invented silently | Use the declared default and mark it |
-| A different curve per transition | ONE transition curve + duration in `<direction>` |
+| A different curve per transition | One transition curve + duration in `<direction>` |
 | `<structure>` lists scenes but no beats | BPM, beat count, the state chain with arrows, a gesture on every beat |
 | Asking five questions at once | Ask the highest-leverage one |
 | Ad brief locked by the agent, scene started | Owner confirms message, then G0 |

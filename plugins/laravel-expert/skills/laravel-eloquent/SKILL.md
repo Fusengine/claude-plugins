@@ -24,7 +24,7 @@ aggregates, batch operations, and query debugging/performance.
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Inspect existing models, mixed property/attribute usage
 2. **fuse-ai-pilot:research-expert** - Verify Laravel 13 Eloquent + Attributes docs via Context7
@@ -38,7 +38,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 Laravel 13 promotes **PHP 8.3 Attributes** as the primary metadata mechanism on Eloquent models. Legacy properties (`$fillable`, `$hidden`, ...) remain supported for backward compatibility but should not be mixed with their attribute counterparts.
 
-| Feature | Attribute (L13 MAIN) | Legacy property |
+| Feature | Attribute (L13 main) | Legacy property |
 |---------|---------------------|-----------------|
 | Table name | `#[Table('users')]` | `protected $table` |
 | Mass assignment | `#[Fillable([...])]` | `protected $fillable` |
@@ -57,7 +57,7 @@ Laravel 13 promotes **PHP 8.3 Attributes** as the primary metadata mechanism on 
 ## Critical Rules
 
 1. **Attributes are the source of truth** - Use `#[Fillable]`, `#[Hidden]`, `#[Table]` on new code (casts stay in `casts()`)
-2. **Never mix attribute + property** for the same concern (`#[Fillable]` AND `$fillable`)
+2. **Never mix attribute + property** for the same concern (`#[Fillable]` and `$fillable`)
 3. **Eager load relationships** - Prevent N+1 queries with `with()`
 4. **No `new static()` / `new Model()` inside the model's own `boot()` / trait `boot*()`** - Throws `LogicException` in L13 (nested booting disallowed)
 5. **Use factories** in tests - Never hardcode test data
@@ -105,7 +105,7 @@ app/Models/
 
 ## Quick Reference
 
-### Attribute-based Model (L13 MAIN)
+### Attribute-based Model (L13 main)
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\{Table, Fillable, Hidden};

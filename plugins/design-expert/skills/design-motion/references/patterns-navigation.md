@@ -127,7 +127,7 @@ ESTABLISHED PATTERNS:
 
 ---
 
-## CHECKLIST: Navigation Patterns
+## Checklist: Navigation Patterns
 
 - [ ] Responsive behavior (desktop/mobile)
 - [ ] Clear current page indicator

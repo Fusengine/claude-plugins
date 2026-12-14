@@ -2,7 +2,7 @@
 name: 02-features-plan
 description: Create detailed implementation plan (APEX Phase P)
 prev_step: references/01-analyze-code.md
-next_step: references/03-execution.md
+next_step: references/07-add-test.md
 ---
 
 # 02 - Features Plan
@@ -60,8 +60,8 @@ Use TaskUpdate to track status (in_progress/completed).
 | Estimated Size | Action |
 | --- | --- |
 | Well within `FUSE_SOLID_MAX_LINES` | Single file OK |
-| Approaching `FUSE_SOLID_MAX_LINES` | Plan split points NOW |
-| Over `FUSE_SOLID_MAX_LINES` | MUST split before starting |
+| Approaching `FUSE_SOLID_MAX_LINES` | Plan split points now |
+| Over `FUSE_SOLID_MAX_LINES` | Must split before starting |
 
 ### Split Strategy
 
@@ -78,7 +78,7 @@ Large feature → Split into:
 
 ## Interface-First Design
 
-### Create Interfaces FIRST
+### Create Interfaces First
 
 Define contracts before implementation:
 
@@ -96,7 +96,7 @@ Paths per language: rule `04-solid-dry-rules`, then the stack's SOLID skill.
 ```text
 ✅ In the module that uses it; in the shared folder when several do
 ❌ Never in component/implementation files
-❌ NEVER inline in implementation
+❌ Never inline in implementation
 ```
 
 ---
@@ -107,17 +107,19 @@ Paths per language: rule `04-solid-dry-rules`, then the stack's SOLID skill.
 
 ```text
 1. Interfaces/Types (no dependencies)
-2. Constants/Config (no dependencies)
-3. Utilities (depends on types)
-4. Business logic (depends on types, utils)
-5. UI/Controllers (depends on all above)
-6. Tests (depends on implementation)
+2. Tests first (RED) (depends on types)
+3. Constants/Config (no dependencies)
+4. Utilities (depends on types)
+5. Business logic (depends on types, utils)
+6. UI/Controllers (depends on all above)
 ```
 
 ### Dependency Graph
 
 ```text
 interfaces/types
+    ↓
+tests first (RED)
     ↓
 constants
     ↓
@@ -126,8 +128,6 @@ utils ←→ validators
 business logic
     ↓
 UI/Controllers
-    ↓
-tests
 ```
 
 ---
@@ -138,7 +138,7 @@ tests
 
 ```text
 □ Complex logic requiring more than `FUSE_SOLID_MAX_LINES`?
-   → Plan split NOW
+   → Plan split now
 
 □ Multiple external dependencies?
    → Verify compatibility
@@ -172,14 +172,14 @@ tests
 ### 1. Interfaces (~20 lines)
 - [ ] Create [interfaces location]/feature.[ext]
 
-### 2. Utilities (~40 lines)
+### 2. Tests first (RED) (~50 lines)
+- [ ] Create [tests location]/feature.test.[ext]
+
+### 3. Utilities (~40 lines)
 - [ ] Create [utils location]/feature-utils.[ext]
 
-### 3. Main Logic (~70 lines)
+### 4. Main Logic (~70 lines)
 - [ ] Create [main location]/Feature.[ext]
-
-### 4. Tests (~50 lines)
-- [ ] Create [tests location]/feature.test.[ext]
 
 ## File Structure
 [project structure visualization]
@@ -197,7 +197,7 @@ tests
 ```text
 □ TaskCreate plan created
 □ Every task fits within `FUSE_SOLID_MAX_LINES`
-□ Interfaces planned FIRST
+□ Interfaces planned first
 □ File splits pre-planned
 □ Dependencies mapped
 □ Risks identified
@@ -214,4 +214,4 @@ Phase: `features-plan`. `.claude/apex/task.json` is read-only for agents and the
 
 ## Next Phase
 
-→ Proceed to `03-execution.md`
+→ Proceed to `07-add-test.md` (write the failing test, RED)

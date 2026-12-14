@@ -1,7 +1,7 @@
 ---
 name: premium-patterns
-description: "Ten section-level visual devices measured on shipped Framer/Webflow sites — one technique each, applied INSIDE one section. Not a page skeleton, not a sector lookup, and not a source of macrostructure or body order."
-when-to-use: "During component generation, once the hero treatment AND the body sequence are already picked — to give one already-planned section a measured craft treatment."
+description: "Ten section-level visual devices measured on shipped Framer/Webflow sites — one technique each, applied inside one section. Not a page skeleton, not a sector lookup, and not a source of macrostructure or body order."
+when-to-use: "During component generation, once the hero treatment and the body sequence are already picked — to give one already-planned section a measured craft treatment."
 keywords: patterns, section-device, craft, surface, substance-floor
 priority: high
 related: ../layout-discipline.md, ../ui-visual-design.md, ../../../design-method/references/macrostructure-bank.md, ../../../design-method/references/body-sequence-bank.md, ../../../design-method/references/register/brand.md
@@ -50,8 +50,8 @@ ban and it is unchanged. Read the values here; do not go back to the source.
 
 1. Confirm the hero treatment and body sequence are already decided
    (`../../../design-method/SKILL.md`, Pass 1). This file supplies neither.
-2. Identify the ONE already-planned section that needs a craft treatment.
-3. Read ONE `description.md`. Apply its device to that section only.
+2. Identify the one already-planned section that needs a craft treatment.
+3. Read one `description.md`. Apply its device to that section only.
 4. Run the section against the Body Substance Floor below — a device wrapped
    around generic copy is decorated slop, not solved slop.
 5. Numeric limits stay with `../layout-discipline.md` (hero caps, eyebrow cap,
@@ -68,7 +68,7 @@ device per section, at most.
 | # | Path | Device (one per file) |
 |---|------|------------------------|
 | 01 | `01-numbered-services/description.md` | Bracketed `[01]` index rows + hover image reveal |
-| 02 | `02-alternating-sections/description.md` | Hard-cut background change at ONE boundary, inside the locked theme — never a light/dark flip — + sub-5% dot-grid watermark |
+| 02 | `02-alternating-sections/description.md` | Hard-cut background change at one boundary, inside the locked theme — never a light/dark flip — + sub-5% dot-grid watermark |
 | 03 | `03-hero-badge-inline/description.md` | Pill badge and icon set inline in the H1 text flow |
 | 04 | `04-bento-grid/description.md` | Asymmetric bento cell mix (2x2 / 2x1 / 1x1) |
 | 05 | `05-fullbleed-hero/description.md` | Oversized low-opacity wordmark watermark + hue-tinted image overlay |
@@ -78,7 +78,7 @@ device per section, at most.
 | 09 | `09-tabs-image-swap/description.md` | Pill-in-pill tab bar crossfading a paired image + text |
 | 10 | `10-accordion-carousel/description.md` | Single-open accordion; horizontal snap carousel with peeking card |
 
-### Illustrative Examples (NOT a sector lookup — cross-pollinate deliberately)
+### Illustrative Examples (not a sector lookup — cross-pollinate deliberately)
 
 The "Historically common" column shows what has been reached for by default in
 each sector — that is precisely the convergence risk, not a recommendation.
@@ -124,7 +124,7 @@ still fails.
 
 ### Relief is not inversion — arbitration with pre-flight check 3
 
-This file used to offer "ONE inverted band" as the cure for a flat page, while
+This file used to offer "one inverted band" as the cure for a flat page, while
 `../../../design-review/references/pre-flight-checklist.md` check 3 failed **any**
 section that inverted. Two rules, one page, opposite verdicts — and check 3
 always won, because only it blocks mechanically. Both were adjusted on a count
@@ -180,9 +180,9 @@ a mandatory 3-level shadow on every card reads as a framework default.
 
 | Failure | Why it fails | Ways out (pick one, deliberately) |
 |---------|--------------|-----------------------------------|
-| Every section on the same background with no other relief device | The page reads as one undifferentiated column | ONE section whose background departs from the base **without leaving the theme** — a tint, a gradient, a full-bleed image section, a drawn pattern; or per-section vertical padding rhythm (`body-sequence-bank.md` rule 2); or a rule or motif crossing section boundaries. **Never a theme inversion** — see below |
+| Every section on the same background with no other relief device | The page reads as one undifferentiated column | One section whose background departs from the base **without leaving the theme** — a tint, a gradient, a full-bleed image section, a drawn pattern; or per-section vertical padding rhythm (`body-sequence-bank.md` rule 2); or a rule or motif crossing section boundaries. **Never a theme inversion** — see below |
 | Display headline sized like body copy (register `brand`) | No focal block — `../layout-discipline.md` §9 fails | Scale the display type, or give the viewport its focal block another way (image, number, full-bleed panel). `../layout-discipline.md` §1 owns the hero numbers, not this file. Register `product` is exempt |
-| Cards with no border AND no tint AND no elevation AND no image | The card is invisible; the grid reads as loose text | Any ONE of border, tint, elevation, image. Not all four, and not a mandatory 3-level shadow scale |
+| Cards with no border and no tint and no elevation and no image | The card is invisible; the grid reads as loose text | Any one of border, tint, elevation, image. Not all four, and not a mandatory 3-level shadow scale |
 | A raw `<ul>` of more than 5 service items | Already a `../layout-discipline.md` §7 fail | Numbered rows (01), accordion (10), tabs (09), 2-col split, scroll-snap pills |
 | A closing CTA that restates the hero verbatim | The page ends with nothing new | Give the closing ask its own device (07, 05) or its own content — a form, a real availability, a named next step |
 | Any device applied to generic/unsourced copy | See Body Substance Floor | Fix the copy; the device is not the problem |

@@ -2,7 +2,7 @@
 name: 06-fix-issue
 description: Handle React issues found during review or testing
 prev_step: references/react/05-review.md
-next_step: references/react/07-add-test.md
+next_step: references/react/08-check-test.md
 ---
 
 # 06 - Fix Issue (React/Vite)
@@ -197,7 +197,7 @@ test(Button): fix async assertion
 
 ## Escalation
 
-**Attempt cap before escalation.** Diagnosis is hypothesis-driven: one candidate cause documented → one atomic fix → immediate retest. The same fix twice is forbidden; a new attempt needs a new hypothesis (fresh research first). After 3 failed cycles on the same issue, STOP and escalate with a root-cause note (what was tried, sources consulted, why each attempt failed) — do not keep trying or widen the scope to work around it. Canonical implementation: sniper's Fix Retry Loop.
+**Attempt cap before escalation.** Diagnosis is hypothesis-driven: one candidate cause documented → one atomic fix → immediate retest. The same fix twice is forbidden; a new attempt needs a new hypothesis (fresh research first). After 3 failed cycles on the same issue, stop and escalate with a root-cause note (what was tried, sources consulted, why each attempt failed) — do not keep trying or widen the scope to work around it. Canonical implementation: sniper's Fix Retry Loop.
 
 ---
 

@@ -2,7 +2,7 @@
 name: 02-features-plan
 description: Plan Laravel feature implementation
 prev_step: references/laravel/01-analyze-code.md
-next_step: references/laravel/03-execution.md
+next_step: references/laravel/07-add-test.md
 ---
 
 # 02 - Features Plan (Laravel)
@@ -43,6 +43,10 @@ Feature: User Profile API
 ```markdown
 ## Feature: [Name]
 
+### Tests first (RED)
+- [ ] Feature test for API endpoints
+- [ ] Unit test for Service
+
 ### Database Layer
 - [ ] Create migration for [table]
 - [ ] Update Model with relations/casts
@@ -60,10 +64,6 @@ Feature: User Profile API
 ### Authorization
 - [ ] Create [Feature]Policy
 - [ ] Register in AuthServiceProvider
-
-### Tests
-- [ ] Feature test for API endpoints
-- [ ] Unit test for Service
 ```
 
 ---
@@ -160,27 +160,27 @@ php artisan make:policy PostPolicy --model=Post
 ### Feature: Blog Posts API
 
 ```markdown
-### Phase 1: Database
+### Phase 1: Tests first (RED)
+- [ ] PostControllerTest (CRUD operations)
+- [ ] PostServiceTest (business logic)
+
+### Phase 2: Database
 - [ ] Migration: posts table
   - id, user_id, title, slug, content, status, published_at
 - [ ] Model: Post with User relation
 
-### Phase 2: Business Logic
+### Phase 3: Business Logic
 - [ ] CreatePostDTO (title, content, status)
 - [ ] PostService (create, update, publish)
 
-### Phase 3: HTTP Layer
+### Phase 4: HTTP Layer
 - [ ] PostController (index, store, show, update, destroy)
 - [ ] StorePostRequest (title required, content required)
 - [ ] UpdatePostRequest (title optional, content optional)
 - [ ] PostResource (id, title, author, created_at)
 
-### Phase 4: Authorization
+### Phase 5: Authorization
 - [ ] PostPolicy (create, update, delete)
-
-### Phase 5: Tests
-- [ ] PostControllerTest (CRUD operations)
-- [ ] PostServiceTest (business logic)
 
 Estimated files: 10
 Estimated lines: ~400 total
@@ -230,4 +230,4 @@ Phase: `features-plan`. `.claude/apex/task.json` is read-only for agents and the
 
 ## Next Phase
 
-Proceed to `03-execution.md`
+Proceed to `07-add-test.md` (write the failing test, RED)

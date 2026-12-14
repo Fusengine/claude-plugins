@@ -1,7 +1,7 @@
 ---
 name: 08-check-test
 description: Run and verify all Swift tests pass
-prev_step: references/swift/07-add-test.md
+prev_step: references/swift/06-fix-issue.md
 next_step: references/swift/09-create-pr.md
 ---
 

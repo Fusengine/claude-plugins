@@ -11,7 +11,7 @@ related: sector-palettes.md, typography-pairs.md
 
 ## Purpose
 
-The identity brief captures project context to generate a unique visual identity. Run this BEFORE any design work.
+The identity brief captures project context to generate a unique visual identity. Run this before any design work.
 
 ## Questionnaire
 

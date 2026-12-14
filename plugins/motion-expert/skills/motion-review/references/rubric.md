@@ -1,7 +1,7 @@
 ---
 name: rubric
-description: The 9-criterion film rubric (hook, one-idea, motion-behaviours, tempo-grid, cta-hold, accent, legibility-phone, sound-off, look-consistency) with 1/5/10 anchors, genre rules (ad|demo), the PASS threshold, and optional audio checks — flatness (value contrast, display type, type scale, centering, full bleed) is NOT scored, it is hard-fail F2-F10
-when-to-use: Scoring a draft or master — only AFTER the one-sentence message restatement is written and the hard-fails are checked
+description: The 9-criterion film rubric (hook, one-idea, motion-behaviours, tempo-grid, cta-hold, accent, legibility-phone, sound-off, look-consistency) with 1/5/10 anchors, genre rules (ad|demo), the PASS threshold, and optional audio checks — flatness (value contrast, display type, type scale, centering, full bleed) is not scored, it is hard-fail F2-F10
+when-to-use: Scoring a draft or master — only after the one-sentence message restatement is written and the hard-fails are checked
 keywords: rubric, criteria, score, anchors, pass threshold, hook, tempo grid, cta, accent, phone, sound-off, look.md, genre, motion behaviours
 priority: high
 related: hard-fails.md, review-pack.md, symptom-cause.md, verdict-format.md

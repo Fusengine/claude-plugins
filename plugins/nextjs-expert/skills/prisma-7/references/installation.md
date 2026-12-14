@@ -44,8 +44,8 @@ Creates:
 ```prisma
 // prisma/schema.prisma
 generator client {
-  provider = "prisma-client"           // NOT prisma-client-js (v7 change)
-  output   = "../src/generated/prisma" // REQUIRED in v7 (output path)
+  provider = "prisma-client"           // not prisma-client-js (v7 change)
+  output   = "../src/generated/prisma" // required in v7 (output path)
 }
 
 datasource db {

@@ -26,10 +26,10 @@ The security-expert agent reports; it never fixes the audited project. Severity 
 
 ### Mandatory Rules
 
-1. **NEVER skip DETECT** - Wrong stack = wrong patterns
-2. **ALWAYS research CVEs** before scanning
+1. **Never skip DETECT** - Wrong stack = wrong patterns
+2. **Always research CVEs** before scanning
 3. **SCAN all categories** - XSS, SQLi, RCE, SSRF, secrets, agent configuration when present
-4. **NEVER skip VERIFY** - Only confidence ≥ 8 with an exploit scenario is reported
+4. **Never skip VERIFY** - Only confidence ≥ 8 with an exploit scenario is reported
 5. **HANDOFF, never fix** - The agent writes only its report; remediation goes through the caller (domain expert, then sniper)
 
 ### Integration with Main APEX

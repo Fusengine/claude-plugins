@@ -11,14 +11,14 @@ related-skills: motion-art-direction, motion-craft, motion-assets, motion-render
 <objective>
 The pipeline owner for every fuse-motion film. It turns a request ("make a 15 s launch video") into a locked brief at `.motion/brief.md` with `genre: ad | demo`, a timed beat map whose beats sum to the film's DURATION, an owner-approved art direction (G0: `.motion/refs/board.png` + `.motion/look.md`), and a staged render path — stills, draft, master — with an owner gate between each stage.
 
-The other skills point here for order and gates: `motion-art-direction` locks the visual system before any scene code, `motion-craft` decides how each beat looks and moves, `motion-assets` supplies the real screenshots, `motion-render` produces the frames and files, `motion-review` judges them. This skill decides WHEN each of them runs and WHEN to stop.
+The other skills point here for order and gates: `motion-art-direction` locks the visual system before any scene code, `motion-craft` decides how each beat looks and moves, `motion-assets` supplies the real screenshots, `motion-render` produces the frames and files, `motion-review` judges them. This skill decides when each of them runs and when to stop.
 
 Gates G1 (stills → draft) and G2 (draft → master) are owner approvals. They are enforced by the harness `motion` scope (`hooks/hooks.json`) and specified in `references/stage-gates.md`: draft and master renders are denied until the owner types `MOTION-APPROVE stills|draft <code>`. The agent still stops at each gate on its own. G0 (board + `look.md`, before scene code) is an owner step, not a harness gate: the agent stops and waits, never self-approves.
 </objective>
 
 # Motion Method
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 | Step | Who | What |
 |------|-----|------|
@@ -35,13 +35,13 @@ Gates G1 (stills → draft) and G2 (draft → master) are owner approvals. They 
 
 | Stage | Output | Stop? |
 |-------|--------|-------|
-| 1 Brief lock | `.motion/brief.md` — `genre: ad` or `demo`, `<inputs>` (with defaults), `<direction>`, `<structure>`, `<build>`, `<gotchas>`, `<start>` | Ask ONE question if an input has no default; `genre: ad` → owner confirms the message |
+| 1 Brief lock | `.motion/brief.md` — `genre: ad` or `demo`, `<inputs>` (with defaults), `<direction>`, `<structure>`, `<build>`, `<gotchas>`, `<start>` | Ask one question if an input has no default; `genre: ad` → owner confirms the message |
 | 2 Beat map | `.motion/beats.md` — one row per beat (0.5-1 s), its primary gesture, details, words, 3D reason; DURATION = sum of beats; ≤ 0.75 s gesture-free, CTA still ≤ 1.2 s, ≥ 1 beat change/s; key action on the drop | — |
-| 2b G0 art direction | brief → 3 text sketches (tone candidates) → `fuse-ai-pilot:challenger` locks the tone blind → reference board → `.motion/look.md` (dials) + 3 key frames → owner sees the key frames → scene code (`motion-art-direction`) | **STOP — G0**, owner approves; never self-approve |
+| 2b G0 art direction | brief → 3 text sketches (tone candidates) → `fuse-ai-pilot:challenger` locks the tone blind → reference board → `.motion/look.md` (dials) + 3 key frames → owner sees the key frames → scene code (`motion-art-direction`) | **Stop — G0**, owner approves; never self-approve |
 | 3 Assets | real screenshots + `.motion/assets.json` (see `motion-assets`) | — |
 | 4 Scene | Built from the `motion-art-direction` templates first — cut-rhythm, composition-grid, kinetic-type, objects.md — then `motion-render` for seek/capture/encode only (`window.seek(t)` / DURATION / FPS, `?t=` and `?capture`) | — |
-| 5 `--stage stills` (default) | one still per beat + contact sheet | **STOP — G1** |
-| 6 `--stage draft` (540p) | draft mp4 → `motion-critic` (≤2 fix rounds) | **STOP — G2** |
+| 5 `--stage stills` (default) | one still per beat + contact sheet | **Stop — G1** |
+| 6 `--stage draft` (540p) | draft mp4 → `motion-critic` (≤2 fix rounds) | **Stop — G2** |
 | 7 `--stage master` | master file, verified with ffprobe + frame diff vs approved stills | — |
 | 8 Validate | sniper on scripts, challenger on the "done" claim | — |
 
@@ -55,7 +55,7 @@ Gates G1 (stills → draft) and G2 (draft → master) are owner approvals. They 
 4. **Facts on screen come from a facts file only** — no invented feature, metric, or UI state.
 5. **DURATION = sum of beats** — the scene's DURATION constant is derived from `beats.md`, never typed separately.
 6. **Omitted `--stage` means `stills`** — the pipeline never jumps to draft or master by default.
-7. **Stop at G1 and G2, never lean on the deny** — the harness enforces both; the owner approves by typing `MOTION-APPROVE`, never the agent. `.motion/project.json` is owner-managed: if missing before the first draft, STOP and give the owner its content (see [stage-gates.md](references/stage-gates.md)).
+7. **Stop at G1 and G2, never lean on the deny** — the harness enforces both; the owner approves by typing `MOTION-APPROVE`, never the agent. `.motion/project.json` is owner-managed: if missing before the first draft, stop and give the owner its content (see [stage-gates.md](references/stage-gates.md)).
 8. **Continuous purposeful motion, readable, never drifting** — a gesture in progress at every moment: no span > 0.75 s without one, the final CTA still ≤ 1.2 s, a beat change every 0.5-1 s (≥ 1 per second); ≥ 0.25 s per word on screen; long copy split into more beats — never kept alive by a drift (`motion-craft` → timing-holds).
 9. **The scene step routes through `motion-art-direction` templates first** — composition-grid, kinetic-type, cut-rhythm; `motion-render` supplies only seek/capture/encode. Frame 0 shows the opening statement at full value; no opacity blends, no centered hero, entrances rotate (`motion-craft`).
 10. **Verify the file, not the intent** — the master is done when ffprobe and the frame diff say so, not when the render command exits 0.
@@ -89,7 +89,7 @@ Gates G1 (stills → draft) and G2 (draft → master) are owner approvals. They 
 | Topic | Reference | When to Consult |
 |-------|-----------|-----------------|
 | **Brief lock** | [brief-lock.md](references/brief-lock.md) | Stage 1 — the six blocks of the prompt-motion prompts mapped to our gates (`<start>` = G0), defaults, one still per beat, one-question rule |
-| **Ad genre** | [ad-genre.md](references/ad-genre.md) | `genre: ad` — hook (0-3 s, the pain in their words) → pain → solution → ONE CTA, 2-6 words per hero beat, tempo grid, sound-off, durations |
+| **Ad genre** | [ad-genre.md](references/ad-genre.md) | `genre: ad` — hook (0-3 s, the pain in their words) → pain → solution → one CTA, 2-6 words per hero beat, tempo grid, sound-off, durations |
 | **Reference styles** | [reference-styles.md](references/reference-styles.md) | Turning "make it premium" into a named, checkable style |
 | **Beat map** | [beat-map.md](references/beat-map.md) | Stage 2 — timing every beat, deriving DURATION |
 | **Stage gates** | [stage-gates.md](references/stage-gates.md) | G1/G2 enforcement, `project.json` contract, `MOTION-APPROVE` flow, deny messages, budget cap |

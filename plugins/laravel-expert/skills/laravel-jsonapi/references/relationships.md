@@ -69,7 +69,7 @@ GET /api/posts/1?include=author,comments
 GET /api/posts/1?include=comments.author
 ```
 
-Includes comments AND each comment's author in `included`.
+Includes comments and each comment's author in `included`.
 
 ## Eager loading
 

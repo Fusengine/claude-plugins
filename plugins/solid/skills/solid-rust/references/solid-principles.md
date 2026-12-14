@@ -53,13 +53,13 @@ Every file stays within the hook ceiling `FUSE_SOLID_MAX_LINES`. One purpose per
 
 ---
 
-## Trait Location (CRITICAL)
+## Trait Location (critical)
 
 | Scope | Location |
 |-------|----------|
 | Feature traits | `src/modules/[feature]/traits.rs` |
 | Shared traits | `src/core/traits.rs` |
-| **FORBIDDEN** | Traits in implementation files |
+| **Forbidden** | Traits in implementation files |
 
 ---
 

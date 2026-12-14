@@ -11,7 +11,7 @@ related: oklch-system.md, templates/palette-template.md
 
 ## WCAG Requirements
 
-### Level AA (Minimum - MANDATORY)
+### Level AA (Minimum - mandatory)
 
 | Element | Ratio | Example |
 |---------|-------|---------|
@@ -97,7 +97,7 @@ For secondary text (muted-foreground):
 
 ## Focus Indicators
 
-Focus rings must have 3:1 contrast against both the element AND the background:
+Focus rings must have 3:1 contrast against both the element and the background:
 
 ```css
 :focus-visible {

@@ -33,7 +33,7 @@ Read current branch from above.
 
 **If current branch is `main`, `master`, `develop`, or `production`:**
 
-BLOCK direct commits and propose a feature branch:
+Block direct commits and propose a feature branch:
 
 ```text
 🌿 Branch Protection
@@ -56,7 +56,7 @@ Options:
 ```
 
 If user accepts → execute `git checkout -b <branch>` then proceed to Step 1.
-If user declines → STOP, do not commit.
+If user declines → stop, do not commit.
 
 **If current branch already a feature branch** (e.g. `feat/*`, `fix/*`, `chore/*`, `docs/*`, `refactor/*`, `perf/*`, `test/*`, `ci/*`, `build/*`, `style/*`) → skip to Step 1 directly.
 
@@ -64,7 +64,7 @@ If user declines → STOP, do not commit.
 
 ### Step 1: Security Check
 
-BLOCK and output if secrets detected:
+Block and output if secrets detected:
 
 ```text
 🔒 Security Alert
@@ -95,8 +95,8 @@ Pattern detected: [type]
 
 Format: `type(scope): imperative description`
 
-**FORBIDDEN (NO AI SIGNATURE):**
-- NEVER add "Co-authored-by: Claude" or any AI mention
+**Forbidden (no AI signature):**
+- Never add "Co-authored-by: Claude" or any AI mention
 - Commit must appear 100% human-written
 
 ### Step 4: Propose Commit
@@ -141,13 +141,13 @@ If $ARGUMENTS provided, use as hint for the message.
 
 After step 5 succeeds, execute the `post-commit` skill (CHANGELOG + version bump only — **no tag here**, see Step 8 for why).
 
-This runs for ALL repos — the skill auto-detects the repo type internally.
+This runs for all repos — the skill auto-detects the repo type internally.
 
 **Bump range**: the skill's Step 0 block decides (single source — do not restate it here): `--no-bump` in `$ARGUMENTS` → skipped; branch already bumped with nothing new since → skipped; otherwise bumps what changed since the last bump (or since the fork point). A re-push round on the same PR never stacks a bump; a plugin changed after the first bump is never merged unbumped.
 
 ### Step 7: Auto-Release (push + PR + CI watch + merge)
 
-#### Step 7.0: Base branch + release target (every mode, on the current branch, BEFORE any push or merge)
+#### Step 7.0: Base branch + release target (every mode, on the current branch, before any push or merge)
 
 `gh pr merge --delete-branch` switches to the base branch and deletes the local feature branch, so the release target is captured here, while the branch is still checked out and not yet merged. Self-contained: it relies on no variable from another step or shell.
 
@@ -184,7 +184,7 @@ git remote -v
 ```
 
 - **Empty output → LOCAL mode.**
-  No remote at all. STOP after Step 6 — do not push, do not open a PR, do not merge.
+  No remote at all. Stop after Step 6 — do not push, do not open a PR, do not merge.
   In this mode, tag right away (see Step 8, LOCAL/DEGRADED branch): local `git tag` only, never pushed automatically.
   Output explicitly:
   ```text
@@ -203,12 +203,12 @@ git remote -v
   command -v gh        # exit 0 = gh installed
   gh auth status        # exit 0 = authenticated
   ```
-  - **`gh` missing OR `gh auth status` fails → DEGRADED mode.**
+  - **`gh` missing or `gh auth status` fails → DEGRADED mode.**
     Still push the branch (git itself doesn't need `gh`):
     ```bash
     git push -u origin <current-branch>
     ```
-    Then STOP — skip PR creation/merge/watch entirely. Never fail silently: state exactly which check failed (`gh` not installed vs. not authenticated) and print the manual commands the user must run once `gh` is available (PR create with `--body-file -` on stdin, merge with `--merge`, then the Step 8 tag sequence). Tag locally per Step 8's LOCAL/DEGRADED branch.
+    Then stop — skip PR creation/merge/watch entirely. Never fail silently: state exactly which check failed (`gh` not installed vs. not authenticated) and print the manual commands the user must run once `gh` is available (PR create with `--body-file -` on stdin, merge with `--merge`, then the Step 8 tag sequence). Tag locally per Step 8's LOCAL/DEGRADED branch.
   - **`gh` present and authenticated → FULL mode.** Proceed with steps 1-4 below.
 
   In both branches, the first push always uses `-u`: this transparently covers the case where the current branch has no upstream yet (first push sets it) and is a no-op if upstream already exists.
@@ -235,7 +235,7 @@ git remote -v
    None / <description>
    EOF
    ```
-3. **CI watch — always, `--no-merge` included** (it is what fills the report's `ci:` line; a caller looping on red CI reads it). Checks take a few seconds to register after `gh pr create`/a push — never `--watch` immediately ([cli/cli#7401](https://github.com/cli/cli/issues/7401)): poll until checks register (bounded, ~90s), THEN watch. **Never pipe** the `--watch` call itself (e.g. `| tail`): a pipe swallows the exit code.
+3. **CI watch — always, `--no-merge` included** (it is what fills the report's `ci:` line; a caller looping on red CI reads it). Checks take a few seconds to register after `gh pr create`/a push — never `--watch` immediately ([cli/cli#7401](https://github.com/cli/cli/issues/7401)): poll until checks register (bounded, ~90s), then watch. **Never pipe** the `--watch` call itself (e.g. `| tail`): a pipe swallows the exit code.
    ```bash
    pr=<pr>
    max_attempts=18   # 18 × 5s ≈ 90s
@@ -264,9 +264,9 @@ git remote -v
       ```
 5. Output PR URL + `ci:` + merge status. On successful merge, proceed to **Step 8** to create/push the release tag on the bump commit captured in Step 7.0.
 
-**Leave the PR OPEN (push + PR + CI watch, do NOT merge, skip Step 8's push) if**:
+**Leave the PR open (push + PR + CI watch, do not merge, skip Step 8's push) if**:
 - User passes `--no-merge` in `$ARGUMENTS`
-- CI checks **FAIL** → report the failing check, leave PR open for the user
+- CI checks **fail** → report the failing check, leave PR open for the user
 - Branch protection rejects the merge → report, leave open
 
 **Skip PR/merge (stay in LOCAL/DEGRADED behavior) if**: `--no-pr` in `$ARGUMENTS`, or branch already merged.

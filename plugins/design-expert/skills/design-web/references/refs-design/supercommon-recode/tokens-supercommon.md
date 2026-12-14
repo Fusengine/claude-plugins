@@ -153,7 +153,7 @@ polished metal reflection, in five shades of grey, without a single image.
 
 **The point not to miss, and I missed it at first**: `.framer-17iwuz2`,
 which carries this gradient, does not contain only the title. It wraps
-**the title AND the hero** — roughly 1,100 px of height. The stops are
+**the title and the hero** — roughly 1,100 px of height. The stops are
 therefore distributed across the whole:
 
 | Stop | Actual position | What's there |

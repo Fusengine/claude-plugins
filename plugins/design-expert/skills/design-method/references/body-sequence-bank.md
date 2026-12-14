@@ -1,6 +1,6 @@
 ---
 name: body-sequence-bank
-description: "Fifteen body sequences read off shipped code — the order of a page's BODY sections, the principle that decides that order, and what each page drops from the canonical skeleton."
+description: "Fifteen body sequences read off shipped code — the order of a page's body sections, the principle that decides that order, and what each page drops from the canonical skeleton."
 when-to-use: "Whenever a page body is planned (generate step 4, redesign, any macrostructure pick). macrostructure-bank.md covers the first screen; the body sequence comes from here."
 keywords: body, sequence, section-order, macrostructure, canon, saas-furniture, anti-slop, corpus
 priority: high
@@ -15,7 +15,7 @@ part `register/brand.md` names as the proven failure mode: "The failure mode is 
 
 Fifteen sequences, one per page in `../../design-web/references/refs-design/` (headings name
 the source folder under it), read off shipped code: section order, the principle deciding
-that order, what the page does NOT carry from the canon, what subject it suits. Numeric
+that order, what the page does not carry from the canon, what subject it suits. Numeric
 limits are not restated — `../../design-web/references/layout-discipline.md` owns them and
 applies on top of any sequence; colour and type stay in the source sheets.
 
@@ -68,7 +68,7 @@ the shared shape.
   evidence: everything after the quote wall is recency, not argument.
 - **Absent from canon** — no pricing, no FAQ, no numbered how-it-works, no metrics band,
   no comparison table, and no form or input anywhere: zero email capture, zero lead gate.
-- **Right when** — the product has a real progression of capability AND a public dated
+- **Right when** — the product has a real progression of capability and a public dated
   release rhythm. Without the second half the newsroom tail is filler.
 
 ### 3. Numbered Surface Index — `linear-recode/design-system.md`
@@ -142,7 +142,7 @@ the shared shape.
 
 ### 8. Bento Absorption — `xai-recode/design-system.md`
 
-- **Order** — hero holding pill, h1, subtitle, two buttons AND a four-card bento →
+- **Order** — hero holding pill, h1, subtitle, two buttons and a four-card bento →
   developer duo, text and mini-stats against a code window → numbers banner → news row →
   offerings, two capability panels → footer. Five sections total.
 - **Principle** — the canonical feature grid is pulled up *into* the hero instead of

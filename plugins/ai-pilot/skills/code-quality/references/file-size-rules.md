@@ -16,7 +16,7 @@ related: solid-validation.md, architecture-patterns.md
 | Metric | Limit | Action |
 |--------|-------|--------|
 | **File size** | within `FUSE_SOLID_MAX_LINES` | ✅ OK |
-| **File size** | over `FUSE_SOLID_MAX_LINES` | ❌ SPLIT by responsibility (the hook blocks it) |
+| **File size** | over `FUSE_SOLID_MAX_LINES` | ❌ Split by responsibility (the hook blocks it) |
 
 ## LoC Calculation
 

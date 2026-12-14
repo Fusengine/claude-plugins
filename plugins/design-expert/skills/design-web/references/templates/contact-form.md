@@ -71,7 +71,7 @@ Context: "<inject full design-system.md content here>"
 ## Validation Checklist
 
 - [ ] Single column (exception: name row)
-- [ ] onBlur validation only, NOT onKeyUp
+- [ ] onBlur validation only, not onKeyUp
 - [ ] Loading spinner on submit, button disabled
 - [ ] Success state replaces form (no toast)
 - [ ] All states handled: default, focus, error, loading, API fail, success

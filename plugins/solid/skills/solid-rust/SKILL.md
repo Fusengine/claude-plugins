@@ -16,9 +16,9 @@ Before writing any new code it requires a DRY check against `src/core/`. See `so
 
 # SOLID Rust - Modular Architecture
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing architecture
 2. **fuse-ai-pilot:research-expert** - Verify Rust docs via Context7
@@ -26,9 +26,9 @@ Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each wit
 
 ---
 
-## DRY - Reuse Before Creating (MANDATORY)
+## DRY - Reuse Before Creating (mandatory)
 
-**Before writing ANY new code:**
+**Before writing any new code:**
 1. **Grep the codebase** for similar traits, services, or logic
 2. Check the shared location: `src/core/`
 3. If similar code exists -> extend/reuse instead of duplicate
@@ -55,7 +55,7 @@ A new project follows this tree; an existing one keeps its own layout (rule `04-
 
 ---
 
-## Critical Rules (MANDATORY)
+## Critical Rules (mandatory)
 
 | Rule | Value |
 |------|-------|

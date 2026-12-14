@@ -7,12 +7,12 @@ next_step: null
 
 # Step 5: Elicitation Report
 
-## MANDATORY EXECUTION RULES:
+## Mandatory execution rules:
 
-- 🔴 NEVER skip the report
-- ✅ ALWAYS summarize all corrections
-- ✅ ALWAYS list deferred issues for sniper
-- 🔍 FOCUS on clear handoff to sniper
+- 🔴 Never skip the report
+- ✅ Always summarize all corrections
+- ✅ Always list deferred issues for sniper
+- 🔍 Focus on clear handoff to sniper
 
 ---
 
@@ -29,7 +29,7 @@ next_step: null
 
 ---
 
-## YOUR TASK:
+## Your task:
 
 ### 1. Generate Summary Statistics
 

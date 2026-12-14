@@ -111,7 +111,7 @@ PARAGRAPH SPACING:
 
 ---
 
-## CHECKLIST: Spacing
+## Checklist: Spacing
 
 - [ ] 8px grid system
 - [ ] Consistent component padding

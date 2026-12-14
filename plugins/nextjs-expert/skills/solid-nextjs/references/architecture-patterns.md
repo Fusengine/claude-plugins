@@ -40,7 +40,7 @@ related: single-responsibility.md, templates/
 
 ```
 src/
-├── app/                    # Routes ONLY
+├── app/                    # Routes only
 │   ├── (auth)/
 │   │   ├── login/page.tsx
 │   │   └── signup/page.tsx
@@ -48,7 +48,7 @@ src/
 │   │   └── page.tsx
 │   └── layout.tsx
 │
-└── modules/                # ALL CODE HERE
+└── modules/                # All code here
     ├── cores/              # Globally shared
     └── [feature]/          # Per feature
 ```
@@ -94,7 +94,7 @@ modules/[feature]/
 │   ├── FeatureList.tsx
 │   └── FeatureCard.tsx
 └── src/
-    ├── interfaces/         # TYPES ONLY
+    ├── interfaces/         # Types only
     │   ├── feature.interface.ts
     │   └── props.interface.ts
     ├── services/           # Business logic

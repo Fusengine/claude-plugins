@@ -9,14 +9,14 @@ related: grids-layout.md, component-examples.md
 
 # Card Design Guide
 
-## CARD PURPOSE
+## Card Purpose
 
 Cards are **concise previews** that help users:
 - Make quick decisions
 - Scan content efficiently
 - Navigate to detailed views
 
-## CARD ANATOMY
+## Card Anatomy
 
 ```
 ┌────────────────────────────────┐
@@ -29,7 +29,7 @@ Cards are **concise previews** that help users:
 └────────────────────────────────┘
 ```
 
-## LAYOUT PATTERNS
+## Layout Patterns
 
 ### Horizontal Carousel
 ```tsx
@@ -67,7 +67,7 @@ Cards are **concise previews** that help users:
 </div>
 ```
 
-## CONTENT PRIORITY RULES
+## Content Priority Rules
 
 ### Include (Essential)
 - Primary image/media
@@ -102,7 +102,7 @@ Cards are **concise previews** that help users:
 </Card>
 ```
 
-## TEXT LIMITS
+## Text Limits
 
 | Element | Max Lines | Tailwind |
 |---------|-----------|----------|
@@ -115,7 +115,7 @@ Cards are **concise previews** that help users:
 <p className="line-clamp-3 text-muted-foreground">{description}</p>
 ```
 
-## BUTTON RULES
+## Button Rules
 
 - **Maximum 1 primary button** per card
 - Secondary actions → icon buttons or dropdown
@@ -142,7 +142,7 @@ Cards are **concise previews** that help users:
 </div>
 ```
 
-## INTERACTIVE PATTERNS
+## Interactive Patterns
 
 ### Hover Effect (Desktop)
 ```tsx
@@ -175,7 +175,7 @@ Cards are **concise previews** that help users:
 </Card>
 ```
 
-## RESPONSIVE BEHAVIOR
+## Responsive Behavior
 
 ```tsx
 // 1 → 2 → 3 → 4 columns
@@ -213,7 +213,7 @@ Cards are **concise previews** that help users:
 </Card>
 ```
 
-## SPACING CONSISTENCY
+## Spacing Consistency
 
 | Element | Spacing | Tailwind |
 |---------|---------|----------|
@@ -222,7 +222,7 @@ Cards are **concise previews** that help users:
 | Between cards | 16-24px | `gap-4` or `gap-6` |
 | Image margin-bottom | 12-16px | `mb-3` or `mb-4` |
 
-## FORBIDDEN PATTERNS
+## Forbidden Patterns
 
 - More than 3 lines of description
 - Multiple primary buttons
@@ -231,7 +231,7 @@ Cards are **concise previews** that help users:
 - Missing hover/focus states
 - Cards without clear clickable area
 
-## ACCESSIBILITY CHECKLIST
+## Accessibility Checklist
 
 - [ ] Interactive elements keyboard accessible
 - [ ] Focus visible on clickable cards

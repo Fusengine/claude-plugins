@@ -1,7 +1,7 @@
 ---
 name: 03-execution
 description: Implement Swift features following SOLID principles
-prev_step: references/swift/02-features-plan.md
+prev_step: references/swift/07-add-test.md
 next_step: references/swift/03.5-elicit.md
 ---
 

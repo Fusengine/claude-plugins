@@ -133,11 +133,11 @@ SESSION_COOKIE=laravel_session
 ## Best Practices
 
 ### DO
-- Bump PHPUnit + Pest FIRST so failing tests appear before refactor
+- Bump PHPUnit + Pest first so failing tests appear before refactor
 - Run upgrade on a feature branch (`feat/laravel-13-upgrade`)
 - Use `Laravel Boost MCP` `/upgrade-laravel-v13` for guided automation
 - Test in staging with real cache + queue workers before prod
-- Keep properties + Attributes migration as a SEPARATE PR (not bundled with breaking fixes)
+- Keep properties + Attributes migration as a separate PR (not bundled with breaking fixes)
 
 ### DON'T
 - ❌ Skip the cache prefix env vars if you have warm caches in prod

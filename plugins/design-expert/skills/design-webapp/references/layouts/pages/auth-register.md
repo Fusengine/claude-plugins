@@ -20,7 +20,7 @@ related: auth-login.md, onboarding.md
 | Form | Progressive steps or single form | Single column |
 | Footer | Login link + terms | Text links |
 
-**Research:** Duolingo's delayed signup pattern increases conversion by +40%. Show product value BEFORE asking for account creation. Progressive forms with progress bars improve completion by +20-30%.
+**Research:** Duolingo's delayed signup pattern increases conversion by +40%. Show product value before asking for account creation. Progressive forms with progress bars improve completion by +20-30%.
 
 ## Components (shadcn/ui)
 

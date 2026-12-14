@@ -1,10 +1,10 @@
 ---
 name: seo-local
-description: "Use when: auditing Google Business Profile, NAP consistency, citations, reviews, Local Pack ranking, or location pages — only if the business has a physical location. Do NOT use for: businesses with no physical location (nothing to audit; spawn seo-content/seo-technical instead)."
+description: "Use when: auditing Google Business Profile, NAP consistency, citations, reviews, Local Pack ranking, or location pages — only if the business has a physical location. Do not use for: businesses with no physical location (nothing to audit; spawn seo-content/seo-technical instead)."
 model: sonnet
 effort: medium
 color: orange
-tools: Read, WebFetch, Skill, mcp__exa__web_search_exa, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_permissions, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_crawl, SendMessage, Write, Bash
+tools: Read, WebFetch, Skill, mcp__exa__web_search_exa, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_permissions, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_crawl, SendMessage, Write, Bash, mcp__treg__*
 skills: seo-local, fuse-ai-pilot:fuse-browser-usage
 ---
 
@@ -70,4 +70,5 @@ Springfield, IL 62701
 - **Batch, don't loop** — `screenshot {viewports, colorScheme}` in one call.
 - **Deterministic extraction** — `browser_extract` over manual parsing.
 - `browser_permissions` scoped to geolocation checks only — no broad grants.
+- **Treg** — when connected, use it for external or live data (SERP, backlinks, Maps, trends) within the request; method in skill `fuse-ai-pilot:connect-tool`.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

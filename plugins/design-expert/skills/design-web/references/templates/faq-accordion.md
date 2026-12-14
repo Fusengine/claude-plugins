@@ -55,7 +55,7 @@ Context: "<inject full design-system.md content here>"
 
 ## Schema.org Requirement
 
-Every FAQ section MUST include this JSON-LD block:
+Every FAQ section must include this JSON-LD block:
 
 ```html
 <script type="application/ld+json">

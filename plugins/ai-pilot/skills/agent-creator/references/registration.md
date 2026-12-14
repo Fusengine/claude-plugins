@@ -118,7 +118,7 @@ After registration:
 
 ## Best Practices
 
-| DO | DON'T |
+| Do | Don't |
 |----|-------|
 | Match folder names | Use different names |
 | Update version on changes | Keep stale version |

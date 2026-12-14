@@ -36,7 +36,7 @@ Read them there; do not paste their values into motion files. If a token changes
 | `cubic-bezier(.2,.8,.2,1)` | Fast-out, long settle, for entrances | same |
 | `cubic-bezier(.45,0,.15,1)` over 0.8 s | Smooth glide for every scene morph + camera zoom | field template (ultimaxbt, 2026-10-07) — see [continuous-take.md](continuous-take.md) |
 
-All three keep every y control point within [0, 1]. A bezier may pass its target by at most 3 % (`safeBezier` in kinetic-type.md samples the curve and throws past [−0.03, 1.03]). A continuous-take film picks ONE transition curve + duration for all its morphs.
+All three keep every y control point within [0, 1]. A bezier may pass its target by at most 3 % (`safeBezier` in kinetic-type.md samples the curve and throws past [−0.03, 1.03]). A continuous-take film picks one transition curve + duration for all its morphs.
 
 ---
 

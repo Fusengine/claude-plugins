@@ -23,7 +23,7 @@ Sources: video-shotcraft ("real page captures… real screenshots for real produ
 |---------|------|-----|
 | **DPR** | One value for the whole film (e.g. 2) | Mixed DPR = mismatched sharpness between beats |
 | **Viewport** | One CSS size per surface | Consistent layout and type scale |
-| **Theme** | Light OR dark, matching the brief's canvas | One look; no mid-film theme flip |
+| **Theme** | Light or dark, matching the brief's canvas | One look; no mid-film theme flip |
 | **Scrollbars / cursors** | Hidden unless the cursor performs the beat's gesture (a click, a drag) | Noise |
 | **Color profile** | sRGB | Matches the render pipeline (`--force-color-profile=srgb`) |
 
@@ -61,7 +61,7 @@ Screen needs specific content?
 |------------------------|-------------|-------------|
 | Text too small | Crop/zoom into the region | Redraw larger text |
 | Too much on screen | Crop to the focus element; dim the rest | Delete UI elements |
-| Need to highlight | Accent outline/overlay drawn ON TOP, clearly an annotation | Recolor the product UI |
+| Need to highlight | Accent outline/overlay drawn on top, clearly an annotation | Recolor the product UI |
 
 Zooming a bitmap past its captured resolution blurs it — capture at a DPR high enough for the deepest zoom in the beat map.
 

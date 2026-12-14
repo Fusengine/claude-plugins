@@ -79,7 +79,7 @@ find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.py" 
 
 ## Anti-Pattern
 
-**Do NOT** Read 10 files sequentially to count their lines, list their exports, or check their size. That is ~6KB context per file = ~60KB wasted for a result that fits in 1KB.
+**Do not** Read 10 files sequentially to count their lines, list their exports, or check their size. That is ~6KB context per file = ~60KB wasted for a result that fits in 1KB.
 
 ```
 WRONG: Read(f1.ts) → Read(f2.ts) → ... → Read(f10.ts) → manual tally

@@ -11,7 +11,7 @@ related: safe-network-changes.md, nftables-firewall.md, dns.md, tls-acme.md, rev
 
 **Load when:** something is unreachable. Walk the layers in this order and stop at the first failure; every command here is read-only. No fix before the evidence; any fix then follows [safe-network-changes.md](safe-network-changes.md).
 
-State first: source host, destination (name AND IP), port, protocol, what changed and when.
+State first: source host, destination (name and IP), port, protocol, what changed and when.
 
 | # | Layer | Question | Commands | Failure means |
 |---|-------|----------|----------|---------------|

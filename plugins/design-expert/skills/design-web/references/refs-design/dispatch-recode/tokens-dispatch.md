@@ -30,7 +30,7 @@ Three markers are used throughout this document:
 
 The source renders its motion with Framer Motion. The runtime is not readable
 from the delivered HTML: **no** application `@keyframes`, **no** entrance
-`transition` in the sheet. What IS readable are the resting states written into
+`transition` in the sheet. What is readable are the resting states written into
 `style` attributes by the server render. Counts:
 
 ```
@@ -115,7 +115,7 @@ entrance coverage is reproduced block for block, not approximated.
 
 Three observers are armed on load: the reveals, the counters, the demo gauge.
 All three call `self.unobserve(entry.target)` inside their callback — the
-**second parameter of the callback IS the observer**, which avoids capturing the
+**second parameter of the callback is the observer**, which avoids capturing the
 variable before it is assigned. Corpus models:
 `supercommon-recode/motion.js:43`, `linear-recode/motion.js:37`.
 
@@ -655,7 +655,7 @@ that is five classes per card on average (`card`, `card__halo`, `card__body`,
 The source uses Base UI. Here, native `<details>`/`<summary>`, therefore
 functional without JS. Two traps handled:
 
-1. Hiding the marker requires **`list-style: none` on the `summary`** AND
+1. Hiding the marker requires **`list-style: none` on the `summary`** and
    `summary::-webkit-details-marker { display: none }`. `::marker` alone is not
    enough. [verified for this project]
 2. The chevron is drawn with two pseudo-elements rather than an SVG, so that it
@@ -681,7 +681,7 @@ disappears on the light photographic areas). [deviation §12]
 
 ---
 
-## 9. What is NOT reproduced
+## 9. What is not reproduced
 
 1. **The empty video frame.** The source's *Up and running in under a minute*
    section contains an `aspect-video` of `bg-[#0b0d13]` with a single play button

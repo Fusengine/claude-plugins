@@ -47,9 +47,9 @@ design (devops-networking), secret stores (devops-secrets), CVE audits
 
 # Docker, Compose, BuildKit and Podman
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY container change, spawn in parallel, one `Agent` call each with a `name`:
+Before any container change, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find `Dockerfile*`, `compose*.yaml`, `docker-bake.hcl`, `daemon.json`, Quadlet units
 2. **fuse-ai-pilot:research-expert** - re-check the versions in the frontmatter at docs.docker.com and the GitHub releases

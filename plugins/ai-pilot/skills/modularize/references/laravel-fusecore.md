@@ -46,7 +46,7 @@ app/Modules/{Module}/{Models,Services,Controllers,...}/
 
 ## 5. Cross-Module Isolation Rules
 
-- Modules NEVER import from each other directly
+- Modules never import from each other directly
 - All shared code goes through `FuseCore/Core/` (FuseCore) or `app/Modules/Core/` (standard)
 - Blocked in `app/` when FuseCore is detected:
   `Models, Services, Actions, Controllers, Requests, Events, Listeners, Jobs,`

@@ -86,7 +86,7 @@ export async function updateProject(projectId: string, name: string) {
   })
   if (!success) throw new Error("Forbidden")
 
-  // The project must belong to the active organization too: load it by id AND organizationId
+  // The project must belong to the active organization too: load it by id and organizationId
   // await db.project.update({ where: { id: projectId, organizationId: session.session.activeOrganizationId }, data: { name } })
 }
 ```

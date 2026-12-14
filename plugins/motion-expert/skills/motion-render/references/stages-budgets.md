@@ -21,9 +21,9 @@ file only describes what the render CLI does at each stage).
 
 | Stage | Command | Writes | Cost | Then |
 |-------|---------|--------|------|------|
-| `stills` | `bun .motion/render.js` (or `--stage stills`) | `.motion/stills/still-{1..N}.png` (N = one per beat) + `contact.png` | seconds | **STOP — gate G1** (owner approves the look) |
-| `draft` | `bun .motion/render.js --stage draft` | `.motion/out/draft.mp4` (540p, crf 23) | every frame at scale 1 | `motion-critic` (≤2 fix rounds) → **STOP — gate G2** |
-| `master` | `bun .motion/render.js --stage master` | `.motion/out/master.mp4` + `master.gif` | every frame at full scale, `--subframes` 4 by default (≥ 12 if any move > ~2 % W/frame, [encoding.md](encoding.md)) blended by `tmix` | verify the FILES ([verification.md](verification.md)) |
+| `stills` | `bun .motion/render.js` (or `--stage stills`) | `.motion/stills/still-{1..N}.png` (N = one per beat) + `contact.png` | seconds | **Stop — gate G1** (owner approves the look) |
+| `draft` | `bun .motion/render.js --stage draft` | `.motion/out/draft.mp4` (540p, crf 23) | every frame at scale 1 | `motion-critic` (≤2 fix rounds) → **stop — gate G2** |
+| `master` | `bun .motion/render.js --stage master` | `.motion/out/master.mp4` + `master.gif` | every frame at full scale, `--subframes` 4 by default (≥ 12 if any move > ~2 % W/frame, [encoding.md](encoding.md)) blended by `tmix` | verify the files ([verification.md](verification.md)) |
 
 Each stage prints the artifact sha256 the gate keys its approval on.
 

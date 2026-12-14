@@ -51,9 +51,9 @@ management, or security audits/benchmarks - see related skills.
 
 # DevOps Linux
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY change, spawn in parallel, one `Agent` call each with a `name`:
+Before any change, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Find existing units, scripts, configs in the repo
 2. **fuse-ai-pilot:research-expert** - Verify every directive/flag at the official man page for the target release

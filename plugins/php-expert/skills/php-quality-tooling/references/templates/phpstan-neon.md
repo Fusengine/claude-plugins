@@ -18,7 +18,7 @@ includes:
     # Generated debt file; keep only while burning it down
     - phpstan-baseline.neon
     # Bleeding Edge: preview next-major analysis in the current stable release.
-    # Include the official file — setting featureToggles.bleedingEdge alone does NOT
+    # Include the official file — setting featureToggles.bleedingEdge alone does not
     # enable the individual bleeding-edge toggles (re-verified on PHPStan 2.4.0, 2026-12-04).
     - vendor/phpstan/phpstan/conf/bleedingEdge.neon
 

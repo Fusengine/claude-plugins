@@ -1,6 +1,6 @@
 ---
 name: verification
-description: "Use when marking a task complete, finishing a feature, or claiming a bug fixed -- verifies functional resolution before closing. Do NOT use for lint/quality checks (use sniper AFTER this)."
+description: "Use when marking a task complete, finishing a feature, or claiming a bug fixed -- verifies functional resolution before closing. Do not use for lint/quality checks (use sniper after this)."
 ---
 
 <objective>
@@ -13,7 +13,7 @@ The proof lives in the agent's REPORT to the lead (proof per part, not verified,
 
 ## Overview
 
-**Sniper validates CODE QUALITY. Verification validates FUNCTIONAL RESOLUTION.** Both are needed before closing any task.
+**Sniper validates code quality. Verification validates functional resolution.** Both are needed before closing any task.
 
 Sniper catches linter errors, SOLID violations, and code style issues. Verification ensures the **original request is actually fulfilled** -- the right behavior, the right output, the right fix. A task can pass sniper with zero errors and still be functionally wrong.
 
@@ -35,7 +35,7 @@ When invoked, follow the 6-step verification process below **before** marking an
 **Step 1: Re-read the original request**
 Go back to the original issue, task description, or user message. Read it word by word. Do not rely on memory or assumptions.
 
-**Step 2: List ALL acceptance criteria**
+**Step 2: List all acceptance criteria**
 Extract every explicit and implicit requirement from the original request. Number them. If the request is vague, list what a reasonable user would expect.
 Name each part of the owner's request, including additions made mid-task; a rule acquired for one entity (trash, slug, format) applies to its siblings -- grep them for parity.
 
@@ -59,9 +59,9 @@ Run the full test suite. Compare results before and after. No new failures, no n
 Review every modified file. Confirm no accidental changes to unrelated code. Verify dependencies and configuration are unchanged unless required.
 
 **Step 6: Confirm functional resolution and report the proof**
-Write "Original problem is FUNCTIONALLY resolved" only when every criterion has its evidence from Steps 3-5. This gate launches no challenger: the lead launches one pass per delivery, at the end (rule `00-critical-rules`, Critical Rule 5), and your evidence is part of its input.
+Write "Original problem is functionally resolved" only when every criterion has its evidence from Steps 3-5. This gate launches no challenger: the lead launches one pass per delivery, at the end (rule `00-critical-rules`, Critical Rule 5), and your evidence is part of its input.
 
-Put the proof in your REPORT to the lead: one evidence item per criterion (command output, log excerpt, screenshot path, or diff), what is not verified, files touched. When the proof must survive the session (long mandate, several agents, owner asked for a record), also write `docs/verify/<branch-slug>.md` using the body of `references/verify-template.md` -- never under `.claude/`, which the harness protects. Then state explicitly in your response: "Original problem is FUNCTIONALLY resolved" with a summary of evidence, or list what remains unresolved. Any criterion without its own evidence is reported as "not verified", never folded into "done".
+Put the proof in your REPORT to the lead: one evidence item per criterion (command output, log excerpt, screenshot path, or diff), what is not verified, files touched. When the proof must survive the session (long mandate, several agents, owner asked for a record), also write `docs/verify/<branch-slug>.md` using the body of `references/verify-template.md` -- never under `.claude/`, which the harness protects. Then state explicitly in your response: "Original problem is functionally resolved" with a summary of evidence, or list what remains unresolved. Any criterion without its own evidence is reported as "not verified", never folded into "done".
 
 `<branch-slug>`: from the git branch only -- `git branch --show-current`, drop the `<type>/` prefix, lowercase, every character outside `a-z0-9` becomes `-` (`feat/use-harness` -> `use-harness`). Detached HEAD: `detached-<short sha from git rev-parse --short HEAD>`.
 
@@ -96,6 +96,6 @@ This ensures functional correctness is confirmed before code quality validation.
 | Never skip re-reading the original request | Prevents solving the wrong problem |
 | Evidence required for every criterion | "It works" is not evidence |
 | Full test suite, not just new tests | Catches regressions |
-| Review ALL modified files | Catches accidental side effects |
-| Both verification AND sniper must pass | Quality without correctness is useless |
+| Review all modified files | Catches accidental side effects |
+| Both verification and sniper must pass | Quality without correctness is useless |
 | Step 6 proof goes in the REPORT; a file, if needed, in `docs/verify/<branch-slug>.md` | A claim without its proof regresses across sessions; `.claude/` is harness-protected |

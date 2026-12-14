@@ -14,7 +14,7 @@ related: critique.md, quieter.md, distill.md, audit.md, ../SKILL.md
 - Never use to fix a technical failure (that's `audit.md` + a fix) and never to add net-new elements — bolder amplifies what's already declared, it doesn't expand scope. If 3 colors are declared, commit harder to those 3; never reach for a 4th.
 
 ### Steps
-1. Re-read the Step 2 signature element and the declared palette/type pair (`design-method/SKILL.md`) — bolder's only job is pushing what's ALREADY committed further.
+1. Re-read the Step 2 signature element and the declared palette/type pair (`design-method/SKILL.md`) — bolder's only job is pushing what's already committed further.
 2. Amplify commitment, not surface area: increase the confidence/coverage of the existing palette (larger color blocks, higher chroma within the declared OKLCH palette, fewer neutral/gray relief zones) — never add a color to "balance" it out.
 3. Push the Signature Dominance floor (`design-method/SKILL.md` Step 2, `brand` register only) — the signature element must win by area or contrast. If it's currently tied or losing, scale it up or increase its contrast; don't add a second competing element to compensate.
 4. Increase scale contrast between the largest and smallest sizes already in the declared type pair (`design-system/references/typography-pairs.md`) rather than introducing a new weight or family.

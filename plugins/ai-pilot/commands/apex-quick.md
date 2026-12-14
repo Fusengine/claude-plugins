@@ -7,7 +7,7 @@ argument-hint: "<fix description>"
 
 Fast-track workflow for a trivial 1-3 line, low-risk change (typo, one-line bug fix, config value). Risky changes take full APEX whatever their size: rule `02-apex-workflow`, "Trivial 1-3 line change". No team, no handoffs between agents. It skips Brainstorm, the Analyze trio and the team split — never eLicit, the functional check, or sniper.
 
-**The main session never edits.** It spawns ONE domain-expert agent (`Agent` with the Project Detection `subagent_type`, rule 01) with a self-contained brief; that agent locates, applies the minimal change, reviews and validates. The main session only briefs, verifies the result on disk, and runs sniper.
+**The main session never edits.** It spawns one domain-expert agent (`Agent` with the Project Detection `subagent_type`, rule 01) with a self-contained brief; that agent locates, applies the minimal change, reviews and validates. The main session only briefs, verifies the result on disk, and runs sniper.
 
 ---
 
@@ -132,13 +132,13 @@ Then the main session verifies on disk and runs sniper (full, never skipped).
 
 ## Quick Flow Rules
 
-### DO:
+### Do:
 - ✅ Use for a trivial 1-3 line, low-risk change; anything larger or risky → full APEX
 - ✅ Single file preferred
 - ✅ Quick self-review
 - ✅ Immediate verification
 
-### DON'T:
+### Don't:
 - ❌ Add features while fixing
 - ❌ Refactor surrounding code
 - ❌ Skip the review step

@@ -55,7 +55,7 @@ export const loggingExtension = Prisma.defineExtension({
 })
 
 /**
- * DEPRECATED ❌ - Old middleware pattern (DO NOT USE)
+ * DEPRECATED ❌ - Old middleware pattern (do not use)
  * @deprecated Use loggingExtension instead
  */
 // prisma.$use(async (params, next) => {
@@ -106,7 +106,7 @@ export const softDeleteExtension = Prisma.defineExtension((base) =>
 )
 
 /**
- * DEPRECATED ❌ - Old middleware pattern (DO NOT USE)
+ * DEPRECATED ❌ - Old middleware pattern (do not use)
  * @deprecated Use softDeleteExtension instead
  */
 // prisma.$use(async (params, next) => {
@@ -174,7 +174,7 @@ export const timingExtension = Prisma.defineExtension({
 })
 
 /**
- * DEPRECATED ❌ - Old middleware pattern (DO NOT USE)
+ * DEPRECATED ❌ - Old middleware pattern (do not use)
  * @deprecated Use timingExtension instead
  */
 // prisma.$use(async (params, next) => {

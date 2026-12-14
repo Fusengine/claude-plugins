@@ -133,7 +133,7 @@ test("greet shouts when asked", () => {
 
 ```bash
 bun install
-bun run typecheck   # tsc --noEmit  (Bun does NOT type-check)
+bun run typecheck   # tsc --noEmit  (Bun does not type-check)
 bun start           # → HELLO, BUN!
 bun test            # coverage gate from bunfig.toml
 bun run test:ci     # + JUnit XML for CI

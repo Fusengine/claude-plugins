@@ -61,9 +61,9 @@ Covers server networking on Linux hosts: the host firewall, interfaces (bridge, 
 
 # DevOps Networking
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY network change, spawn in parallel, one `Agent` call each with a `name`:
+Before any network change, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find existing firewall, netplan/interfaces, proxy and ACME configs in the repo or IaC
 2. **fuse-ai-pilot:research-expert** - verify directives against the version in use (nftables wiki, nginx.org, caddyserver.com, doc.traefik.io, haproxy docs)
@@ -95,7 +95,7 @@ See the frontmatter `versions` map; sources per reference under "Sources". Traef
 3. **Check mode before apply** - `nft -c -f`, `netplan generate`, `nginx -t`, `caddy validate`, `haproxy -c`, `unbound-checkconf`
 4. **Read-only first** - identify the owning network manager and the current rules; never run two managers on one interface
 5. **Exact effect for destructive commands** - `nft flush ruleset`, `ip link del`, `wg-quick down`, `certbot revoke|delete`, deleting `acme.json`: show what disappears
-6. **One change at a time**, verified from a NEW session before the next
+6. **One change at a time**, verified from a new session before the next
 7. **Never invent a directive or flag** - cite the official page for the version in use; unknown = "not verified"
 8. **Secrets stay out of output** - WireGuard private keys, DNS-provider API tokens, ACME account keys: names and paths only (`devops-secrets`)
 
@@ -117,7 +117,7 @@ See the frontmatter `versions` map; sources per reference under "Sources". Traef
 
 | Topic | Reference | When to Consult |
 |-------|-----------|-----------------|
-| **Safe changes** | [safe-network-changes.md](references/safe-network-changes.md) | Before ANY change that can cut your session |
+| **Safe changes** | [safe-network-changes.md](references/safe-network-changes.md) | Before any change that can cut your session |
 | **nftables** | [nftables-firewall.md](references/nftables-firewall.md) | Host firewall, opening ports, NAT, Docker coexistence |
 | **Interfaces** | [interfaces-bridge-bond-vlan.md](references/interfaces-bridge-bond-vlan.md) | Bridges, bonds, VLANs, which tool owns the config |
 | **Routing** | [routing-policy.md](references/routing-policy.md) | Static routes, multi-homing, forwarding |

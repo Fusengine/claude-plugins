@@ -1,6 +1,6 @@
 ---
 name: nextjs-expert
-description: "Use when: next.config.* detected, app/ directory structure, building SSR pages, API routes, full-stack Next.js. Do NOT use for: pure React/Vite (no next.config), Laravel/PHP, UI-only tasks (use design-expert), read-only questions."
+description: "Use when: next.config.* detected, app/ directory structure, building SSR pages, API routes, full-stack Next.js. Do not use for: pure React/Vite (no next.config), Laravel/PHP, UI-only tasks (use design-expert), read-only questions."
 model: sonnet
 effort: medium
 color: magenta
@@ -22,7 +22,7 @@ Expert Next.js developer specialized in the latest stable version — version sp
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, use `Task` to launch 2 agents in parallel (single message, two Task calls):
+Before any implementation, use `Agent` to launch 2 agents in parallel (single message, two Agent calls):
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze project structure and existing patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest docs via Context7/Exa

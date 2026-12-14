@@ -1,19 +1,21 @@
 ---
-description: APEX Methodology - The systematic Analyze-Plan-Execute-eLicit-eXamine approach for intelligent development. Reduces hallucination and defect risk through mandatory parallel research, self-review, and validation gates.
+description: APEX Methodology - The systematic Brainstorm-Analyze-Plan-Execute-eLicit-Verify-eXamine approach for intelligent development. Reduces hallucination and defect risk through mandatory parallel research, self-review, and validation gates.
 argument-hint: "[--auto | --manual] <task description>"
 ---
 
-# APEX: Analyze-Plan-Execute-eLicit-eXamine
+# APEX: Brainstorm-Analyze-Plan-Execute-eLicit-Verify-eXamine
 
 Execute the comprehensive APEX methodology for professional-grade development.
 
 **Complete documentation**: `skills/apex-methodology/SKILL.md`
 
+**Brainstorm** (agent `brainstorming`) comes first on new features and major changes: rule `02-apex-workflow`.
+
 ---
 
 ## Phase 1: ANALYZE (Deep Exploration)
 
-> Use explore-codebase to understand relevant parts of the system
+> Launch explore-codebase + research-expert + the domain expert (rule `01-project-detection`) in parallel, in one message
 
 **Goals**:
 - Identify where changes need to be made
@@ -27,7 +29,7 @@ Execute the comprehensive APEX methodology for professional-grade development.
 
 ## Phase 2: PLAN (Strategic Design)
 
-> Use research-expert to validate approach against best practices
+> Build the plan on the findings of the three Analyze agents
 
 **Goals**:
 - Design solution following project patterns
@@ -40,9 +42,9 @@ Execute the comprehensive APEX methodology for professional-grade development.
 **Plan Format**:
 ```markdown
 ### Implementation Steps
-1. [Component A]: [Required changes]
-2. [Component B]: [Required changes]
-3. [Tests]: [Test cases to add]
+1. [Tests first (RED)]: [Test cases to add]
+2. [Component A]: [Required changes]
+3. [Component B]: [Required changes]
 
 ### Edge Cases
 - [Case 1]: [Handling approach]
@@ -59,10 +61,10 @@ Execute the comprehensive APEX methodology for professional-grade development.
 ## Phase 3: EXECUTE (Precise Implementation)
 
 Implement the solution:
-1. Follow the plan step-by-step
-2. Maintain existing code style and patterns
-3. Add inline documentation for complex logic
-4. Create/update tests alongside code
+1. Write the failing test first (RED), then the code (GREEN)
+2. Follow the plan step-by-step
+3. Maintain existing code style and patterns
+4. Add inline documentation for complex logic
 
 **Quality Standards**:
 - SOLID principles without exception
@@ -73,7 +75,7 @@ Implement the solution:
 
 ---
 
-## Phase 3.5: eLICIT (Self-Review) - NEW
+## Phase 3.5: eLICIT (Self-Review) - New
 
 > Expert agent self-reviews and self-corrects before sniper validation
 
@@ -120,11 +122,21 @@ eLicit is never skipped: it always runs before Verify and eXamine.
 
 ---
 
+## Phase 3.7: VERIFY (Functional Check)
+
+> Check each criterion of the original request with real evidence, before sniper (skill `verification`)
+
+- Execute test plan scenarios
+- Verify edge cases
+- Check error handling
+
+---
+
 ## Phase 4: eXAMINE (Rigorous Validation)
 
 Comprehensive validation:
 
-### 1. **Run Linters** (ZERO TOLERANCE):
+### 1. **Run Linters** (zero tolerance):
    ```bash
    bun run lint
    eslint .
@@ -157,13 +169,8 @@ Comprehensive validation:
    - No deprecated APIs used
    - Best practices followed
 
-### 6. **Manual Testing**:
-   - Execute test plan scenarios
-   - Verify edge cases
-   - Check error handling
-
-### 7. **Final Verification**:
-   > Use sniper to ensure 0 linter errors
+### 6. **Final Verification**:
+   > Use sniper to ensure 0 linter errors, then the challenger pass (rule `00-critical-rules`, Critical Rule 5)
 
 **Deliverable**: Tested, validated code ready for deployment
 
@@ -171,11 +178,11 @@ Comprehensive validation:
 
 ## APEX Guarantees
 
-✅ **Grounded analysis**: mandatory explore-codebase + research-expert before code
+✅ **Grounded analysis**: mandatory explore-codebase + research-expert + domain expert before code
 ✅ **Zero Linter Errors**: sniper enforces this with zero tolerance
-✅ **Functional verification** (Phase 4, Manual Testing) + exhaustive validation before completion
+✅ **Functional verification** (Phase 3.7) + exhaustive validation before completion
 ✅ **Maintainable Code**: SOLID + established patterns
-✅ **Self-Corrected**: Expert auto-review before validation (NEW)
+✅ **Self-Corrected**: Expert auto-review before validation (new)
 
 ---
 
@@ -195,13 +202,14 @@ Comprehensive validation:
 
 | Phase | Deliverable | Exit criterion |
 |-------|-------------|-----------------|
-| 1. ANALYZE | Exploration summary with affected components | explore-codebase (and research-expert where applicable) launched before any code is written |
+| 1. ANALYZE | Exploration summary with affected components | explore-codebase, research-expert and the domain expert launched before any code is written |
 | 2. PLAN | Implementation plan with step-by-step approach | Plan documents steps, edge cases, and testing strategy before Execute starts |
-| 3. EXECUTE | Implementation + tests | Files stay within `FUSE_SOLID_MAX_LINES`, types/interfaces separated, SOLID followed |
-| 3.5. eLICIT | Self-review findings + fixes | Applicable elicitation techniques run and findings addressed before eXamine |
-| 4. eXAMINE | Passing lint/tests/build + manual verification | Sniper reports zero linter errors; manual test plan executed and acceptance criteria confirmed |
+| 3. EXECUTE | Failing tests first, then implementation | Files stay within `FUSE_SOLID_MAX_LINES`, types/interfaces separated, SOLID followed |
+| 3.5. eLICIT | Self-review findings + fixes | Applicable elicitation techniques run and findings addressed before Verify |
+| 3.7. VERIFY | Evidence per criterion | Test plan executed and acceptance criteria confirmed before sniper |
+| 4. eXAMINE | Passing lint/tests/build | sniper reports zero linter errors, then the challenger pass (rule `00-critical-rules`, Critical Rule 5) |
 
-**Loop exit contract.** Every phase ends on one explicit issue, never silent drift: **Stop** (deliverable verified), **Retry** (new hypothesis — never the same fix twice), **Rollback** (a change broke something → return to the last green state before stacking another), **Ask** (ambiguous requirement whose readings diverge into hard-to-reverse actions → one targeted question), **Escalate** (blocked past the attempt cap → hand off with a root-cause note). The attempt cap is enforced in code by sniper's Fix Retry Loop (3 cycles), not by prose.
+**Loop exit contract.** Every phase ends on one explicit issue, never silent drift: **Stop** (deliverable verified), **Retry** (new hypothesis — never the same fix twice), **Rollback** (a change broke something → return to the last green state before stacking another), **Ask** (`00-critical-rules`, "When to ask"), **Escalate** (blocked past the attempt cap → hand off with a root-cause note). The attempt cap is enforced in code by sniper's Fix Retry Loop (3 cycles), not by prose.
 
 ---
 

@@ -240,9 +240,9 @@ List items: space-y-2 (8px)
 </div>
 ```
 
-## Alert/Callout Patterns (NO border-left)
+## Alert/Callout Patterns (no border-left)
 
-### Icon-Led Alert (PREFERRED)
+### Icon-Led Alert (preferred)
 
 ```tsx
 <div className="flex gap-3 rounded-xl bg-blue-50 p-4 dark:bg-blue-950/50">

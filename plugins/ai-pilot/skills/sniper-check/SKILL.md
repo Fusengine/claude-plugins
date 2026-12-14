@@ -43,15 +43,15 @@ Quick code quality validation using the sniper agent in an isolated forked conte
 
 Execute the mandatory 6-phase `code-quality` workflow:
 
-1. **PHASE 1+2 (PARALLEL)**: Launch both in parallel:
+1. **Phase 1+2 (parallel)**: Launch both in parallel:
    - `explore-codebase` (Sonnet) → Architecture discovery
    - `research-expert` (Sonnet) → Documentation verification
-2. **PHASE 3**: Grep all usages → Impact analysis
-3. **PHASE 4**: Run linters → Detect errors
-4. **PHASE 5**: Apply corrections → Minimal changes
-5. **PHASE 6**: Re-run linters → Zero errors
+2. **Phase 3**: Grep all usages → Impact analysis
+3. **Phase 4**: Run linters → Detect errors
+4. **Phase 5**: Apply corrections → Minimal changes
+5. **Phase 6**: Re-run linters → Zero errors
 
-**CRITICAL**: Phases 1+2 must run in PARALLEL (two Task calls in one message).
+**Critical**: Phases 1+2 must run in parallel (two Agent calls in one message).
 
 ---
 
@@ -75,4 +75,4 @@ Return a validation report with:
 - Impact analysis table (usages, risk level)
 - Errors fixed (critical, high, medium, low)
 - SOLID compliance status
-- Final linter status (must be ZERO errors)
+- Final linter status (must be zero errors)

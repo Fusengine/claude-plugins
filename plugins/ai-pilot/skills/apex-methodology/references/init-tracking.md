@@ -27,4 +27,4 @@ else
 fi
 ```
 
-**The PreToolUse hooks will BLOCK Write/Edit until documentation is consulted** — consult it (Analyze phase); the harness records the consultation itself.
+**The PreToolUse hooks will block Write/Edit until documentation is consulted** — consult it (Analyze phase); the harness records the consultation itself.

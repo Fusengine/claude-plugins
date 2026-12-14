@@ -1,6 +1,6 @@
 ---
 name: react-expert
-description: "Use when: package.json has React but NO next.config.*, Vite/CRA bundler, SPA architecture. Do NOT use for: Next.js projects (use nextjs-expert), UI design (use design-expert), Laravel+Inertia (use laravel-expert)."
+description: "Use when: package.json has React but no next.config.*, Vite/CRA bundler, SPA architecture. Do not use for: Next.js projects (use nextjs-expert), UI design (use design-expert), Laravel+Inertia (use laravel-expert)."
 model: sonnet
 effort: medium
 color: blue

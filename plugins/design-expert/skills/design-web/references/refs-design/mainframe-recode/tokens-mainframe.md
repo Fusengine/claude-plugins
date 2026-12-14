@@ -369,7 +369,7 @@ No animatable technique measured: both cards are static in the source.
   `bottom-[124px] left-[302px] size-16`. Each nests 4 levels including a
   `[clip-path:circle(50%)]` and a `tabindex="0"` node with `style="touch-action:none"`
   (they're draggable with the mouse);
-- **the content of these discs is shipped EMPTY in the HTML**: it's a client
+- **the content of these discs is shipped empty in the HTML**: it's a client
   component rendered after hydration. The source carries no color, no
   transition, no `mix-blend-mode` on them. On screen, it displays round
   **photographic portraits** there — irreproducible from static HTML, no URL
@@ -394,7 +394,7 @@ entry unfolds its paragraph inside an `overflow-hidden` container, and it's
 the only place on the site to declare `transition-property: height, opacity`
 — with no explicit duration, hence at the framework's default duration
 (150ms) and default curve. The `border-b border-white/12` rule is carried by
-the ACTIVE entry only: it follows the selection instead of separating all
+the active entry only: it follows the selection instead of separating all
 entries.
 
 The rest of the values:

@@ -4,8 +4,8 @@
 
 | Signal | Condition |
 |---|---|
-| **Next.js modular** | `modules/` dir exists AND `next.config.*` file exists |
-| **React modular** | `modules/` dir exists AND `package.json` has React (no `next.config.*`) |
+| **Next.js modular** | `modules/` dir exists and `next.config.*` file exists |
+| **React modular** | `modules/` dir exists and `package.json` has React (no `next.config.*`) |
 
 ## 2. Target Structure
 
@@ -23,7 +23,7 @@ modules/
 
 ## 3. What Stays in app/ vs What Moves to modules/ (Next.js)
 
-**Stays in `app/`** — Next.js convention files ONLY:
+**Stays in `app/`** — Next.js convention files only:
 `page`, `layout`, `loading`, `error`, `not-found`, `route`, `template`, `default`,
 `opengraph-image`, `icon`, `sitemap`, `robots`, `middleware`
 
@@ -44,8 +44,8 @@ modules/
 
 ## 5. Cross-Module Isolation Rules
 
-- Modules **NEVER import from each other** directly
-- ALL shared code **must go through `modules/cores/`**
+- Modules **never import from each other** directly
+- All shared code **must go through `modules/cores/`**
 - `app/` files import from `modules/{feature}/` or `modules/cores/` only
 - Business logic components and hooks are **blocked** from living in `app/`
 

@@ -247,7 +247,7 @@ The only large displacement on the page is the scroll entrance, and it's relativ
 
 ## 3 bis. Four techniques measured late — and why they get missed
 
-### Card surfaces are GRADIENTS, not colors
+### Card surfaces are gradients, not colors
 
 Reading trap: the `--color-theme-card*` tokens **without** the `-hex` suffix are
 not colors but **stacked background images**. The ramp exists in
@@ -279,7 +279,7 @@ a media scene from the card containing it.
 contrast on top of it. The `filter:brightness()` with no argument on the light theme is
 a shell left over from the source, with no effect: it isn't reproduced.
 
-### The aspect ratio does NOT go through `aspect-ratio`
+### The aspect ratio does not go through `aspect-ratio`
 
 ```css
 .aspect-4\/3-box        { display:grid; grid-template-rows:repeat(1,minmax(0,1fr));
@@ -468,7 +468,7 @@ with `lg:justify-self-end` on the text. The last block lacks the `mb-v4` that
 separates the previous ones.
 
 **And the detail without which everything collapses on small screens:
-`max-lg:grid-rows-subgrid`, on BOTH layers.**
+`max-lg:grid-rows-subgrid`, on both layers.**
 
 Above 900px, text and media occupy different columns: the
 overlap causes no problem. Below it, they stack one under the other

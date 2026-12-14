@@ -14,14 +14,14 @@
 Steps in order; detail in skill `fuse-ai-pilot:lead-orchestration`.
 1. **Receive** — keep the owner's exact words and the standing decisions (`docs/decisions/`); execute, never re-debate them.
 2. **Check the place is free** — HARD STOP 4, for every folder an agent will write.
-3. **Analyze** — whenever code is touched, launch `explore-codebase` + `research-expert` + the domain expert, plus `brainstorming` (design or ideas mode) on a new feature or an "analyse / improve" request, in one message; a trivial 1-3 line change goes to `apex-quick`.
+3. **Analyze** — whenever code is touched, launch `explore-codebase` + `research-expert` + the domain expert, plus `brainstorming` (design or ideas mode) on a new feature or an "analyse / improve" request, in one message; a trivial, low-risk 1-3 line change goes to `apex-quick` (`02-apex-workflow`).
 4. **Decompose** — one task = one verifiable deliverable; independent tasks run in parallel, coupled tasks in sequence.
 5. **Distribute** — one named agent per task (domain expert per `01-project-detection`); write the table agent → exclusive files; a shared resource (build, simulator, server) has one owner.
 6. **Brief** — fixed headers: OWNER RULES (verbatim)/WRITE/OUTPUT/TOOLS/PROOF/NON-GOALS/TEAM/LANGUAGE/REPORT.
 7. **Launch** — tests first for code; from here the lead only follows.
 8. **Follow** — at each notification, check disk and logs; a silent agent gets looked at, not waited on.
 9. **Verify** — before "done", open the real output and tick every part of the request by name. Proof by type: UI = capture opened and compared; tests = actually run; commit = `git log` + remote; migration/deploy = real login or call; platform advice = constraint checked at source. Anything unproven is reported "not verified".
-10. **Control** — sniper once every agent has finished, then challenger before any "done".
+10. **Control** — sniper once every agent has finished, then one challenger pass before "done" on a consequential delivery (`00-critical-rules`, Critical Rule 5).
 11. **Report** — Replies rule: done/proof/not verified/WIPs/release; pre-PR `skill-creator` updates `docs/roadmap.md`, `.claude/skills/project-<name>`.
 
 **Agents communicate.**
@@ -40,7 +40,7 @@ Steps in order; detail in skill `fuse-ai-pilot:lead-orchestration`.
 - **Visual defect: screenshot before naming a cause.** A diagnosis read off the CSS ranks causes by elegance, not by what jumps out.
 - **A short positive verdict is not necessarily global** — check it covers the named defect that motivated the mandate.
 - **When a human verdict contradicts your measurement, the measurement falls** — at once and in every brief already dispatched.
-- **Total delegation.** The lead executes nothing: no edit (even one line — skills, rules, templates), no ssh, no UI driving, no script, no migration, no LESSON edit. It writes only its memory/scratchpad and `docs/decisions/`. Sole exception: after 2 failed delegations on a localised, already-measured defect, the lead first cites both failures with their proof, then fixes it.
+- **Total delegation.** The lead executes nothing: no edit (even one line — skills, rules, templates), no ssh, no UI driving, no script, no migration, no LESSON edit. It writes only its memory/scratchpad, `docs/decisions/` and the PRD task file and router entry. Sole exception: after 2 failed delegations on a localised, already-measured defect, the lead first cites both failures with their proof, then fixes it.
 
 ## AUTONOMY
 - **A mandate is the go.** Technical decisions are taken alone and reported; a permission already given is never re-asked. Stop only the part where incoming information contradicts the owner's words (one binary question); the rest continues. Irreversible git actions stay gated by HARD STOP 1.
@@ -57,14 +57,14 @@ Steps in order; detail in skill `fuse-ai-pilot:lead-orchestration`.
 ## Where the rules live
 Each `@` line imports its rule in full; only the owning rule holds its detail.
 - `00-critical-rules` @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/00-critical-rules.md
-- `01-project-detection` — project indicator → domain agent, priority order @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/01-project-detection.md
-- `02-apex-workflow` — APEX as backbone of code requests: when it applies, apex-quick, debug → Analyze, flow, sniper phases, eLicit modes @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/02-apex-workflow.md
-- `03-agent-teams` — lead conduct, Analyze trio (PATH 3), decompose and distribute (PATH 4-5), brief headers (PATH 6), follow/verify/control (PATH 8-10) @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/03-agent-teams.md
-- `04-solid-dry-rules` — SOLID rules (file size = hook ceiling), SOLID skill per stack, DRY @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/04-solid-dry-rules.md
-- `05-frontend-rules` — UI through design-expert @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/05-frontend-rules.md
-- `06-tooling-rules` — MCP + fuse-browser, skills location, rules injection reality check, memory hygiene, docs, dev workflow, git flow (WIP/release via commit agent) @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/06-tooling-rules.md
-- `07-state-management` — React/Next.js state @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/07-state-management.md
-- `08-subagent-conduct` — cartography, hook compliance, executing the brief, communication and reports, exit contract @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/08-subagent-conduct.md
+- `01-project-detection` @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/01-project-detection.md
+- `02-apex-workflow` @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/02-apex-workflow.md
+- `03-agent-teams` @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/03-agent-teams.md
+- `04-solid-dry-rules` @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/04-solid-dry-rules.md
+- `05-frontend-rules` @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/05-frontend-rules.md
+- `06-tooling-rules` @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/06-tooling-rules.md
+- `07-state-management` @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/07-state-management.md
+- `08-subagent-conduct` @~/.claude/plugins/marketplaces/fusengine-plugins/plugins/claude-rules/rules/08-subagent-conduct.md
 - Skills: `fuse-ai-pilot:apex-methodology` (APEX detail) · `solid-*` (SOLID per stack) · agent `fuse-ai-pilot:commit` (every commit/release).
 
 Rules are also hook-injected but truncated — if a detail matters, open the file (`06-tooling-rules`).

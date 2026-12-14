@@ -12,7 +12,7 @@ Modularize converts an existing, non-modular codebase to a modular architecture.
 The core constraint it enforces is that shared logic always routes through a central core -- never module-to-module imports directly.
 </objective>
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 detect framework → explore structure → build migration plan → confirm with user → execute → sniper
 
@@ -50,8 +50,8 @@ detect framework → explore structure → build migration plan → confirm with
 | Laravel (FuseCore or standard) | `references/laravel-fusecore.md` |
 | Next.js / React | `references/nextjs-react-modules.md` |
 
-## DO / DON'T
+## Do / Don't
 
-**DO:** explore before planning — plan before executing — confirm before touching files — check every step — sniper once at the end
+**Do:** explore before planning — plan before executing — confirm before touching files — check every step — sniper once at the end
 
-**DON'T:** assume structure — skip confirmation — import between modules directly — batch changes without validation
+**Don't:** assume structure — skip confirmation — import between modules directly — batch changes without validation

@@ -15,9 +15,9 @@ All skill content must follow these rules for consistency and quality.
 
 ---
 
-## Language Rule (CRITICAL)
+## Language Rule (critical)
 
-**ALL content MUST be in English.**
+**All content must be in English.**
 
 | Allowed | Not Allowed |
 |---------|-------------|
@@ -40,7 +40,7 @@ All skill content must follow these rules for consistency and quality.
 | **Critical Rules** | Non-negotiable patterns |
 | **Architecture** | Directory structure |
 | **Reference Guide** | Tables linking to docs |
-| **Best Practices** | DO/DON'T |
+| **Best Practices** | Do/Don't |
 
 ### Style Guidelines
 
@@ -57,7 +57,7 @@ All skill content must follow these rules for consistency and quality.
 
 ### Purpose
 
-References explain **concepts** - the WHY and WHEN.
+References explain **concepts** - the why and when.
 
 | Include | Exclude |
 |---------|---------|

@@ -15,7 +15,7 @@ related: ui-spacing.md, ui-trends-2026.md, color-system.md
 
 ---
 
-## Size Hierarchy (MANDATORY)
+## Size Hierarchy (mandatory)
 
 ```
 1. Hero headline     → text-5xl/6xl font-bold (48-60px)
@@ -77,7 +77,7 @@ related: ui-spacing.md, ui-trends-2026.md, color-system.md
 
 ---
 
-## CHECKLIST: Visual Hierarchy
+## Checklist: Visual Hierarchy
 
 - [ ] Clear size hierarchy (5-6 levels)
 - [ ] Color contrast creates emphasis

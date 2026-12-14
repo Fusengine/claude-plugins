@@ -19,7 +19,7 @@ import type { PrismaClient } from '@/generated/prisma/client'
 /**
  * @description Analyzes query execution plan using EXPLAIN ANALYZE
  * `$queryRaw` only accepts a tagged template, so a SQL string built at run
- * time goes through `$queryRawUnsafe`. Pass TRUSTED SQL only (a developer
+ * time goes through `$queryRawUnsafe`. Pass trusted SQL only (a developer
  * tool, never user input): ANALYZE executes the statement.
  * @param prisma Prisma Client instance
  * @param sql Trusted raw SQL query to analyze (no user input)
@@ -136,7 +136,7 @@ export async function getOptimizedUser(userId: string) {
 
 /**
  * @description Anti-pattern example (commented for documentation)
- * NEVER do this in production - fetches all posts and comments!
+ * Never do this in production - fetches all posts and comments!
  */
 // ❌ ANTI-PATTERN (for reference only):
 // const user = await prisma.user.findUnique({

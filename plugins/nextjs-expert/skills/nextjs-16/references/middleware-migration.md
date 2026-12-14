@@ -80,7 +80,7 @@ export const config = {
 export const runtime = 'edge'  // Default and only option
 
 // proxy.ts (v16) - Node.js Runtime
-// Runs in Node.js, NOT Edge
+// Runs in Node.js, not Edge
 // More APIs available (fs, etc.)
 ```
 

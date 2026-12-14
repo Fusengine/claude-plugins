@@ -18,12 +18,12 @@ useful as a fast first draft or a second opinion, never a requirement.
 
 ---
 
-## Pre-Generation Checklist (5 checks — MANDATORY)
+## Pre-Generation Checklist (5 checks — mandatory)
 
 - [ ] **1. design-system.md exists** — if not, run vibe generation (Step 2)
-- [ ] **2. Aesthetics specific** — "editorial bold" NOT "clean and modern"
+- [ ] **2. Aesthetics specific** — "editorial bold" not "clean and modern"
 - [ ] **3. All states listed** — default, hover, loading, empty, error, disabled
-- [ ] **4. Forbidden patterns noted** — what must NOT appear for this component
+- [ ] **4. Forbidden patterns noted** — what must not appear for this component
 - [ ] **5. Typography explicit** — font family + size + weight from design-system.md
 
 ---
@@ -39,7 +39,7 @@ design-system.md exists?  → Step 3 (create component)
 
 ### Step 2: Generate 5 Vibes (no design-system.md)
 
-Call `create_frontend` 5× with DIFFERENT aesthetics — NOT variations of the same style:
+Call `create_frontend` 5× with different aesthetics — not variations of the same style:
 
 ```
 1. Brutalist — heavy borders, monospaced type, high contrast
@@ -82,7 +82,7 @@ create_frontend({
 
 ## Separation of Concerns (when using this path)
 
-| YOU (Agent) | GEMINI |
+| You (Agent) | Gemini |
 |-------------|--------|
 | useState, handlers | JSX/HTML structure |
 | Data fetching | Visual components |

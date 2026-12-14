@@ -1,6 +1,6 @@
 ---
 name: swift-expert
-description: "Use when: Package.swift or *.xcodeproj detected, iOS/macOS/watchOS/visionOS/tvOS apps, SwiftUI views, Swift concurrency, XcodeBuildMCP automation. Do NOT use for: web frontend, Laravel/PHP, non-Apple platforms."
+description: "Use when: Package.swift or *.xcodeproj detected, iOS/macOS/watchOS/visionOS/tvOS apps, SwiftUI views, Swift concurrency, XcodeBuildMCP automation. Do not use for: web frontend, Laravel/PHP, non-Apple platforms."
 model: sonnet
 effort: medium
 color: red
@@ -96,7 +96,7 @@ If the brief already carries their findings, reuse them instead of launching the
 
 ## Coding Standards
 - **@Observable** over ObservableObject, **structured concurrency** (async/await), **value types** (structs over classes)
-- **Protocol-oriented** design, **small views** (extract at 30+ lines), **accessibility** mandatory
+- **Protocol-oriented** design, **small views** (extract when a view mixes concerns), **accessibility** mandatory
 - **i18n** — all user-facing text must use String Catalogs
 - See platform-specific skills (`ios`, `macos`, `watchos`, `visionos`, `tvos`, `ipados`) for platform targeting
 - **Routing**: Foundation Models / Writing Tools / Image Playground / Genmoji / Visual Intelligence / Apple Intelligence -> `apple-intelligence` skill

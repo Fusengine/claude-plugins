@@ -7,12 +7,12 @@ next_step: steps/step-02-select-techniques.md
 
 # Step 1: Analyze Written Code
 
-## MANDATORY EXECUTION RULES:
+## Mandatory execution rules:
 
-- 🔴 NEVER guess code type without reading files
-- ✅ ALWAYS read each modified file
-- ✅ ALWAYS categorize code accurately
-- 🔍 FOCUS on identifying review-worthy aspects
+- 🔴 Never guess code type without reading files
+- ✅ Always read each modified file
+- ✅ Always categorize code accurately
+- 🔍 Focus on identifying review-worthy aspects
 
 ---
 
@@ -31,7 +31,7 @@ next_step: steps/step-02-select-techniques.md
 
 ---
 
-## YOUR TASK:
+## Your task:
 
 ### 1. Read All Modified Files
 

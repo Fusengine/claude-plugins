@@ -28,7 +28,7 @@ composition-grid's `<style>`, delete the marked block — one layout, not two.
 | No CSS clock | `animation: none !important; transition: none !important` on everything |
 | Fixed stage | `#stage` = `VIEW` in `render.js` (1080x1920 CSS px at scale 1 → px = output px) |
 | Local fonts | `@font-face` from a file next to the scene; never a network font |
-| Tokens from look.md | `--ink`, `--paper`, ONE `--accent` (+ one darker step for a 3D face); no neutral mid-tone fill |
+| Tokens from look.md | `--ink`, `--paper`, one `--accent` (+ one darker step for a 3D face); no neutral mid-tone fill |
 | Full-bleed shots | Every `.shot` paints its own ground (ink / paper / accent plane) |
 | Hidden until drawn | `.shot { visibility: hidden }` — no `opacity` anywhere; seek(0) shows the first shot fully |
 | No `will-change` | Promoted layers made master frames history-dependent (1-LSB diffs between runs and `--jobs` chunks) |

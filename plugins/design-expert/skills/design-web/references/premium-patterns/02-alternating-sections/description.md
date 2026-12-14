@@ -5,7 +5,7 @@ source: https://boxsi-wbs.framer.website
 seen-in: SaaS
 ---
 
-## Departed Band — the background cut IS the separator
+## Departed Band — the background cut is the separator
 
 > `source:` is provenance — where the device was measured. Not a site to browse
 > for taste; `../../design-inspiration.md` owns that ban. Read the values here.
@@ -46,7 +46,7 @@ written here as prescriptions. Both are wrong:
   section by section (160/180/180/160/180/180/180). Treat any number below as a
   starting point to vary, never a page-wide constant.
 
-### Second correction (2026-07) — the cut is a SURFACE change, not a theme flip
+### Second correction (2026-07) — the cut is a surface change, not a theme flip
 
 The CSS below still reads `.band--dark` / `.band--light` because those are the
 values measured on the source. **Applied literally as a light/dark flip it fails
@@ -118,7 +118,7 @@ use it for the CTA only.
 
 ### Optional section prompt (this section only)
 
-Set ONE section's background apart from its neighbours **without leaving the
+Set one section's background apart from its neighbours **without leaving the
 page's locked theme**: hard colour cut, no gradient and no divider element
 between them. On a light-locked page, `oklch(0.98 0 0)` neighbours against a
 departed band at `oklch(0.92 0 0)`–`oklch(0.88 0 0)` with text `oklch(0.13 0 0)`

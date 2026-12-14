@@ -28,7 +28,7 @@ ffmpeg missing → UNCERTAIN. One pass only.
 
 # Motion Review
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 1. **Builder** runs `bash .motion/review-pack.sh <video>` (template below) and hands the
    critic only: video path, `.motion/review/`, byte budget, expected pix_fmt.

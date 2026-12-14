@@ -1,6 +1,6 @@
 ---
 name: verification
-description: Verifying the delivered FILE after a master render — ffprobe facts, exact frame count, byte budgets, SSIM against the approved stills, frame-diff spike scan, color tags — and what counts as proof
+description: Verifying the delivered file after a master render — ffprobe facts, exact frame count, byte budgets, SSIM against the approved stills, frame-diff spike scan, color tags — and what counts as proof
 when-to-use: After every master render, before any "done" claim, and whenever a file is re-encoded or reduced
 keywords: verification, ffprobe, frames, budget, ssim, stills, spikes, color tags, proof
 priority: high

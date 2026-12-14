@@ -1,17 +1,17 @@
 ---
 name: 07-add-test
-description: Write tests for implemented features
-prev_step: references/06-fix-issue.md
-next_step: references/08-check-test.md
+description: Write the failing test before the code
+prev_step: references/02-features-plan.md
+next_step: references/03-execution.md
 ---
 
 # 07 - Add Test
 
-**Write tests for implemented features.**
+**Write the failing test before the code.**
 
 ## When to Use
 
-- After implementation complete
+- First step of Execute: the failing test before the code (RED)
 - Before creating PR
 - When fixing bugs (TDD approach)
 
@@ -106,10 +106,10 @@ Examples:
 | Functions | >80% |
 | Lines | >80% |
 
-### What NOT to Test
+### What Not to Test
 
 ```text
-❌ Implementation details (HOW it works)
+❌ Implementation details (how it works)
 ❌ Third-party library internals
 ❌ Trivial getters/setters
 ❌ Framework code
@@ -174,7 +174,7 @@ tests/
 ✅ Random number generators
 ```
 
-### What NOT to Mock
+### What Not to Mock
 
 ```text
 ❌ The code under test
@@ -249,4 +249,4 @@ Phase: `add-test`. `.claude/apex/task.json` is read-only for agents and the lead
 
 ## Next Phase
 
-→ Proceed to `08-check-test.md` (run tests)
+→ Proceed to `03-execution.md` (write the code that passes, GREEN)

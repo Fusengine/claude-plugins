@@ -1,6 +1,6 @@
 ---
 name: register-brand
-description: "Direction for register `brand` (marketing site, launch page, identity) — the POV that ties the WHOLE page, not just the hero; the 'body ≠ SaaS furniture' anti-pattern list; the per-section Competitor Lift Test; expected density/motion/expressiveness."
+description: "Direction for register `brand` (marketing site, launch page, identity) — the POV that ties the whole page, not just the hero; the 'body ≠ SaaS furniture' anti-pattern list; the per-section Competitor Lift Test; expected density/motion/expressiveness."
 when-to-use: "Gate 0 declares register `brand` — read this before Pass 1 of the two-pass process, and again at design-review Part 2 to judge whether the body (not just the hero) carries the direction."
 keywords: register, brand, pov, body, saas-furniture, competitor-lift-test, expressiveness
 priority: critical
@@ -18,7 +18,7 @@ layout that could belong to any competitor. This file exists to close that gap.
 
 ## 1. The POV That Ties the Whole Page
 
-Before Pass 1, write ONE sentence: the point of view this entire page argues for — not a
+Before Pass 1, write one sentence: the point of view this entire page argues for — not a
 tagline, an actual **claim** ("fast" is not a POV; "manual QA doesn't scale past 10
 engineers, so we removed the human from the loop" is). Every section from here on must
 trace back to that sentence. If a section doesn't advance, complicate, prove, or pay off
@@ -59,7 +59,7 @@ justified against the POV**, or **replaced**:
 
 | Furniture | Default (generic) form | Justify when… | Replace with… |
 |---|---|---|---|
-| **Ribbon 4-stats** | 4 equal-weight number+label cards in a row, no narrative | the numbers ARE the argument (e.g. a comparison the POV depends on) and are sourced, not invented | fold 1 real, load-bearing number into a section that already has a job (a proof point inside a narrative block), drop the rest |
+| **Ribbon 4-stats** | 4 equal-weight number+label cards in a row, no narrative | the numbers are the argument (e.g. a comparison the POV depends on) and are sourced, not invented | fold 1 real, load-bearing number into a section that already has a job (a proof point inside a narrative block), drop the rest |
 | **Card triad** | 3 equal-weight feature cards, icon+title+2 lines, no hierarchy | the three items are genuinely peers with no lead item — rare | one dominant item + supporting list (asymmetric), or sequence them as a narrative (this, therefore this, therefore this) |
 | **FAQ accordion** | generic Q/A list restating marketing copy as questions | real, recurring objections exist that the page hasn't already answered | fold the real objections into the body copy where they arise, or a short "reasons this might not be for you" block (more distinctive, still honest) |
 | **Logo-cloud** | grayscale logo grid, "Trusted by" | logos are real, permissioned, and the audience recognizes them as credibility signal | a single strong case/quote with a name and a number, or drop it — a weak logo cloud subtracts more trust than it adds |

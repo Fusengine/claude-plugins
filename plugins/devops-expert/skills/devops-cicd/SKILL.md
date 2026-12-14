@@ -49,9 +49,9 @@ gates (framework experts) or supply-chain audits (fuse-security:security-expert)
 
 # DevOps CI/CD
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY pipeline change, spawn in parallel, one `Agent` call each with a `name`:
+Before any pipeline change, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find existing workflows (`.github/workflows`, `.gitlab-ci.yml`, `Jenkinsfile`, `.woodpecker`), scripts they call, runners/labels in use, environments, how deploys reach the target
 2. **fuse-ai-pilot:research-expert** - verify the keyword, action version and runner image for the platform version in use at docs.github.com / docs.gitlab.com

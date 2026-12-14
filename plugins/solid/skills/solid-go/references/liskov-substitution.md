@@ -12,7 +12,7 @@ related: interface-segregation.md, open-closed.md, templates/test.md, templates/
 
 ## Core Concept
 
-**Any implementation of an interface must be substitutable for another** - clients should work with ANY implementation without behavior changes.
+**Any implementation of an interface must be substitutable for another** - clients should work with any implementation without behavior changes.
 
 In Go, interfaces are **implicit** (no `implements` keyword). Ensure all implementations honor the contract:
 
@@ -31,7 +31,7 @@ result, err := provider.Charge(ctx, 1000, token)  // Works the same way
 
 ## Contract Definition
 
-**The interface IS the contract.** Define what clients can expect:
+**The interface is the contract.** Define what clients can expect:
 
 ### ❌ Broken Contract Example
 ```go
@@ -86,7 +86,7 @@ func (r *MemoryRepository) GetUser(ctx context.Context, id string) (*User, error
 
 ---
 
-## Contract Testing (CRITICAL)
+## Contract Testing (critical)
 
 Use **table-driven contract tests** to validate all implementations:
 

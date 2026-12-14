@@ -51,7 +51,7 @@ Shared interfaces: `FuseCore/Core/App/Contracts/`
 ```
 FuseCore/[Module]/
 |- App/
-|  |- Contracts/                 # Module interfaces ONLY
+|  |- Contracts/                 # Module interfaces only
 |  |  \- UserRepositoryInterface.php
 |  |- Services/                  # Business logic (depends on interfaces)
 |  |  \- UserService.php

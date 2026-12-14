@@ -58,7 +58,7 @@ export const auth = betterAuth({
 ## User vs Account
 
 ```text
-ONE User can have MANY Accounts
+One User can have many Accounts
 User (id: "u1", email: "john@example.com")
   ├── Account (providerId: "credential", password hash)
   ├── Account (providerId: "google", accountId: "g123")

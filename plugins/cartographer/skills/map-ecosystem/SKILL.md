@@ -19,7 +19,7 @@ Enrich the auto-generated `.cartographer/` index.md files with complete descript
 - When descriptions appear truncated in index.md files
 - When a new plugin/skill was added and needs full descriptions
 
-## When NOT to Use
+## When Not to Use
 
 - Code generation or debugging
 - Direct file editing outside .cartographer/

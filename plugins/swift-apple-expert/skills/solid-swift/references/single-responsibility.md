@@ -19,7 +19,7 @@ related: open-closed.md, templates/view.md, templates/viewmodel.md, templates/se
 ### Symptoms of Violation
 
 1. **View contains API calls** -> Mix of UI + networking
-2. **ViewModel validates AND fetches AND formats** -> Too many roles
+2. **ViewModel validates and fetches and formats** -> Too many roles
 3. **File mixes several concerns or nears the hook ceiling (`FUSE_SOLID_MAX_LINES`)** -> Needs splitting
 4. **View body hard to read (~30+ lines)** -> Extract subviews
 5. **Model contains business logic** -> Should be in Service

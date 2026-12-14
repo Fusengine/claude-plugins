@@ -178,7 +178,7 @@ function Button({ variant = "default", size = "default", className }: ButtonProp
 
 ---
 
-## CHECKLIST: Utilities
+## Checklist: Utilities
 
 - [ ] Classes organized logically
 - [ ] Using cn() for conditionals

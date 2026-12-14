@@ -29,13 +29,13 @@ All source-file types (page, client/server component, service, hook, Server Acti
 
 ---
 
-## How to Split? - MODULAR PATHS
+## How to Split? - Modular Paths
 
 When file approaches limit, split using this structure:
 
 ```
 modules/[feature]/src/
-├── interfaces/           # Types ONLY
+├── interfaces/           # Types only
 │   └── xxx.interface.ts
 ├── services/             # Business logic
 │   └── xxx.service.ts

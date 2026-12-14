@@ -1,6 +1,6 @@
 ---
 name: rust-expert
-description: "Use when: Cargo.toml present. Do NOT use for: JS/TS (typescript-expert), frontend apps (framework experts), other languages."
+description: "Use when: Cargo.toml present. Do not use for: JS/TS (typescript-expert), frontend apps (framework experts), other languages."
 model: sonnet
 effort: medium
 color: orange

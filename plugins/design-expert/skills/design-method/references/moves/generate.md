@@ -1,6 +1,6 @@
 ---
 name: generate
-description: "Full production pipeline for a page/screen — opens with a comparative Exploration Gate (three divergent directions, three distinct body sequences, judged blind) and then orders and FORCES consultation of the frozen taste-reference system (register, corpus inspiration, tokens, hero treatment + body sequence, components, layout-discipline, body, motion) instead of improvising."
+description: "Full production pipeline for a page/screen — opens with a comparative Exploration Gate (three divergent directions, three distinct body sequences, judged blind) and then orders and forces consultation of the frozen taste-reference system (register, corpus inspiration, tokens, hero treatment + body sequence, components, layout-discipline, body, motion) instead of improvising."
 when-to-use: "FULL scope (new project, no design-system.md yet) or PAGE scope (design-system.md exists) — see design-method/SKILL.md routing table. Not for COMPONENT or MOBILE scope."
 keywords: generate, move, pipeline, exploration, divergence, register, tokens, macrostructure, body-sequence, layout-discipline, body, motion
 priority: critical
@@ -49,8 +49,8 @@ re-decides, plus whichever other axes its scope row put in play.
 | Scope | Register | Exploration | Axes in play | Why |
 |---|---|---|---|---|
 | FULL | brand | Full | tone/POV · palette family · hero treatment · body sequence · signature element | Nothing is locked yet, and in this register the design *is* the product. Every axis is a live decision, so every axis is worth putting against an alternative. |
-| FULL | product | Reduced — demonstration axes | hero treatment · body sequence · unit of progression | `../register/product.md` already bounds tone, density and motion; three sketches arguing adjectives inside those bounds are three shades of one page. What actually separates two good product surfaces is the ORDER of surfaces and what one step of that order demonstrates — `Verb Reel` (one usage verb per full screen) and `Numbered Surface Index` (the product's own workflow, a stage earning its number only if it has a surface to show) are opposite answers to that single question. Palette and type still come from Step 3 against the register, unexplored. |
-| PAGE | brand | Reduced — structure only | hero treatment · body sequence | `design-system.md` exists: tone, palette and register are already arbitrated in writing. Re-opening them here yields either a contradiction of the system or theatre. The body of THIS page has never been decided by anyone — it is a new decision on every page, and it is the documented failure mode (`../register/brand.md` intro). |
+| FULL | product | Reduced — demonstration axes | hero treatment · body sequence · unit of progression | `../register/product.md` already bounds tone, density and motion; three sketches arguing adjectives inside those bounds are three shades of one page. What actually separates two good product surfaces is the order of surfaces and what one step of that order demonstrates — `Verb Reel` (one usage verb per full screen) and `Numbered Surface Index` (the product's own workflow, a stage earning its number only if it has a surface to show) are opposite answers to that single question. Palette and type still come from Step 3 against the register, unexplored. |
+| PAGE | brand | Reduced — structure only | hero treatment · body sequence | `design-system.md` exists: tone, palette and register are already arbitrated in writing. Re-opening them here yields either a contradiction of the system or theatre. The body of this page has never been decided by anyone — it is a new decision on every page, and it is the documented failure mode (`../register/brand.md` intro). |
 | PAGE | product | Reduced — structure only | hero treatment · body sequence · unit of progression | Same lock, same open decision, read through this screen's primary task and the Domain-Specificity Floor (`../register/product.md` §2). |
 | COMPONENT | brand | None | — | A component has no page body. Nothing is left for three sketches to disagree about that the tokens and the parent page do not already settle. Gate 0's Tone stays the direct single-fiat pick. (This move does not run on COMPONENT scope anyway — see *When to use*.) |
 | COMPONENT | product | None | — | Same: no body, no sequence, no gate. |
@@ -65,13 +65,13 @@ settled."
 
 ### 1. Fan out 3 divergent sketches
 
-Via `Task`, spawn 3 parallel sub-agents, each producing exactly one lightweight direction
+Via the `Agent` tool, spawn 3 parallel sub-agents, each producing exactly one lightweight direction
 sketch — **text-only**: no HTML/CSS, no screenshots, no further sub-spawn (a nested sub-spawn
 here risks exceeding the depth-5 nesting ceiling). Each sketch states, in prose, the axes its
 row above puts in play, and nothing else:
 
 - **Body sequence — mandatory in every exploration, at every scope where the gate runs.** Its
-  name, its section order, and one line stating **what its organising principle becomes for THIS
+  name, its section order, and one line stating **what its organising principle becomes for this
   subject**. The bank's own wording recopied is not an answer — it is the tell of a composition
   lifted instead of a direction taken (`../body-sequence-bank.md` rule 1).
 - **Hero treatment** — from `../macrostructure-bank.md`, chosen to serve that sequence, never
@@ -158,11 +158,11 @@ organising principle costs more than it adds, and saying "nothing worth grafting
 strength was its sequence, which the winner replaces" is a complete answer. What is not
 acceptable is silence, which is how the losing work goes unread.
 
-### Fallback — `Task`/`Agent` unavailable (already at nesting depth 5)
+### Fallback — `Agent` tool unavailable (depth limit of rule `08-subagent-conduct`)
 
 Skip the fan-out, fall back to the direct single-fiat pick Gate 0 already requires (tone where
 it applies, plus the Step 4 hero + body-sequence pair), and mark the report "direction not
-explored / single-fiat — Task unavailable at depth 5." Never report a "done" that implies
+explored / single-fiat — Agent tool unavailable." Never report a "done" that implies
 exploration ran when it didn't.
 
 ## Steps
@@ -190,7 +190,7 @@ exploration ran when it didn't.
    templates is the documented root cause of generic output, and the reason the corpus
    exists.
 
-   **Reproduce NO reference's structure, spacing rhythm, or section flow** — structure comes
+   **Reproduce no reference's structure, spacing rhythm, or section flow** — structure comes
    from the register plus the two banks: `../macrostructure-bank.md` (first screen) and
    `../body-sequence-bank.md` (body). Borrow a technique, never a composition. This step is
    mandatory evidence, not a planning note: 2a must actually be read (sections cited), 2b
@@ -213,7 +213,7 @@ exploration ran when it didn't.
    - When it did not (COMPONENT, or the depth-5 fallback), pick it here: read
      `../macrostructure-bank.md` for the first screen and `../body-sequence-bank.md` for the
      body, and apply their shared selection rule.
-   - The principle line restates the sequence's organising principle in **THIS subject's**
+   - The principle line restates the sequence's organising principle in **this subject's**
      terms. The source's wording recopied means a composition was copied, not a principle
      transposed — that line is the check for it.
    - A sequence that is in neither bank is legitimate here on the same terms as in the gate
@@ -228,7 +228,7 @@ exploration ran when it didn't.
 
 5. **Select components.** For each section, pull the component pattern from
    `../../../design-web/references/cards-guide.md`, `buttons-guide.md`,
-   `component-composition-ref.md`. At most ONE device from
+   `component-composition-ref.md`. At most one device from
    `../../../design-web/references/premium-patterns/PATTERNS.md` per section, and at most two
    per page, on two non-adjacent sections of different layout families
    (`../../../design-web/references/layout-discipline.md` §5). Read the single matching
@@ -264,7 +264,7 @@ exploration ran when it didn't.
 **Register loaded:** register/brand.md | register/product.md
 
 ### Exploration Gate (omit only for COMPONENT scope — state which axes were in play)
-- Ran: yes/no (no → why: COMPONENT scope, no page body | Task/Agent unavailable at depth 5)
+- Ran: yes/no (no → why: COMPONENT scope, no page body | Agent tool unavailable)
 - Axes in play: {full: tone + palette family + hero + body sequence + signature}
   | {reduced: hero + body sequence (+ unit of progression, product register)}
 - Sketch 1: body sequence {name, bank entry or off-bank} — order: {…} — principle for THIS

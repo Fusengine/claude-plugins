@@ -1,10 +1,10 @@
 ---
 name: seo-content
-description: "Use when: scoring E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness), detecting cannibalization, analyzing keyword distribution, or auditing AI content disclosure. Do NOT use for: technical SEO or schema."
+description: "Use when: scoring E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness), detecting cannibalization, analyzing keyword distribution, or auditing AI content disclosure. Do not use for: technical SEO or schema."
 model: sonnet
 effort: medium
 color: green
-tools: Read, Glob, Grep, WebFetch, Skill, mcp__exa__web_search_exa, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_collect, mcp__fuse-browser__browser_fetch, SendMessage, Write, Bash
+tools: Read, Glob, Grep, WebFetch, Skill, mcp__exa__web_search_exa, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_collect, mcp__fuse-browser__browser_fetch, SendMessage, Write, Bash, mcp__treg__*
 skills: seo-content, seo-content-brief, seo-cluster, fuse-ai-pilot:fuse-browser-usage
 ---
 
@@ -71,4 +71,5 @@ Parallelizable expert for content quality analysis.
 - **Fast-path first** — `browser_fetch`: no browser launch, ~10× faster. This agent never opens a live session.
 - **Batch, don't loop** — `browser_collect` across multiple pages in one call where possible.
 - **Deterministic extraction** — `browser_extract` over manual parsing.
+- **Treg** — when connected, use it for external or live data (SERP, backlinks, Maps, trends) within the request; method in skill `fuse-ai-pilot:connect-tool`.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

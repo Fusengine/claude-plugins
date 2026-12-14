@@ -11,7 +11,7 @@ related: architecture.md
 
 ## Overview
 
-A skill won't load unless registered in TWO places:
+A skill won't load unless registered in two places:
 1. Agent frontmatter
 2. Marketplace.json
 

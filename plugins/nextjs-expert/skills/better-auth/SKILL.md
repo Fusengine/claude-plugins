@@ -20,7 +20,7 @@ TypeScript-first authentication library with 36 built-in OAuth providers and 20+
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing auth setup and patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest Better Auth docs via Context7/Exa

@@ -32,7 +32,7 @@
 histogram_quantile(0.95, sum by (job, le) (rate(http_request_duration_seconds_bucket[5m])))
 ```
 
-`le` MUST stay in the `by` clause; without it the result is wrong or empty. Accuracy is bounded by bucket boundaries: the quantile is interpolated inside a bucket, so put boundaries around your SLO threshold. Quantiles cannot be averaged or summed across instances: aggregate buckets, then compute the quantile.
+`le` must stay in the `by` clause; without it the result is wrong or empty. Accuracy is bounded by bucket boundaries: the quantile is interpolated inside a bucket, so put boundaries around your SLO threshold. Quantiles cannot be averaged or summed across instances: aggregate buckets, then compute the quantile.
 
 **Native histogram** (opt-in, `scrape_native_histograms: true`, see [prometheus-config.md](prometheus-config.md)): no `le`, no `_bucket`:
 

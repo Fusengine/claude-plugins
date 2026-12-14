@@ -7,6 +7,21 @@ next_step: references/swift/02-features-plan.md
 
 # Swift Code Analysis
 
+## Three-Agent Analysis
+
+### Launch in Parallel (one message)
+
+```text
+Agent 1: explore-codebase
+→ Map the project structure and existing patterns (commands below)
+
+Agent 2: research-expert
+→ Verify Apple and Swift APIs in the official documentation
+
+Agent 3: the domain expert (rule `01-project-detection`)
+→ Check the area to change against the stack's patterns
+```
+
 ## Project Structure Exploration
 
 ```bash

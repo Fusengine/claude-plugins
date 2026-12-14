@@ -16,7 +16,7 @@ It does not draw UI. A screen the product does not have is "invented UI" — a h
 
 # Motion Assets
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 | Step | Who / Tool | What |
 |------|-----------|------|

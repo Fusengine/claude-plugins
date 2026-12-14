@@ -17,7 +17,7 @@ Source of truth: https://go.dev/doc/modules/layout (official Go docs).
 - **`cmd/<name>/main.go` per binary.** Use a `cmd/` directory when you have more
   than one binary, or when the repo also holds non-Go directories. Each subdir
   declares `package main`.
-- **There is NO official `pkg/` directory.** The `pkg/` convention is community
+- **There is no official `pkg/` directory.** The `pkg/` convention is community
   folklore, not part of the Go docs. Do not add it reflexively. Only expose a
   public package (top-level, outside `internal/`) when another module will really
   import it — and then consider splitting it into its own module.

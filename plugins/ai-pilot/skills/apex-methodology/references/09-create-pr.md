@@ -162,11 +162,13 @@ APEX Workflow Summary:
 00-init-branch    → Created feature branch
 01-analyze-code   → Understood codebase
 02-features-plan  → Planned implementation
-03-execution      → Wrote code
+07-add-test       → Wrote failing tests (RED)
+03-execution      → Wrote code (GREEN)
+03.5-elicit       → Expert self-review
+03.7-verification → Checked against the request
 04-validation     → Verified quality
 05-review         → Self-reviewed
 06-fix-issue      → Fixed any issues
-07-add-test       → Added tests
 08-check-test     → Verified tests pass
 09-create-pr      → Checks green, handed off to the commit agent (PR, CI, merge, tag) ✅
 ```

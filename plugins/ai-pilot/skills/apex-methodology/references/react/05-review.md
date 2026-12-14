@@ -188,5 +188,5 @@ Phase: `review`. `.claude/apex/task.json` is read-only for agents and the lead: 
 
 ## Next Phase
 
--> Proceed to `07-add-test.md` (if tests not done)
--> OR `09-create-pr.md` (if ready for PR)
+-> Proceed to `08-check-test.md` (run the tests)
+-> or `09-create-pr.md` (if ready for PR)

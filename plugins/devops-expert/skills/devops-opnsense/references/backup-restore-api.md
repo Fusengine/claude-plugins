@@ -11,7 +11,7 @@ related: safe-opnsense-changes.md, upgrade-rollback.md
 
 ## Backup and restore (backups.html)
 - System > Configuration > Backups: download (optional password, optional RRD data), restore complete or partial. Prefer a complete restore; partial restores "can lead to unexpected behavior".
-- Restore on another machine with different NIC names: no automatic reboot, you are prompted to fix interface assignments. Console settings of the backup are NOT applied unless you untick "Exclude console settings from import".
+- Restore on another machine with different NIC names: no automatic reboot, you are prompted to fix interface assignments. Console settings of the backup are not applied unless you untick "Exclude console settings from import".
 - Defaults tool = factory reset then shutdown.
 - History: each saved config is kept (count is configurable), diffs in unified format, revert per entry restarts no service (reboot may be needed).
 - Restore/reset = lock-out format in safe-opnsense-changes.md. Store backups off-box, encrypted (`devops-secrets`, `devops-storage-backup`). Backup plugins (Git, Nextcloud, etc.): not verified.

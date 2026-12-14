@@ -1,13 +1,13 @@
 ---
 name: design-inspiration
-description: "Use before generating any page, to source taste — palette, typography, depth, craft technique. Order is fixed: the local corpus (`refs-design/`, fifteen pages with measured procedures) first and mandatory, then 1-2 real production sites in the client's own sector for register only. The corpus sets a floor of execution, never a ceiling: it also grants the right to invent a procedure no reference contains, provided it is derived from the subject and documented. Do NOT use for section structure — the first screen comes from macrostructure-bank, the body order from body-sequence-bank. Also holds the canonical Lookalike Test."
+description: "Use before generating any page, to source taste — palette, typography, depth, craft technique. Order is fixed: the local corpus (`refs-design/`, fifteen pages with measured procedures) first and mandatory, then 1-2 real production sites in the client's own sector for register only. The corpus sets a floor of execution, never a ceiling: it also grants the right to invent a procedure no reference contains, provided it is derived from the subject and documented. Do not use for section structure — the first screen comes from macrostructure-bank, the body order from body-sequence-bank. Also holds the canonical Lookalike Test."
 related: design-inspiration-urls.md, refs-design/README.md, 21st-dev.md, gemini/gemini-feedback-loop.md, ../../design-method/references/macrostructure-bank.md, ../../design-method/references/body-sequence-bank.md, ../../design-method/references/register/brand.md
 ---
 
 ## What This Phase Is For (read before anything)
 
 This phase supplies **taste signals only**: palette, typography, visual depth, craft
-technique. It NEVER supplies the page's structure. Structure comes from the register locked
+technique. It never supplies the page's structure. Structure comes from the register locked
 at Gate 0 (`../../design-method/references/register/brand.md` or `product.md`) plus two
 named picks — a hero treatment for the first screen
 (`../../design-method/references/macrostructure-bank.md`) and a body sequence for everything
@@ -66,9 +66,9 @@ itself. That is **register**, and it comes from the subject. Use
 companies in it.
 
 Look at those sites for **register only** — vocabulary, codes, level of formality, what the
-sector's audience expects to see. Do NOT mine them for craft: the procedures come from the
+sector's audience expects to see. Do not mine them for craft: the procedures come from the
 corpus, which documents its own mechanisms. Never extract taste from a template gallery (see
-FORBIDDEN below).
+Forbidden below).
 
 ## The standard the corpus sets
 
@@ -142,7 +142,7 @@ The counterpart is exactly the one a borrowed procedure carries — no lighter, 
 
 Inventing removes no obligation. It removes a boundary that was never there.
 
-## Rules (CRITICAL)
+## Rules (critical)
 
 1. **Corpus first, every time — and rendered pages before markdown.** Open at least **two
    of the fifteen `index.html`** in a browser and scroll them through; *then* read
@@ -215,17 +215,17 @@ Be exact, never vague:
 3. Depth: box-shadow (X layers), border-radius Xpx, backdrop-blur Xpx, opacity X
 ```
 
-FLAT DESIGNS ARE FORBIDDEN. Flat sections, no shadow, no layer, no effect — bad reference,
+Flat designs are forbidden. Flat sections, no shadow, no layer, no effect — bad reference,
 drop it.
 
 ## Absolute Ban — AI-Slop Signature Combo (canonical: `../../design-method/SKILL.md` §Absolute bans)
 
-NEVER ship the combination of: Tailwind blue/indigo hue range (200-290°) as the
+Never ship the combination of: Tailwind blue/indigo hue range (200-290°) as the
 primary/accent color + Inter as the primary typeface + `rounded-2xl` as the default corner
 radius. This exact triad is the single most common AI-generated site signature (grounding:
 sailop ai-slop research — ~83% of sampled AI-generated pages share this palette/font/radius
 fingerprint; the figure belongs to this triad and to nothing else). If 2 of these 3 are
-already fixed by brand guidelines, the third MUST change — different hue, different radius,
+already fixed by brand guidelines, the third must change — different hue, different radius,
 or a different typeface (`../../design-system/references/forbidden-fonts.md` lists
 reflex-reject fonts and alternatives).
 
@@ -254,18 +254,18 @@ downsampled/blurred render, or a squint test on the render. Sources, in order:
 
 If the sector step ran with zero sites (register already locked in writing), compare against
 the corpus set alone and write `[competitor silhouettes: none captured]` in the report. At
-most ONE capture may be taken to fill a gap, and only of a URL already named in the brief or
+most one capture may be taken to fill a gap, and only of a URL already named in the brief or
 in `design-system.md` — never a discovery search opened for this test.
 
 **3. When it runs, and what a fail costs.** After the build, before handoff — per project,
 not as a sourcing-time habit. Fail = the silhouette is not distinguishable from one in the
 set: same section count, same proportions, same rhythm of light/dark blocks in the same
-order. A fail is STRUCTURAL: go back to the body sequence in
+order. A fail is structural: go back to the body sequence in
 `../../design-method/references/body-sequence-bank.md` — pick a different one, or treat the
 one you have (its rule 2) — then re-run the test on the rebuilt page. A different hero
 treatment alone does not answer it, and a spacing or colour adjustment is never a fix.
 
-## FORBIDDEN Navigation Targets
+## Forbidden Navigation Targets
 
 - **Template platforms, as a taste source: banned.** `{slug}-wbs.framer.website`,
   `{slug}.webflow.io`, `themeforest.net`, and any URL with `/templates`, `/marketplace`,
@@ -296,13 +296,13 @@ The `Corpus` line may legitimately be short, or name a single procedure, when mo
 page's craft is on the `Invented` line. A long `Corpus` line is not evidence of quality; it
 is only evidence of borrowing.
 
-This feeds the Gemini XML `<style_reference>` block — taste signals only. NEVER call Gemini
+This feeds the Gemini XML `<style_reference>` block — taste signals only. Never call Gemini
 without it, and never let `<style_reference>` smuggle in a section order.
 
-## What NOT to Do
+## What Not to Do
 
-- NEVER skip the corpus and go straight to browsing
-- NEVER extract craft from a template platform — banned above
-- NEVER treat any reference as a structural template
-- NEVER copy a value without the mechanism that makes it work
-- NEVER skip the Lookalike Test before declaring the page done
+- Never skip the corpus and go straight to browsing
+- Never extract craft from a template platform — banned above
+- Never treat any reference as a structural template
+- Never copy a value without the mechanism that makes it work
+- Never skip the Lookalike Test before declaring the page done

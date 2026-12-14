@@ -104,7 +104,7 @@ Handle in `bootstrap/app.php` (Laravel 11+) or `Handler.php`:
 
 ### Check Both
 
-For sensitive operations, verify both token ability AND user permission.
+For sensitive operations, verify both token ability and user permission.
 
 ## API Response Patterns
 

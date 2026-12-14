@@ -19,7 +19,7 @@ multiplexed gateway each routed turn resolves from its own profile:
 - MCP connections (separate unless entry and credentials are identical);
 - the `MEDIA:` denylist covers every profile's secrets and sessions.
 
-## What is NOT isolated by profiles
+## What is not isolated by profiles
 
 - **The filesystem.** All profiles' terminals run as the same OS user unless
   you change it; profile A can `cat` profile B's workspace. `HERMES_WRITE_SAFE_ROOT`

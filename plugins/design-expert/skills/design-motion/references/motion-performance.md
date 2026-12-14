@@ -17,7 +17,7 @@ These skip layout and paint and run on the GPU. Animating `width`, `height`, `to
 
 ## The Framer Motion shorthand caveat
 
-Framer Motion's `x` / `y` / `scale` shorthands are **NOT hardware-accelerated** — they run on the main thread via `requestAnimationFrame` and drop frames under load. Use the full `transform` string for anything that must stay smooth while the browser is busy:
+Framer Motion's `x` / `y` / `scale` shorthands are **not hardware-accelerated** — they run on the main thread via `requestAnimationFrame` and drop frames under load. Use the full `transform` string for anything that must stay smooth while the browser is busy:
 
 ```jsx
 <motion.div animate={{ x: 100 }} />                          // drops frames under load

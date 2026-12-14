@@ -16,7 +16,7 @@ Two film types share every rule of this plugin; pick one in the brief's `<direct
 | Type | What | Best for |
 |------|------|----------|
 | **Cut-based edit** | States on the tempo grid, hard cuts / wipes / pushes, a recurring actor carrying focus | Ads, type-led films |
-| **One continuous object** | ONE element never cut: it morphs size, radius and colour from state to state while its content swaps; a drawn cursor drives every change with real clicks and drags; the camera zooms so each state fills the frame | UI-led films, loops |
+| **One continuous object** | One element never cut: it morphs size, radius and colour from state to state while its content swaps; a drawn cursor drives every change with real clicks and drags; the camera zooms so each state fills the frame | UI-led films, loops |
 
 Sources: field template (ultimaxbt, 2026-10-07); @twoclipping / @demonugc "UI states" prompts
 on prompt-motion.com (button → loader → check → … → back to the button, 120 BPM, 7 bars),
@@ -48,7 +48,7 @@ Nothing blends two states by opacity: crossfades and dissolves are banned everyw
 |------|-------|
 | **Each scene grows from the previous** | Morph a shape (or the actor) into the next scene. A cut-based edit may hard-cut — on the tempo grid only |
 | **One primary gesture at a time** | Details may draw with it ([focus-hierarchy.md](focus-hierarchy.md)) |
-| **Every morph glides on ONE fixed curve and duration** | Example: 0.8 s on `cubic-bezier(.45,0,.15,1)` for scene morphs; beats of 0.5 s use the springs |
+| **Every morph glides on one fixed curve and duration** | Example: 0.8 s on `cubic-bezier(.45,0,.15,1)` for scene morphs; beats of 0.5 s use the springs |
 | **Camera zoom rides the same curve** | Shape and camera arrive together |
 | **Outgoing content leaves by geometry, never by opacity** | The growing shape covers it (mask), or it is swapped out on a frame boundary |
 

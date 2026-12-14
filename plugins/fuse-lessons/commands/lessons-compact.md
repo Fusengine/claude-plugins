@@ -19,7 +19,7 @@ Why delegate: compaction is a heavy-context, light-output task — it means read
 
 Pass it, in its prompt:
 - the absolute path of `MEMORY/LESSON.md`,
-- **the absolute path of a scratchpad directory** where it must write its proposal (it needs one — it will ask rather than guess if you omit it),
+- the absolute path of the project's `docs/lessons-compact-proposal.md`, where it writes its proposal,
 - any specific concern the user raised when invoking the command.
 
 ### Step 2 — relay its report to the user
@@ -34,7 +34,7 @@ If `git diff` shows uncommitted changes on the file, the agent flags it — pass
 
 ### Step 3 — on confirmation
 
-Copy the agent's proposal file over `MEMORY/LESSON.md`, then remind the user to commit it so the team inherits the smaller file.
+Once the owner approves, an agent copies the proposal over `MEMORY/LESSON.md`, never the lead itself. The change is then committed so the team inherits the smaller file.
 
 **On rejection or requested edits**, send the agent back with the feedback — never write without a confirmed proposal.
 

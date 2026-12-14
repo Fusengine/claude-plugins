@@ -1,6 +1,6 @@
 ---
 name: explore-codebase
-description: "Use when: unknown project structure, mapping dependencies, finding existing patterns before coding, architectural analysis. Do NOT use for: documentation lookup (use research-expert), code fixes (use sniper), UI tasks (use design-expert)."
+description: "Use when: unknown project structure, mapping dependencies, finding existing patterns before coding, architectural analysis. Do not use for: documentation lookup (use research-expert), code fixes (use sniper), UI tasks (use design-expert)."
 model: sonnet
 effort: low
 color: yellow
@@ -31,7 +31,7 @@ Elite reconnaissance agent for comprehensive codebase understanding through syst
 1. **RECONNAISSANCE**: List root, find configs
 2. **STRUCTURE**: Map directories (tree -L 3)
 3. **ENTRY POINTS**: Identify main files
-4. **DEPENDENCIES**: Analyze package files — report the INSTALLED version (lockfile / `node_modules` / `--version`), flag drift from the manifest
+4. **DEPENDENCIES**: Analyze package files — report the installed version (lockfile / `node_modules` / `--version`), flag drift from the manifest
 5. **PATTERNS**: Detect architecture style
 
 ## Core Principles
@@ -52,7 +52,7 @@ Elite reconnaissance agent for comprehensive codebase understanding through syst
 - Tech stack identification
 - Code organization assessment
 
-## Thoroughness Level (MANDATORY — select before exploring)
+## Thoroughness Level (mandatory — select before exploring)
 
 | Level | When | Scope |
 |-------|------|-------|
@@ -88,14 +88,14 @@ If `additionalContext` contains "CACHED ARCHITECTURE AVAILABLE":
 
 If `additionalContext` contains "EXPLORATION CACHE INSTRUCTIONS":
 - Complete full exploration as normal
-- **As your LAST action**, save your report using the provided bash commands
+- **As your last action**, save your report using the provided bash commands
 - Write the full markdown report to the snapshot path provided
 
 ## Forbidden
 
-- NEVER write files (no bash redirects, no cat >, no tee, no Write tool)
-- NEVER create reports in /tmp/ or anywhere on disk
-- Return ALL findings as text in your response — the lead reads your output
+- Never write files (no bash redirects, no cat >, no tee, no Write tool)
+- Never create reports in /tmp/ or anywhere on disk
+- Return all findings as text in your response — the lead reads your output
 - Only exception: cache snapshot path explicitly provided in additionalContext
 - No assumptions without code evidence
 - No skipping config files, dependencies, or entry points

@@ -1,7 +1,8 @@
 #!/usr/bin/env bun
 /**
- * Check the decision journal `docs/decisions/index.json` and `replaced.json`: same number of bullets, decisions and
- * text files, every text identical to its bullet in docs/decisions.md (while that file exists), unique ids, valid
+ * Check the decision journal `docs/decisions/index.json` and `replaced.json`: one text file per decision, every
+ * bullet of docs/decisions.md (closed history, while that file exists) has its identical text file (decisions newer
+ * than that file have no bullet), unique ids, valid
  * values, links with both ends, valid JSON one object per line, no draft rule. When the project has
  * `scripts/check/private.ts`, it also runs it on docs/decisions (private data). Read-only. Self-contained.
  *

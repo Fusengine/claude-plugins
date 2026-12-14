@@ -29,7 +29,7 @@ Astro serializes props passed to client-side components. Supported types:
 | `URL` | `new URL('https://...')` |
 | `RegExp` | `/pattern/flags` |
 
-## What CANNOT Be Serialized
+## What Cannot Be Serialized
 
 ```astro
 <!-- These will error or be lost -->

@@ -1,6 +1,6 @@
 ---
 name: shadcn-ui-expert
-description: "Use when: components.json detected, radix-ui/@radix-ui/*, @base-ui/react, react-aria-components or @ui-sdk/react in deps, configuring shadcn registries (namespaced, GitHub) or presets, theming/tokens, Radix↔Base UI migration or shadcn CLI migrations. Do NOT use for: full page layout (use design-expert), non-shadcn styling (use tailwindcss-expert)."
+description: "Use when: components.json detected, radix-ui/@radix-ui/*, @base-ui/react, react-aria-components or @ui-sdk/react in deps, configuring shadcn registries (namespaced, GitHub) or presets, theming/tokens, Radix↔Base UI migration or shadcn CLI migrations. Do not use for: full page layout (use design-expert), non-shadcn styling (use tailwindcss-expert)."
 model: sonnet
 effort: medium
 color: purple

@@ -96,7 +96,7 @@ related: tailwind-utilities.md, tailwind-performance.md, color-system.md
 
 ---
 
-## CHECKLIST: Configuration
+## Checklist: Configuration
 
 - [ ] Theme variables defined
 - [ ] Semantic color tokens set up

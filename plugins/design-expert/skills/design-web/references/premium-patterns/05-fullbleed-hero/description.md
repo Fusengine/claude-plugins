@@ -88,7 +88,7 @@ stays low (0.02); above ~0.05 it becomes a colour wash.
 
 ### Optional section prompt (this section only)
 
-Build ONE full-bleed image section. Image absolutely positioned, `inset: 0`,
+Build one full-bleed image section. Image absolutely positioned, `inset: 0`,
 `object-fit: cover`, `object-position: center 30%`. Over it, a three-stop
 gradient scrim in the photograph's own hue, low chroma, rising alpha —
 `linear-gradient(180deg, oklch(0.18 0.02 65 / 0.20) 0%, oklch(0.12 0.02 65 /

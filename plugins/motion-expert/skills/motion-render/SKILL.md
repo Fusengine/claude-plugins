@@ -18,7 +18,7 @@ function of time — an HTML or canvas scene exposing `window.seek(t)` — captu
 frame by headless Chrome over the DevTools Protocol with zero dependencies, then encoded
 by ffmpeg (H.264 mp4 + palette GIF). Rendering is staged: `stills` (the default when
 `--stage` is omitted, so a forgotten flag can never skip a gate) → owner gate G1 →
-`draft` 540p → critic + owner gate G2 → `master`, whose FILE is verified by ffprobe,
+`draft` 540p → critic + owner gate G2 → `master`, whose file is verified by ffprobe,
 frame count, byte budget and SSIM against the approved stills.
 
 Terminal subjects use VHS tapes; sound, when the brief asks for it, follows the audio
@@ -28,19 +28,19 @@ reference. Templates are generalized from the proven `docs/demo/statusline-mod/`
 
 # Motion Render
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 1. **Read the locked inputs**: `.motion/brief.md` (surfaces, byte budgets, aspect,
    duration) and `.motion/beats.md` — if either is missing, go back to `motion-method`.
 2. **Check tools**: `ffmpeg -version`, `ffprobe -version`, `bun --version`, a Chrome
    binary (or `CHROME_BIN`); `vhs --version` + `ttyd` for terminal films. Missing tool →
    say so, never fake a render.
-3. **Scaffold the scene**: `motion-art-direction` templates FIRST —
+3. **Scaffold the scene**: `motion-art-direction` templates first —
    composition-grid (layout), kinetic-type (word behaviours), cut-rhythm (beat map) —
    only after `look.md` and the key frames exist. This skill then adds the mechanics:
    the shell, the `seek` clock, capture and encode (never hand-roll a capture).
-4. **Render `stills`** → STOP at G1. **`draft`** → `motion-critic` → STOP at G2.
-   **`master`** → verify the FILE. The harness `motion` scope denies draft/master until
+4. **Render `stills`** → stop at G1. **`draft`** → `motion-critic` → stop at G2.
+   **`master`** → verify the file. The harness `motion` scope denies draft/master until
    the owner types `MOTION-APPROVE` — stop at each gate anyway, never lean on the deny.
 5. **Hand off**: lead runs `fuse-ai-pilot:sniper` on the scripts and the challenger on
    the "done" claim.

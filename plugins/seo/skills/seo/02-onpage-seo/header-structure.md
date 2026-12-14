@@ -309,7 +309,7 @@ Download → Crawl site → Check H1, H2 columns
 
 ### Checklist
 
-- [ ] Exactly ONE H1 per page
+- [ ] Exactly one H1 per page
 - [ ] H1 contains primary keyword
 - [ ] No skipped levels (H1→H2→H3, not H1→H3)
 - [ ] H2s include secondary keywords (naturally)

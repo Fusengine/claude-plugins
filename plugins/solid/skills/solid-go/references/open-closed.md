@@ -12,7 +12,7 @@ related: interface-segregation.md, dependency-inversion.md, templates/interface.
 
 ## Core Concept
 
-**Open for extension, closed for modification**: Add new behavior via interfaces WITHOUT changing existing code.
+**Open for extension, closed for modification**: Add new behavior via interfaces without changing existing code.
 
 In Go, use **interface-based design** to achieve this:
 

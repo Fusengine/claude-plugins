@@ -55,7 +55,7 @@ Best for: blogs, marketing sites, portfolios, creative agencies
 | Input height | 48px |
 | Table row height | 56px |
 
-> **Button height**: see [buttons-guide.md](../../design-web/references/buttons-guide.md) (fixed 44-52px scale: sm 44 / default 44 / lg 48 / xl 52). Density modulates ONLY the horizontal padding and the gap, NEVER the button height.
+> **Button height**: see [buttons-guide.md](../../design-web/references/buttons-guide.md) (fixed 44-52px scale: sm 44 / default 44 / lg 48 / xl 52). Density modulates only the horizontal padding and the gap, never the button height.
 
 ---
 
@@ -120,8 +120,8 @@ Best for: blogs, marketing sites, portfolios, creative agencies
 
 ## Rules
 
-- NEVER use magic numbers - always multiples of base unit
-- ALWAYS use CSS variables for spacing
+- Never use magic numbers - always multiples of base unit
+- Always use CSS variables for spacing
 - Component padding should be consistent within a density level
 - Touch targets minimum 44x44px on mobile (WCAG 2.5.5)
 

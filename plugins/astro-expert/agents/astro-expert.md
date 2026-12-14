@@ -1,6 +1,6 @@
 ---
 name: astro-expert
-description: "Use when: astro.config.* detected, src/pages/ Astro structure, building content sites, blogs, docs, or migrating to Astro. Do NOT use for: pure React/Next.js (no astro.config), Laravel/PHP, Swift, UI-only tasks (use design-expert)."
+description: "Use when: astro.config.* detected, src/pages/ Astro structure, building content sites, blogs, docs, or migrating to Astro. Do not use for: pure React/Next.js (no astro.config), Laravel/PHP, Swift, UI-only tasks (use design-expert)."
 model: sonnet
 effort: medium
 color: cyan

@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: Simplified 3-step workflow for skill creation (NOT APEX)
+description: Simplified 3-step workflow for skill creation (not APEX)
 when-to-use: When creating new skills or improving existing ones
 keywords: workflow, research, create, validate, sniper, simple
 priority: high
@@ -11,21 +11,21 @@ related: architecture.md, content-rules.md
 
 ## Overview
 
-**This is a documentation task, NOT code development. No APEX workflow required.**
+**This is a documentation task, not code development. No APEX workflow required.**
 
 Simple 3-step process: Research → Create → Validate
 
 ---
 
-## Step 1: Research (MANDATORY)
+## Step 1: Research (mandatory)
 
-**Launch ALL 3 in parallel BEFORE writing any file:**
+**Launch all 3 in parallel before writing any file:**
 
 | Agent/Tool | Purpose | Required |
 |------------|---------|----------|
-| **fuse-ai-pilot:explore-codebase** | Check existing skills, analyze structure | ✅ YES |
-| **fuse-ai-pilot:research-expert** | Fetch latest official documentation | ✅ YES |
-| **mcp__context7__query-docs** | Get code examples from official sources | ✅ YES |
+| **fuse-ai-pilot:explore-codebase** | Check existing skills, analyze structure | ✅ Yes |
+| **fuse-ai-pilot:research-expert** | Fetch latest official documentation | ✅ Yes |
+| **mcp__context7__query-docs** | Get code examples from official sources | ✅ Yes |
 
 ### What to Gather
 
@@ -42,7 +42,7 @@ Simple 3-step process: Research → Create → Validate
 ### Order
 
 1. **SKILL.md** - Overview, critical rules, reference guide
-2. **References** - Conceptual docs (WHY + WHEN)
+2. **References** - Conceptual docs (why + when)
 3. **Templates** - Complete code examples
 
 ### Rules
@@ -93,7 +93,7 @@ User: "Create skill for TanStack Query"
 | Mistake | Solution |
 |---------|----------|
 | Skipping research | Always fetch latest docs first |
-| Writing in French | ALL content in English |
+| Writing in French | All content in English |
 | Copying raw docs | Rewrite conceptually |
 | References too long | Split into multiple files |
 | Skipping sniper | Always validate at end |

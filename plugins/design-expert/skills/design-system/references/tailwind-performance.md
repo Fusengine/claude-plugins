@@ -107,7 +107,7 @@ related: tailwind-config.md, tailwind-utilities.md
 
 ---
 
-## CHECKLIST: Performance
+## Checklist: Performance
 
 - [ ] Avoid !important declarations
 - [ ] Use scale values, not arbitrary

@@ -418,7 +418,7 @@ The source also ships a four-step `srcset` per band (640/1024/1600/2400w) with `
 
 ---
 
-## 7. What is NOT reproduced
+## 7. What is not reproduced
 
 Named on purpose, in the order the reader meets them.
 

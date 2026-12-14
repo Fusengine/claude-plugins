@@ -10,9 +10,9 @@ related-skills: glassmorphism-advanced, generating-components
 
 # Component Variants
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing variant patterns
 2. **fuse-ai-pilot:research-expert** - cva/class-variance-authority docs

@@ -68,9 +68,9 @@ PV/PVC mechanics (devops-kubernetes) or public-cloud storage services.
 
 # DevOps Storage and Backup
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY storage or backup change, spawn in parallel, one `Agent` call each with a `name`:
+Before any storage or backup change, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find existing backup scripts, timers, pool/dataset layout files, Velero manifests, inventories
 2. **fuse-ai-pilot:research-expert** - verify the flag or option for the installed version at openzfs.github.io, docs.ceph.com, restic.readthedocs.io, borgbackup.readthedocs.io, velero.io

@@ -99,7 +99,7 @@ npx jscpd ./src
   profile.ts → import { validateEmail }
 ```
 
-### What NOT to extract
+### What not to extract
 - Structural similarity (imports, exports, class shells)
 - Test setup/teardown boilerplate
 - Framework-required patterns (Go error handling, Java getters)

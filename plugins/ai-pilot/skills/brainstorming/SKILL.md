@@ -21,16 +21,16 @@ Skip it entirely for trivial fixes, typos, or simple renames -- those go straigh
 
 ---
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY brainstorming session, spawn agents in parallel (one message), one `Agent` call each with a `name`:
+Before any brainstorming session, spawn agents in parallel (one message), one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Understand project context, patterns, constraints
 2. **fuse-ai-pilot:research-expert** - Fetch best practices and documentation
 
 If the brief already carries their findings, reuse them -- do not relaunch. The only other agent allowed is **fuse-ai-pilot:challenger**, once, on the chosen approach (design mode) or the top 3 ideas (ideas mode).
 
-**Questions go to the lead, never to the owner.** Open points are decided from the evidence and written as explicit assumptions; only a point that changes the design and cannot be inferred becomes ONE binary question to the lead (`main`) via `SendMessage` (rule 08); the lead escalates at most one binary question to the owner.
+**Questions go to the lead, never to the owner.** Open points are decided from the evidence and written as explicit assumptions; only a point that changes the design and cannot be inferred becomes one binary question to the lead (`main`) via `SendMessage` (rule 08); the lead escalates at most one binary question to the owner.
 
 After design approval, transition to **APEX Analyze** phase, **passing along the explore-codebase and research-expert findings** in the handoff (not just the design doc). APEX Analyze re-runs those same agents by default — carrying forward what was already gathered here avoids re-doing the same research twice.
 
@@ -62,7 +62,7 @@ Gather context before framing:
 
 ### Step 2: Frame and Resolve Open Points
 
-Frame the problem and its measurable success criteria. Resolve each open point from the evidence (code, `docs/decisions/`, brief) and write it as an explicit assumption; only a point that changes the design and cannot be inferred becomes ONE binary question to the lead via `SendMessage`. Never a series of questions to the owner.
+Frame the problem and its measurable success criteria. Resolve each open point from the evidence (code, `docs/decisions/`, brief) and write it as an explicit assumption; only a point that changes the design and cannot be inferred becomes one binary question to the lead via `SendMessage`. Never a series of questions to the owner.
 
 Categories: purpose, constraints, success criteria, users, integrations.
 
@@ -156,7 +156,7 @@ coherence → explore → diverge 6-8 → top 3 grounded → challenger → docs
 
 ## Critical Rules
 
-1. **NEVER write code before design approval** - Design first, always; ideas mode never builds
+1. **Never write code before design approval** - Design first, always; ideas mode never builds
 2. **Never question the owner** - Open points become explicit assumptions or one binary question to the lead
 3. **Always propose alternatives** - Minimum 2 approaches with trade-offs
 4. **Save the doc** - Design or ideas doc in `docs/plans/`: audit trail and shared reference. Read-only mandate (the brief's WRITE is none): no file at all, the full design or ideas go in the report

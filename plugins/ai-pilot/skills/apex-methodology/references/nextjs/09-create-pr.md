@@ -184,11 +184,13 @@ Phase: `create-pr`. `.claude/apex/task.json` is read-only for agents and the lea
 00-init-branch    - Created feature branch
 01-analyze-code   - Understood Next.js codebase
 02-features-plan  - Planned routes, components, actions
+07-add-test       - Wrote the failing Vitest/Playwright tests first
 03-execution      - Implemented with SOLID principles
+03.5-elicit       - Self-reviewed by the domain expert
+03.7-verification - Checked that the feature works
 04-validation     - Verified with sniper (tsc, eslint, build)
 05-review         - Self-reviewed Server/Client patterns
 06-fix-issue      - Fixed any issues found
-07-add-test       - Added Vitest/Playwright tests
 08-check-test     - Verified all tests pass
 09-create-pr      - Checks green, handed off to the commit agent (PR, CI, merge, tag)
 ```

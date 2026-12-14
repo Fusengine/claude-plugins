@@ -44,7 +44,7 @@ import GenericAvatar from '../components/GenericAvatar.astro';
 ```astro
 ---
 // src/components/UserAvatar.astro
-// This runs on the server AFTER page loads
+// This runs on the server after page loads
 const session = Astro.cookies.get('session');
 const user = session ? await getUser(session.value) : null;
 ---

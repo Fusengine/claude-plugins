@@ -48,9 +48,9 @@ providers (devops-iac) or general nftables/DNS/TLS (devops-networking).
 
 # Proxmox VE
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY Proxmox change, spawn in parallel, one `Agent` call each with a `name`:
+Before any Proxmox change, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find local IaC/Ansible/scripts touching PVE (`pvesh`, `qm`, `/etc/pve`, provider configs)
 2. **fuse-ai-pilot:research-expert** - re-read https://pve.proxmox.com/wiki/Roadmap (newer release? its known issues) and the man page of every command you will run

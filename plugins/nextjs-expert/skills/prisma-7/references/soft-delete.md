@@ -75,9 +75,9 @@ type Delegate = {
  * Extension for soft delete pattern using extensions (modern approach)
  * Replaces the removed middleware (`$use`) with the extension API.
  *
- * `this` is NOT the client inside a query component, so `this.update(...)`
+ * `this` is not the client inside a query component, so `this.update(...)`
  * throws "this.update is not a function". The callback form of
- * `defineExtension` receives the client WITHOUT this extension: calling it
+ * `defineExtension` receives the client without this extension: calling it
  * performs the real update and cannot loop back into `delete`.
  * @module modules/cores/db/src/extensions
  */

@@ -10,7 +10,7 @@ related: ../SKILL.md, anti-ai-slop-audit.md, motion-verdict.md
 # Visual Elicitation Techniques
 
 Named techniques to cite when the APEX eLicit phase (see `fuse-ai-pilot:elicitation`)
-runs against a design/UI deliverable. Apply against the light AND dark screenshots
+runs against a design/UI deliverable. Apply against the light and dark screenshots
 already captured in `design-review` Part 2 — these are lenses on those screenshots, not
 a separate capture step.
 

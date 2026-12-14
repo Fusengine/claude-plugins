@@ -1,7 +1,7 @@
 ---
 name: 08-check-test
 description: Run and verify all tests pass
-prev_step: references/07-add-test.md
+prev_step: references/06-fix-issue.md
 next_step: references/09-create-pr.md
 ---
 
@@ -271,4 +271,4 @@ Phase: `check-test`. `.claude/apex/task.json` is read-only for agents and the le
 
 ## Next Phase
 
-→ Proceed to `05-review.md` (self-review)
+→ Proceed to `09-create-pr.md`

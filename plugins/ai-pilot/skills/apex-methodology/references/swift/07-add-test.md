@@ -1,11 +1,13 @@
 ---
 name: 07-add-test
 description: Write tests using Swift Testing and XCTest frameworks
-prev_step: references/swift/06-fix-issue.md
-next_step: references/swift/08-check-test.md
+prev_step: references/swift/02-features-plan.md
+next_step: references/swift/03-execution.md
 ---
 
 # Swift Testing Patterns
+
+First step of Execute: the failing test before the code (RED).
 
 ## Swift Testing Framework (iOS 18+)
 
@@ -99,5 +101,5 @@ Phase: `add-test`. `.claude/apex/task.json` is read-only for agents and the lead
 
 ## Next Phase
 
-→ Proceed to `08-check-test.md`
+→ Proceed to `03-execution.md` (write the code that passes, GREEN)
 ```

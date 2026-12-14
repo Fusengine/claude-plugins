@@ -1,6 +1,6 @@
 ---
 name: php-http-psr
-description: Use when building framework-agnostic PHP HTTP code — PSR-7/15/17/18 messages, middleware, factories, clients. Do NOT use for Laravel HTTP or Symfony HttpFoundation (not PSR-7).
+description: Use when building framework-agnostic PHP HTTP code — PSR-7/15/17/18 messages, middleware, factories, clients. Do not use for Laravel HTTP or Symfony HttpFoundation (not PSR-7).
 versions:
   psr-http-message: "2.0"
   psr-http-server-middleware: "1.0"
@@ -23,7 +23,7 @@ Do not use this skill for Laravel's own HTTP layer (route to laravel-expert inst
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Detect the PSR-7 implementation already in use (composer.json)
 2. **fuse-ai-pilot:research-expert** - Verify current interface versions on php-fig.org + Packagist
@@ -134,7 +134,7 @@ $request = $request->withBody($streamFactory->createStream('{"ping":true}'));
 
 ### DO
 - Inject a `ResponseFactoryInterface` so middleware never names a concrete class
-- Put an exception-catching middleware FIRST in the queue (PSR-15 recommendation)
+- Put an exception-catching middleware first in the queue (PSR-15 recommendation)
 - Use `nyholm/psr7` when you want a lightweight, strict PSR-7 + PSR-17 in one package
 - Reassign the result of every `with*()` call
 

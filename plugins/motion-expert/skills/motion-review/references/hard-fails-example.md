@@ -1,6 +1,6 @@
 ---
 name: hard-fails-example
-description: Worked hard-fail example on the real rejected flat ad (white ground, small blue tiles, centered type, fade-ups, drop shadow, slow camera drift) — every ID that fires, then the same film after a 4-line cosmetic patch, which still FAILS on the flatness IDs
+description: Worked hard-fail example on the real rejected flat ad (white ground, small blue tiles, centered type, fade-ups, drop shadow, slow camera drift) — every ID that fires, then the same film after a 4-line cosmetic patch, which still fails on the flatness IDs
 when-to-use: Calibrating a critic pass; showing a builder why a cosmetic patch does not lift a flat film out of FAIL
 keywords: example, rejected ad, flat, patch, value contrast, centered, type scale, full bleed, crossfade, drift, shadow
 priority: medium

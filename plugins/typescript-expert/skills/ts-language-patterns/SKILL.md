@@ -26,9 +26,9 @@ rules belong to solid-generic; framework-specific APIs are not covered.
 
 # TypeScript Language Patterns (TS 7.0)
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before writing non-trivial TypeScript, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before writing non-trivial TypeScript, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Detect existing idioms, `verbatimModuleSyntax`, tsconfig
 2. **fuse-ai-pilot:research-expert** - Verify current syntax on typescriptlang.org
@@ -44,7 +44,7 @@ After writing, run **fuse-ai-pilot:sniper** for validation.
 |---------|-------------------|
 | **`const` type parameters** | `<const T>` infers the narrowest literal type without `as const` at call sites |
 | **`using` / `await using`** | Deterministic cleanup via `Symbol.dispose` / `Symbol.asyncDispose` |
-| **Standard decorators** | ECMAScript decorators — NOT `experimentalDecorators` |
+| **Standard decorators** | ECMAScript decorators — not `experimentalDecorators` |
 | **`satisfies`** | Validate a value against a type while keeping its narrow inferred type |
 | **6.0 inference** | Method-syntax callbacks are no longer contextually sensitive → order-independent inference |
 | **7.0 template literals** | Inference splits on Unicode code points, not UTF-16 surrogate halves |

@@ -76,7 +76,7 @@ The `"prisma": { "seed": ... }` key of `package.json` is a v6 setting and is no 
 # Run seed
 bunx prisma db seed
 
-# v7: `migrate reset` and `migrate dev` do NOT seed anymore, run the seed yourself
+# v7: `migrate reset` and `migrate dev` do not seed anymore, run the seed yourself
 bunx prisma migrate reset
 bunx prisma db seed
 ```

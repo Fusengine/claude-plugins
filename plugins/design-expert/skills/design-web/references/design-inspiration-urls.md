@@ -1,6 +1,6 @@
 ---
 name: design-inspiration-urls
-description: "Use when sourcing taste for a page or screen. Look in `refs-design/` first (fifteen hand-rebuilt production pages, each procedure documented with measured values), then real production sites in the client's sector. Do NOT use for structure — that comes from register + macrostructure-bank."
+description: "Use when sourcing taste for a page or screen. Look in `refs-design/` first (fifteen hand-rebuilt production pages, each procedure documented with measured values), then real production sites in the client's sector. Do not use for structure — that comes from register + macrostructure-bank."
 related: design-inspiration.md, ../../design-method/references/moves/generate.md
 ---
 

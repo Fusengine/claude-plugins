@@ -137,7 +137,7 @@ myapp/
 
 ### Implementation
 
-**Core** (business logic - NO external dependencies):
+**Core** (business logic - no external dependencies):
 ```go
 // internal/modules/orders/services/order_service.go
 package services

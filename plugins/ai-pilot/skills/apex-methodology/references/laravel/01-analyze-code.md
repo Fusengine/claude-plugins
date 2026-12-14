@@ -12,14 +12,14 @@ next_step: references/laravel/02-features-plan.md
 ## When to Use
 
 - After creating feature branch
-- Before writing ANY code
+- Before writing any code
 - When unfamiliar with affected areas
 
 ---
 
-## Dual-Agent Analysis
+## Three-Agent Analysis
 
-### Launch in Parallel (ONE message)
+### Launch in Parallel (one message)
 
 ```text
 Agent 1: explore-codebase
@@ -31,6 +31,9 @@ Agent 2: research-expert
 -> Verify Laravel 12 documentation
 -> Confirm Eloquent methods/patterns
 -> Check package compatibility
+
+Agent 3: the domain expert (rule `01-project-detection`)
+-> Check the area to change against the stack's patterns
 ```
 
 ---
@@ -45,7 +48,7 @@ app/
 ├── Models/               # Eloquent models
 ├── Services/             # Business logic
 ├── Repositories/         # Data access layer
-├── Contracts/            # Interfaces ONLY
+├── Contracts/            # Interfaces only
 ├── Actions/              # Single-purpose classes
 ├── DTOs/                 # Data transfer objects
 ├── Enums/                # PHP 8.1+ enums
@@ -204,6 +207,7 @@ Use outdated Laravel 10 patterns
 ```text
 [ ] explore-codebase completed
 [ ] research-expert completed
+[ ] domain expert completed
 [ ] Existing patterns documented
 [ ] Eloquent APIs verified
 [ ] Laravel 12 features checked

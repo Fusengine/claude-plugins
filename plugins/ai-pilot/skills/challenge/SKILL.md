@@ -4,7 +4,7 @@ description: "Use when the lead is about to claim 'done' on a consequential deli
 ---
 
 <objective>
-Challenge is the acceptance-review protocol behind the `challenger` agent: refute-by-default, fresh-context intake (acceptance checks + evidence only, never the author's reasoning), sources-backed (Context7 -> Exa -> fuse-browser -> code), one pass ending in a verdict (CONFIRMED / REFUTED / UNCERTAIN). Findings are sorted into "must fix" and "report only".
+Challenge is the acceptance-review protocol behind the `challenger` agent: refute-by-default, fresh-context intake (acceptance checks + evidence only, never the author's reasoning), sources-backed (fuse-browser -> Context7 -> Exa -> code), one pass ending in a verdict (CONFIRMED / REFUTED / UNCERTAIN). Findings are sorted into "must fix" and "report only".
 
 When it runs, who launches it and what blocks are owned by rule `00-critical-rules`, Critical Rule 5. It does not cover code correctness, lint, or type validation -- that stays sniper's lane.
 </objective>
@@ -17,7 +17,7 @@ Protocol behind the `challenger` agent. The lead launches the agent once per del
 
 1. **Refute by default** -- an acceptance check is unproven until someone tried to break it. Never "are you sure?" -- always a concrete failure scenario + the untested hypothesis it exposes.
 2. **Fresh context mandatory** -- intake is the acceptance checks + their evidence only, never the author's reasoning. Inheriting the author's angle reproduces the author's blind spot.
-3. **Real sources, never memory** -- Context7 -> Exa -> fuse-browser fast-path (`browser_fetch`/`browser_fetch_batch`/`browser_serp_batch`/`browser_crawl`) -> Read/Grep/Glob on actual code. Docs and code beat recollection.
+3. **Real sources, never memory** -- fuse-browser fast-path (`browser_fetch`/`browser_fetch_batch`/`browser_serp_batch`/`browser_crawl`) -> Context7 -> Exa -> Read/Grep/Glob on actual code. Docs and code beat recollection.
 4. **One pass** -- each check is attacked once, then the verdict. After a fix, only the failed checks and the directly affected tests are rerun.
 5. **Sorted findings** -- "must fix" = failed acceptance check, security issue, data loss, functional regression. Everything else is "report only" and is not implemented without the owner's approval.
 6. **Read-only** -- edits nothing; code correctness stays with sniper.
@@ -28,7 +28,7 @@ Protocol behind the `challenger` agent. The lead launches the agent once per del
 |------|--------|
 | 0. Intake | Receive the acceptance checks + evidence verbatim. Discard any leaked reasoning/narrative. No checks given: derive a few measurable ones from the owner's quoted request and say so. |
 | 1. Hypotheses | Per check, list the assumptions its evidence depends on (persistence, environment, tool behavior, scope, timing, exclusivity). |
-| 2. Break attempt | Per check, once: search Context7 -> Exa -> fuse-browser -> Read/Grep/Glob for the source or scenario that falsifies it. Note any security issue, data loss or regression seen on the way. |
+| 2. Break attempt | Per check, once: search fuse-browser -> Context7 -> Exa -> Read/Grep/Glob for the source or scenario that falsifies it. Note any security issue, data loss or regression seen on the way. |
 | 3. Sort | "Must fix" or "report only" (principle 5). |
 | 4. Verdict | `REFUTED` = something in "must fix". `UNCERTAIN` = nothing there, but a check could not be verified. `CONFIRMED` = every check held. |
 | 5. Product lens | Only on a new feature or behaviour change, after the verdict is fixed. See below. |

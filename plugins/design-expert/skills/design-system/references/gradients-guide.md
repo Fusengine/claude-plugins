@@ -9,7 +9,7 @@ related: color-system.md, ../../design-web/references/photos-images.md
 
 # Gradients Design Guide
 
-## GRADIENT TYPES
+## Gradient Types
 
 ### 1. Linear Gradient (Most Common)
 Straight-line transition between colors.
@@ -64,7 +64,7 @@ Multiple colors blended abstractly.
 
 **WARNING**: Use sparingly - still uncommon in production UI.
 
-## VALUE OF GRADIENTS
+## Value of Gradients
 
 | Purpose | Example |
 |---------|---------|
@@ -75,7 +75,7 @@ Multiple colors blended abstractly.
 | **Readability** | Text contrast on images |
 | **Modern Look** | Contemporary, dynamic feel |
 
-## GRADIENT PATTERNS (APPROVED)
+## Gradient Patterns (approved)
 
 ### Button Gradient
 ```tsx
@@ -121,7 +121,7 @@ Multiple colors blended abstractly.
 </div>
 ```
 
-## FORBIDDEN GRADIENTS
+## Forbidden Gradients
 
 | Pattern | Why | Alternative |
 |---------|-----|-------------|
@@ -138,7 +138,7 @@ Multiple colors blended abstractly.
 <div className="bg-gradient-to-r from-primary to-accent" />
 ```
 
-## COLOR SELECTION FOR GRADIENTS
+## Color Selection for Gradients
 
 ### Monochromatic (Safe)
 Same hue, different lightness.
@@ -159,7 +159,7 @@ Opposite colors - use carefully.
 from-blue-500 via-purple-500 to-pink-500
 ```
 
-## OPACITY IN GRADIENTS
+## Opacity in Gradients
 
 Use for subtle effects:
 ```tsx
@@ -173,7 +173,7 @@ Use for subtle effects:
 <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur" />
 ```
 
-## INTERACTIVE GRADIENTS
+## Interactive Gradients
 
 ### Hover State
 ```tsx
@@ -195,7 +195,7 @@ Use for subtle effects:
 />
 ```
 
-## ACCESSIBILITY CONSIDERATIONS
+## Accessibility Considerations
 
 - Ensure text contrast over gradients
 - Don't rely on color alone for meaning
@@ -212,7 +212,7 @@ Use for subtle effects:
 </div>
 ```
 
-## TAILWIND V4 CSS VARIABLES
+## Tailwind v4 CSS Variables
 
 ```css
 @theme inline {
@@ -221,13 +221,13 @@ Use for subtle effects:
 }
 ```
 
-## PERFORMANCE TIP
+## Performance Tip
 
 - CSS gradients are more performant than images
 - Use for simple patterns instead of background images
 - Complex mesh gradients → consider SVG or image
 
-## SUMMARY: DO'S AND DON'TS
+## Summary: Do's and Don'ts
 
 ### DO
 - Use brand colors in gradients

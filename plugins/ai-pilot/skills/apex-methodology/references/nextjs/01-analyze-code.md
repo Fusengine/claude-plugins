@@ -12,7 +12,7 @@ next_step: references/nextjs/02-features-plan.md
 ## When to Use
 
 - After creating feature branch
-- Before writing ANY code
+- Before writing any code
 - When unfamiliar with affected areas
 
 ---
@@ -23,7 +23,7 @@ next_step: references/nextjs/02-features-plan.md
 
 ```text
 src/
-├── app/                    # Routes (orchestration ONLY)
+├── app/                    # Routes (orchestration only)
 │   ├── (auth)/             # Route groups
 │   │   └── login/page.tsx
 │   ├── api/                # API routes
@@ -46,9 +46,9 @@ src/
 
 ---
 
-## Dual-Agent Analysis
+## Three-Agent Analysis
 
-### Launch in Parallel (ONE message)
+### Launch in Parallel (one message)
 
 ```text
 Agent 1: explore-codebase
@@ -60,6 +60,9 @@ Agent 2: research-expert
 → Verify Next.js 16 APIs
 → Confirm Server Actions patterns
 → Check Prisma 7 methods
+
+Agent 3: the domain expert (rule `01-project-detection`)
+→ Check the area to change against the stack's patterns
 ```
 
 ---
@@ -188,6 +191,7 @@ Check for 'use server' functions:
 ```text
 [ ] explore-codebase completed
 [ ] research-expert completed
+[ ] domain expert completed
 [ ] Server/Client boundary understood
 [ ] Existing patterns documented
 [ ] APIs verified with Next.js 16 docs

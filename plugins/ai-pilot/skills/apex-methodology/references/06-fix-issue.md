@@ -2,7 +2,7 @@
 name: 06-fix-issue
 description: Handle issues found during review or testing
 prev_step: references/05-review.md
-next_step: references/07-add-test.md
+next_step: references/08-check-test.md
 ---
 
 # 06 - Fix Issue
@@ -56,10 +56,10 @@ next_step: references/07-add-test.md
 ### Step 3: Fix
 
 ```text
-1. Make minimal change to fix
-2. Don't introduce new features
-3. Follow same code standards
-4. Add regression test if applicable
+1. Write the failing regression test first, if applicable
+2. Make minimal change to fix
+3. Don't introduce new features
+4. Follow same code standards
 ```
 
 ### Step 4: Verify
@@ -130,10 +130,10 @@ Fixes:
 ```text
 For each comment:
 
-1. READ: Understand the concern
-2. AGREE/DISCUSS: Valid point or misunderstanding?
-3. FIX: Implement if valid
-4. RESPOND: Explain what you did
+1. Read: understand the concern
+2. Agree or discuss: valid point or misunderstanding?
+3. Fix: implement if valid
+4. Respond: explain what you did
 
 Response formats:
 ✅ "Done" - Fixed as requested
@@ -211,19 +211,16 @@ Never squash or rebase: a follow-up fix is its own commit, with its own conventi
 
 ## Escalation
 
-**Attempt cap before escalation.** Diagnosis is hypothesis-driven: one candidate cause documented → one atomic fix → immediate retest. The same fix twice is forbidden; a new attempt needs a new hypothesis (fresh research first). After 3 failed cycles on the same issue, STOP and escalate with a root-cause note (what was tried, sources consulted, why each attempt failed) — do not keep trying or widen the scope to work around it. Canonical implementation: sniper's Fix Retry Loop.
+**Attempt cap before escalation.** Diagnosis is hypothesis-driven: one candidate cause documented → one atomic fix → immediate retest. The same fix twice is forbidden; a new attempt needs a new hypothesis (fresh research first). After 3 failed cycles on the same issue, stop and escalate with a root-cause note (what was tried, sources consulted, why each attempt failed) — do not keep trying or widen the scope to work around it. Canonical implementation: sniper's Fix Retry Loop.
 
-### When to Ask for Help
+### When to Escalate
 
 ```text
-□ Bug cause is unclear after investigation
-□ Fix would require significant changes
-□ Fix affects other team's code
+□ Attempt cap reached (3 failed cycles on the same issue)
 □ Security implications
-□ Unsure about correct approach
 ```
 
-### How to Ask
+### How to Escalate
 
 ```markdown
 ## Issue: [Brief description]
@@ -235,9 +232,8 @@ Never squash or rebase: a follow-up fix is its own commit, with its own conventi
 ### What I think is happening
 [Your hypothesis]
 
-### Questions
-1. [Specific question]
-2. [Specific question]
+### Sources consulted
+- [source]
 ```
 
 ---

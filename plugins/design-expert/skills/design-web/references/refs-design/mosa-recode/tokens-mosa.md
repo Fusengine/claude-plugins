@@ -716,7 +716,7 @@ Two further composition items are noted rather than fixed, for the same reason:
 
 ---
 
-## 8. What is NOT reproduced
+## 8. What is not reproduced
 
 Things the source does that this page deliberately does not:
 

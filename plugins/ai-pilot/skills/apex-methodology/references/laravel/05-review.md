@@ -22,7 +22,7 @@ next_step: references/laravel/06-fix-issue.md
 ### PHP Standards
 
 ```text
-[ ] declare(strict_types=1) in ALL files
+[ ] declare(strict_types=1) in all files
 [ ] Full type hints on all parameters
 [ ] Return types on all methods
 [ ] PHPDoc for complex methods
@@ -161,7 +161,7 @@ User::chunk(100, function ($users) {
 [ ] Controllers thin (delegate to services)
 [ ] Models hold relations/scopes only
 [ ] Services single-purpose
-[ ] ALL files within `FUSE_SOLID_MAX_LINES`
+[ ] All files within `FUSE_SOLID_MAX_LINES`
 ```
 
 ### Split If Needed

@@ -32,7 +32,7 @@ Take an owner from "here is how my company works, here is the server" to a
 verified Hermes Agent install without the owner running a single command or
 writing a single line of YAML. The agent reads the document, derives the
 profile (an internal artifact), discovers the server read-only, prepares a
-complete dry run with a diff, asks for ONE go, then backs up, applies,
+complete dry run with a diff, asks for one go, then backs up, applies,
 verifies and keeps the rollback ready.
 </objective>
 
@@ -64,7 +64,7 @@ question, and says "go" once.
 | 2 | SSH discovery (Phase A) | nothing, anywhere | [ssh-discovery.md](references/ssh-discovery.md) |
 | 3 | Derive `profile.yaml` + one grouped owner question (only if needed) | local staging only | [doc-to-profile.md](references/doc-to-profile.md) |
 | 4 | Dry run (Phase B): validate, generate the company tree, self-checks, `CHECKLIST.md`, diff vs live | local staging only | [dry-run.md](references/dry-run.md), [company-tree.md](references/company-tree.md) |
-| 5 | STOP - show checklist + diff, wait for the ONE go | nothing | [dry-run.md](references/dry-run.md) |
+| 5 | Stop - show checklist + diff, wait for the one go | nothing | [dry-run.md](references/dry-run.md) |
 | 6 | Apply (Phase C): backup first, checklist order, verify, rollback ready | server, after the go | [apply-verify-rollback.md](references/apply-verify-rollback.md) |
 | 7 | Report: what was decided, what was applied, proofs, what is pending | nothing | [apply-verify-rollback.md](references/apply-verify-rollback.md) |
 

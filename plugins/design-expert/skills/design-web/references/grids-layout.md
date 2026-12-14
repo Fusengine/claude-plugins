@@ -9,7 +9,7 @@ related: cards-guide.md
 
 # Grids & Layout Guide
 
-## WHY GRIDS MATTER
+## Why Grids Matter
 
 | Benefit | Description |
 |---------|-------------|
@@ -19,7 +19,7 @@ related: cards-guide.md
 | **Responsive** | Adaptable to all screen sizes |
 | **First Impression** | Professional, polished appearance |
 
-## GRID ANATOMY
+## Grid Anatomy
 
 ```
 ┌──────────────────────────────────────────────────┐
@@ -45,7 +45,7 @@ related: cards-guide.md
 | **Rows** | Horizontal divisions (less common in web) |
 | **Modules** | Intersection of column and row |
 
-## 12-COLUMN SYSTEM (WEB STANDARD)
+## 12-Column System (web standard)
 
 ```tsx
 // Tailwind CSS Implementation
@@ -76,7 +76,7 @@ related: cards-guide.md
 | **4 + 4 + 4** | Three equal cards |
 | **3 + 3 + 3 + 3** | Four equal items |
 
-## GUTTER SIZING
+## Gutter Sizing
 
 | Size | Pixels | Tailwind | Use Case |
 |------|--------|----------|----------|
@@ -91,7 +91,7 @@ related: cards-guide.md
 <div className="grid gap-4 md:gap-6 lg:gap-8">
 ```
 
-## MARGIN GUIDELINES
+## Margin Guidelines
 
 ```tsx
 // Container with responsive margins
@@ -102,7 +102,7 @@ related: cards-guide.md
 
 **WARNING**: Minimal margins = cramped design, poor aesthetics.
 
-## RESPONSIVE BREAKPOINTS
+## Responsive Breakpoints
 
 | Breakpoint | Width | Columns | Use Case |
 |------------|-------|---------|----------|
@@ -119,7 +119,7 @@ related: cards-guide.md
 </div>
 ```
 
-## LAYOUT PATTERNS
+## Layout Patterns
 
 ### Cards Grid
 ```tsx
@@ -157,7 +157,7 @@ related: cards-guide.md
 </div>
 ```
 
-## CONTAINER QUERIES (2026)
+## Container Queries (2026)
 
 ```tsx
 <div className="@container">
@@ -167,7 +167,7 @@ related: cards-guide.md
 </div>
 ```
 
-## ALIGNMENT & SPACING
+## Alignment & Spacing
 
 ### Vertical Centering
 ```tsx
@@ -185,7 +185,7 @@ related: cards-guide.md
 </main>
 ```
 
-## FORBIDDEN PATTERNS
+## Forbidden Patterns
 
 - No grid system at all
 - Inconsistent gutters across sections
@@ -193,7 +193,7 @@ related: cards-guide.md
 - Not adapting columns for mobile
 - Fixed pixel widths instead of grid
 
-## MOBILE-FIRST APPROACH
+## Mobile-First Approach
 
 ```tsx
 // Start with single column, add complexity
@@ -209,7 +209,7 @@ related: cards-guide.md
 ">
 ```
 
-## ACCESSIBILITY CONSIDERATIONS
+## Accessibility Considerations
 
 - [ ] Reading order matches visual order
 - [ ] Semantic HTML (header, main, nav, aside)

@@ -10,9 +10,9 @@ related-skills: adding-animations, generating-components
 
 # Interactive States
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing state patterns
 2. **fuse-ai-pilot:research-expert** - Framer Motion state animations
@@ -100,7 +100,7 @@ className="focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
 ## Mandatory States (canonical — defined here only, ungated)
 
 Regardless of `MOTION_INTENSITY` or the animation-decision gate, every interactive element
-MUST ship both of these — skipping them is a `design-review` failure, not a style choice:
+must ship both of these — skipping them is a `design-review` failure, not a style choice:
 
 - `:focus-visible` — 2px outline, 4px offset.
 - `:disabled` — opacity 0.4, `cursor: not-allowed`.

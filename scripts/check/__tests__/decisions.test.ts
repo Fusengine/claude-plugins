@@ -89,6 +89,23 @@ describe("check", () => {
 		rmSync(file);
 		expect(defects().join()).toContain("is missing");
 	});
+	test("a decision newer than the old file has no bullet and is accepted", () => {
+		md(A);
+		convert(root, true);
+		setAll();
+		addDecision(root, { id: "newer", rule: "r", text: "t", date: "2026-12-01", replaces: [], links: [] });
+		expect(defects()).toEqual([]);
+	});
+	test("a bullet altered or duplicated in the old file is still a defect", () => {
+		md(A, B);
+		convert(root, true);
+		setAll();
+		addDecision(root, { id: "newer", rule: "r", text: "t", date: "2026-12-01", replaces: [], links: [] });
+		md(A, B.replace("ships", "shipped"));
+		expect(defects().join()).toContain("has no identical text file");
+		md(A, B, B);
+		expect(defects().join()).toContain("has no identical text file");
+	});
 	test("add links, marks the old decision replaced, and the check stays green", () => {
 		md(A);
 		convert(root, true);

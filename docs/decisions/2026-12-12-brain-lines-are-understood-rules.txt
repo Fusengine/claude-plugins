@@ -1,0 +1,1 @@
+- **2026-12-12** — Lead reported lines now copy his words as-is (e.g. « je ne veux pas tourner en rond tu vire à la sur ingénierie »), faithful but less readable; owner: « Je veux un vrai cerveau ». Amends brain-no-owner-approval (quote fallback).

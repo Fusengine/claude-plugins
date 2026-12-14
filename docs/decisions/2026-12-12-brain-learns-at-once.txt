@@ -1,0 +1,1 @@
+- **2026-12-12** — Lead explained the keeper groups messages every 30 minutes to save paid calls (lead's own choice in ~/AI_Brain/docs/decisions.md line 11); owner: « tu es amsnésique? », after « Le cerveau doit apprendre tout cours » and « Il doit apprendre tous seul ».

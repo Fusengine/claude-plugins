@@ -58,16 +58,21 @@ func (r *MockRepository) GetUser(ctx context.Context, id string) (*User, error) 
 ```go
 type Repository interface {
     GetUser(ctx context.Context, id string) (*User, error)
+    Save(ctx context.Context, u *User) error // seeds data for the contract tests below
 }
 
 // PostgresRepository: respects contract
 func (r *PostgresRepository) GetUser(ctx context.Context, id string) (*User, error) {
     // Uses context for cancellation
-    result := r.db.WithContext(ctx).First(&User{}, "id = ?", id)
-    if result.Error == gorm.ErrRecordNotFound {
+    var user User
+    result := r.db.WithContext(ctx).First(&user, "id = ?", id)
+    if errors.Is(result.Error, gorm.ErrRecordNotFound) {
         return nil, ErrUserNotFound
     }
-    return &User{}, result.Error
+    if result.Error != nil {
+        return nil, result.Error
+    }
+    return &user, nil
 }
 
 // MemoryRepository: also respects contract
@@ -100,6 +105,7 @@ package repositories
 import (
     "context"
     "testing"
+    "time"
 )
 
 // RepositoryContract validates any Repository implementation

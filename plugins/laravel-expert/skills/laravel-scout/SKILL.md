@@ -81,7 +81,7 @@ $results = Article::search('laravel tutorial')->paginate(15);
 1. **Use `toSearchableArray()`** to control indexed data
 2. **Queue indexing** with `SCOUT_QUEUE=true` for performance
 3. **Use `searchable()`** for bulk import after setup
-4. **Pause indexing** during seeders with `Scout::withoutSyncing()`
+4. **Pause indexing** during seeders with `Model::withoutSyncingToSearch()`
 
 ---
 

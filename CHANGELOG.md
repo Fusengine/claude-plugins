@@ -1,5 +1,14 @@
 # Release Notes
 
+## [1.40.15] - 14-12-2026
+
+- fix(skills): Laravel and Go examples corrected against the published packages (Laravel AI SDK, context, facades, MCP server, password reset, billing, permissions, queues, Scout; SOLID Go templates and principles, Go fuzzing and benchmarks)
+- fix(laravel): in the team billing example, only the team owner can add or remove members, and a user who already belongs to a team cannot be added
+- fix(laravel): batch callbacks example made valid PHP
+- Bumped: fuse-laravel 1.2.18, fuse-go 1.0.14, fuse-solid 1.0.26
+- Verified: `bun test` 0 fail, type check, skills and private data checks clean; headless Claude Code 2.1.346 loaded the `fuse-laravel` and `fuse-solid` plugins from source and read two corrected pages (`TeamBillable.php.md`, `module.md`); the team controller example passed 7 cases of 7 on Laravel 13 with Stripe simulated; the changed Go blocks ran on the Go Playground, except four pages
+- Not verified: four Go pages were only reread, not run; the team billing example was not tried against the real Stripe; the `fuse-go` plugin was not loaded in the Claude Code run
+
 ## [1.40.14] - 14-12-2026
 
 - feat(marketing): new plugin `fuse-marketing` 1.0.0: one agent and 15 skills for Meta, TikTok, YouTube, LinkedIn and Google Ads; accounts connected through Treg; it acts on the user's request by default, with no extra confirmation to publish or spend

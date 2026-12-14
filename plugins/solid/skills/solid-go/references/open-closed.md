@@ -83,7 +83,11 @@ Location: `internal/modules/payments/services/payment_service.go`
 ```go
 package services
 
-import "myapp/internal/modules/payments/interfaces"
+import (
+    "context"
+
+    "myapp/internal/modules/payments/interfaces"
+)
 
 type PaymentService struct {
     provider interfaces.PaymentProvider  // Interface - allows any provider
@@ -207,7 +211,8 @@ func (p *PaymentService) ProcessPayment(ctx context.Context, provider PaymentPro
 // ✅ GOOD: Accepts ANY implementation
 func (h *OrderHandler) CreateOrder(provider interfaces.PaymentProvider, amount int) error {
     // Works with Stripe, PayPal, Square, etc.
-    return provider.Charge(context.Background(), amount, "token")
+    _, err := provider.Charge(context.Background(), amount, "token")
+    return err
 }
 
 // ❌ BAD: Locked to concrete type

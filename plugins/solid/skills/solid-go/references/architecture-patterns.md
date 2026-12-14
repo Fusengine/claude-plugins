@@ -142,7 +142,11 @@ myapp/
 // internal/modules/orders/services/order_service.go
 package services
 
-import "myapp/internal/modules/orders/interfaces"
+import (
+    "context"
+
+    "myapp/internal/modules/orders/interfaces"
+)
 
 type OrderService struct {
     repo   interfaces.OrderRepository  // Interface only

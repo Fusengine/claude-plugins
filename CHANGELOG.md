@@ -1,5 +1,13 @@
 # Release Notes
 
+## [1.40.16] - 14-12-2026
+
+- fix(skills): SOLID Go examples (architecture patterns, dependency inversion, open/closed, errors): 15 compile errors fixed; PostgreSQL placeholders (`$1`) and named columns
+- fix(laravel): in the team billing example, seat changes now pass the price, because a subscription-level quantity is not in Stripe's published API description; new section on the Cashier setup when `Team` is the billable model
+- Bumped: fuse-laravel 1.2.19, fuse-solid 1.0.27
+- Verified: every Go block of the four pages compiles with vet on Go 1.27.5 (Playground) and runs where it has behaviour, illustrative fragments compiled with stubs; the team and metered billing pages ran on Laravel 13.46, Cashier 16.12 and stripe-php 21.3.3 (team rules 6 of 6, metered 2 of 2), and their v1 requests match Stripe's published API description, with a negative control refused; headless Claude Code 2.1.346 loaded both plugins from source and read the five pages; `bun test` 0 fail, type check, skills and private data checks clean
+- Not verified: the live Stripe service was not used; meter events (v2) are absent from the published API description and were compared with the docs page only; the PostgreSQL queries were checked by reading, not against a live PostgreSQL
+
 ## [1.40.15] - 14-12-2026
 
 - fix(skills): Laravel and Go examples corrected against the published packages (Laravel AI SDK, context, facades, MCP server, password reset, billing, permissions, queues, Scout; SOLID Go templates and principles, Go fuzzing and benchmarks)

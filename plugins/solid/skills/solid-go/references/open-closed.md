@@ -46,10 +46,14 @@ Location: `internal/modules/[feature]/interfaces/`
 ```go
 package interfaces
 
-import "context"
+import (
+    "context"
+
+    "myapp/internal/modules/payments/models"
+)
 
 type PaymentProvider interface {
-    Charge(ctx context.Context, amount int, token string) (*Transaction, error)
+    Charge(ctx context.Context, amount int, token string) (*models.Transaction, error)
 }
 ```
 
@@ -60,7 +64,11 @@ Location: `internal/modules/payments/providers/stripe.go`
 ```go
 package providers
 
-import "context"
+import (
+    "context"
+
+    "myapp/internal/modules/payments/models"
+)
 
 type StripeProvider struct {
     apiKey string
@@ -70,9 +78,9 @@ func NewStripeProvider(apiKey string) *StripeProvider {
     return &StripeProvider{apiKey: apiKey}
 }
 
-func (s *StripeProvider) Charge(ctx context.Context, amount int, token string) (*Transaction, error) {
+func (s *StripeProvider) Charge(ctx context.Context, amount int, token string) (*models.Transaction, error) {
     // Stripe-specific logic
-    return &Transaction{ID: "txn_123", Amount: amount}, nil
+    return &models.Transaction{ID: "txn_123", Amount: amount}, nil
 }
 ```
 
@@ -120,6 +128,9 @@ func main() {
 
     paymentService := services.NewPaymentService(provider)
     // paymentService works with ANY provider
+    if err := paymentService.ProcessPayment(context.Background(), 1000, "tok_visa"); err != nil {
+        log.Fatal(err)
+    }
 }
 ```
 
@@ -253,7 +264,7 @@ type Config struct {
     PayPalKey       string
 }
 
-func Wire(cfg Config) *PaymentService {
+func Wire(cfg Config) *services.PaymentService {
     var provider interfaces.PaymentProvider
 
     switch cfg.PaymentProvider {

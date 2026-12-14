@@ -90,11 +90,12 @@ class TeamSeatService
             $user->team_id = $team->id;
             $user->save();
 
-            // Update subscription quantity
+            // Update subscription quantity. Pass the price: Stripe has no subscription-level
+            // quantity, so Cashier then updates the subscription item.
             $subscription = $team->subscription('team-plan');
             $newSeats = $team->users()->count();
 
-            $subscription->updateQuantity($newSeats);
+            $subscription->updateQuantity($newSeats, config('billing.prices.team_seat'));
         });
     }
 
@@ -112,7 +113,7 @@ class TeamSeatService
             $newSeats = max(1, $team->users()->count());
 
             // No proration on removal (keep until end of period)
-            $subscription->noProrate()->updateQuantity($newSeats);
+            $subscription->noProrate()->updateQuantity($newSeats, config('billing.prices.team_seat'));
         });
     }
 
@@ -327,3 +328,16 @@ return new class extends Migration
     }
 };
 ```
+
+## Cashier setup for a Team
+
+Cashier assumes the billable model is `User`. With `Team` as the billable model:
+
+```php
+// app/Providers/AppServiceProvider.php, boot()
+Cashier::useCustomerModel(Team::class);
+```
+
+- In the published `subscriptions` migration, change `user_id` to `team_id` (the key follows the billable model).
+- Add the seat price to `config/billing.php`: `'prices' => ['team_seat' => env('STRIPE_PRICE_TEAM_SEAT')]`.
+- The `users` table needs no Cashier customer columns, the `teams` table above has them.

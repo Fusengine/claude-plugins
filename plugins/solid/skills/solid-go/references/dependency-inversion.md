@@ -50,11 +50,15 @@ Location: `internal/modules/[feature]/interfaces/`
 ```go
 package interfaces
 
-import "context"
+import (
+    "context"
+
+    "myapp/internal/modules/users/models"
+)
 
 type UserRepository interface {
-    Save(ctx context.Context, u *User) error
-    Get(ctx context.Context, id string) (*User, error)
+    Save(ctx context.Context, u *models.User) error
+    Get(ctx context.Context, id string) (*models.User, error)
 }
 ```
 
@@ -68,6 +72,8 @@ package repositories
 import (
     "context"
     "database/sql"
+
+    "myapp/internal/modules/users/models"
 )
 
 type PostgresRepository struct {
@@ -78,16 +84,18 @@ func NewPostgresRepository(db *sql.DB) *PostgresRepository {
     return &PostgresRepository{db: db}
 }
 
-func (r *PostgresRepository) Save(ctx context.Context, u *User) error {
-    _, err := r.db.ExecContext(ctx, "INSERT INTO users ...", u.ID, u.Email)
+func (r *PostgresRepository) Save(ctx context.Context, u *models.User) error {
+    _, err := r.db.ExecContext(ctx, "INSERT INTO users (id, email) VALUES ($1, $2)", u.ID, u.Email)
     return err
 }
 
-func (r *PostgresRepository) Get(ctx context.Context, id string) (*User, error) {
-    row := r.db.QueryRowContext(ctx, "SELECT * FROM users WHERE id = ?", id)
-    u := &User{}
-    err := row.Scan(&u.ID, &u.Email)
-    return u, err
+func (r *PostgresRepository) Get(ctx context.Context, id string) (*models.User, error) {
+    row := r.db.QueryRowContext(ctx, "SELECT id, email FROM users WHERE id = $1", id)
+    u := &models.User{}
+    if err := row.Scan(&u.ID, &u.Email); err != nil {
+        return nil, err
+    }
+    return u, nil
 }
 ```
 
@@ -100,7 +108,9 @@ package services
 
 import (
     "context"
+
     "myapp/internal/modules/users/interfaces"
+    "myapp/internal/modules/users/models"
 )
 
 type UserService struct {
@@ -111,9 +121,13 @@ func NewUserService(repo interfaces.UserRepository) *UserService {
     return &UserService{repo: repo}
 }
 
-func (s *UserService) CreateUser(ctx context.Context, email string) (*User, error) {
-    user := &User{ID: generateID(), Email: email}
+func (s *UserService) CreateUser(ctx context.Context, email string) (*models.User, error) {
+    user := &models.User{ID: generateID(), Email: email}
     return user, s.repo.Save(ctx, user)
+}
+
+func (s *UserService) GetUser(ctx context.Context, id string) (*models.User, error) {
+    return s.repo.Get(ctx, id)
 }
 ```
 
@@ -175,6 +189,7 @@ func main() {
 
     // Compose
     userService := services.NewUserService(userRepo, emailSender, logger)
+    handleUserRequests(userService)
 }
 ```
 
@@ -281,17 +296,21 @@ DIP enables easy mocking:
 ```go
 // Test with mock repository
 type MockUserRepository struct {
-    GetFunc func(ctx context.Context, id string) (*User, error)
+    GetFunc func(ctx context.Context, id string) (*models.User, error)
 }
 
-func (m *MockUserRepository) Get(ctx context.Context, id string) (*User, error) {
+func (m *MockUserRepository) Save(ctx context.Context, u *models.User) error {
+    return nil
+}
+
+func (m *MockUserRepository) Get(ctx context.Context, id string) (*models.User, error) {
     return m.GetFunc(ctx, id)
 }
 
 func TestUserService(t *testing.T) {
     mock := &MockUserRepository{
-        GetFunc: func(ctx context.Context, id string) (*User, error) {
-            return &User{ID: id, Email: "test@example.com"}, nil
+        GetFunc: func(ctx context.Context, id string) (*models.User, error) {
+            return &models.User{ID: id, Email: "test@example.com"}, nil
         },
     }
 
@@ -354,7 +373,7 @@ func main() {
         db, _ := sql.Open("postgres", os.Getenv("DATABASE_URL"))
         userRepo := repositories.NewPostgresRepository(db)
         userService := services.NewUserService(userRepo)
-        // ...
+        handleUserRequests(userService)
     }
 
     // Development: In-memory
@@ -362,7 +381,7 @@ func main() {
         userRepo := repositories.NewMemoryRepository()
         userService := services.NewUserService(userRepo)
         // Same interface - service doesn't know or care
-        // ...
+        handleUserRequests(userService)
     }
 }
 ```
@@ -390,7 +409,7 @@ func NewUserService(cfg *Config) *UserService {
 }
 
 // In main()
-cfg := &Config{
+cfg := &services.Config{
     UserRepo: userRepo,
     EmailSvc: emailService,
     Logger:   logger,

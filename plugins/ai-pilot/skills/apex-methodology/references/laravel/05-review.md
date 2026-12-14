@@ -298,4 +298,4 @@ Phase: `review`. `.claude/apex/task.json` is read-only for agents and the lead: 
 
 ## Next Phase
 
-Proceed to `09-create-pr.md`
+Proceed to `06-fix-issue.md` (if issues found) or `08-check-test.md` (run the tests)

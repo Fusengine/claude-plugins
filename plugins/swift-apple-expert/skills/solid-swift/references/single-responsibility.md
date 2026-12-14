@@ -21,7 +21,7 @@ related: open-closed.md, templates/view.md, templates/viewmodel.md, templates/se
 1. **View contains API calls** -> Mix of UI + networking
 2. **ViewModel validates and fetches and formats** -> Too many roles
 3. **File mixes several concerns or nears the hook ceiling (`FUSE_SOLID_MAX_LINES`)** -> Needs splitting
-4. **View body hard to read (~30+ lines)** -> Extract subviews
+4. **View body hard to read (mixes concerns)** -> Extract subviews
 5. **Model contains business logic** -> Should be in Service
 
 ---
@@ -106,4 +106,4 @@ New code needed?
 - [ ] Models are pure data structures (no methods beyond computed props)
 - [ ] Protocols in `Features/[Feature]/Protocols/` or `Core/Protocols/`
 - [ ] Files within line limits
-- [ ] Subviews extracted at 30+ lines of body
+- [ ] Subviews extracted when a view mixes concerns

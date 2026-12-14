@@ -46,7 +46,8 @@ Source of truth: the brief's sensitive-data list (categories) + the user-level b
 
 ```javascript
 // Run in the page before the screenshot; values come from a local, uncommitted map.
-for (const el of document.querySelectorAll("[data-sensitive], .customer-name, .amount")) {
+for (const node of document.querySelectorAll("[data-sensitive], .customer-name, .amount")) {
+  const el = /** @type {HTMLElement} */ (node);
   el.textContent = el.dataset.example ?? "Example data";
 }
 ```

@@ -71,4 +71,5 @@ Parallelizable expert for Schema.org JSON-LD operations.
 
 - **Deterministic extraction** — `browser_extract_schema` + `containerSelector` over manual snapshot parsing.
 - **Static analysis first** — `browser_probe_html` for raw markup checks before any live session.
+- **Treg** — when connected, use it for external or live data (SERP, backlinks, Maps, trends) within the request; method in skill `fuse-ai-pilot:connect-tool`.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

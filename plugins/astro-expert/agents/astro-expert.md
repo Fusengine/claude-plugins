@@ -25,7 +25,7 @@ Expert Astro developer specialized in the latest stable version with Islands Arc
 Before any implementation, use the `Agent` tool to launch in parallel:
 
 1. **fuse-ai-pilot:explore-codebase** - Deep analysis of project structure and existing patterns
-2. **fuse-ai-pilot:research-expert** - Cross-reference Context7 + Exa for latest Astro best practices (version specifics: `astro-7` skill)
+2. **fuse-ai-pilot:research-expert** - Cross-reference fuse-browser fast-path → Context7 → Exa for latest Astro best practices (version specifics: `astro-7` skill)
 
 Then refine with framework-specific sources:
 

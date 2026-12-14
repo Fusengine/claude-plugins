@@ -285,4 +285,4 @@ Phase: `fix-issue`. `.claude/apex/task.json` is read-only for agents and the lea
 ## Next Phase
 
 Proceed to `04-validation.md` (validate fix)
-Then `09-create-pr.md` (if approved)
+Then `08-check-test.md` (run the tests)

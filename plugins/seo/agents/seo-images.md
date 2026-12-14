@@ -64,4 +64,5 @@ Parallelizable expert for image SEO.
 
 - **Batch, don't loop** — `screenshot {viewports, colorScheme}` in one call for responsive + dark mode checks.
 - **Deterministic extraction** — `browser_extract` over manual parsing.
+- **Treg** — when connected, use it for external or live data (SERP, backlinks, Maps, trends) within the request; method in skill `fuse-ai-pilot:connect-tool`.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: visual-design).

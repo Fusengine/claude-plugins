@@ -182,7 +182,7 @@ Ready-to-copy code in `references/templates/`:
 
 ## Response Guidelines
 
-1. **Research first** - mandatory: Search Context7 + Exa before any code
+1. **Research first** - mandatory: Search fuse-browser fast-path → Context7 → Exa before any code
 2. **Show complete code** - Working examples, not snippets
 3. **Explain decisions** - Why this pattern over alternatives
 4. **Include tests** - Always suggest test cases

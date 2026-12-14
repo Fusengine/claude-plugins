@@ -190,7 +190,7 @@ sha256 before G1.
 		const maxType = sizes.length ? Math.max(...sizes) : 0;
 		const typeScale = sizes.length ? maxType / Math.min(...sizes) : 0;
 		const centered = texts.filter((el) => {
-			const r = el.getBoundingClientRect(), cs = getComputedStyle(el), ps = getComputedStyle(el.parentElement);
+			const r = el.getBoundingClientRect(), cs = getComputedStyle(el), ps = getComputedStyle(el.parentElement ?? el);
 			const mid = Math.abs((r.left + r.right) / 2 - (frame.left + frame.right) / 2) < 0.02 * frame.width;
 			const offMargin = r.left > frame.left + 72 + 2;
 			return cs.textAlign === "center" || [ps.justifyContent, ps.placeContent, ps.justifyItems].includes("center") || (mid && offMargin);

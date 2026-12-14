@@ -184,6 +184,8 @@ re-read for this section — check before shipping a client project.
 
 ### Responsive Images
 ```tsx
+import Image from 'next/image';
+
 <Image
   src="/hero.jpg"
   width={1920}
@@ -217,6 +219,8 @@ Text on photos varies in readability based on placement.
 
 #### 1. Gradient Overlay
 ```tsx
+import Image from 'next/image';
+
 <div className="relative">
   <Image src="/hero.jpg" className="object-cover" fill />
   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -228,6 +232,8 @@ Text on photos varies in readability based on placement.
 
 #### 2. Color Overlay
 ```tsx
+import Image from 'next/image';
+
 <div className="relative">
   <Image src="/hero.jpg" className="object-cover" fill />
   <div className="absolute inset-0 bg-primary/60" />
@@ -239,6 +245,8 @@ Text on photos varies in readability based on placement.
 
 #### 3. Scrim/Vignette
 ```tsx
+import Image from 'next/image';
+
 <div className="relative">
   <Image src="/hero.jpg" className="object-cover" fill />
   <div className="absolute inset-0 bg-black/40" />
@@ -250,6 +258,8 @@ Text on photos varies in readability based on placement.
 
 #### 4. Blur Background
 ```tsx
+import Image from 'next/image';
+
 <div className="relative">
   <Image src="/hero.jpg" className="object-cover blur-sm" fill />
   <div className="relative z-10 backdrop-blur-md bg-white/10 p-6 rounded-xl">
@@ -267,6 +277,8 @@ All images in a section should share:
 - Same aspect ratio
 
 ```tsx
+import Image from 'next/image';
+
 // Color overlay for consistency
 <div className="grid grid-cols-3 gap-4">
   {images.map(img => (
@@ -289,6 +301,8 @@ All images in a section should share:
 | 21:9 | Cinematic hero | `aspect-[21/9]` |
 
 ```tsx
+import Image from 'next/image';
+
 <div className="aspect-video overflow-hidden rounded-lg">
   <Image src="/video-thumb.jpg" fill className="object-cover" />
 </div>
@@ -354,6 +368,8 @@ or replace it.
 
 ### Example
 ```tsx
+import Image from 'next/image';
+
 // ❌ Wrong context - Street photo for travel landing
 // Even if technically fine, doesn't match "explore Paris" theme
 
@@ -460,6 +476,8 @@ rendered page). A `src` that 404s is worse than no image at all.
 | Testimonials | Features explanation |
 
 ```tsx
+import Image from 'next/image';
+
 // Empty state with illustration
 <div className="text-center py-12">
   <Image src="/illustrations/no-data.svg" width={200} height={200} />

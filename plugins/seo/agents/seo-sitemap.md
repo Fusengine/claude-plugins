@@ -66,4 +66,5 @@ Parallelizable expert for sitemap and robots.txt.
 
 - **Fast-path first** — `browser_fetch` / `browser_crawl`: no browser launch, ~10× faster.
 - **Deterministic extraction** — `browser_extract` over manual parsing.
+- **Treg** — when connected, use it for external or live data (SERP, backlinks, Maps, trends) within the request; method in skill `fuse-ai-pilot:connect-tool`.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

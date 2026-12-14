@@ -8,7 +8,7 @@ argument-hint: "[file-or-directory]"
 ---
 
 <objective>
-Sniper Check runs the full sniper agent 6-phase code-quality workflow (parallel explore-codebase + research-expert, Grep-based impact analysis, linter error detection, minimal correction, re-verification to zero errors) in an isolated forked context, so only the final validation report returns to the parent conversation -- nothing of the investigation itself pollutes it. Use it after any code modification, on a specific file, a directory, or the whole project.
+Sniper Check runs the full sniper agent 7-phase code-quality workflow (parallel explore-codebase + research-expert, Grep-based impact analysis, linter error detection, minimal correction, re-verification to zero errors) in an isolated forked context, so only the final validation report returns to the parent conversation -- nothing of the investigation itself pollutes it. Use it after any code modification, on a specific file, a directory, or the whole project.
 </objective>
 
 **Target:** $ARGUMENTS
@@ -17,13 +17,13 @@ Sniper Check runs the full sniper agent 6-phase code-quality workflow (parallel 
 
 ## Overview
 
-Quick code quality validation using the sniper agent in an isolated forked context. Executes the full 6-phase workflow without polluting the main conversation context.
+Quick code quality validation using the sniper agent in an isolated forked context. Executes the full 7-phase workflow without polluting the main conversation context.
 
 | Feature | Detail |
 |---------|--------|
 | **Context** | Forked (isolated sub-agent) |
 | **Agent** | sniper (Sonnet) |
-| **Phases** | 6-phase code-quality workflow |
+| **Phases** | 7-phase code-quality workflow |
 | **Result** | Only final report returns to parent |
 
 ---
@@ -41,15 +41,16 @@ Quick code quality validation using the sniper agent in an isolated forked conte
 
 ## Workflow
 
-Execute the mandatory 6-phase `code-quality` workflow:
+Execute the mandatory 7-phase `code-quality` workflow:
 
 1. **Phase 1+2 (parallel)**: Launch both in parallel:
    - `explore-codebase` (Sonnet) → Architecture discovery
    - `research-expert` (Sonnet) → Documentation verification
 2. **Phase 3**: Grep all usages → Impact analysis
-3. **Phase 4**: Run linters → Detect errors
-4. **Phase 5**: Apply corrections → Minimal changes
-5. **Phase 6**: Re-run linters → Zero errors
+3. **Phase 3.5**: jscpd scan → Duplication (DRY)
+4. **Phase 4**: Run linters → Detect errors
+5. **Phase 5**: Apply corrections → Minimal changes
+6. **Phase 6**: Re-run linters → Zero errors
 
 **Critical**: Phases 1+2 must run in parallel (two Agent calls in one message).
 

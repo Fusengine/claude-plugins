@@ -73,4 +73,5 @@ Parallelizable expert for technical SEO audits. Invoked by `seo-expert` orchestr
 
 - **Fast-path first** — `browser_fetch` / `browser_crawl`: no browser launch, ~10× faster.
 - **Batch, don't loop** — `browser_crawl` across multiple URLs in one call rather than looping fetches.
+- **Treg** — when connected, use it for external or live data (SERP, backlinks, Maps, trends) within the request; method in skill `fuse-ai-pilot:connect-tool`.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

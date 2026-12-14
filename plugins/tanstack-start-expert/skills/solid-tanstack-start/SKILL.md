@@ -135,4 +135,4 @@ Ready-to-copy code in `references/templates/`:
 - Module importing another feature module (except `cores/`).
 - Source files exceeding `FUSE_SOLID_MAX_LINES`, missing JSDoc on exports, `any` type.
 - Barrel exports (`index.ts` re-exports).
-- Coding without checking current docs (Context7 + Exa) first.
+- Coding without checking current docs (fuse-browser fast-path → Context7 → Exa) first.

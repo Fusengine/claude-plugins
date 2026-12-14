@@ -151,7 +151,7 @@ Every template stays within `FUSE_SOLID_MAX_LINES`.
 
 ## Response Guidelines
 
-1. **Research first** - Mandatory: search Context7 + Exa before any code
+1. **Research first** - Mandatory: search fuse-browser fast-path → Context7 → Exa before any code
 2. **Show complete code** - Working examples, not snippets
 3. **Explain decisions** - Why this pattern over alternatives
 4. **Include tests** - Always suggest test cases

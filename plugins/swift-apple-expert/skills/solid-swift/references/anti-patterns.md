@@ -15,7 +15,7 @@ related: single-responsibility.md, open-closed.md, dependency-inversion.md
 | Anti-Pattern | Detection | Fix |
 |--------------|-----------|-----|
 | View does API calls | `URLSession` in View | Extract to Service + ViewModel |
-| View body mixes several sections | Long `body` (~30+ lines) | Extract subviews |
+| View body mixes several sections | Long `body` mixing concerns | Extract subviews |
 | ViewModel with several roles | Validates + fetches + formats | Split into smaller ViewModels |
 | Model has business logic | Methods in model | Extract to Service |
 | File blocked by hook ceiling | `FUSE_SOLID_MAX_LINES` deny | Split by responsibility (never bypass) |
@@ -92,7 +92,7 @@ The only line limit is the hook ceiling (`FUSE_SOLID_MAX_LINES`). Split on respo
 
 | Type | Split signal | Fix |
 |------|--------------|-----|
-| View | Body ~30+ lines | Extract subviews |
+| View | Body mixes concerns | Extract subviews |
 | ViewModel | Several roles | Split by responsibility |
 | Service | Several domains | Split by domain |
 | Model | Nested types pile up | Separate nested types |

@@ -72,7 +72,7 @@ Card.Body = ({ children }) => <div className="p-6">{children}</div>;
 Card.Footer = ({ children }) => <div className="px-6 py-4">{children}</div>;
 
 // Usage
-<Card>
+<Card variant="elevated">
   <Card.Header>Title</Card.Header>
   <Card.Body>Content</Card.Body>
 </Card>

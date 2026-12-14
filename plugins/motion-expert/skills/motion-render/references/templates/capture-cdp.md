@@ -47,13 +47,13 @@ byte-identical PNGs; `--jobs 4` over 1440 frame indices → one gap-free sequenc
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
-const CHROME_CANDIDATES = [
+const CHROME_CANDIDATES = /** @type {string[]} */ ([
 	process.env.CHROME_BIN,
 	"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 	"/Applications/Chromium.app/Contents/MacOS/Chromium",
 	"/usr/bin/google-chrome",
 	"/usr/bin/chromium",
-].filter(Boolean);
+].filter(Boolean));
 
 /**
  * Flags proven by the reference pipeline. --disable-gpu-compositing: CSS 3D

@@ -1,6 +1,6 @@
 ---
 name: apex-methodology
-description: "Use when starting ANY development task -- feature, bug fix, refactor, hotfix (triggers: implement, create, build, fix, add feature, refactor, develop)."
+description: "Use when starting any development task -- feature, bug fix, refactor, hotfix (triggers: implement, create, build, fix, add feature, refactor, develop)."
 argument-hint: "[task-description]"
 user-invocable: false
 hooks:
@@ -9,33 +9,33 @@ hooks:
       hooks:
         - type: command
           command: |
-            echo '{"decision":"block","reason":"APEX RULE: File modified via Edit. You MUST immediately launch sniper agent to validate this change before proceeding."}'
+            echo '{"decision":"block","reason":"APEX RULE: File modified via Edit. sniper must validate this delivery before it is done: one global pass, once all edits are finished, after eLicit and Verify (rule 00, Critical Rule 4)."}'
     - matcher: Write
       hooks:
         - type: command
           command: |
-            echo '{"decision":"block","reason":"APEX RULE: File created via Write. You MUST immediately launch sniper agent to validate this change before proceeding."}'
+            echo '{"decision":"block","reason":"APEX RULE: File created via Write. sniper must validate this delivery before it is done: one global pass, once all edits are finished, after eLicit and Verify (rule 00, Critical Rule 4)."}'
 ---
 
 <objective>
-APEX Methodology drives the full Analyze -> Plan -> Execute -> eLicit -> eXamine workflow for any development task -- new features, bug fixes, refactors, hotfixes. It auto-detects the project type (Laravel, Next.js, React, Swift) and loads the matching framework-specific reference set, then walks through branch creation, brainstorming, codebase analysis, planning, TDD execution, expert self-review (eLicit), functional verification, and sniper validation (eXamine) through to PR creation.
+APEX Methodology drives the full Brainstorm -> Analyze -> Plan -> Execute -> eLicit -> Verify -> eXamine workflow for any development task -- new features, bug fixes, refactors, hotfixes. It auto-detects the project type (Laravel, Next.js, React, Swift) and loads the matching framework-specific reference set, then walks through branch creation, brainstorming, codebase analysis, planning, TDD execution, expert self-review (eLicit), functional verification (Verify), and sniper then challenger (eXamine) through to PR creation.
 
-It enforces the project's hard constraints throughout: every file within `FUSE_SOLID_MAX_LINES` (the hook ceiling), interfaces kept out of component files, SOLID principles, and a mandatory sniper pass after every Edit/Write (blocked by PostToolUse hooks until it runs). Two elicitation modes control how much is automatic: `--auto` (default, no prompts) and `--manual` (only when the owner asks: 5 techniques proposed, the owner chooses). eLicit itself is never skipped. The Verify proof lives in the agent REPORT, with an optional record at `docs/verify/<branch-slug>.md` (never under `.claude/`) — see the `verification` skill.
+It enforces the project's hard constraints throughout: every file within `FUSE_SOLID_MAX_LINES` (the hook ceiling), interfaces kept out of component files, SOLID principles, and one mandatory global sniper pass (rule `00-critical-rules`, Critical Rule 4; the PostToolUse hooks recall it at each Edit/Write). Two elicitation modes control how much is automatic: `--auto` (default, no prompts) and `--manual` (only when the owner asks: 5 techniques proposed, the owner chooses). eLicit itself is never skipped. The Verify proof lives in the agent REPORT, with an optional record at `docs/verify/<branch-slug>.md` (never under `.claude/`) — see the `verification` skill.
 </objective>
 
 **Current Task:** $ARGUMENTS
 
 # APEX Methodology Skill
 
-**Analyze → Plan → Execute → eLicit → eXamine**
+**Brainstorm → Analyze → Plan → Execute → eLicit → Verify → eXamine**
 
 Complete development workflow for features, fixes, and refactoring.
 
 ---
 
-## Step 0: Task Tracking (MANDATORY FIRST ACTION)
+## Step 0: Task Tracking (mandatory first action)
 
-**BEFORE anything else**, set up tracking — see `references/init-tracking.md`. `.claude/apex/` is harness-managed and read-only: the harness maintains `.claude/apex/task.json` from the `TaskCreate`/`TaskUpdate` sync, and agents and the lead never create or write anything there. When task tools are not loaded, tracking lives in the agents' REPORTs and `docs/decisions.md`. **The PreToolUse hooks will BLOCK Write/Edit until documentation is consulted.**
+**Before anything else**, set up tracking — see `references/init-tracking.md`. `.claude/apex/` is harness-managed and read-only: the harness maintains `.claude/apex/task.json` from the `TaskCreate`/`TaskUpdate` sync, and agents and the lead never create or write anything there. When task tools are not loaded, tracking lives in the agents' REPORTs and `docs/decisions/`. **The PreToolUse hooks will block Write/Edit until documentation is consulted.**
 
 ---
 
@@ -46,16 +46,16 @@ Complete development workflow for features, fixes, and refactoring.
 │                     APEX WORKFLOW                               │
 ├─────────────────────────────────────────────────────────────────┤
 │  00-init-branch     → Create feature branch                     │
-│  00.5-brainstorm    → Design-first questioning (B) ← NEW        │
+│  00.5-brainstorm    → Design-first assumptions (B) ← new        │
 │  01-analyze-code    → Understand codebase (A)                   │
 │  02-features-plan   → Plan implementation (P)                   │
-│  03-execution       → Write code with TDD (E) ← UPDATED        │
+│  07-add-test        → Failing test first (RED)                  │
+│  03-execution       → Write code with TDD (E) ← updated        │
 │  03.5-elicit        → Expert self-review (L)                    │
-│  03.7-verification  → Functional resolution check (V) ← NEW    │
+│  03.7-verification  → Functional resolution check (V) ← new    │
 │  04-validation      → Verify quality (X)                        │
 │  05-review          → Self-review                               │
 │  06-fix-issue       → Handle issues                             │
-│  07-add-test        → Write tests (TDD cycle)                   │
 │  08-check-test      → Run tests                                 │
 │  09-create-pr       → Create Pull Request                       │
 └─────────────────────────────────────────────────────────────────┘
@@ -65,7 +65,7 @@ Complete development workflow for features, fixes, and refactoring.
 
 | Phase | Skill | Invocation |
 |-------|-------|------------|
-| 00.5 | `brainstorming` | Questions → alternatives → design doc → approval |
+| 00.5 | `brainstorming` | Assumptions → alternatives → design doc |
 | 03 | `tdd` | RED (test) → GREEN (code) → REFACTOR cycle |
 | 03.7 | `verification` | Re-read request → check criteria → confirm resolution |
 
@@ -76,14 +76,15 @@ Complete development workflow for features, fixes, and refactoring.
 | Phase | File | Purpose |
 | --- | --- | --- |
 | **00** | `references/00-init-branch.md` | Create feature branch |
-| **01** | `references/01-analyze-code.md` | Explore + Research (APEX A) |
+| **01** | `references/01-analyze-code.md` | explore-codebase + research-expert + domain expert (APEX A) |
 | **02** | `references/02-features-plan.md` | TaskCreate planning (APEX P) |
+| **07** | `references/07-add-test.md` | Write the failing unit/integration tests (RED) |
 | **03** | `references/03-execution.md` | Implementation (APEX E) |
-| **03.5** | `references/03.5-elicit.md` | Expert self-review (APEX L) ← NEW |
+| **03.5** | `references/03.5-elicit.md` | Expert self-review (APEX L) ← new |
+| **03.7** | skill `verification` | Functional check (APEX V) |
 | **04** | `references/04-validation.md` | sniper validation (APEX X) |
 | **05** | `references/05-review.md` | Self-review checklist |
 | **06** | `references/06-fix-issue.md` | Fix validation/review issues |
-| **07** | `references/07-add-test.md` | Write unit/integration tests |
 | **08** | `references/08-check-test.md` | Run and verify tests |
 | **09** | `references/09-create-pr.md` | Create and merge PR |
 
@@ -91,11 +92,11 @@ Complete development workflow for features, fixes, and refactoring.
 
 ## Core Rules
 
-### File Size (ABSOLUTE)
+### File Size (absolute)
 
 ```text
 🚨 Approaching `FUSE_SOLID_MAX_LINES` → Split by responsibility immediately
-❌ NEVER exceed `FUSE_SOLID_MAX_LINES` (the hook blocks it)
+❌ Never exceed `FUSE_SOLID_MAX_LINES` (the hook blocks it)
 📊 One responsibility per file; set no cap of your own
 ```
 
@@ -110,22 +111,22 @@ Complete development workflow for features, fixes, and refactoring.
 ### Agent Usage
 
 ```text
-01-analyze:  explore-codebase + research-expert (PARALLEL)
-04-validate: sniper (MANDATORY after ANY change)
+01-analyze:  explore-codebase + research-expert + domain expert (parallel)
+04-validate: sniper (mandatory, one global pass: rule 00, Critical Rule 4)
 ```
 
 ---
 
-## NEVER
+## Never
 
 ```text
-❌ Skip explore-codebase or research-expert
+❌ Skip explore-codebase, research-expert or the domain expert
 ❌ Assume API syntax without verification
 ❌ Create files over `FUSE_SOLID_MAX_LINES`
 ❌ Put interfaces in component files
-❌ Skip sniper after changes
+❌ Skip the global sniper pass
 ❌ Merge without tests
-❌ Large PRs (>400 lines)
+❌ PR with several unrelated purposes (`references/09-create-pr.md`)
 ```
 
 ---
@@ -133,7 +134,7 @@ Complete development workflow for features, fixes, and refactoring.
 ## Detailed References (Load on Demand)
 
 - `references/init-tracking.md` — Load when running Step 0 (harness-managed tracking; what to do with or without task tools)
-- `references/phases-explained.md` — Load when you need the full explanation of each APEX phase (A/P/E/V/X)
+- `references/phases-explained.md` — Load when you need the full explanation of each APEX phase (A/P/E/L/V/X)
 - `references/branching-strategy.md` — Load when creating or naming branches
 - `references/commit-conventions.md` — Load when writing commit messages
 - `references/quick-start-flows.md` — Load when you need the full step-by-step Standard Feature / Bug Fix / Hotfix flows

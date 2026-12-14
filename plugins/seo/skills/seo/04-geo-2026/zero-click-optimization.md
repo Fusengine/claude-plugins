@@ -18,7 +18,7 @@ description: Zero-click optimization strategies
 
 ## Zero-Click Strategies
 
-### 1. Optimize FOR Zero-Click
+### 1. Optimize for Zero-Click
 
 **Goal**: Be the answer source (even without click).
 

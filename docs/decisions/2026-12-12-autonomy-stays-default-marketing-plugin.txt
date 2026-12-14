@@ -1,0 +1,1 @@
+- **2026-12-12** — Autonomy stays the default of the marketing plugin for every user; the lead's proposal of confirmation by default for the public is declined (owner: « Pour un inconnu qui l'installe, ca c'est pas mon problème »). The README still says plainly what autonomy means.

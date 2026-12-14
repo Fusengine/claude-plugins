@@ -245,7 +245,7 @@ is against.
 | Nav scrim / pill that closes on scroll | fora | `## 5 quinquies. The nav bar's scrim` |
 | Inset-hairline card (two boxes, no border) | fora | `## 6. The two pieces worth reusing` |
 | Text that lights up on entry | fora | `## 5 bis. The text that lights up` |
-| `opacity:0` in a scraped export is NOT design | fora | `## 1. The trap in the source` |
+| `opacity:0` in a scraped export is not design | fora | `## 1. The trap in the source` |
 | Rotating tabs, media above the tab row | harness | `## 3. Reusable techniques` |
 | CSS-animated SVG scenes, no library | harness | `## 10. Offline autonomy` |
 | Tokens organised by role, not by value | harness | `## 4. Tokens, by role` |
@@ -311,7 +311,7 @@ identifiers and each page's visible copy. `stripe-recode/index.html` was rebuilt
   `<body>` twice. Byte counts measure nothing. → `cursor § 8`
 - **Where a source hides its real values** — inline, in a preset, in a variant.
   → `endlesstools § 6 bis`
-- **What each reference deliberately does NOT reproduce**, and why. Every file has this
+- **What each reference deliberately does not reproduce**, and why. Every file has this
   section; read it before assuming a gap is an oversight.
 
 ---

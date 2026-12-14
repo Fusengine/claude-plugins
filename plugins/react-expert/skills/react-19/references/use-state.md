@@ -23,7 +23,7 @@ const [state, setState] = useState<T>(initialValue)
 ## Purpose
 
 Store local UI state that:
-- Belongs to ONE component
+- Belongs to one component
 - Triggers re-render on change
 - Is simple (primitives, small objects)
 

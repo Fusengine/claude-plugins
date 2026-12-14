@@ -1,0 +1,1 @@
+- **2026-11-09** — Harness audit fixes: the harness session builds and emits into the installed `node_modules` of `~/.claude` and runs the tests (owner: « tu demande au harness de build et d emettre dans le nodemodule du .claude et de lancer les test »). Local test install only, that package's build output only, backup first; not the release.

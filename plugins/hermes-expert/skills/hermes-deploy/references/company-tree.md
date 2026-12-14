@@ -34,7 +34,7 @@ knowledge, dossiers), the company tree holds agent definitions.
 ```
 
 `A-COMPLETER.md` keeps its name on purpose ("to complete"): the owner reads it
-in his language; rename it to the owner's language if he prefers, but keep ONE
+in his language; rename it to the owner's language if he prefers, but keep one
 name across profiles so `deploy.sh` can collect them.
 
 ## Install flow (flags verified with `--help` on 0.23.0; still valid at 1.0.2: `hermes_cli/subcommands/profile.py` defines `install ... -y/--yes`, `update ... -y/--yes`, `describe`; the CLI reference page lists `-y` and `info <name>`)

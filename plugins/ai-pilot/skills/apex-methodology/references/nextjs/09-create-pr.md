@@ -145,20 +145,9 @@ First Load JS increased by: +3.9 kB (acceptable)
 
 ## PR Best Practices
 
-### Size Guidelines
+### Scope
 
-```text
-Small PRs (<400 lines changed):
-- Easier to review
-- Faster feedback
-- Lower risk
-
-For larger features, split into several mandates/PRs:
-- First: interfaces/types
-- Second: services
-- Third: components
-- Fourth: integration
-```
+One coherent, reviewable purpose per PR (`references/09-create-pr.md`, "Scope").
 
 ### Review-Friendly
 
@@ -185,7 +174,7 @@ For larger features, split into several mandates/PRs:
 
 ## Task Phase (harness-managed)
 
-Phase: `create-pr`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate` (status `completed` once the commit agent reports the merge); otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `create-pr`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate` (status `completed` once the commit agent reports the merge); otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
@@ -195,11 +184,13 @@ Phase: `create-pr`. `.claude/apex/task.json` is read-only for agents and the lea
 00-init-branch    - Created feature branch
 01-analyze-code   - Understood Next.js codebase
 02-features-plan  - Planned routes, components, actions
+07-add-test       - Wrote the failing Vitest/Playwright tests first
 03-execution      - Implemented with SOLID principles
+03.5-elicit       - Self-reviewed by the domain expert
+03.7-verification - Checked that the feature works
 04-validation     - Verified with sniper (tsc, eslint, build)
 05-review         - Self-reviewed Server/Client patterns
 06-fix-issue      - Fixed any issues found
-07-add-test       - Added Vitest/Playwright tests
 08-check-test     - Verified all tests pass
 09-create-pr      - Checks green, handed off to the commit agent (PR, CI, merge, tag)
 ```

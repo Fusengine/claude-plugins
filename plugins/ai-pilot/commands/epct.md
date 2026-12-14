@@ -8,7 +8,7 @@ Execute systematic development methodology:
 
 ## Phase 1: EXPLORE
 
-> Use explore-codebase to understand relevant parts of the system
+> Launch explore-codebase + research-expert + the domain expert (rule `01-project-detection`) in parallel, in one message
 
 **Goals**:
 - Identify where changes need to be made
@@ -20,7 +20,7 @@ Execute systematic development methodology:
 
 ## Phase 2: PLAN
 
-> Use research-expert to validate approach against best practices
+> Build the plan on the findings of the three Explore agents
 
 **Goals**:
 - Design solution following project patterns
@@ -33,9 +33,9 @@ Execute systematic development methodology:
 **Plan Format**:
 ```markdown
 ### Implementation Steps
-1. [Component A]: [Changes needed]
-2. [Component B]: [Changes needed]
-3. [Tests]: [Test cases to add]
+1. [Tests first (RED)]: [Test cases to add]
+2. [Component A]: [Changes needed]
+3. [Component B]: [Changes needed]
 
 ### Edge Cases
 - [Case 1]: [Handling approach]
@@ -50,10 +50,10 @@ Execute systematic development methodology:
 ## Phase 3: CODE
 
 Implement the solution:
-1. Follow the plan step-by-step
-2. Maintain existing code style and patterns
-3. Add inline documentation for complex logic
-4. Create/update tests alongside code
+1. Write the failing test first (RED), then the code (GREEN)
+2. Follow the plan step-by-step
+3. Maintain existing code style and patterns
+4. Add inline documentation for complex logic
 
 ## Phase 4: TEST
 

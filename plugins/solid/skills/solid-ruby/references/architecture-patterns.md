@@ -58,7 +58,7 @@ Repository/Query (100) ← only layer touching DB
 Database
 ```
 
-NO direct Controller→DB. NO business logic in Models.
+No direct Controller→DB. No business logic in Models.
 
 ---
 

@@ -35,7 +35,7 @@ is canonical in `typography-pairs.md` → "Serif Discipline & Emphasis" — not 
 
 ## Font Self-Hosting
 
-A named display/premium font MUST be self-hosted: `@font-face` with a `woff2` source,
+A named display/premium font must be self-hosted: `@font-face` with a `woff2` source,
 `font-display: swap`, and a `<link rel="preload">` for the file. If that pipeline isn't
 wired up, don't name the font — fall back to a system stack instead. Naming a font in
 `design-system.md` without ever loading it is aspirational typography that never ships;

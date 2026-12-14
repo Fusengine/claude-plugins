@@ -94,7 +94,7 @@ Key points:
 
 - **Focus is never animated.** A ring that fades in reads as a delay; here
   it's abrupt.
-- **Selection signals through a SURFACE, not through an accent border.**
+- **Selection signals through a surface, not through an accent border.**
   The active card turns to the panel's white and gains a very low shadow.
   This is the page's most reusable procedure for a selectable grid.
 
@@ -219,7 +219,7 @@ For the latter, the source is explicit: "The arrows cycle all three in
 lockstep (app.ts wires it)" — the render, the thumbnail, and the field
 value change **as a block**, never separately.
 
-### NOT REPRODUCIBLE
+### Not reproducible
 
 `<rv-landing-explore-frame>`: an interactive image editor (object
 selection, pre-filled annotation, effect application) mounted by the
@@ -581,7 +581,7 @@ stored locally.
 
 Facts checked before writing `motion.js`, all Baseline widely available:
 
-- **`scrollBy({behavior:'smooth'})` NEVER consults
+- **`scrollBy({behavior:'smooth'})` never consults
   `prefers-reduced-motion` on its own.** Unlike CSS animations, the
   scrolling API ignores the preference: you have to read
   `matchMedia('(prefers-reduced-motion: reduce)').matches` yourself and

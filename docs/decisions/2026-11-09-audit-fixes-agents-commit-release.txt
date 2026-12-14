@@ -1,0 +1,1 @@
+- **2026-11-09** — Audit fixes: agents commit and release only; the owner installs/syncs on his machine himself (owner: « d'abord commit et et je l'install moi »). No agent syncs the marketplace or installs the harness.

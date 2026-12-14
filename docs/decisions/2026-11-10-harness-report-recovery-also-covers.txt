@@ -1,0 +1,1 @@
+- **2026-11-10** — Harness report recovery also covers background sub-agents (report arriving through `UserPromptSubmit`), in this batch, not the next release (owner, to the lead's « je recommande de le traiter dans la release suivante » : « pourquoi on traite pas maintenant? »).

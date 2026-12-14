@@ -81,7 +81,7 @@ of these literal values.
 
 ### Optional section prompt (this section only)
 
-Build ONE services section: a vertical stack of 4-6 rows on the page's existing
+Build one services section: a vertical stack of 4-6 rows on the page's existing
 surface. Each row is `display:flex; align-items:center; gap:32px; padding:28px 0;
 border-bottom:1px solid` a hairline in the surface's own scale. Left: bracketed
 zero-padded index in monospace 0.8125rem, letter-spacing 0.06em, muted. Then the

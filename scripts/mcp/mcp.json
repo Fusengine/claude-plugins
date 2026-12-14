@@ -232,6 +232,17 @@
 			"requiresApiKey": true,
 			"apiKeyEnv": "REPLICATE_API_TOKEN",
 			"apiKeyUrl": "https://replicate.com/account/api-tokens"
+		},
+		"treg": {
+			"_description": "Tool and data catalog paid per call; sign in with a treg.to account in the browser, or give a token",
+			"type": "http",
+			"url": "https://treg.to/mcp/",
+			"default": false,
+			"requiresApiKey": false,
+			"optionalApiKey": true,
+			"apiKeyEnv": "TREG_TOKEN",
+			"apiKeyUrl": "https://treg.to",
+			"requiresLogin": true
 		}
 	}
 }

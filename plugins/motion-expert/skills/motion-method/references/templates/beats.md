@@ -40,7 +40,7 @@ FRAMES: <generated — DURATION × fps>
 | Column | Rule |
 |--------|------|
 | `t_in`, `t_out` | Contiguous; each beat 0.25-1 s on the grid (subdivisions allowed); only the last (CTA) beat may be longer, for its final still |
-| `gesture` | The ONE primary gesture, from the vocabulary in the script; never `fade`, `dissolve`, `opacity`, `blur`; never the same as the previous row; row 1 is not a reveal (frame 0 already shows the statement) |
+| `gesture` | The one primary gesture, from the vocabulary in the script; never `fade`, `dissolve`, `opacity`, `blur`; never the same as the previous row; row 1 is not a reveal (frame 0 already shows the statement) |
 | `g_dur` | How long the primary runs from `t_in` (≤ the beat) |
 | `details` | Secondary gestures `kind@offset+dur`, `;`-separated (an underline, a rule, a counter) — smaller than the primary |
 | `words` | New words on screen in this beat; `words × hold_per_word` ≤ the beat length |

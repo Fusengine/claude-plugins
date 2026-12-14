@@ -24,10 +24,11 @@ Source priority is always official docs (Context7) first, recent tutorials (Exa,
 ### Standard Query
 ```
 1. THINK → Sequential Thinking decomposition
-2. RESOLVE → Context7 resolve-library-id
-3. DOCUMENT → Context7 query-docs (5000-10000 tokens)
-4. SUPPLEMENT → Exa code context search
-5. SYNTHESIZE → Structured answer with sources
+2. FETCH → fuse-browser fast-path (`browser_fetch` / `browser_serp_batch`) on official doc URLs
+3. RESOLVE → Context7 resolve-library-id
+4. DOCUMENT → Context7 query-docs (5000-10000 tokens)
+5. SUPPLEMENT → Exa code context search
+6. SYNTHESIZE → Structured answer with sources
 ```
 
 ### Complex Investigation
@@ -55,10 +56,10 @@ Source priority is always official docs (Context7) first, recent tutorials (Exa,
 **Parallelization**:
 - Run `resolve-library-id` + `web_search_exa` simultaneously
 - Launch multiple Exa searches concurrently
-- Execute Context7 docs + Exa code search in parallel
+- Execute fuse-browser fetch + Context7 docs + Exa code search in parallel
 
-**Source Priority**:
-1. Official documentation (Context7)
+**Source Priority** (verification chain, cross-checked: `00-critical-rules` Critical Rule 7):
+1. Official documentation (fuse-browser fast-path, Context7)
 2. Recent tutorials (Exa, <6 months)
 3. Older content (with version verification)
 

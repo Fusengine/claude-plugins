@@ -12,7 +12,7 @@ related: architecture-patterns.md, open-closed.md, templates/service.md, templat
 
 ## Core Concept
 
-Each struct should have ONE reason to change. In Go, use **layered architecture** to separate concerns:
+Each struct should have one reason to change. In Go, use **layered architecture** to separate concerns:
 
 | Layer | Responsibility | Location |
 |-------|-----------------|----------|
@@ -210,7 +210,7 @@ func (s *UserService) CreateUser(ctx context.Context, email string) (*User, erro
 - [ ] Service uses only Repositories and Ports (no HTTP)
 - [ ] Repository handles only data access (no domain logic)
 - [ ] Models are data holders only
-- [ ] Each file has ONE responsibility (within `FUSE_SOLID_MAX_LINES`)
+- [ ] Each file has one responsibility (within `FUSE_SOLID_MAX_LINES`)
 - [ ] Shared code lives in `internal/core/`
 - [ ] Every exported function has Godoc
 - [ ] No circular dependencies between layers

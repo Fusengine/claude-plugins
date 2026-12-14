@@ -26,7 +26,7 @@ useEffect(() => {
 ## Purpose
 
 Handle side effects that:
-- Happen AFTER render (DOM ready)
+- Happen after render (DOM ready)
 - Need cleanup on unmount or dep change
 - Don't block browser paint
 

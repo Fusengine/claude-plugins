@@ -1,0 +1,1 @@
+- **2026-11-10** — Plugin `fuse-devops` gets an 18th skill, `devops-opnsense` (owner: « et dans devops ils faut aussi une compétence opnsense »). Counters move to 18 skills in the plugin and 236 in the repo.

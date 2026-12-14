@@ -20,7 +20,7 @@ Production-ready image optimization and asset management with `astro:assets` in 
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing image usage and asset patterns
 2. **fuse-ai-pilot:research-expert** - Verify astro:assets API via Context7/Exa

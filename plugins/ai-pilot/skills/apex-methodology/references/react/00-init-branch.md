@@ -11,7 +11,7 @@ next_step: references/react/01-analyze-code.md
 
 ## When to Use
 
-- Starting ANY new React feature, fix, or task
+- Starting any new React feature, fix, or task
 - Before making any code changes
 - After receiving a task/issue assignment
 
@@ -22,18 +22,18 @@ next_step: references/react/01-analyze-code.md
 ### Format
 
 ```text
-<type>/<issue-id>-<short-description>
+<type>/<scope>
 ```
 
 ### Types for React Projects
 
 | Type | Use Case | Example |
 | --- | --- | --- |
-| `feature/` | New component/hook | `feature/123-user-profile` |
-| `fix/` | Bug fixes | `fix/456-form-validation` |
-| `refactor/` | Code improvement | `refactor/321-extract-hook` |
-| `ui/` | UI/styling changes | `ui/789-button-variants` |
-| `test/` | Test additions | `test/987-component-tests` |
+| `feat/` | New component/hook | `feat/user-profile` |
+| `fix/` | Bug fixes | `fix/form-validation` |
+| `refactor/` | Code improvement | `refactor/extract-hook` |
+| `style/` | UI/styling changes | `style/button-variants` |
+| `test/` | Test additions | `test/component-tests` |
 
 ---
 
@@ -50,7 +50,7 @@ git pull origin main
 ### Step 2: Create Branch
 
 ```bash
-git checkout -b feature/ISSUE-123-component-name
+git checkout -b feat/user-profile
 ```
 
 ### Step 3: Verify Branch
@@ -117,7 +117,6 @@ Branch out of date with main → the commit agent's flow handles it (`fuse-ai-pi
 ```text
 [ ] Branch created from latest main
 [ ] Branch name follows convention
-[ ] Issue/ticket ID included
 [ ] Node/bun versions correct
 [ ] Dependencies installed
 [ ] TypeScript compiles
@@ -128,7 +127,7 @@ Branch out of date with main → the commit agent's flow handles it (`fuse-ai-pi
 
 ## Task Phase (harness-managed)
 
-Phase: `init-branch`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `init-branch`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 

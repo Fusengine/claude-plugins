@@ -9,16 +9,16 @@ related-skills: research, exploration
 ---
 
 <objective>
-Skill Creator scaffolds a complete `SKILL.md` + `references/` structure following the project's skill conventions: conceptual references (WHY + WHEN, each within `FUSE_SOLID_MAX_LINES`) separated from copy-paste-ready templates. It covers four flows -- creating a brand-new skill, restructuring one that doesn't follow the pattern, improving a skill missing references or with outdated content, and adapting an existing skill to a different framework -- each ending with registration in the owning agent's frontmatter and marketplace.json, then a `fuse-ai-pilot:sniper` validation pass.
+Skill Creator scaffolds a complete `SKILL.md` + `references/` structure following the project's skill conventions: conceptual references (why + when, each within `FUSE_SOLID_MAX_LINES`) separated from copy-paste-ready templates. It covers four flows -- creating a brand-new skill, restructuring one that doesn't follow the pattern, improving a skill missing references or with outdated content, and adapting an existing skill to a different framework -- each ending with registration in the owning agent's frontmatter and marketplace.json, then a `fuse-ai-pilot:sniper` validation pass.
 
 It generates the skill's structural and documentation content only, not the skill's substantive technical guidance -- that must come from `research-expert` + `explore-codebase` findings gathered before writing.
 </objective>
 
 # Skill Creator
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY skill creation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any skill creation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing skills, analyze structure
 2. **fuse-ai-pilot:research-expert** - Fetch latest official documentation online
@@ -42,9 +42,9 @@ After creation, run **fuse-ai-pilot:sniper** for validation.
 
 ## Critical Rules
 
-1. **ALL content in English** - Never French or other languages
+1. **All content in English** - Never French or other languages
 2. **SKILL.md is descriptive** - Guides agent to references/templates
-3. **References are conceptual** - WHY + WHEN; keep every file within `FUSE_SOLID_MAX_LINES`
+3. **References are conceptual** - Why + when; keep every file within `FUSE_SOLID_MAX_LINES`
 4. **Templates are complete** - Copy-paste ready code
 5. **Register in agent + marketplace.json** - Or skill won't load
 6. **Run sniper after creation** - Validate all files
@@ -134,7 +134,7 @@ mkdir -p plugins/<agent>/skills/<name>/references/templates
 
 ## Validation Checklist
 
-- [ ] ALL content in English
+- [ ] All content in English
 - [ ] SKILL.md has proper frontmatter
 - [ ] All references listed in frontmatter
 - [ ] Agent Workflow section present
@@ -147,14 +147,14 @@ mkdir -p plugins/<agent>/skills/<name>/references/templates
 
 ## Best Practices
 
-### DO
+### Do
 - Research official docs before writing
 - Use tables for organization
 - Link references to templates
 - Keep references conceptual
 - Make templates copy-paste ready
 
-### DON'T
+### Don't
 - Write in French (English only)
 - Copy-paste raw documentation
 - Exceed `FUSE_SOLID_MAX_LINES` in any generated file

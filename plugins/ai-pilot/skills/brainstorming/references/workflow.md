@@ -18,7 +18,7 @@ Ensures alignment between user intent and implementation plan.
 
 ## Question Categories
 
-Use these categories as a checklist of open points. Answer each from the evidence (code, `docs/decisions.md`, the brief) and record it as an explicit assumption; a point that changes the design and cannot be inferred becomes ONE binary question to the lead (`main`) via `SendMessage`. Never question the owner directly.
+Use these categories as a checklist of open points. Answer each from the evidence (code, `docs/decisions/`, the brief) and record it as an explicit assumption; a point that changes the design and cannot be inferred becomes one binary question to the lead (`main`) via `SendMessage`. Never question the owner directly.
 
 ### Problem-Framing (do this first)
 
@@ -70,7 +70,7 @@ State the reformulated problem at the top of the design doc and in the report to
 
 ## Proposing Alternatives
 
-### Diverge First (MANDATORY)
+### Diverge First (mandatory)
 
 Before narrowing to a shortlist, generate **at least 6-8 distinct approaches** with judgment suspended — no filtering, no "that won't work" while generating. Use a named technique to force breadth instead of 3 sizes of the same idea:
 
@@ -82,7 +82,7 @@ Before narrowing to a shortlist, generate **at least 6-8 distinct approaches** w
 
 Only after the divergent list exists, converge: cluster near-duplicates, drop options that clearly fail the Success Criteria from Problem-Framing, and select **2-3** to present.
 
-### Table Format (MANDATORY)
+### Table Format (mandatory)
 
 Always present options in this format. **Derive the criteria rows from the Success Criteria captured in Problem-Framing** — do not default to generic Complexity/Scalability/Time axes unless the user's success criteria actually named them:
 
@@ -98,9 +98,9 @@ Always present options in this format. **Derive the criteria rows from the Succe
 
 ### Recommendation Rules
 
-- Present all options neutrally first — steelman AND devil's-advocate each one before naming a favorite, to avoid anchoring the user on the first option shown
-- Recommend ONE option clearly, after the neutral pass
-- Explain WHY in 1-2 sentences
+- Present all options neutrally first — steelman and devil's-advocate each one before naming a favorite, to avoid anchoring the user on the first option shown
+- Recommend one option clearly, after the neutral pass
+- Explain why in 1-2 sentences
 - Acknowledge trade-offs honestly
 - If the user disagrees, defend the reasoning once, then defer to their call — do not silently comply and do not dig in past one round
 
@@ -108,7 +108,7 @@ Always present options in this format. **Derive the criteria rows from the Succe
 
 ## Design Document Template
 
-Save to: `docs/plans/YYYY-MM-DD-<topic>-design.md`
+Save to: `docs/plans/YYYY-MM-DD-<topic>-design.md` (read-only mandate: in the report, no file)
 
 ```markdown
 # [Feature Name] - Design Document
@@ -190,4 +190,4 @@ Save to: `docs/plans/YYYY-MM-DD-<topic>-design.md`
 | Repeated/known pattern | Brief confirmation, then APEX |
 | Bug fix with clear repro | Go directly to APEX |
 
-**When in doubt, brainstorm.** The cost of asking is low; the cost of building the wrong thing is high.
+**When in doubt, brainstorm.** The cost of a short design is low; the cost of building the wrong thing is high.

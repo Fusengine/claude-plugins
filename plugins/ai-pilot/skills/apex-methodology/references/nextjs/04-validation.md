@@ -11,9 +11,9 @@ next_step: references/nextjs/05-review.md
 
 ## Gate — Required Proof Artefacts
 
-**Validation does NOT start** without both proofs for the current task, each carried by the agent REPORT or by its optional record under `docs/verify/` (slug from the git branch, per the `verification` skill — never under `.claude/`, which the harness protects):
-- **eLicit** — the Step 5 report (techniques, verdicts, evidence, challenge verdict), or `docs/verify/elicit-<branch-slug>.json`.
-- **Verify** — one evidence item per criterion + the challenge verdict, or `docs/verify/<branch-slug>.md`.
+**Validation does not start** without both proofs for the current task, each carried by the agent REPORT or by its optional record under `docs/verify/` (slug from the git branch, per the `verification` skill — never under `.claude/`, which the harness protects):
+- **eLicit** — the Step 5 report (techniques, verdicts, evidence), or `docs/verify/elicit-<branch-slug>.json`.
+- **Verify** — one evidence item per criterion, or `docs/verify/<branch-slug>.md`.
 
 A claim made in context is not proof — only the reported evidence or the record is:
 
@@ -32,7 +32,7 @@ fi
 if [ -f "docs/verify/${BRANCH_SLUG}.md" ]; then
   echo "✅ Verify record: docs/verify/${BRANCH_SLUG}.md"
 else
-  echo "ℹ️ No docs/verify/${BRANCH_SLUG}.md — the Verify proof must be in the agent REPORT (evidence per criterion + challenge verdict). No such report → go back to the verification skill first."
+  echo "ℹ️ No docs/verify/${BRANCH_SLUG}.md — the Verify proof must be in the agent REPORT (evidence per criterion). No such report → go back to the verification skill first."
 fi
 ```
 
@@ -44,7 +44,7 @@ Only once both proofs are present does this phase proceed.
 
 - After execution phase complete
 - Before any code review
-- After ANY code modification
+- Once all code changes are finished (rule `00-critical-rules`, Critical Rule 4)
 
 ---
 
@@ -83,7 +83,7 @@ pnpm build
 
 ---
 
-## sniper 6-Phase Validation
+## sniper 7-Phase Validation
 
 ### Phase 1: Explore Structure
 
@@ -113,14 +113,20 @@ Check:
 [ ] Exports used correctly
 ```
 
-### Phase 4: Run Linters
+### Phase 4: DRY Scan
+
+```bash
+npx jscpd src/
+```
+
+### Phase 5: Run Linters
 
 ```bash
 # Full validation suite
 pnpm tsc --noEmit && pnpm eslint . && pnpm build
 ```
 
-### Phase 5: Apply Fixes
+### Phase 6: Apply Fixes
 
 ```text
 Fix order:
@@ -132,9 +138,9 @@ Fix order:
 
 #### Fix Discipline (Hypothesis-Driven)
 
-**Fix discipline (hypothesis-driven).** One candidate cause documented before any edit → one atomic change → retest immediately. If it still fails, the hypothesis was wrong: the same fix is FORBIDDEN — run a fresh research round (Context7 → Exa) for a new hypothesis. Cap: 3 cycles per error; at the 3rd failure STOP and escalate (`status: fail` + root-cause: what was tried, sources, why each failed). Never stack two unverified corrections. Canonical implementation: sniper's Fix Retry Loop.
+**Fix discipline (hypothesis-driven).** One candidate cause documented before any edit → one atomic change → retest immediately. If it still fails, the hypothesis was wrong: the same fix is forbidden — run a fresh research round (fuse-browser fast-path → Context7 → Exa, cross-checked) for a new hypothesis. Cap: 3 cycles per error; at the 3rd failure stop and escalate (`status: fail` + root-cause: what was tried, sources, why each failed). Never stack two unverified corrections. Canonical implementation: sniper's Fix Retry Loop.
 
-### Phase 6: Zero Errors
+### Phase 7: Zero Errors
 
 ```text
 Required:
@@ -292,7 +298,7 @@ Red flags:
 
 ```text
 [ ] sniper agent launched
-[ ] All 6 phases completed
+[ ] All 7 phases completed
 [ ] tsc --noEmit passes
 [ ] eslint passes
 [ ] build succeeds
@@ -305,7 +311,7 @@ Red flags:
 
 ## Task Phase (harness-managed)
 
-Phase: `validation`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `validation`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 

@@ -10,7 +10,7 @@ Installed as part of the fusengine marketplace (`fuse-swift-apple-expert`). Plug
 
 Triggers on `Package.swift` / `*.xcodeproj` projects, SwiftUI views, Swift concurrency and XcodeBuildMCP automation. Not for web frontend, PHP or non-Apple platforms.
 
-Verification gate: `build_sim` + `test_sim`, then for UI changes a 10-item HIG gate on the simulator (Dynamic Type AX5, dark mode + Increase Contrast, VoiceOver labels, hit targets, RTL, Reduce Motion/Transparency, Liquid Glass usage, screen sizes, modality/order), each reported `pass` / `fail` / `not verified`, then `sniper`, and `challenger` once on a consequential change.
+Verification gate: `build_sim` + `test_sim`, then for UI changes a 10-item HIG gate on the simulator (Dynamic Type AX5, dark mode + Increase Contrast, VoiceOver labels, hit targets, RTL, Reduce Motion/Transparency, Liquid Glass usage, screen sizes, modality/order), each reported `pass` / `fail` / `not verified`, then `sniper`. The lead runs the single `challenger` pass per delivery.
 
 ## Skills
 

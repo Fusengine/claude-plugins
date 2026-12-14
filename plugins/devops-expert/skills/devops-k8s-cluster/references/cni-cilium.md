@@ -38,7 +38,7 @@ kubectl -n kube-system get pods -l k8s-app=cilium
 
 With `kubeProxyReplacement: true` and no kube-proxy, the agent cannot use the in-cluster `kubernetes` Service, so `k8sServiceHost`/`k8sServicePort` must name the API server: a control-plane node IP and `6443` in Cilium's example. For an HA control plane use the `controlPlaneEndpoint` (VIP/DNS) so the agent survives the loss of one node. On Talos use `localhost:7445` (KubePrism) and the Talos-specific values (IPAM `kubernetes`, cgroup auto-mount off, drop `SYS_MODULE`) in the template.
 
-## Switching a LIVE cluster off kube-proxy (destructive)
+## Switching a live cluster off kube-proxy (destructive)
 
 ```
 ACTION   kubectl -n kube-system delete ds kube-proxy ; kubectl -n kube-system delete cm kube-proxy ; (each node, root) iptables-save | grep -v KUBE | iptables-restore

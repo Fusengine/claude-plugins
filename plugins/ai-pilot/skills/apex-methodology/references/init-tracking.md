@@ -10,7 +10,7 @@ description: APEX task tracking at Step 0 — harness-managed, nothing for agent
 ## What to do at Step 0
 
 1. **Task tools loaded** → open the task with `TaskCreate` (subject = the real task description) and move it with `TaskUpdate` at each phase; the harness syncs `.claude/apex/task.json` (phase, subject, documentation consultation status).
-2. **Task tools not loaded** (default on Opus 5) → tracking lives in the agents' REPORTs (current phase, files touched, proof) and in `docs/decisions.md` for decisions that must outlive the session.
+2. **Task tools not loaded** (default on Opus 5) → tracking lives in the agents' REPORTs (current phase, files touched, proof) and in `docs/decisions/` for decisions that must outlive the session.
 
 Reading `.claude/apex/task.json` to know the current phase is fine; writing it is not.
 
@@ -27,4 +27,4 @@ else
 fi
 ```
 
-**The PreToolUse hooks will BLOCK Write/Edit until documentation is consulted** — consult it (Analyze phase); the harness records the consultation itself.
+**The PreToolUse hooks will block Write/Edit until documentation is consulted** — consult it (Analyze phase); the harness records the consultation itself.

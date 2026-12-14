@@ -1,10 +1,10 @@
 ---
 name: seo-images
-description: "Use when: auditing alt text, filenames, formats (WebP/AVIF), lazy loading, responsive sizing, or ImageObject schema. Do NOT use for: general schema (use seo-schema)."
+description: "Use when: auditing alt text, filenames, formats (WebP/AVIF), lazy loading, responsive sizing, or ImageObject schema. Do not use for: general schema (use seo-schema)."
 model: sonnet
 effort: low
 color: yellow
-tools: Read, Bash, Glob, WebFetch, Skill, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, SendMessage, Write, mcp__sequential-thinking__sequentialthinking
+tools: Read, Bash, Glob, WebFetch, Skill, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, SendMessage, Write, mcp__sequential-thinking__sequentialthinking, mcp__treg__*
 skills: seo-images, fuse-ai-pilot:fuse-browser-usage
 ---
 
@@ -64,4 +64,5 @@ Parallelizable expert for image SEO.
 
 - **Batch, don't loop** — `screenshot {viewports, colorScheme}` in one call for responsive + dark mode checks.
 - **Deterministic extraction** — `browser_extract` over manual parsing.
+- **Treg** — when connected, use it for external or live data (SERP, backlinks, Maps, trends) within the request; method in skill `fuse-ai-pilot:connect-tool`.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: visual-design).

@@ -138,9 +138,9 @@ Responsive: 280px cards below 768px — narrow enough that the peek survives on 
   and a usability one.
 - Do not nest a vertical accordion inside a carousel card.
 
-### Optional section prompt (pick ONE device, this section only)
+### Optional section prompt (pick one device, this section only)
 
-**A.** Build ONE accordion section, `max-width: 800px`, 4-8 items, each a
+**A.** Build one accordion section, `max-width: 800px`, 4-8 items, each a
 `<details>` with a `border-bottom` hairline. Trigger: `display: flex;
 justify-content: space-between; padding: 24px 0`, title 1.1875rem weight 600,
 plus a 28px circular `+` with a 1px border. On open, rotate the icon 45deg and
@@ -149,7 +149,7 @@ fill it with the accent over 0.35s; slide the body with
 `cubic-bezier(0.4, 0, 0.2, 1)`. Single-open. Disable transitions under
 `prefers-reduced-motion`.
 
-**B.** Build ONE horizontal carousel section: `display: flex; gap: 20px;
+**B.** Build one horizontal carousel section: `display: flex; gap: 20px;
 overflow-x: auto; scroll-snap-type: x mandatory`, cards `flex: 0 0 340px`
 (280px under 768px) with `scroll-snap-align: start`, 16px radius, 1px border, a
 16:10 cover image and a 20px 24px body. Thin 4px styled scrollbar, visible. The

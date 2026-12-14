@@ -23,7 +23,7 @@ Drawn from session audits (Claude lead sessions and Codex sessions, 3-12 Oct 202
 - At each report the lead checks the disk and test logs; posts "fix 2/4 done, tests green, fix 3 in progress" before being asked.
 - Silent executor -> `SendMessage` with the next step to the same executor, not a new spawn.
 - Each fix verified -> commit agent WIP commit on the working branch.
-- All fixes done -> sniper, challenger on the diff -> commit agent full mode: push, PR, CI, merge, tag, release, Publish watched to success.
+- All fixes done -> sniper, one challenger pass on the acceptance checks -> commit agent full mode: push, PR, CI, merge, tag, release, Publish watched to success.
 
 ---
 
@@ -32,7 +32,7 @@ Drawn from session audits (Claude lead sessions and Codex sessions, 3-12 Oct 202
 **Bad.** Asked to clear test residue, the lead refused twice ("no permanent deletion") and left the owner to type the command himself. Elsewhere it asked the owner for an Apple ID and an app-specific password although a signing script already existed, and told him to "download the track yourself" after one music site blocked it.
 
 **Good.**
-- Residue -> the owner's request is the validation; an agent moves the files to Trash (`mv <files> ~/.Trash/`, reversible) and proves it with `ls`. Residue the owner did not name is proposed first.
+- Residue -> the owner's request is the validation; an agent moves the files to Trash (`mv <files> ~/.Trash/`, reversible) and proves it with `ls`. Residue listed in an agent's report follows step 11; anything else the owner did not name is proposed first.
 - Signing -> an agent finds and runs the owner's existing script; ask nothing.
 - Blocked site -> an agent uses another scriptable CC0 / free-licence source and records the licence.
 - Only a CAPTCHA, a password prompt, or a hook approval the owner must type goes back: one line, the exact text to type.
@@ -48,7 +48,7 @@ Drawn from session audits (Claude lead sessions and Codex sessions, 3-12 Oct 202
 - The agent produces the screenshot / frames against the real target; the lead opens them and cites what is visible ("cards end 12 px above the fold, no clipping") with the image path.
 - Check the real runtime: dev server page loads, console empty, no failed request, DB schema present.
 - Tick each part of the request by name; unproven part = "not verified".
-- Then sniper (code) and challenger (the claim) -- and only then report "done".
+- Then sniper (code) and one challenger pass (the acceptance checks); failed checks fixed and rerun -- and only then report "done".
 
 ---
 

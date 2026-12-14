@@ -22,7 +22,7 @@ next_step: references/laravel/06-fix-issue.md
 ### PHP Standards
 
 ```text
-[ ] declare(strict_types=1) in ALL files
+[ ] declare(strict_types=1) in all files
 [ ] Full type hints on all parameters
 [ ] Return types on all methods
 [ ] PHPDoc for complex methods
@@ -161,7 +161,7 @@ User::chunk(100, function ($users) {
 [ ] Controllers thin (delegate to services)
 [ ] Models hold relations/scopes only
 [ ] Services single-purpose
-[ ] ALL files within `FUSE_SOLID_MAX_LINES`
+[ ] All files within `FUSE_SOLID_MAX_LINES`
 ```
 
 ### Split If Needed
@@ -292,10 +292,10 @@ public function create(CreatePostDTO $dto, int $userId): Post
 
 ## Task Phase (harness-managed)
 
-Phase: `review`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `review`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
 ## Next Phase
 
-Proceed to `09-create-pr.md`
+Proceed to `06-fix-issue.md` (if issues found) or `08-check-test.md` (run the tests)

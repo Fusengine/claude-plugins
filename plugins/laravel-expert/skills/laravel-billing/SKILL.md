@@ -26,7 +26,7 @@ laravel-stripe-connect instead.
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing billing setup, User model
 2. **fuse-ai-pilot:research-expert** - Verify latest Cashier docs via Context7
@@ -184,7 +184,7 @@ Single purchase? → One-time charge
 
 ## Reference Guide
 
-### Concepts (WHY & Architecture)
+### Concepts (Why & Architecture)
 
 | Topic | Reference | When to Consult |
 |-------|-----------|-----------------|

@@ -588,7 +588,7 @@ removing it is immediately visible on the promise card.
 
 ---
 
-## 7. What is NOT reproduced
+## 7. What is not reproduced
 
 Stated as a list so nothing is claimed by omission.
 

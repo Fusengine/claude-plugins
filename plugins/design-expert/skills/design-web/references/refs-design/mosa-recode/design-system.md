@@ -7,7 +7,7 @@ states are lifted from a live production page; only the name, the palette, the p
 and the strings are this page's own. Scope: FULL (single page, header to footer).
 Design Read: landing page for an assistant that writes, codes, researches and holds focus;
 vibe = dark, dense, mono-labelled, everything demonstrated in a fake UI rather than claimed;
-constraints = static HTML/CSS/JS, media LOCAL to the folder, forced dark, desktop + mobile.
+constraints = static HTML/CSS/JS, media local to the folder, forced dark, desktop + mobile.
 Dials: `DESIGN_VARIANCE 4` · `VISUAL_DENSITY 8` · `MOTION_INTENSITY 5`.
 
 Tone (one extreme): **understated to the point of quiet.** Every heading is split in two

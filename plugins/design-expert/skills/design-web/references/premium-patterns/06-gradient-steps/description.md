@@ -80,7 +80,7 @@ bottom: -16px`). Same 10% ceiling.
 
 ### Optional section prompt (this section only)
 
-Build ONE process section: a grid of 3-5 step cards, `gap: 24px`. Each card:
+Build one process section: a grid of 3-5 step cards, `gap: 24px`. Each card:
 `border-radius: 20px; padding: 36px 28px`, background one step off the page
 surface (e.g. `oklch(0.97 0.005 90)` on `oklch(0.98 0.005 90)`), no border, no
 shadow, `overflow: hidden`. Inside, the ordinal at 3.5rem weight 800 in the

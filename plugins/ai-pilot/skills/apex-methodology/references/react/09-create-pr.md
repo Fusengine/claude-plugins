@@ -69,7 +69,7 @@ Examples:
 feat(UserCard): add user profile display component
 fix(useAuth): resolve token refresh race condition
 refactor(forms): extract validation to custom hook
-ui(Button): add loading state variant
+feat(Button): add loading state variant
 test(UserProfile): add integration tests
 ```
 
@@ -124,20 +124,9 @@ Closes #123
 
 ## PR Best Practices (React)
 
-### Size Guidelines
+### Scope
 
-```text
-Ideal React PR:
-- 1-3 components
-- 1-2 hooks
-- Associated tests
-- <400 lines total
-
-Split if:
-- Multiple unrelated features
-- >800 lines
-- Multiple module changes
-```
+One coherent, reviewable purpose per PR, with its tests (`references/09-create-pr.md`, "Scope").
 
 ### Review-Friendly
 
@@ -162,7 +151,7 @@ Split if:
 
 ## Task Phase (harness-managed)
 
-Phase: `create-pr`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate` (status `completed` once the commit agent reports the merge); otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `create-pr`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate` (status `completed` once the commit agent reports the merge); otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
@@ -172,11 +161,13 @@ Phase: `create-pr`. `.claude/apex/task.json` is read-only for agents and the lea
 00-init-branch    -> Created feature branch
 01-analyze-code   -> Understood React codebase
 02-features-plan  -> Planned components/hooks
+07-add-test       -> Wrote the failing Vitest tests first
 03-execution      -> Wrote React 19 code
+03.5-elicit       -> Self-reviewed by the domain expert
+03.7-verification -> Checked that the feature works
 04-validation     -> Verified with sniper
 05-review         -> Self-reviewed patterns
 06-fix-issue      -> Fixed any issues
-07-add-test       -> Added Vitest tests
 08-check-test     -> Verified tests pass
 09-create-pr      -> Checks green, handed off to the commit agent (PR, CI, merge, tag)
 ```

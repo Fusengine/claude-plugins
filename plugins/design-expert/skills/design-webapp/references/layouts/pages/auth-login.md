@@ -20,7 +20,7 @@ related: auth-register.md, ../../../../design-web/references/layouts/navigation/
 | Form | Email + password fields | Single column |
 | Footer | Forgot password + register link | Text links |
 
-**Research:** Auth0 data shows social login reduces friction by ~50%. Place social buttons ABOVE the email/password form.
+**Research:** Auth0 data shows social login reduces friction by ~50%. Place social buttons above the email/password form.
 
 ## Components (shadcn/ui)
 
@@ -65,7 +65,7 @@ Framer Motion entrance animation.
 
 ## Validation Checklist
 
-- [ ] Social login buttons appear ABOVE email/password form
+- [ ] Social login buttons appear above email/password form
 - [ ] Card is centered vertically and horizontally
 - [ ] Password field has show/hide toggle
 - [ ] Forgot password link is visible

@@ -1,0 +1,10 @@
+{
+"note": "Replaced decisions (status replaced) and the links that start from them. Not loaded at session start; ids and links resolve together with index.json.",
+"defaults": {"type":"decision","scope":"project","weight":0.4,"file":"<date>-<id>.txt"},
+"neurons": [
+{"id":"two-2026-11-06-audits","rule":"Superseded by go-fixes-both-audits-challenger. Was: audit the 2026-11-06 audits read-only, no fix before the owner reads both reports.","status":"replaced","date":"2026-11-09"}
+],
+"links": [
+{"from":"two-2026-11-06-audits","to":"go-fixes-both-audits-challenger","type":"replaced_by","weight":1}
+]
+}

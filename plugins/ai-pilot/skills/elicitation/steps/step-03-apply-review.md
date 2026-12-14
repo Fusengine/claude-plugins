@@ -7,12 +7,12 @@ next_step: steps/step-04-self-correct.md
 
 # Step 3: Apply Review Techniques
 
-## MANDATORY EXECUTION RULES:
+## Mandatory execution rules:
 
-- 🔴 NEVER skip a selected technique
-- ✅ ALWAYS document findings for each technique
-- ✅ ALWAYS rate severity of issues found
-- 🔍 FOCUS on actionable findings, not nitpicks
+- 🔴 Never skip a selected technique
+- ✅ Always document findings for each technique
+- ✅ Always rate severity of issues found
+- 🔍 Focus on actionable findings, not nitpicks
 
 ---
 
@@ -30,7 +30,7 @@ next_step: steps/step-04-self-correct.md
 
 ---
 
-## YOUR TASK:
+## Your task:
 
 ### For Each Selected Technique:
 
@@ -95,10 +95,10 @@ Each technique has specific checks:
 
 | Severity | Criteria | Action |
 |----------|----------|--------|
-| 🔴 **Critical** | Security, data loss, crash | MUST fix |
-| 🟠 **High** | Logic error, SOLID violation | SHOULD fix |
-| 🟡 **Medium** | Performance, maintainability | RECOMMENDED |
-| 🟢 **Low** | Style, minor improvement | OPTIONAL |
+| 🔴 **Critical** | Security, data loss, crash | Must fix |
+| 🟠 **High** | Logic error, SOLID violation | Should fix |
+| 🟡 **Medium** | Performance, maintainability | Recommended |
+| 🟢 **Low** | Style, minor improvement | Optional |
 
 ---
 

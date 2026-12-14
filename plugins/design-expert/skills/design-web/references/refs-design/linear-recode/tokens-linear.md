@@ -186,7 +186,7 @@ unique names**, all generated (25 points × 4 patterns) — plus 50 occurrences 
 | Stat card | `filter` | **.2s** | `ease-out` |
 | Logo strip | `filter` | **.2s** | `ease-out-quad` |
 
-**There are TWO pointer-response speeds, not one.** `.16s` for anything
+**There are two pointer-response speeds, not one.** `.16s` for anything
 with visual weight (buttons, action links); **`.1s` for the header
 navigation**, which must feel instantaneous. Confusing the two makes
 the nav feel sluggish. The other durations: `.18s` (panels), `.4s`/`.5s` (reveals).
@@ -355,7 +355,7 @@ pre-footer       centered title + 2 buttons
 footer           6 columns
 ```
 
-### INTERNAL order of a section [measured]
+### Internal order of a section [measured]
 
 ```
 1. header     title (left) | description + numbered link (right)

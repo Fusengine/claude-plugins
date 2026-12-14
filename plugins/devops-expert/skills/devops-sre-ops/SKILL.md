@@ -56,7 +56,7 @@ pipelines to devops-cicd; security incidents to fuse-security:security-expert.
 
 # DevOps SRE Operations
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 Before applying this method to a real system, spawn in parallel, one `Agent` call each with a `name`:
 

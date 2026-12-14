@@ -17,7 +17,7 @@ Font pairs must be:
 - **Available** — Google Fonts or Fontshare (not system fonts)
 - **Performant** — variable fonts preferred, max 2 families loaded
 
-## FORBIDDEN Fonts
+## Forbidden Fonts
 
 | Font | Why Forbidden |
 |------|---------------|

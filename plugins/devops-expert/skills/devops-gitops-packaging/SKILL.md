@@ -56,9 +56,9 @@ build and upgrade (devops-k8s-cluster), the CI that builds and signs images
 
 # DevOps GitOps and Packaging
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY chart, overlay, Application or Flux object, spawn in parallel, one `Agent` call each with a `name`:
+Before any chart, overlay, Application or Flux object, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find existing `Chart.yaml`, `kustomization.yaml`, Argo CD or Flux manifests and the repo layout
 2. **fuse-ai-pilot:research-expert** - verify fields and flags for the installed tool version at helm.sh, kubectl.docs.kubernetes.io, argo-cd.readthedocs.io, fluxcd.io

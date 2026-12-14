@@ -88,7 +88,7 @@ container intact, and the panel collapses to one column.
 
 ### Optional section prompt (this section only)
 
-Build ONE tabbed section. Tab bar: `inline-flex; gap: 4px; padding: 4px;
+Build one tabbed section. Tab bar: `inline-flex; gap: 4px; padding: 4px;
 border-radius: 999px` on a tinted container; each tab `border-radius: 999px;
 padding: 10px 22px; font-size: 0.875rem; weight: 500`, inactive transparent with
 muted text, active filled with the accent, white text and

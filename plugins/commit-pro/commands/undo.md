@@ -23,15 +23,15 @@ disable-model-invocation: false
 
 Safely undo the last commit while keeping changes.
 
-### Security Check (MANDATORY)
+### Security Check (mandatory)
 
-IF the last commit is already pushed to remote:
-- **REFUSE** to reset
+If the last commit is already pushed to remote:
+- **Refuse** to reset
 - Explain: "Cannot undo pushed commits with reset."
-- Suggest: `git revert HEAD` to create a reverting commit
+- Suggest: `git revert HEAD` to create a reverting commit, on a working branch (`/fuse-commit-pro:commit` Step 0)
 - Ask confirmation before executing revert
 
-IF the last commit is NOT pushed:
+If the last commit is not pushed:
 1. Ask confirmation: "Undo last commit? Changes will be kept."
 2. Determine mode:
    - `--soft` (default): Keep changes staged

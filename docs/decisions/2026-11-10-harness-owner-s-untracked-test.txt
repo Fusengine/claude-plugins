@@ -1,0 +1,1 @@
+- **2026-11-10** — Harness: the owner's untracked test `test/confirm-codex-subagent.test.ts` (French assertions « accepté » / « inconnu », failing since the English messages) is translated to the real English strings and added to git on the English-messages branch (owner, to the lead's recommendation « le traduire et l'ajouter à git » : « traduit »).

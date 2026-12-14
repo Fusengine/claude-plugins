@@ -94,7 +94,7 @@ const activate = (v) => {
 };
 new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) activate(e.target);
-  else if (e.target.src && !e.target.paused) e.target.pause();
+  else if ((e.target as HTMLVideoElement).src && !(e.target as HTMLVideoElement).paused) (e.target as HTMLVideoElement).pause();
 }), { rootMargin: '200px 0px', threshold: 0.1 });
 ```
 

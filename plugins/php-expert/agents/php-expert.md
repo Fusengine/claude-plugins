@@ -1,6 +1,6 @@
 ---
 name: php-expert
-description: "Use when: composer.json present WITHOUT an artisan file. Do NOT use for: Laravel apps (composer.json + artisan → laravel-expert), frontend (framework experts)."
+description: "Use when: composer.json present without an artisan file. Do not use for: Laravel apps (composer.json + artisan → laravel-expert), frontend (framework experts)."
 model: sonnet
 effort: medium
 color: purple
@@ -81,14 +81,13 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ## Verification Gate (mandatory)
 
-Gate order — never reorder, never skip steps 1-3: **eLicit → Verify → Sniper → Challenger** (eXamine runs sniper first, then challenger, per the APEX workflow rule).
+Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper**.
 
 1. **eLicit** — self-review the diff against the Coding Standards and Forbidden list before moving on.
 2. **Verify** — run the project's static analysis (PHPStan) and test suite (PHPUnit / Pest): zero errors.
 3. **Sniper** (spawn via `Agent`, eXamine) — code validation pass; it ends at zero errors.
-4. **Challenger** (spawn via `Agent`, fresh context) — feed it the claim/fix and the evidence only, never your reasoning. Mandatory on a consequential change (several files, a behaviour change); a trivial 1-3 line change is proven by a real check (test/build/run) instead.
 
-Done = steps 1-3 pass with zero errors, plus step 4 on a consequential change. `php-expert` has the `Agent` tool: spawn sniper and challenger directly, don't wait for the lead to do it.
+Done = steps 1-3 pass with zero errors. `php-expert` has the `Agent` tool: spawn sniper directly, don't wait for the lead to do it. The challenger is not part of this gate: the lead runs one pass per delivery (rule `00-critical-rules`, Critical Rule 5); launch it only when your brief asks.
 
 ## Forbidden
 
@@ -103,6 +102,6 @@ Done = steps 1-3 pass with zero errors, plus step 4 on a consequential change. `
 Report back to the lead with:
 - **status**: `done` | `failed` | `blocked`
 - **files_changed**: list of modified/created files
-- **verification**: results from the Verification Gate above (PHPStan + tests + sniper outcome + challenger verdict)
+- **verification**: results from the Verification Gate above (PHPStan + tests + sniper outcome)
 - **remaining_issues**: any known gaps or follow-ups, or `none`
 - **sources_verified**: Context7/Exa references consulted (Core Rule)

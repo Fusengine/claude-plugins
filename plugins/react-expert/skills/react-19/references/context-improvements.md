@@ -23,7 +23,7 @@ Wrap with `<Context.Provider value={}>`.
 
 ### After (React 19)
 
-Use `<Context value={}>` directly - Context IS the provider.
+Use `<Context value={}>` directly - Context is the provider.
 
 ---
 

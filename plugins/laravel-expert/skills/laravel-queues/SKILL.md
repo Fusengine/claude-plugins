@@ -25,7 +25,7 @@ Queue::route() in AppServiceProvider::boot().
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Audit job classes, connections, queue routes
 2. **fuse-ai-pilot:research-expert** - Verify L13 Queue + Queue::route() via Context7
@@ -39,7 +39,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 Laravel 13 introduces **PHP Attributes** on Queueables (Jobs, Listeners, Notifications, Mailables, Broadcast Events) as the primary configuration mechanism. Centralised routing is configured via `Queue::route()` in `AppServiceProvider::boot()`.
 
-| Attribute (L13 MAIN) | Legacy property |
+| Attribute (L13 main) | Legacy property |
 |----------------------|-----------------|
 | `#[Connection('redis')]` · `#[Queue('podcasts')]` | `public $connection` · `public $queue` |
 | `#[Tries(5)]` · `#[Timeout(120)]` · `#[MaxExceptions(3)]` | `public int $tries / $timeout / $maxExceptions` |
@@ -101,7 +101,7 @@ app/
 
 ## Quick Reference
 
-### Attribute-based Job (L13 MAIN)
+### Attribute-based Job (L13 main)
 
 ```php
 use Illuminate\Queue\Attributes\{Connection, Queue, Tries, Timeout, Backoff, MaxExceptions, FailOnTimeout, UniqueFor};

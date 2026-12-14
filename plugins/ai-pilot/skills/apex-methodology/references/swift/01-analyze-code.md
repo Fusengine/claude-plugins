@@ -7,6 +7,21 @@ next_step: references/swift/02-features-plan.md
 
 # Swift Code Analysis
 
+## Three-Agent Analysis
+
+### Launch in Parallel (one message)
+
+```text
+Agent 1: explore-codebase
+→ Map the project structure and existing patterns (commands below)
+
+Agent 2: research-expert
+→ Verify Apple and Swift APIs in the official documentation
+
+Agent 3: the domain expert (rule `01-project-detection`)
+→ Check the area to change against the stack's patterns
+```
+
 ## Project Structure Exploration
 
 ```bash
@@ -87,7 +102,7 @@ grep -rn "class.*: UIViewController" --include="*.swift" | wc -l
 
 ## Task Phase (harness-managed)
 
-Phase: `analyze-code`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `analyze-code`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ## Next Phase
 

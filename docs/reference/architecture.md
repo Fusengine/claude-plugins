@@ -24,7 +24,7 @@ fusengine-plugins/
 │   │   ├── agents/              # sniper, explore-codebase, research-expert, etc.
 │   │   ├── commands/
 │   │   ├── hooks/hooks.json     # 15 hook entries (5 types)
-│   │   ├── scripts/             # 17 bash scripts (cache, APEX, SOLID)
+│   │   ├── scripts/decisions/   # Decision journal tool (decisions.ts, check.ts)
 │   │   └── skills/
 │   ├── core-guards/
 │   │   ├── hooks/hooks.json     # Security, SOLID, sounds, lifecycle

@@ -60,10 +60,10 @@ hooks: ...
 
 # Agent Title
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 ... (spawns agents in parallel via `Agent`, one call each with a `name`)
 
-## MANDATORY SKILLS USAGE
+## Mandatory skills usage
 ...
 
 ## SOLID Rules
@@ -107,7 +107,7 @@ hooks: ...
 
 ## Best Practices
 
-| DO | DON'T |
+| Do | Don't |
 |----|-------|
 | One agent per plugin (main) | Multiple competing agents |
 | Reference solid-[stack] skill | Duplicate SOLID rules |

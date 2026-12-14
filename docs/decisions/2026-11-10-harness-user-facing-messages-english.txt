@@ -1,0 +1,1 @@
+- **2026-11-10** — Harness: user-facing messages are in English; the hardcoded French message in `src/runtime/confirm/confirm-gate.ts:34` is rewritten in English (owner: « en anglais ca doit »).

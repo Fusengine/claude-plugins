@@ -93,7 +93,7 @@ on the italic offsets the negative tracking of the sans around it.
 
 ### Optional section prompt (this section only)
 
-Set ONE display heading in the design system's committed sans at
+Set one display heading in the design system's committed sans at
 `clamp(3rem, 9vw, 7rem)`, weight 600, line-height 1.0, letter-spacing -0.03em.
 Wrap exactly one connector word (`&`, `that`, `and`) in a span using the design
 system's committed serif, `font-style: italic`, weight 400, `font-size: 1.15em`,

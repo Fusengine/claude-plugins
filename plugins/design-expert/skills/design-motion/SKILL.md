@@ -39,7 +39,7 @@ what easing; (4) what duration. Most "let's animate this" ideas should die at qu
 Default to `transform` and `opacity` — they skip layout and paint and run on the GPU.
 Animating `width`/`height`/`top`/`left`/`margin`/`padding` triggers layout+paint+composite
 and drops frames; see `references/motion-performance.md` for the Framer Motion shorthand
-caveat (`x`/`y`/`scale` shorthands are NOT hardware-accelerated, use the full `transform`
+caveat (`x`/`y`/`scale` shorthands are not hardware-accelerated, use the full `transform`
 string), the CSS-var recalc trap (never drive child transforms via a custom property on
 the parent), CSS transitions vs. keyframes for interruptible UI, and velocity-based drag
 dismissal (~0.11 threshold, not distance alone). Other atmospheric materials — blur,

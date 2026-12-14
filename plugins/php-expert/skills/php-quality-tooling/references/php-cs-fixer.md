@@ -51,7 +51,7 @@ modernization.
 zero-config preset. It is the same engine underneath. Rule of thumb:
 
 ```
-Laravel project?  → Pint (→ laravel-expert), do NOT add PHP-CS-Fixer too
+Laravel project?  → Pint (→ laravel-expert), do not add PHP-CS-Fixer too
 Anything else?    → PHP-CS-Fixer directly (this skill)
 ```
 

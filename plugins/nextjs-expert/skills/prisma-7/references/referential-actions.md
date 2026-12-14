@@ -35,7 +35,7 @@ model Post {
 }
 
 /// Cascade delete example.
-/// Deletes Author AND all related Posts.
+/// Deletes Author and all related Posts.
 await prisma.author.delete({ where: { id: 1 } })
 // Result: Author deleted + all related Posts deleted
 ```

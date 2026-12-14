@@ -1,6 +1,6 @@
 ---
 name: redesign
-description: "Total redesign of an EXISTING surface — replays generate's production pipeline to rethink structure/layout/typography/composition from scratch, while locking the existing color palette as a fixed anchor and forbidding any copy-paste of the old design."
+description: "Total redesign of an existing surface — replays generate's production pipeline to rethink structure/layout/typography/composition from scratch, while locking the existing color palette as a fixed anchor and forbidding any copy-paste of the old design."
 when-to-use: "Owner asks to redesign / overhaul / rebuild / rework an existing page, screen, or app — a surface already exists and must be reconceived, not incrementally refined (that is critique/polish) and not built from nothing (that is generate FULL)."
 keywords: redesign, overhaul, rebuild, rework, move, existing-surface, palette-lock, anti-copy, body-sequence, exploration
 priority: critical
@@ -41,7 +41,7 @@ table here. It adds exactly three binding deltas on top:
 
 1. **Read the old surface first — to diverge from it, never to seed from it.** Before Step 1,
    capture the current design (screenshot + note its structure/section flow/layout). Its
-   ONLY purpose is a *do-not-reproduce* reference: the redesign must not reuse the old
+   only purpose is a *do-not-reproduce* reference: the redesign must not reuse the old
    surface's structure, spacing rhythm, section order, or component skeleton. Treat the old
    design like a browsed inspiration site — a thing to measure distance *from*, never a
    template to lift (same rule as `../../../design-web/references/design-inspiration.md`, now
@@ -64,7 +64,7 @@ table here. It adds exactly three binding deltas on top:
    surface has already proved which bank-shaped answer the subject was given once.
 
 2. **Palette lock (overrides generate Step 3 "Source tokens").** The existing **color
-   palette is a FIXED input, not a regenerated output** — reuse it verbatim; do **not**
+   palette is a fixed input, not a regenerated output** — reuse it verbatim; do **not**
    re-source palette from `sector-palettes.md`/`oklch-system.md`. Its source: the
    `### Colors` section of `design-system.md` when one exists; **otherwise extract the
    current colors from the old surface's rendered CSS** — the one do-not-reproduce exception
@@ -72,14 +72,14 @@ table here. It adds exactly three binding deltas on top:
    lift this lock only by **explicitly** asking to change the colors; absent that, changing a
    brand color is a defect. **Only the palette is locked** — a redesign *supersedes*
    `design-system.md`'s typography and spacing tokens (generate Step 3's "design-system.md
-   tokens win" does NOT apply to type/spacing here); those, with layout, structure, and
+   tokens win" does not apply to type/spacing here); those, with layout, structure, and
    composition, are exactly what the redesign rethinks. (One consequence for the Exploration
    Gate: whatever axes generate's scope table puts in play, the **palette-family axis is
    dropped here, in every combination** — the palette is locked by this delta, not chosen. The
    sketches diverge on structure, and on tone and signature where those are in play; asking
    them for a palette direction would put a locked input back on the table.)
 
-3. **The Lookalike Test runs against the OLD version too.** The test itself — how it is run and
+3. **The Lookalike Test runs against the old version too.** The test itself — how it is run and
    what it is compared against — is defined once, in
    `../../../design-web/references/design-inspiration.md`. Run it from there; do **not**
    restate it or re-parameterise it here. This move adds exactly one comparison on top: the

@@ -24,7 +24,7 @@ Factories/Test seeding (#[UseModel], #[Seed], #[Seeder]).
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Scan existing models/jobs/controllers for legacy `protected $fillable / $hidden / $connection` properties to convert
 2. **fuse-ai-pilot:research-expert** - Verify Laravel 13 release notes for attribute coverage and edge cases
@@ -53,7 +53,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 1. **Never mix attributes and legacy properties** - `#[Fillable(['name'])]` + `protected $fillable = [...]` causes Laravel to ignore the attribute silently
 2. **Class-level for Eloquent / Job** - Eloquent and queue attributes apply to the class; controller `#[Middleware]` / `#[Authorize]` also work on public action methods
-3. **Single source of truth** - Choose attributes OR properties per class; refactor in one pass to avoid drift
+3. **Single source of truth** - Choose attributes or properties per class; refactor in one pass to avoid drift
 4. **Inheritance is additive** - Child class attributes merge with parent attributes; redeclare to override
 5. **Import the right namespace** - `Illuminate\Database\Eloquent\Attributes\*` for Eloquent, `Illuminate\Queue\Attributes\*` for Jobs
 

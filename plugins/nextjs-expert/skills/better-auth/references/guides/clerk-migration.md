@@ -36,7 +36,7 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,  // migrated unverified addresses must not sign in
     maxPasswordLength: 72,           // bcrypt ignores everything after 72 bytes
-    // Clerk digests are bcrypt: change hash AND verify together
+    // Clerk digests are bcrypt: change hash and verify together
     password: {
       hash: (password) => bcrypt.hash(password, 10),
       verify: ({ hash, password }) => bcrypt.compare(password, hash)

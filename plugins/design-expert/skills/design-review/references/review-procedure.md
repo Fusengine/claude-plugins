@@ -1,6 +1,6 @@
 ---
 name: review-procedure
-description: "The final quality gate — deterministic checks (contrast, forbidden fonts, em-dash, hex/rgb) plus a bounded screenshot review (per-section, light+dark via colorScheme, max 2 fix cycles, then stop and report), including the mandatory in-loop challenger gate (item 9)."
+description: "The final quality gate — deterministic checks (contrast, forbidden fonts, em-dash, hex/rgb) plus a bounded screenshot review (per-section, light+dark via colorScheme, max 2 fix cycles, then stop and report), including the mandatory blind challenger gate, run once (item 9)."
 when-to-use: "After design-motion (or directly after a mockup for iOS/Android) — the last step before reporting a design deliverable done. Referenced by the design-method moves critique.md and audit.md."
 keywords: audit, review, contrast, screenshot, wcag, anti-slop, motion-verdict, challenger-gate, render-judgment-pass, lookalike-test, body-sequence, je-reproduis
 priority: critical
@@ -50,7 +50,7 @@ The last step before reporting the deliverable done.
 ## Part 1 — Deterministic Checks (run first, mechanical, not vibes)
 
 1. **Contrast** — recompute against `design-system`'s Mechanical Contrast Check
-   (4.5:1 text / 3:1 UI) for every foreground/background pair, light AND dark.
+   (4.5:1 text / 3:1 UI) for every foreground/background pair, light and dark.
 2. **Forbidden fonts** — grep for `font-family`; flag any font on the canonical banned
    list (see `design-system` — canonical, not restated here).
 3. **Color format — judges the produced code, never the source values.** Grep the shipped
@@ -72,7 +72,7 @@ The last step before reporting the deliverable done.
    (cream/serif/terracotta, near-black/acid, broadsheet), plus the structural grep
    blacklist (gradient hue, shadow alpha, corner-radius, macrostructure, eyebrow density,
    steps pattern, and **entry 15 — generic body sequence**: canonical section order verbatim
-   AND one uniform vertical rhythm, a conjunction because the canon *treated* is legitimate;
+   and one uniform vertical rhythm, a conjunction because the canon *treated* is legitimate;
    its fix is a different or treated body sequence, never a cosmetic pass). Clusters 4-5 (glassmorphism-everywhere, generic icon-bento) are caught
    indirectly by the corner-radius/macrostructure entries, not a dedicated co-occurrence
    detector. A cluster co-occurrence match is a FLAG-with-justification, not a BLOCK — a
@@ -99,7 +99,7 @@ The last step before reporting the deliverable done.
     `scripting: none`, or the DOM stripped of `<script>`). A blank or broken page without
     JS is a blocking fail.
 14. **Type-Scale, Body-Size, Measure & Focal-Block floors** — verify against `design-system/SKILL.md` (Type-Scale Floor, Body-Size Floor — both registers) and `design-web/references/layout-discipline.md` (Measure Floor — both registers; Focal-Block Floor — register-aware, rule 9: `brand` only, `product` exempt) — canonical there, not restated here.
-15. **Dark-Elevation Direction** (deterministic, OKLCH `L`) — an `elevated`/`popular`/`featured` card must differ from its base sibling via a lighter `L` OR a border/accent, never identical; rule stated here, dark-surface `L`-scale mechanism at `design-system/references/edge-cases.md:31-42`.
+15. **Dark-Elevation Direction** (deterministic, OKLCH `L`) — an `elevated`/`popular`/`featured` card must differ from its base sibling via a lighter `L` or a border/accent, never identical; rule stated here, dark-surface `L`-scale mechanism at `design-system/references/edge-cases.md:31-42`.
 
 Any Critical/Major finding from Part 1 gets fixed before Part 2 runs.
 
@@ -112,10 +112,10 @@ taken wrong reviews the wrong pixels.
 1. **Serve** the output: `python3 -m http.server 8899`; if the port is busy, retry
    8900→ 8905 in order, then stop and report if all are unavailable.
 2. **Screenshot per section** (header/main/footer, not one undifferentiated fullPage
-   dump) AND one `fullPage: true` capture, in **both** light and dark via the
+   dump) and one `fullPage: true` capture, in **both** light and dark via the
    `colorScheme` parameter of `browser_screenshot` — never a manual `.dark` class toggle.
 3. **Cross-viewport**: one `browser_screenshot` call with `viewports: ["mobile", "tablet", "desktop"]`.
-4. **Compare the declared elements** — the 3 elements of the `Je reproduis` line and any declared premium pattern(s): binary verdict per item, `[present]`/`[absent]`, no partial credit. Verdict each element against its own tag: a `[corpus: …]` element is `[present]` only if the *procedure* it names is visible in the render (not the reference's name in a comment), a `[sector: …]` element only if the register signal reads in the copy/vocabulary. The signature element instead gets **Signature Dominance** (mechanical focal weight — largest focal element by area OR contrast; brand register only) per `design-method/SKILL.md` Step 2 — canonical there, not restated here.
+4. **Compare the declared elements** — the 3 elements of the `Je reproduis` line and any declared premium pattern(s): binary verdict per item, `[present]`/`[absent]`, no partial credit. Verdict each element against its own tag: a `[corpus: …]` element is `[present]` only if the *procedure* it names is visible in the render (not the reference's name in a comment), a `[sector: …]` element only if the register signal reads in the copy/vocabulary. The signature element instead gets **Signature Dominance** (mechanical focal weight — largest focal element by area or contrast; brand register only) per `design-method/SKILL.md` Step 2 — canonical there, not restated here.
 5. **Localized critique only** — findings must name the exact section/element and the
    exact issue ("the card padding in the pricing grid is 12px, tokens call for 24px"),
    never a general "improve the style" note.
@@ -124,7 +124,7 @@ taken wrong reviews the wrong pixels.
    Block/Approve decision. Use `design-motion/references/animation-glossary.md` for
    shared vocabulary — don't redefine terms here.
 7. **Named eLicit technique(s)** — cite at least **two** techniques from `elicitation-visual.md` (Squint/Subtraction/Competitor Line-up/5-Second/Persona) against the captured screenshots; real independence comes from the challenger gate (item 9 below), not from stacking lenses solo.
-8. **Fix gaps** — apply fixes for Block verdicts or absent elements. The loop exits PASS only once the register-applicable positive floors (Type-Scale/Measure — both registers; Focal-Block/Signature Dominance — `brand` only, `product` exempt per check 14) are **met**, not merely "0 flags". **Maximum 2 fix cycles** — issues (or an unmet floor) remaining after cycle 2 STOP the loop and get reported, not chased further. A plateau (cycle 2 repeats cycle 1's finding) also stops immediately, even at cycle 1 of 2.
+8. **Fix gaps** — apply fixes for Block verdicts or absent elements. The loop exits PASS only once the register-applicable positive floors (Type-Scale/Measure — both registers; Focal-Block/Signature Dominance — `brand` only, `product` exempt per check 14) are **met**, not merely "0 flags". **Maximum 2 fix cycles** — issues (or an unmet floor) remaining after cycle 2 stop the loop and get reported, not chased further. A plateau (cycle 2 repeats cycle 1's finding) also stops immediately, even at cycle 1 of 2.
 8a. **Render Judgment Pass (mandatory, look-then-judge — before the challenger gate)** —
    open the actual screenshot files captured in steps 2/3 and look at them; a verdict
    formed from what was planned, from `design-system.md`, or from the code is not a
@@ -144,7 +144,7 @@ taken wrong reviews the wrong pixels.
      re-runs after every fix cycle in item 8, up to the same 2-cycle cap.
 8b. **Lookalike Test — structural gate, register-scoped: `brand` only, `product` exempt.**
    Runs after 8a, before the challenger gate. Same scoping form as check 14 and item 8's
-   positive floors — resolve the register BEFORE running anything: it comes from the brief
+   positive floors — resolve the register before running anything: it comes from the brief
    (`design-method` Gate 0), or failing that from which skill produced the deliverable
    (`design-web` → `brand`, `design-webapp` → `product`; for `design-ios`/`design-android`,
    from the brief — a marketing/store screen is `brand`, an in-app screen is `product`).
@@ -191,7 +191,11 @@ taken wrong reviews the wrong pixels.
      `design-inspiration.md`).
    - Counts inside the same 2-cycle cap as item 8. Still `[indistinguishable]` at the cap →
      report it as a P1 finding naming every sequence already tried; do not chase it further.
-9. **Challenger gate (mandatory, in-loop — not a trailing consultation)** — before any "done" claim, the design-expert invokes `fuse-ai-pilot:challenger` (it holds the `Task` tool) to judge blind (PNG + brief, named elicitation lenses, fresh-context — never this procedure's own reasoning). A Block must be resolved or owner-accepted before "done" (consultative, not a veto — CLAUDE.md Rule 5). **Fallback**: only if `Task`/`Agent` is unavailable (agent at max nesting depth 5) → report "not judged"/escalate to owner, never a silent "done".
+9. **Challenger gate (mandatory blind visual review, run once)** — before any "done" claim, the design-expert invokes `fuse-ai-pilot:challenger` (it holds the `Agent` tool) to judge blind (PNG + brief, named elicitation lenses, fresh-context — never this procedure's own reasoning). It judges the rendered image, not the delivery: the lead's acceptance pass is separate (rule `00-critical-rules`, Critical Rule 5).
+   - **Must be fixed**: a failed brief requirement, an accessibility failure, an unusable screen. Everything else is reported, not chased.
+   - **After a fix**: recapture and recheck only the failed points; the review is not restarted. A point that still fails is reported as unresolved, never as "done".
+
+   **Fallback**: only if the `Agent` tool is unavailable → report "not judged"/escalate to owner, never a silent "done".
 
 ## Failure Handling
 - All server ports 8899-8905 busy → stop, report the deliverable unreviewed, and say so
@@ -205,7 +209,7 @@ taken wrong reviews the wrong pixels.
 - Binary verdict per declared element/pattern, each cited with its `[corpus: …]`/`[sector: …]` tag; **Signature Dominance** verdict for the signature element.
 - **Lookalike Test verdict** (`brand`) — `[distinguishable]`/`[indistinguishable]`, with the body sequence and hero treatment named; on a fail, which sequence was swapped in. On `product`, the same slot carries `[n/a — product register; Domain-Specificity Floor run instead: {verdict}]` — the slot is never left empty and never marked passed by default.
 - Motion Block/Approve verdict if applicable.
-- Challenger verdict: resolved/owner-accepted, or **"not judged"** on tool-unavailable fallback.
+- Challenger verdict: "must fix" points (fixed and rechecked, or unresolved) and report-only findings, or **"not judged"** on tool-unavailable fallback.
 - Any remaining Minor issues after the 2-cycle cap, reported, not hidden.
 
 ## References

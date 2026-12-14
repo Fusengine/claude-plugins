@@ -95,12 +95,12 @@ Safe non-owning memory views (replaces UnsafePointer).
 ```swift
 func parseHeader(_ data: Span<UInt8>) -> String? {
     guard data.count >= 8 else { return nil }
-    let header = data.prefix(8)  // Safe slicing
-    return String(bytes: header, encoding: .utf8)
+    let header = data.extracting(first: 8)  // Safe slicing, no copy (Span is not a Sequence)
+    return header.withUnsafeBufferPointer { String(validating: $0, as: UTF8.self) }
 }
 
 // Usage
-let array: [UInt8] = [...]
+let array: [UInt8] = [0x50, 0x4B, 0x03, 0x04, 0x14, 0x00, 0x00, 0x00]
 parseHeader(array.span)  // Zero-copy
 ```
 

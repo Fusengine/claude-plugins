@@ -24,9 +24,9 @@ ts-runtime-node; tsconfig details belong to ts-config.
 
 # TypeScript on Bun
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Inspect `package.json`, `bunfig.toml`, `tsconfig.json`
 2. **fuse-ai-pilot:research-expert** - Verify Bun 1.4.x behavior via Context7/Exa
@@ -42,7 +42,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 - Structuring a Bun **workspaces** monorepo
 - Deciding **Bun vs Node** for a given project
 
-## Do NOT use for
+## Do not use for
 
 - Node's native type stripping / `node:test` → use [ts-runtime-node](../ts-runtime-node/SKILL.md)
 - Linting / formatting → use [ts-lint-format](../ts-lint-format/SKILL.md)
@@ -51,7 +51,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 ## Critical Rules
 
 1. **Bun runs `.ts`/`.tsx` natively** - Its transpiler handles TS + JSX with no config; unlike Node, `.tsx`, `enum`, and decorators work at runtime.
-2. **Bun does NOT down-convert syntax** - Recent ECMAScript appears as-is in bundled output; the bundler is not a replacement for `tsc` typechecking.
+2. **Bun does not down-convert syntax** - Recent ECMAScript appears as-is in bundled output; the bundler is not a replacement for `tsc` typechecking.
 3. **`bunfig.toml` is Bun-only** - It complements, never replaces, `package.json` and `tsconfig.json`; CLI flags override `bunfig` values.
 4. **`bun test` is Jest-compatible** - Import from `bun:test`; not every Jest feature is implemented.
 5. **Type-check separately** - Keep `tsc --noEmit` (or `bun x tsc`) in CI; Bun's runtime and bundler do no type checking.

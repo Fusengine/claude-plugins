@@ -56,7 +56,7 @@ for those, read the vendor's own documentation.
 
 # DevOps OpenStack
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 Before advising or changing anything, run in parallel (one `Agent` call each, with a `name`):
 

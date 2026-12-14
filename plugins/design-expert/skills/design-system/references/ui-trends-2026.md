@@ -261,7 +261,7 @@ function useDensity(userActivity: 'browsing' | 'focused' | 'scanning') {
 
 ---
 
-## CHECKLIST: 2026 Trends
+## Checklist: 2026 Trends
 
 - [ ] Consider Liquid Glass for premium components
 - [ ] Implement tactile feedback on interactive elements

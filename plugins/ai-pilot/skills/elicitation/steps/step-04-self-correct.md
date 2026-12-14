@@ -7,12 +7,12 @@ next_step: steps/step-05-report.md
 
 # Step 4: Self-Correct
 
-## MANDATORY EXECUTION RULES:
+## Mandatory execution rules:
 
-- 🔴 NEVER skip Critical or High severity issues
-- ✅ ALWAYS fix in order: Critical → High → Medium
-- ✅ ALWAYS document each correction
-- 🔍 FOCUS on minimal, precise fixes
+- 🔴 Never skip Critical or High severity issues
+- ✅ Always fix in order: Critical → High → Medium
+- ✅ Always document each correction
+- 🔍 Focus on minimal, precise fixes
 
 ---
 
@@ -30,7 +30,7 @@ next_step: steps/step-05-report.md
 
 ---
 
-## YOUR TASK:
+## Your task:
 
 ### 1. Prioritize Corrections
 

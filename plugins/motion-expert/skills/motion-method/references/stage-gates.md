@@ -10,7 +10,7 @@ related: exit-contract.md, brief-lock.md
 
 # Stage Gates
 
-> **Status: enforced.** The `@fusengine/harness` `motion` scope (>= 0.1.113) is wired by this plugin's `hooks/hooks.json`. A skipped gate is denied by the hook, not by agent discipline. Agents still STOP at G1 and G2 — the deny is the backstop, not the plan.
+> **Status: enforced.** The `@fusengine/harness` `motion` scope (>= 0.1.113) is wired by this plugin's `hooks/hooks.json`. A skipped gate is denied by the hook, not by agent discipline. Agents still stop at G1 and G2 — the deny is the backstop, not the plan.
 
 ## Overview
 
@@ -26,7 +26,7 @@ Two owner gates split the expensive renders from the cheap ones. G1 approves the
 
 ## Project Contract — `.motion/project.json`
 
-The project root is the nearest ancestor directory holding `.motion/` (never `$HOME` itself). The contract file is **owner-managed**: the harness denies any agent Write/Edit to it ("Motion project contract guard"). If it is missing, the agent STOPS before the first draft render and asks the owner to create it — never writes it.
+The project root is the nearest ancestor directory holding `.motion/` (never `$HOME` itself). The contract file is **owner-managed**: the harness denies any agent Write/Edit to it ("Motion project contract guard"). If it is missing, the agent stops before the first draft render and asks the owner to create it — never writes it.
 
 | Key (all optional, paths relative to the project root) | Example |
 |------|---------|
@@ -110,9 +110,9 @@ Each render prints `Motion budget: renders stills N · draft N · master N — w
 
 | Moment | Agent does |
 |--------|-----------|
-| No `.motion/project.json` before the first draft | STOP. Give the owner the recommended content above to create |
-| Stills + contact sheet rendered | STOP. Show `contact.png` and its sha256; ask the owner to type the `MOTION-APPROVE stills <code>` shown by the deny |
-| Draft reviewed by motion-critic | STOP. Show the draft path, sha256, critic verdict; ask for `MOTION-APPROVE draft <code>` |
+| No `.motion/project.json` before the first draft | Stop. Give the owner the recommended content above to create |
+| Stills + contact sheet rendered | Stop. Show `contact.png` and its sha256; ask the owner to type the `MOTION-APPROVE stills <code>` shown by the deny |
+| Draft reviewed by motion-critic | Stop. Show the draft path, sha256, critic verdict; ask for `MOTION-APPROVE draft <code>` |
 | Render denied by a gate | Report the deny message verbatim; never retry or route around it |
 | Artifact re-rendered after approval | The approval is void; stop again |
 

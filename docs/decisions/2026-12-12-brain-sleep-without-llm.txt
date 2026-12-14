@@ -1,0 +1,1 @@
+- **2026-12-12** — Lead reported a Haiku sleep process running 1h25 and paid calls; owner: « On ne met pas de llm en mode sommeil le cerveau ce range tous seul en mode sommeil et ce trie ». Replaces the earlier « un agent expret brain en haiku qui organise le cerveau en mode sommeil » (~/AI_Brain/docs/decisions.md).

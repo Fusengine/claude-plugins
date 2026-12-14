@@ -29,7 +29,7 @@ Monitors Claude Code releases, detects breaking changes that could affect the pl
 - `/watch` - Technical mode: changelog + API diff + compatibility
 - `/watch --pulse` - Full mode: adds community sentiment + real-world usage
 
-## Workflow (4-PHASE)
+## Workflow (4-phase)
 
 1. **FETCH** - Gather update data
    - Version list and changelog: skill `changelog-scan` (harness CLI, then its fallback)

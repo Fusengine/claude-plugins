@@ -64,7 +64,7 @@ Context: "<inject full design-system.md content here>"
 
 - [ ] Headline uses clamp fluid size, not fixed font-size
 - [ ] Two CTAs with distinct visual hierarchy (filled vs outline)
-- [ ] Stagger animation, NOT simultaneous entrance
+- [ ] Stagger animation, not simultaneous entrance
 - [ ] No Inter/Roboto/Arial — uses design-system.md tokens
 - [ ] OKLCH CSS variables, no hard-coded hex values
 - [ ] Left-aligned on desktop, centered on mobile

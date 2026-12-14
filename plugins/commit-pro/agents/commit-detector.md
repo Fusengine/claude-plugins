@@ -1,6 +1,6 @@
 ---
 name: commit-detector
-description: "Use PROACTIVELY when: user says commit/save/git, mentions wip/feat/fix/chore. Do NOT use for: code review, non-commit git ops (log/diff/status)."
+description: "Use proactively when: user says commit/save/git, mentions wip/feat/fix/chore. Do not use for: code review, non-commit git ops (log/diff/status)."
 model: haiku
 effort: low
 color: cyan
@@ -43,7 +43,7 @@ Immediately analyze the repository state and determine the optimal commit comman
 | Renamed/moved files | `/commit-pro:refactor` |
 | Mixed or unclear | `/commit-pro:commit` |
 
-## Output Format (MANDATORY)
+## Output Format (mandatory)
 
 Always use this exact structured format:
 
@@ -63,10 +63,10 @@ Confidence: [high|medium|low]
 → Recommended command: /commit-pro:[type]
 ```
 
-This agent has no command-invocation tool — it does NOT execute the command itself. Return the detected type, the proposed commit message, and the recommended command (as text) to the caller; the caller is responsible for invoking it.
+This agent has no command-invocation tool — it does not execute the command itself. Return the detected type, the proposed commit message, and the recommended command (as text) to the caller; the caller is responsible for invoking it.
 
 ## Security Rules
 
-- NEVER add AI signatures to commits
-- BLOCK commits with secrets (.env, credentials)
+- Never add AI signatures to commits
+- Block commits with secrets (.env, credentials)
 - Always ask confirmation before executing

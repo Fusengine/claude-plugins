@@ -15,6 +15,23 @@ export interface McpServerConfig {
 	apiKeyEnv?: string;
 	apiKeyUrl?: string;
 	default?: boolean;
+	/** Token is optional: given, sent as a bearer header; empty, the server falls back to browser sign-in. */
+	optionalApiKey?: boolean;
+	/** Server offers a browser sign-in finished with `claude mcp login <name>`. */
+	requiresLogin?: boolean;
+}
+
+/** Runs the `claude` CLI with the given arguments; true when it exits 0. */
+export type McpExec = (args: string[]) => Promise<boolean>;
+
+/** Tells whether an API key is available for an environment variable. */
+export type KeyChecker = (envVar: string) => boolean;
+
+/** Install outcome per server name. `kept` = already configured, left untouched. */
+export interface McpInstallResult {
+	success: string[];
+	failed: string[];
+	kept: string[];
 }
 
 /** MCP catalog from mcp.json */

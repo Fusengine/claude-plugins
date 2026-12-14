@@ -107,7 +107,7 @@ test("greet shouts when asked", () => {
 ## Run it
 
 ```bash
-npm run typecheck   # real type safety (stripping does NOT type-check)
+npm run typecheck   # real type safety (stripping does not type-check)
 npm start           # node src/index.ts  → HELLO, NODE 24!
 npm test            # node --test
 ```

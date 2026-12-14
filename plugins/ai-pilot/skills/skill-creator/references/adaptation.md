@@ -110,7 +110,7 @@ rm references/hydration.md references/nextjs-integration.md
 
 ---
 
-## When NOT to Adapt
+## When Not to Adapt
 
 | Situation | Reason |
 |-----------|--------|

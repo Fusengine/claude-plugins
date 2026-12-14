@@ -37,7 +37,7 @@ No exceptions. No shortcuts. No "I'll test after."
 7. REPEAT  -> Next behavior = next failing test
 ```
 
-**CRITICAL**: Never skip VERIFY steps. A test that passes on first run proves nothing.
+**Critical**: Never skip VERIFY steps. A test that passes on first run proves nothing.
 
 ---
 

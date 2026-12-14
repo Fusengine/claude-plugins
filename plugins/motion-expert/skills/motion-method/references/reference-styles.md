@@ -24,7 +24,7 @@ Named reference style before any code is a rule taken from howseen-ai/claude-mot
 | **Name** | "Linear launch" | What the owner says |
 | **Link** | URL the owner can open | Removes guesswork — verify it exists before writing it |
 | **3-5 borrowed traits** | "dark canvas, single accent, UI-first, long holds" | What the critic checks |
-| **Explicitly NOT borrowed** | "their music, their logo, their exact layouts" | Prevents copying |
+| **Explicitly not borrowed** | "their music, their logo, their exact layouts" | Prevents copying |
 
 Traits must be **observable in a frame or a timing** — color count, background tone, what moves, how long things hold, cut vs. continuous camera. "Feels confident" is not a trait.
 
@@ -56,7 +56,7 @@ Use these to phrase traits once a real reference is chosen.
 | **Changelog / ship-week** | Short cards per feature; consistent card grammar; fast but held reads |
 | **Terminal / CLI demo** | Monospace, real command output, typing cadence, cursor as the focus |
 | **Data story** | One chart or number per beat; build-up then hold; units always visible |
-| **Kinetic-type ad** (`genre: ad`) | Frame 1 = the pain in the prospect's words, set huge; 2-6 words per hero beat; cuts on a tempo grid; ink / paper / one accent field; ONE CTA ([ad-genre.md](ad-genre.md)) |
+| **Kinetic-type ad** (`genre: ad`) | Frame 1 = the pain in the prospect's words, set huge; 2-6 words per hero beat; cuts on a tempo grid; ink / paper / one accent field; one CTA ([ad-genre.md](ad-genre.md)) |
 | **Product-hero ad** (`genre: ad`) | Real UI cropped large against flat paper or an accent field; cut-ins on the payoff on the grid; brand never before the pain |
 
 A reference style names the grammar; the concrete palette, type scale and dials are locked in `.motion/look.md` and shown on the G0 board (`motion-art-direction`). No reference can bring back a banned effect (`motion-craft` → anti-slop-video).

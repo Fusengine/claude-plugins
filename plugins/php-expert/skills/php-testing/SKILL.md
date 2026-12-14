@@ -1,6 +1,6 @@
 ---
 name: php-testing
-description: Use when writing/configuring tests on a non-Laravel PHP project — PHPUnit vs Pest. Do NOT use for Laravel test helpers or quality tooling (php-quality-tooling).
+description: Use when writing/configuring tests on a non-Laravel PHP project — PHPUnit vs Pest. Do not use for Laravel test helpers or quality tooling (php-quality-tooling).
 versions:
   phpunit: "13"
   pest: "5"
@@ -25,7 +25,7 @@ and share the same runner and assertions underneath.
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Detect existing framework (phpunit.xml vs Pest.php), test layout, PHP version
 2. **fuse-ai-pilot:research-expert** - Verify latest PHPUnit 13 / Pest 5 docs via Context7/Exa

@@ -2,7 +2,7 @@
 name: 06-fix-issue
 description: Systematic workflow for fixing Swift issues
 prev_step: references/swift/05-review.md
-next_step: references/swift/07-add-test.md
+next_step: references/swift/08-check-test.md
 ---
 
 # Swift Fix Workflow
@@ -72,7 +72,7 @@ data = try await service.fetch()
 
 ```bash
 git checkout develop && git pull
-git checkout -b bugfix/ISSUE-123-profile-crash
+git checkout -b fix/profile-crash
 ```
 
 ## 4. Write Failing Test First
@@ -101,11 +101,11 @@ fix(profile): handle nil user (#123)
 
 ## Escalation
 
-**Attempt cap before escalation.** Diagnosis is hypothesis-driven: one candidate cause documented → one atomic fix → immediate retest. The same fix twice is forbidden; a new attempt needs a new hypothesis (fresh research first). After 3 failed cycles on the same issue, STOP and escalate with a root-cause note (what was tried, sources consulted, why each attempt failed) — do not keep trying or widen the scope to work around it. Canonical implementation: sniper's Fix Retry Loop.
+**Attempt cap before escalation.** Diagnosis is hypothesis-driven: one candidate cause documented → one atomic fix → immediate retest. The same fix twice is forbidden; a new attempt needs a new hypothesis (fresh research first). After 3 failed cycles on the same issue, stop and escalate with a root-cause note (what was tried, sources consulted, why each attempt failed) — do not keep trying or widen the scope to work around it. Canonical implementation: sniper's Fix Retry Loop.
 
 ## Task Phase (harness-managed)
 
-Phase: `fix-issue`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `fix-issue`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ## Next Phase
 

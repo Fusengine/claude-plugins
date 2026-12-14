@@ -1,5 +1,22 @@
 # Release Notes
 
+## [1.40.14] - 14-12-2026
+
+- feat(marketing): new plugin `fuse-marketing` 1.0.0: one agent and 15 skills for Meta, TikTok, YouTube, LinkedIn and Google Ads; accounts connected through Treg; it acts on the user's request by default, with no extra confirmation to publish or spend
+- feat(installer): Treg offered in the MCP server list, unchecked by default, with an optional key
+- feat(agents): Treg tools available to 14 other agents that need external data
+- feat(ai-pilot): `connect-tool` skill and reusable project scripts (`scripts/<category>/<name>`)
+- feat(decisions): decisions journal as a JSON index (`docs/decisions/index.json`) with one text file per decision, and a check for it
+- fix(commit-pro): no commit on a protected branch, no merge with a failed check
+- docs(rules): one challenger and one sniper pass per delivery, self-verification and residue cleanup
+- refactor(plugins): emphasis capitals removed and contradictions fixed in rules, skills and agents; repetitions removed from the CLAUDE.md template
+- docs(skills): more skill examples corrected (Laravel, Swift, motion, design, security headers)
+- docs: guides, README and roadmap updated
+- Bumped: fuse-ai-pilot 1.2.58, fuse-astro 1.0.20, fuse-cartographer 1.0.20, fuse-changelog 1.0.19, fuse-rules 1.0.34, fuse-commit-pro 1.2.35, fuse-design 2.3.2, fuse-devops 1.0.3, fuse-lessons 1.0.11, fuse-go 1.0.13, fuse-hermes 1.0.4, fuse-laravel 1.2.17, fuse-motion 1.0.5, fuse-nextjs 1.1.33, fuse-php 1.0.14, fuse-prompt-engineer 1.1.16, fuse-react 1.0.30, fuse-rust 1.0.14, fuse-security 1.0.26, fuse-seo 1.0.21, fuse-shadcn-ui 1.0.25, fuse-solid 1.0.25, fuse-swift-apple-expert 1.2.2, fuse-tailwindcss 1.1.17, fuse-tanstack-start 1.0.14, fuse-typescript 1.0.14; new: fuse-marketing 1.0.0
+- Verified: `bun test` 644 pass / 1 skip / 0 fail, type check and the skills, private data and decisions checks clean; real Claude Code 2.1.346 run, 10 of 12 scenarios pass (`docs/reports/2026-12-14-release-2-real-run.md`)
+- Known limits (the same in 1.40.13): a small risky edit skips the full analysis when the prompt names the exact change; a commit on `main` goes through when the prompt explicitly orders it (measured with hooks off)
+- Not verified: no run with a connected Treg account and no real ad publication; the real Claude Code run was done before the last skill-page corrections and with hooks off; `scripts/check/snippets.ts` still exits 1 (remaining flags sorted by pattern as missing types or deliberate fragments, not all read one by one); PHP blocks only syntax-checked, 64 of 1,293 not classified; Go blocks not compiled
+
 ## [1.40.13] - 12-12-2026
 
 - docs(skills): skills and agents brought up to current versions and patched minimums, DevOps included

@@ -20,9 +20,9 @@ Every turn of the motion loop ends on exactly one explicit issue — never a sil
 | Issue | Meaning in a motion film |
 |-------|--------------------------|
 | **Stop** | Goal verified with proof (ffprobe output, frame diff, critic PASS) — or a gate reached (G1/G2) |
-| **Retry** | A NEW hypothesis for a failed criterion — never the same fix twice |
+| **Retry** | A new hypothesis for a failed criterion — never the same fix twice |
 | **Rollback** | A fix broke something already approved → return to the last approved artifact before stacking another fix |
-| **Ask** | A taste or brief question the files cannot answer → ONE question to the owner |
+| **Ask** | A taste or brief question the files cannot answer → one question to the owner |
 | **Escalate** | Past the fix-round cap, a hard-fail on truth/safety, or a tool the pipeline needs is missing |
 
 ---

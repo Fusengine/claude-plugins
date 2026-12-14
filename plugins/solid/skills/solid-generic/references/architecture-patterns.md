@@ -117,8 +117,8 @@ Every file stays within the hook ceiling `FUSE_SOLID_MAX_LINES`.
 | Services -> Interfaces | Yes |
 | Feature -> Cores | Yes (modular) |
 | Feature -> Own src | Yes (modular) |
-| Service -> Service | **FORBIDDEN** (use DI) |
-| Feature -> Feature | **FORBIDDEN** (move to cores) |
+| Service -> Service | **Forbidden** (use DI) |
+| Feature -> Feature | **Forbidden** (move to cores) |
 
 ---
 

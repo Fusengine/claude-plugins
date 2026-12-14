@@ -15,9 +15,9 @@ Before writing any new code it requires a DRY check across `modules/cores/lib`, 
 
 # SOLID Generic - TypeScript / Bun / Node.js
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze project structure and existing patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest TypeScript/Bun docs via Context7
@@ -27,9 +27,9 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ---
 
-## DRY - Reuse Before Creating (MANDATORY)
+## DRY - Reuse Before Creating (mandatory)
 
-**Before writing ANY new code:**
+**Before writing any new code:**
 1. **Grep the codebase** for similar function names, patterns, or logic
 2. Check shared locations: `modules/cores/lib/`, `modules/cores/interfaces/`, `modules/cores/errors/`
 3. If similar code exists -> extend/reuse instead of duplicate
@@ -38,7 +38,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ---
 
-## Absolute Rules (MANDATORY)
+## Absolute Rules (mandatory)
 
 ### 1. Files within `FUSE_SOLID_MAX_LINES`
 - **Split mixed responsibilities** before the hook ceiling is reached

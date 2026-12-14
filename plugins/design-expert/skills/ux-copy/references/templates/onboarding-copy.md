@@ -72,7 +72,7 @@ CTA:           "Try it now →"
 
 ## Rules
 - Name the outcome in step labels, not just the step number
-- Empty states need both a headline AND a CTA — never just text
+- Empty states need both a headline and a CTA — never just text
 - Progress copy should highlight completion, not remaining work
 - Tooltips max 12 words — if more is needed, link to docs
 - Celebrate milestones without being patronizing

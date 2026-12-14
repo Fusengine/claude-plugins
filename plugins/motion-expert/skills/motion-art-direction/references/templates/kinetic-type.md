@@ -1,6 +1,6 @@
 ---
 name: kinetic-type
-description: Complete kinetic-type helpers, the THIRD block of the scene step (.motion/scene/kinetic.js) — type at letter and word level — splitLetters + letterStagger (per-letter/per-word hard-edged mask rise), slam (full size on a cut, pushed out by the next word), scaleJump (3–4× → set size on the heavy spring), splitWord (halves slide apart along a plane boundary), plus mask reveal, push/replace, weight/size swap, keyword accent switch; safeBezier throws past 3 % overshoot; a frame-0 guard; no opacity anywhere; pure functions of t
+description: Complete kinetic-type helpers, the third block of the scene step (.motion/scene/kinetic.js) — type at letter and word level — splitLetters + letterStagger (per-letter/per-word hard-edged mask rise), slam (full size on a cut, pushed out by the next word), scaleJump (3–4× → set size on the heavy spring), splitWord (halves slide apart along a plane boundary), plus mask reveal, push/replace, weight/size swap, keyword accent switch; safeBezier throws past 3 % overshoot; a frame-0 guard; no opacity anywhere; pure functions of t
 keywords: kinetic type, letter stagger, word stagger, splitLetters, slam, scale jump, split, plane boundary, mask reveal, clip-path, push, replace, weight swap, size swap, accent switch, overshoot guard, frame 0, no fade, seek, kinetic.js, deterministic
 ---
 

@@ -83,7 +83,7 @@ across lines.
 
 ### Optional section prompt (this section only)
 
-Set ONE display line at `clamp(4rem, 14vw, 12rem)`, weight 900, line-height
+Set one display line at `clamp(4rem, 14vw, 12rem)`, weight 900, line-height
 0.88, letter-spacing -0.05em, uppercase. Wrap exactly one or two letters in an
 `inline-block` span with `background-image: url(...); background-size: cover;
 background-position: center; -webkit-background-clip: text; background-clip:

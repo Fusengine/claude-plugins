@@ -8,13 +8,13 @@ related: design-method, design-motion, design-system, ux-copy
 ---
 
 <objective>
-The final quality gate before any design deliverable is reported done. Runs two assessments that must stay ISOLATED from each other — deterministic detection (grep/count/compute checks) is never performed in the same head as the subjective/visual read, because collapsing them into one pass is exactly how prior AI-slop clusters shipped through this audit undetected.
+The final quality gate before any design deliverable is reported done. Runs two assessments that must stay isolated from each other — deterministic detection (grep/count/compute checks) is never performed in the same head as the subjective/visual read, because collapsing them into one pass is exactly how prior AI-slop clusters shipped through this audit undetected.
 
-Findings are tagged P0-P3 (Blocking / Major / Minor / Polish) and reported individually — there is NO aggregate score, health score, or letter grade, ever; an aggregated number invites self-grading theater.
+Findings are tagged P0-P3 (Blocking / Major / Minor / Polish) and reported individually — there is no aggregate score, health score, or letter grade, ever; an aggregated number invites self-grading theater.
 
 The visual review is a bounded loop, maximum 2 fix cycles: the loop exits PASS only once the register-applicable positive floors are actually met, and a plateau (cycle 2 repeating cycle 1's finding) stops immediately even at cycle 1 of 2.
 
-Before any "done" claim, a mandatory in-loop challenger gate judges the deliverable blind — fresh-context, off a rendered PNG only, never fed this procedure's own reasoning. A Block from the challenger must be resolved or owner-accepted before "done" is reported.
+Before any "done" claim, a mandatory challenger gate judges the rendered image blind, once — fresh-context, off a rendered PNG and a short brief, never fed this procedure's own reasoning. A failed brief requirement, an accessibility failure or an unusable screen must be fixed; everything else is reported.
 </objective>
 
 ## Design Review — Final Quality Gate
@@ -52,7 +52,7 @@ skipped, never reported as passed if it wasn't actually run
   inferred mid-review: check 14's floors, Part 2 item 8's floors and the Lookalike Test
   (item 8b) all branch on it.
 
-### The two assessments — ISOLATED, never in the same head
+### The two assessments — isolated, never in the same head
 This is the structural rule the whole procedure hangs on: the mechanical read and the
 subjective read must not anchor on each other.
 
@@ -78,7 +78,7 @@ Full 15-item list is canonical in `references/review-procedure.md` Part 1 — co
 produced code** (corpus values arrive as hex/rgb — convert them, never drop them), em-dash
 crutch (2+ occurrences), token adherence, the anti-AI-slop audit
 (`references/anti-ai-slop-audit.md`, 15 detectors — including entry 15, the generic **body**
-sequence: canonical order verbatim AND uniform vertical rhythm, a conjunction because the
+sequence: canonical order verbatim and uniform vertical rhythm, a conjunction because the
 canon *treated* is legitimate; clusters 9-11 are
 FLAG-with-justification, not a block, if declared per `design-method` Step 2), the
 mechanical pre-flight (`references/pre-flight-checklist.md`), WCAG beyond contrast
@@ -88,7 +88,7 @@ urgency), no-JS baseline, Type-Scale/Body-Size/Measure/Focal-Block floors, and
 Dark-Elevation Direction. Any Critical/Major finding here is fixed before Part 2 runs.
 
 ### Part 2 — Bounded Visual Review
-Serve → screenshot per section + one full-page capture, light AND dark via
+Serve → screenshot per section + one full-page capture, light and dark via
 `colorScheme` → cross-viewport (mobile/tablet/desktop) → compare declared elements
 (binary present/absent, no partial credit; signature element gets Signature Dominance) →
 localized critique only (name the exact section/element, never "improve the style") →
@@ -111,7 +111,7 @@ register-applicable positive floors are actually **met** (not merely "0 flags").
 chased further. A plateau — cycle 2 repeating cycle 1's finding — stops immediately, even
 at cycle 1 of 2. This is a hard cap, not a target to exceed when "almost there."
 
-### Findings — P0-P3, NO aggregate score, ever
+### Findings — P0-P3, no aggregate score, ever
 Tag every finding with severity, never sum or average them into a total:
 
 | Tier | Meaning |
@@ -130,13 +130,14 @@ moves: each finding stands PASS/FAIL or tier-tagged independently. An aggregated
 invites self-grading theater and has already failed once in this exact pipeline — don't
 reintroduce it in the report format.
 
-### Challenger gate — mandatory, in-loop, not a trailing consultation
+### Challenger gate — mandatory blind visual review, run once
 Before any "done" claim, `design-expert` invokes `fuse-ai-pilot:challenger` (it holds the
-`Task` tool) to judge **blind**: PNG + a short brief, named elicitation lenses,
-fresh-context — never this procedure's own reasoning fed in as the frame. A Block must be
-resolved or owner-accepted before "done" (consultative verdict, not a veto — challenger
-never overrides the owner). **Fallback**: only if `Task`/`Agent` is unavailable (agent at
-max nesting depth 5) → report "not judged" / escalate to the owner, never a silent "done".
+`Agent` tool) to judge **blind**: PNG + a short brief, named elicitation lenses,
+fresh-context — never this procedure's own reasoning fed in as the frame. Must be fixed: a
+failed brief requirement, an accessibility failure, an unusable screen. Everything else is
+reported. After a fix, recapture and recheck only the failed points; a point that still
+fails is reported as unresolved. **Fallback**: only if the `Agent` tool is unavailable
+→ report "not judged" / escalate to the owner, never a silent "done".
 Full mechanics: `references/review-procedure.md` item 9.
 
 ### Failure Handling
@@ -155,10 +156,11 @@ Full mechanics: `references/review-procedure.md` item 9.
   never "passed" by default.
 - Motion Block/Approve verdict if applicable.
 - Findings list, P0-P3, no aggregate score.
-- Challenger verdict: resolved/owner-accepted, or "not judged" on tool-unavailable fallback.
+- Challenger verdict: "must fix" points (fixed and rechecked, or unresolved) and report-only
+  findings, or "not judged" on tool-unavailable fallback.
 - Any remaining Minor/P2-P3 issues after the 2-cycle cap, reported, not hidden.
 
-### Next → report to the owner. A P0/P1 unresolved or challenger-Blocked finding means
+### Next → report to the owner. An unresolved P0/P1 or challenger "must fix" point means
 the deliverable is not "done" — say so plainly, don't soften it into "mostly ready."
 
 ### References

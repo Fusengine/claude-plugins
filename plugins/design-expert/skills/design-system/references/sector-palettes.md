@@ -1,6 +1,6 @@
 ---
 name: sector-palettes
-description: "Seven OKLCH palettes, all derived from software companies — light and dark CSS variables. Deliberately NOT exhaustive and NOT a sector lookup: no luxury, hospitality or prestige real-estate entry exists, and none is to be invented. See the closing section for where a colour decision actually comes from."
+description: "Seven OKLCH palettes, all derived from software companies — light and dark CSS variables. Deliberately not exhaustive and not a sector lookup: no luxury, hospitality or prestige real-estate entry exists, and none is to be invented. See the closing section for where a colour decision actually comes from."
 when-to-use: "Building a ramp for a sector this file actually lists. For any other register, read the closing section first — the answer comes from the subject, not from the nearest row."
 keywords: oklch, palette, sector, fintech, health, ecommerce, colors, brand, CSS, not-a-lookup
 priority: high

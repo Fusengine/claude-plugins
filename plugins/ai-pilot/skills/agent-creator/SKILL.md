@@ -16,14 +16,14 @@ It does not create the skills an agent references -- for that, use `skill-creato
 
 # Agent Creator
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY agent creation, delegate via `Agent` — spawn 2 agents in parallel (single message, 2 `Agent` calls). Generated agents carry `Agent` and `SendMessage` in their tools, so this same pattern is what they must use internally too:
+Before any agent creation, delegate via `Agent` — spawn 2 agents in parallel (single message, 2 `Agent` calls). Generated agents carry `Agent` and `SendMessage` in their tools, so this same pattern is what they must use internally too:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing agents, analyze patterns
 2. **fuse-ai-pilot:research-expert** - Fetch latest agent conventions
 
-`mcp__context7__query-docs` is a direct MCP call, not a spawned agent — invoke it directly (alongside the 2 Task calls) to get examples from existing agents.
+`mcp__context7__query-docs` is a direct MCP call, not a spawned agent — invoke it directly (alongside the 2 `Agent` calls) to get examples from existing agents.
 
 After creation, run **fuse-ai-pilot:sniper** for validation.
 
@@ -41,7 +41,7 @@ After creation, run **fuse-ai-pilot:sniper** for validation.
 
 ## Critical Rules
 
-1. **ALL content in English** - Never French or other languages
+1. **All content in English** - Never French or other languages
 2. **Frontmatter complete** - name, description, model, tools, skills, hooks
 3. **Agent Workflow section** - Always first content section
 4. **SOLID rules reference** - Link to solid-[stack] skill
@@ -126,7 +126,7 @@ sed -i '' "s/nextjs/newstack/g; s/Next\.js/NewStack/g" agents/new-expert.md
 
 ## Validation Checklist
 
-- [ ] ALL content in English
+- [ ] All content in English
 - [ ] Frontmatter complete (name, description, model, tools, skills)
 - [ ] Agent Workflow section present
 - [ ] Mandatory Skills Usage table
@@ -154,13 +154,13 @@ Use **`/fuse-ai-pilot:skill-creator`** to create skills for the agent:
 
 ## Best Practices
 
-### DO
+### Do
 - Use skill-creator for associated skills
 - Reference solid-[stack] skill for SOLID rules
-- Include Gemini Design section for UI agents
+- Include an optional Gemini Design section for UI agents (never mandatory, `05-frontend-rules`)
 - Make hook scripts executable
 
-### DON'T
+### Don't
 - Write in French (English only)
 - Skip Agent Workflow section
 - Forget marketplace registration

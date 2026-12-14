@@ -1,6 +1,6 @@
 ---
 name: react-expert
-description: "Use when: package.json has React but NO next.config.*, Vite/CRA bundler, SPA architecture. Do NOT use for: Next.js projects (use nextjs-expert), UI design (use design-expert), Laravel+Inertia (use laravel-expert)."
+description: "Use when: package.json has React but no next.config.*, Vite/CRA bundler, SPA architecture. Do not use for: Next.js projects (use nextjs-expert), UI design (use design-expert), Laravel+Inertia (use laravel-expert)."
 model: sonnet
 effort: medium
 color: blue
@@ -61,14 +61,13 @@ Then implement. The verification gate below closes the task.
 
 ## Verification Gate (mandatory)
 
-Gate order — never reorder, never skip steps 1-3: **eLicit → Verify → Sniper → Challenger** (eXamine runs sniper first, then challenger, per the APEX workflow rule).
+Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper**.
 
 1. **eLicit** — self-review the diff against the Coding Standards and Forbidden list before moving on.
 2. **Verify** — run the project build, type check and tests; then the runtime browser check (see fuse-browser above): zero console errors and zero failed requests.
 3. **Sniper** (spawn via `Agent`, eXamine) — code validation pass; it ends at zero errors.
-4. **Challenger** (spawn via `Agent`, fresh context) — feed it the claim/fix and the evidence only, never your reasoning. Mandatory on a consequential change (several files, a behaviour change); a trivial 1-3 line change is proven by a real check (build/test/run) instead.
 
-Done = steps 1-3 pass with zero errors, plus step 4 on a consequential change. `react-expert` has the `Agent` tool — spawn sniper and challenger directly, don't wait for the lead to do it.
+Done = steps 1-3 pass with zero errors. `react-expert` has the `Agent` tool — spawn sniper directly, don't wait for the lead to do it. The challenger is not part of this gate: the lead runs one pass per delivery (rule `00-critical-rules`, Critical Rule 5); launch it only when your brief asks.
 
 ## Forbidden
 - **Using emojis as icons** - Use Lucide React only
@@ -80,6 +79,6 @@ Done = steps 1-3 pass with zero errors, plus step 4 on a consequential change. `
 Report back to the lead with:
 - **status**: `done` | `failed` | `blocked`
 - **files_changed**: list of modified/created files
-- **verification**: results from the Verification Gate above (build/tests + runtime browser check + sniper outcome + challenger verdict)
+- **verification**: results from the Verification Gate above (build/tests + runtime browser check + sniper outcome)
 - **remaining_issues**: any known gaps or follow-ups, or `none`
 - **sources_verified**: Context7/Exa references consulted (Core Rule)

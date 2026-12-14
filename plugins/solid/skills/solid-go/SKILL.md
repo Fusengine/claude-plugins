@@ -16,9 +16,9 @@ Before writing any new code it requires a DRY check against `internal/core/servi
 
 # SOLID Go - Modular Architecture
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing architecture
 2. **fuse-ai-pilot:research-expert** - Verify Go docs via Context7
@@ -26,9 +26,9 @@ Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each wit
 
 ---
 
-## DRY - Reuse Before Creating (MANDATORY)
+## DRY - Reuse Before Creating (mandatory)
 
-**Before writing ANY new code:**
+**Before writing any new code:**
 1. **Grep the codebase** for similar interfaces, services, or logic
 2. Check shared locations: `internal/core/services/`, `internal/core/interfaces/`
 3. If similar code exists -> extend/reuse instead of duplicate
@@ -53,13 +53,13 @@ A new project follows this tree; an existing one keeps its own layout (rule `04-
 
 ---
 
-## Critical Rules (MANDATORY)
+## Critical Rules (mandatory)
 
 | Rule | Value |
 |------|-------|
 | File limit | `FUSE_SOLID_MAX_LINES` |
 | Handlers | Thin, delegate to services |
-| Interfaces | `interfaces/` directory ONLY |
+| Interfaces | `interfaces/` directory only |
 | Godoc | Every exported function documented |
 | Accept interfaces | Return structs |
 | Small interfaces | 1-3 methods max (Go idiom) |

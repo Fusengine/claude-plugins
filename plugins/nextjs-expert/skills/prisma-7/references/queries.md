@@ -227,7 +227,7 @@ export async function getAdminUsers() {
 
 /**
  * Find non-banned users.
- * Demonstrates NOT condition (must NOT match).
+ * Demonstrates NOT condition (must not match).
  *
  * @returns Array of active user records
  */

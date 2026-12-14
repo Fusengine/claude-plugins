@@ -53,7 +53,7 @@ related: ux-laws.md, ux-wcag.md, ux-patterns.md
 
 **Use language users understand, not technical jargon.**
 
-| WRONG (Technical) | CORRECT (Human) |
+| Wrong (Technical) | Correct (Human) |
 |-------------------|-----------------|
 | `Error 500` | `Something went wrong. Please try again.` |
 | `Invalid input` | `Please enter a valid email address` |
@@ -91,7 +91,7 @@ const handleDelete = () => {
 
 ## 4. Consistency and Standards
 
-**Follow platform conventions. Users spend most time on OTHER sites.**
+**Follow platform conventions. Users spend most time on other sites.**
 
 ```tsx
 // Use established patterns
@@ -257,7 +257,7 @@ KEEP if:
 
 ---
 
-## CHECKLIST: Nielsen Heuristics
+## Checklist: Nielsen Heuristics
 
 - [ ] System status visible (loading, success, error)
 - [ ] Language matches users (no jargon)

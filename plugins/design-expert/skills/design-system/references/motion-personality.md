@@ -97,9 +97,9 @@ const luxury = {
 
 ---
 
-## Reduced Motion (MANDATORY)
+## Reduced Motion (mandatory)
 
-ALL profiles must respect `prefers-reduced-motion`:
+All profiles must respect `prefers-reduced-motion`:
 
 ```typescript
 const reducedMotion = {

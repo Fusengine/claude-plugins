@@ -6,6 +6,8 @@ import * as p from "@clack/prompts";
 import {
 	buildMcpOptions,
 	getDefaultSelections,
+	findExistingOptional,
+	getLoginCommands,
 	installMcpServers,
 	loadMcpCatalog,
 } from "./mcp-installer";
@@ -46,12 +48,22 @@ export async function configureMcpServers(): Promise<string[]> {
 		return [];
 	}
 
-	await promptMissingKeys(selected as string[], catalog);
+	// An existing optional-key server is left untouched: no token prompt for it.
+	const existing = await findExistingOptional(selected as string[], catalog);
+	for (const name of existing) {
+		p.log.info(
+			`${name} is already configured and stays unchanged. To change its token: claude mcp remove ${name}, then run setup again.`,
+		);
+	}
+	await promptMissingKeys(
+		(selected as string[]).filter((name) => !existing.includes(name)),
+		catalog,
+	);
 
 	const s = p.spinner();
 	s.start(`Installing ${selected.length} MCP servers...`);
 
-	const { success, failed } = await installMcpServers(
+	const { success, failed, kept } = await installMcpServers(
 		selected as string[],
 		catalog,
 	);
@@ -65,6 +77,14 @@ export async function configureMcpServers(): Promise<string[]> {
 
 	if (success.length > 0) {
 		p.log.success(`Installed: ${success.join(", ")}`);
+	}
+
+	if (kept.length > 0) {
+		p.log.info(`Already configured, left unchanged: ${kept.join(", ")}`);
+	}
+
+	for (const command of getLoginCommands(success, catalog)) {
+		p.log.info(`Finish sign-in in a terminal: ${command}`);
 	}
 
 	return selected as string[];

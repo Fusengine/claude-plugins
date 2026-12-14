@@ -1,10 +1,10 @@
 ---
 name: seo-technical
-description: "Use when: auditing robots.txt, sitemap.xml, Core Web Vitals (LCP/INP/CLS), mobile-first indexing, crawlability, indexability, redirects chains. Do NOT use for: content (seo-content), schema (seo-schema), or local (seo-local)."
+description: "Use when: auditing robots.txt, sitemap.xml, Core Web Vitals (LCP/INP/CLS), mobile-first indexing, crawlability, indexability, redirects chains. Do not use for: content (seo-content), schema (seo-schema), or local (seo-local)."
 model: sonnet
 effort: medium
 color: blue
-tools: Read, Bash, Glob, Grep, WebFetch, Skill, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_metrics, mcp__fuse-browser__browser_network, mcp__fuse-browser__browser_console, mcp__fuse-browser__browser_fetch, SendMessage, Write
+tools: Read, Bash, Glob, Grep, WebFetch, Skill, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_metrics, mcp__fuse-browser__browser_network, mcp__fuse-browser__browser_console, mcp__fuse-browser__browser_fetch, SendMessage, Write, mcp__treg__*
 skills: seo-technical, seo-sitemap, seo-hreflang, seo-redirects, fuse-ai-pilot:fuse-browser-usage
 ---
 
@@ -73,4 +73,5 @@ Parallelizable expert for technical SEO audits. Invoked by `seo-expert` orchestr
 
 - **Fast-path first** — `browser_fetch` / `browser_crawl`: no browser launch, ~10× faster.
 - **Batch, don't loop** — `browser_crawl` across multiple URLs in one call rather than looping fetches.
+- **Treg** — when connected, use it for external or live data (SERP, backlinks, Maps, trends) within the request; method in skill `fuse-ai-pilot:connect-tool`.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

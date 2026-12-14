@@ -25,10 +25,10 @@ Creates complete pages or components from scratch.
 }
 ```
 
-- `request` = WHAT to build (describe functionality and content)
-- `context` = WHY and HOW (business requirements, user flow, data)
-- `designSystem` = VISUAL RULES (colors, typography, spacing — paste full file)
-- Output: returns code as text. YOU write it to disk via Write tool.
+- `request` = what to build (describe functionality and content)
+- `context` = why and how (business requirements, user flow, data)
+- `designSystem` = visual rules (colors, typography, spacing — paste full file)
+- Output: returns code as text. You write it to disk via Write tool.
 
 **First project (no design-system.md):**
 1. Call create_frontend 5x with different aesthetics (vibes)

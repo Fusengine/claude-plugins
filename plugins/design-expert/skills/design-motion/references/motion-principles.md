@@ -55,7 +55,7 @@ Every app should define a consistent duration scale based on its motion personal
 | Smooth | 300 | 25 | 1 |
 | Bouncy | 200 | 15 | 1 |
 
-## Reduced Motion (MANDATORY)
+## Reduced Motion (mandatory)
 
 ```typescript
 import { useReducedMotion } from "framer-motion";

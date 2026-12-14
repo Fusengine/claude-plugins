@@ -65,7 +65,7 @@ Scene loads a file not in assets.json?
 | Every entry's file exists | Stale entry |
 | sha256 matches | Asset edited after recording |
 | `screenshot` entries have `capture.dpr` equal across the film | Mixed sharpness |
-| `masks` non-empty OR `masks: []` with `reviewed: true` | Masking never considered |
+| `masks` non-empty or `masks: []` with `reviewed: true` | Masking never considered |
 | No banned literal in any string field | Sensitive value leaked into the repo |
 | Every asset file under `.motion/assets/` has an entry | Unlisted (treated as invented) |
 

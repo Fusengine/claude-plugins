@@ -1,13 +1,13 @@
 ---
 name: webapp-testing
-description: "Webapp testing profile for agents that code — drive a running dev server, assert zero console errors, check network, then interact. COMPLEMENT to unit/E2E tests, never a replacement."
+description: "Webapp testing profile for agents that code — drive a running dev server, assert zero console errors, check network, then interact. Complement to unit/E2E tests, never a replacement."
 keywords: browser_open, navigate, console, network, browser_act, dev server, functional check
 related: research-docs, visual-design
 ---
 
 # Profile: Webapp Testing (live session)
 
-For agents that just wrote code and must prove it runs. This is **functional verification**, a COMPLEMENT to unit/integration/E2E suites — it never replaces them. Run the automated tests first; use this to observe the app actually working in a browser.
+For agents that just wrote code and must prove it runs. This is **functional verification**, a complement to unit/integration/E2E suites — it never replaces them. Run the automated tests first; use this to observe the app actually working in a browser.
 
 ## The loop (one session, always closed)
 
@@ -45,7 +45,7 @@ Then re-check console + network + screenshot to confirm the new state.
 
 ## Rules
 
-- **Zero console errors** is the pass bar. A clean screenshot with console errors is a FAIL.
+- **Zero console errors** is the pass bar. A clean screenshot with console errors is a fail.
 - Point at the **dev server** (localhost), not production.
 - Reuse the single `sessionId` for every step; never `browser_open` twice.
 - `browser_close` in all exit paths — success, assertion failure, or exception.

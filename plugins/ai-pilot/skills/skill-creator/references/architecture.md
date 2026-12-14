@@ -34,7 +34,7 @@ plugins/<agent>/skills/<skill-name>/
 | File | Contains | Key Point |
 |------|----------|-----------|
 | **SKILL.md** | Overview, rules, links | Points to references/templates |
-| **References** | WHY, WHEN, decision guides | Minimal code, conceptual |
+| **References** | Why, when, decision guides | Minimal code, conceptual |
 | **Templates** | Complete working code | Copy-paste ready |
 
 ---
@@ -104,7 +104,7 @@ keywords: keyword1, keyword2
 
 ## Best Practices
 
-| DO | DON'T |
+| Do | Don't |
 |----|-------|
 | Keep SKILL.md as index/guide | Put all docs in SKILL.md |
 | Split topics into references | Mix concepts with code |

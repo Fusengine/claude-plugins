@@ -24,7 +24,7 @@ authorization via policies).
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing auth setup, guards, policies
 2. **fuse-ai-pilot:research-expert** - Verify latest Laravel 13 auth docs via Context7
@@ -180,7 +180,7 @@ Third-party apps need access? → Passport (OAuth2)
 
 | Concept | Description | Reference |
 |---------|-------------|-----------|
-| **Guards** | Define HOW users authenticate (session, token) | [authentication.md](references/authentication.md) |
+| **Guards** | Define how users authenticate (session, token) | [authentication.md](references/authentication.md) |
 | **Providers** | Define WHERE users are retrieved from (database) | [authentication.md](references/authentication.md) |
 | **Gates** | Closure-based authorization for simple checks | [authorization.md](references/authorization.md) |
 | **Policies** | Class-based authorization tied to models | [authorization.md](references/authorization.md) |
@@ -190,7 +190,7 @@ Third-party apps need access? → Passport (OAuth2)
 
 ## Reference Guide
 
-### Concepts (WHY & Architecture)
+### Concepts (Why & Architecture)
 
 | Topic | Reference | When to Consult |
 |-------|-----------|-----------------|

@@ -9,7 +9,7 @@ related: forms-guide.md, ../../design-motion/references/interactive-states-ref.m
 
 # Button Design Guide
 
-## BUTTON ANATOMY
+## Button Anatomy
 
 ```
 ┌─────────────────────────────────────┐
@@ -22,7 +22,7 @@ related: forms-guide.md, ../../design-motion/references/interactive-states-ref.m
 └─────────────────────────────────────┘
 ```
 
-## BUTTON STYLES
+## Button Styles
 
 ### Filled Button (Primary Actions)
 ```tsx
@@ -45,7 +45,7 @@ related: forms-guide.md, ../../design-motion/references/interactive-states-ref.m
 </Button>
 ```
 
-## BUTTON STATES (MANDATORY)
+## Button States (mandatory)
 
 | State | Visual Treatment |
 |-------|-----------------|
@@ -65,7 +65,7 @@ related: forms-guide.md, ../../design-motion/references/interactive-states-ref.m
 </motion.button>
 ```
 
-## BUTTON SIZING
+## Button Sizing
 
 | Size | Height | Padding X | Font Size | Use Case |
 |------|--------|-----------|-----------|----------|
@@ -74,7 +74,7 @@ related: forms-guide.md, ../../design-motion/references/interactive-states-ref.m
 | **lg** | 48px | 24px | 18px | Primary CTAs |
 | **xl** | 52px | 32px | 18px | Hero sections |
 
-> **RULE**: the button height is a FIXED value from this table (`min-height`), NEVER obtained by adding `padding-y` + `line-height`. 44×44px touch floor (WCAG 2.5.5) — no size below it. Only the HORIZONTAL padding varies between sizes.
+> **Rule**: the button height is a fixed value from this table (`min-height`), never obtained by adding `padding-y` + `line-height`. 44×44px touch floor (WCAG 2.5.5) — no size below it. Only the horizontal padding varies between sizes.
 
 ```tsx
 <Button size="sm">Small</Button>
@@ -82,15 +82,15 @@ related: forms-guide.md, ../../design-motion/references/interactive-states-ref.m
 <Button size="lg">Large</Button>
 ```
 
-## TEXT SIZE RULES
+## Text Size Rules
 
 - **Minimum**: 13pt (accessibility)
 - **Recommended**: 16pt (optimal readability)
 - **Maximum**: 20pt (avoid button bloat)
 
-## CORNER RADIUS CONSISTENCY
+## Corner Radius Consistency
 
-**RULE**: All buttons in design MUST have same corner radius.
+**Rule**: All buttons in design must have same corner radius.
 
 ```css
 /* Pick ONE and stick to it */
@@ -99,7 +99,7 @@ related: forms-guide.md, ../../design-motion/references/interactive-states-ref.m
 --button-radius: 9999px; /* Pill */
 ```
 
-## BUTTON WIDTH
+## Button Width
 
 ### Fixed Padding (Web)
 ```tsx
@@ -119,7 +119,7 @@ related: forms-guide.md, ../../design-motion/references/interactive-states-ref.m
 </form>
 ```
 
-## SHADOW USAGE
+## Shadow Usage
 
 - **Filled buttons**: Add subtle shadow for depth
 - **Ghost/Outline buttons**: No shadow
@@ -130,11 +130,11 @@ related: forms-guide.md, ../../design-motion/references/interactive-states-ref.m
 </Button>
 ```
 
-## VERY IMPORTANT BUTTONS (VIB)
+## Very Important Buttons (VIB)
 
 For irreversible actions (payment, deletion):
 
-1. **Clear label** (NOT "Continue" → "Complete Purchase")
+1. **Clear label** (not "Continue" → "Complete Purchase")
 2. **Confirmation text** below button
 3. **Distinct color** if destructive
 
@@ -147,7 +147,7 @@ For irreversible actions (payment, deletion):
 </div>
 ```
 
-## ICON BUTTONS
+## Icon Buttons
 
 ### With Label
 ```tsx
@@ -164,7 +164,7 @@ For irreversible actions (payment, deletion):
 </Button>
 ```
 
-## FORBIDDEN PATTERNS
+## Forbidden Patterns
 
 - Inconsistent corner radius across buttons
 - Font size below 13px
@@ -173,7 +173,7 @@ For irreversible actions (payment, deletion):
 - Buttons without clear hierarchy
 - Icon-only without aria-label
 
-## ACCESSIBILITY CHECKLIST
+## Accessibility Checklist
 
 - [ ] Minimum touch target: 44x44px
 - [ ] Color contrast: meets the canonical minimum (design-system/references/contrast-ratios.md)

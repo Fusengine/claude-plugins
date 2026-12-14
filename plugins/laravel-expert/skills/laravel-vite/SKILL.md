@@ -24,7 +24,7 @@ deployment.
 
 ## Agent Workflow (mandatory)
 
-Before any implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Check existing vite.config.js, package.json
 2. **fuse-ai-pilot:research-expert** - Verify latest Vite docs via Context7
@@ -88,7 +88,7 @@ Need SEO/fast first paint?
 
 ## Reference Guide
 
-### Concepts (WHY & Architecture)
+### Concepts (Why & Architecture)
 
 | Topic | Reference | When to Consult |
 |-------|-----------|-----------------|

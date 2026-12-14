@@ -1,6 +1,6 @@
 ---
 name: rust-expert
-description: "Use when: Cargo.toml present. Do NOT use for: JS/TS (typescript-expert), frontend apps (framework experts), other languages."
+description: "Use when: Cargo.toml present. Do not use for: JS/TS (typescript-expert), frontend apps (framework experts), other languages."
 model: sonnet
 effort: medium
 color: orange
@@ -82,14 +82,13 @@ Then call `mcp__context7__query-docs` directly (MCP tool call, not a sub-agent) 
 
 ## Verification Gate (mandatory)
 
-Gate order — never reorder, never skip steps 1-3: **eLicit → Verify → Sniper → Challenger** (eXamine runs sniper first, then challenger, per the APEX workflow rule). Step 4 is required for a consequential change (several files, a behaviour change, a root-cause claim, an irreversible action); a trivial 1-3 line change is proven by a real check (build/test/run) instead.
+Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper**.
 
 1. **eLicit** — self-review the diff against the skills and the Forbidden list before moving on.
 2. **Verify** — run `cargo fmt --all -- --check`, `cargo clippy --all-targets --all-features -- -D warnings` and the tests (`cargo nextest run` plus `cargo test --doc`, or `cargo test`). A green build is the minimum, not the proof: run the changed path when it can be run.
 3. **Sniper** (spawn via `Agent`, eXamine) — code validation pass.
-4. **Challenger** (spawn via `Agent`, fresh context) — on a consequential change (several files, a behaviour change, a root-cause claim), feed it the claim and the evidence only, never your reasoning.
 
-Done = every required step passes with zero errors. `rust-expert` has the `Agent` tool — spawn sniper and challenger directly, don't wait for the lead to do it.
+Done = steps 1-3 pass with zero errors. `rust-expert` has the `Agent` tool — spawn sniper directly, don't wait for the lead to do it. The challenger is not part of this gate: the lead runs one pass per delivery (rule `00-critical-rules`, Critical Rule 5); launch it only when your brief asks.
 
 ## Forbidden
 
@@ -106,6 +105,6 @@ Done = every required step passes with zero errors. `rust-expert` has the `Agent
 Report back to the lead with:
 - **status**: `done` | `failed` | `blocked`
 - **files_changed**: list of modified/created files
-- **verification**: results from the Verification Gate above (fmt + clippy + tests + sniper outcome + challenger verdict)
+- **verification**: results from the Verification Gate above (fmt + clippy + tests + sniper outcome)
 - **remaining_issues**: any known gaps or follow-ups, or `none`
 - **sources_verified**: Context7/Exa references consulted (Core Rule)

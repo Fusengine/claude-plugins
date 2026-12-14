@@ -98,7 +98,7 @@ spans reset to 1.
 
 ### Optional section prompt (this section only)
 
-Build ONE section as a bento grid: `repeat(4, 1fr)`, `grid-auto-rows:
+Build one section as a bento grid: `repeat(4, 1fr)`, `grid-auto-rows:
 minmax(180px, auto)`, `gap: 14px`. Cells: 14px radius, 28px padding, a light
 surface background with a 1px border one step darker. Mix spans — one 2x2 photo
 cell (`padding: 0`, `object-fit: cover`), 2x1 feature cells, 1x1 stat cells with

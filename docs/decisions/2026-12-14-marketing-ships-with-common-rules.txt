@@ -1,0 +1,1 @@
+- **2026-12-14** — The marketing plugin ships now, with the common rules; only the brain stays apart (owner: « le plugin marketing devais etre publier [...] c'etais que brain »). The lead had wrongly left it for a later release. Changes the split of `work-ships-three-releases-run`: its releases 2 and 3 become one. The gates are unchanged.

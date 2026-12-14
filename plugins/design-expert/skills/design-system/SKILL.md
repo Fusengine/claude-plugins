@@ -33,10 +33,10 @@ reference index already answers it; otherwise continue back into `design-method`
   don't rewrite what wasn't asked for).
 - **Neutrals** — tint every neutral toward the brand hue, chroma **0.005–0.015**. Never a
   pure gray (chroma 0), never `#000`/`#fff`.
-- **Accent commitment** — pick the strategy BEFORE picking hues:
+- **Accent commitment** — pick the strategy before picking hues:
   - **Restrained** — tinted neutrals + one accent ≤10% of surface. Product register default.
   - **Committed** — one saturated color carries 30–60% of surface. Brand register default.
-  - **Full palette** (3–4 named roles) / **Drenched** (surface IS the color) — brand
+  - **Full palette** (3–4 named roles) / **Drenched** (surface is the color) — brand
     campaigns, product data-viz. See `design-method/references/register/brand.md` §4 and
     `register/product.md` §1 for which strategy each register defaults to and when to
     deviate.

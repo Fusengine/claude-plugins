@@ -324,7 +324,7 @@ as the `both` on the CSS keyframes.
 
 The parent carries the gradient, a `padding: 1px`, and a radius. The child is
 **opaque and rounded too**: it covers everything except the 1px rim left by
-the padding. **That rim IS the border.** No `border-image`, no
+the padding. **That rim is the border.** No `border-image`, no
 pseudo-element.
 
 Two variants in the source, and the comparison is instructive: outside the
@@ -618,7 +618,7 @@ error** recurs, hence the list:
 **The pattern repeats three times: reading the base class and ignoring the
 modifier class carried by the same element.** On generated CSS, an element
 commonly carries three or four classes; the one declared last wins. The
-instinct to build: list ALL of the element's classes in the HTML before
+instinct to build: list all of the element's classes in the HTML before
 looking up the rule, and grep every combination.
 
 Two techniques had been **missed** and were then added: the golden gradient

@@ -109,7 +109,7 @@ related: patterns-cards.md, patterns-navigation.md, ../../design-web/references/
 
 ---
 
-## CHECKLIST: Button Patterns
+## Checklist: Button Patterns
 
 - [ ] Size variants (sm, default, lg)
 - [ ] Variant options (default, outline, ghost, destructive)

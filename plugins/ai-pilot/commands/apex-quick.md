@@ -5,15 +5,15 @@ argument-hint: "<fix description>"
 
 # APEX Quick Flow
 
-Fast-track workflow for a trivial 1-3 line change (typo, one-line bug fix, config value). No team, no handoffs between agents. It skips Brainstorm, the Analyze trio and the team split — never eLicit, the functional check, or sniper.
+Fast-track workflow for a trivial 1-3 line, low-risk change (typo, one-line bug fix, config value). Risky changes take full APEX whatever their size: rule `02-apex-workflow`, "Trivial 1-3 line change". No team, no handoffs between agents. It skips Brainstorm, the Analyze trio and the team split — never eLicit, the functional check, or sniper.
 
-**The main session never edits.** It spawns ONE domain-expert agent (`Agent` with the Project Detection `subagent_type`, rule 01) with a self-contained brief; that agent locates, applies the minimal change, reviews and validates. The main session only briefs, verifies the result on disk, and runs sniper.
+**The main session never edits.** It spawns one domain-expert agent (`Agent` with the Project Detection `subagent_type`, rule 01) with a self-contained brief; that agent locates, applies the minimal change, reviews and validates. The main session only briefs, verifies the result on disk, and runs sniper.
 
 ---
 
 ## When to Use
 
-✅ **Use APEX Quick (trivial 1-3 line change only):**
+✅ **Use APEX Quick (trivial 1-3 line, low-risk change only):**
 - Typo fixes
 - Single-line bug fixes
 - A local rename touching 1-3 lines
@@ -27,6 +27,7 @@ Fast-track workflow for a trivial 1-3 line change (typo, one-line bug fix, confi
 - Security-related code
 - Database migrations
 - API changes
+- Any other risky change listed in rule 02, even one line
 
 ---
 
@@ -81,7 +82,6 @@ Expert applies 1 quick technique based on fix type:
 | Bug fix  | TEST-01 (Edge cases) |
 | Typo     | DOC-03 (Consistency) |
 | Style    | MAINT-02 (Convention) |
-| Security | SEC-02 (Validation) |
 | Config   | DATA-01 (Schema) |
 ```
 
@@ -132,17 +132,17 @@ Then the main session verifies on disk and runs sniper (full, never skipped).
 
 ## Quick Flow Rules
 
-### DO:
-- ✅ Use for a trivial 1-3 line change; anything larger → full APEX
+### Do:
+- ✅ Use for a trivial 1-3 line, low-risk change; anything larger or risky → full APEX
 - ✅ Single file preferred
 - ✅ Quick self-review
 - ✅ Immediate verification
 
-### DON'T:
+### Don't:
 - ❌ Add features while fixing
 - ❌ Refactor surrounding code
 - ❌ Skip the review step
-- ❌ Use for security changes
+- ❌ Use for a risky change (rule 02), security included
 
 ---
 

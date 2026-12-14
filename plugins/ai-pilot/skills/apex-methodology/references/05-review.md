@@ -228,11 +228,11 @@ git diff main...HEAD -- path/to/file
 
 ## Task Phase (harness-managed)
 
-Phase: `review`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `review`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
 ## Next Phase
 
-→ Proceed to `07-add-test.md` (if tests not done)
-→ OR `09-create-pr.md` (if ready for PR)
+→ Proceed to `08-check-test.md` (run the tests)
+→ or `09-create-pr.md` (if ready for PR)

@@ -25,7 +25,7 @@ Mirrors the settings recommended at nodejs.org/api/typescript.html, TS 6.0/7.0-r
     "verbatimModuleSyntax": true,
     "allowImportingTsExtensions": true,
 
-    // Use noEmit ONLY if you run *.ts directly and never ship *.js.
+    // Use noEmit only if you run *.ts directly and never ship *.js.
     // Remove it (and add outDir) when you compile to JavaScript.
     "noEmit": true,
 
@@ -38,7 +38,7 @@ Mirrors the settings recommended at nodejs.org/api/typescript.html, TS 6.0/7.0-r
 }
 ```
 
-## When you DO emit `.js`
+## When you do emit `.js`
 
 Replace the `noEmit` block with:
 

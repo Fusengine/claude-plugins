@@ -199,7 +199,7 @@ NYC volume ≈ 90,000 × 2.5% × 1.5 ≈ 3,375/month
 
 | Field | Usage |
 | --- | --- |
-| **Name** | LEGAL NAME only (no keywords) |
+| **Name** | Legal name only (no keywords) |
 | **Description** | Natural keywords |
 | **Services** | Searched terms |
 | **Posts** | Keywords + locality |

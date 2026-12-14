@@ -1,6 +1,6 @@
 ---
 name: solid-orchestrator
-description: "Use when: SOLID audit requested, architecture review, code quality enforcement. Do NOT use for: actual code writing (delegates to domain experts), security audit (use security-expert)."
+description: "Use when: SOLID audit requested, architecture review, code quality enforcement. Do not use for: actual code writing (delegates to domain experts), security audit (use security-expert)."
 model: opus
 effort: medium
 color: green

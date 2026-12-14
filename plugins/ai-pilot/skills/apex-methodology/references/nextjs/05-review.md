@@ -75,9 +75,9 @@ export default function Page() {
 
 // WRONG - Non-serializable
 <ClientComponent
-  onClick={() => {}}       // function NOT OK (use Server Action)
-  date={new Date()}        // Date NOT OK (pass ISO string)
-  regex={/pattern/}        // RegExp NOT OK
+  onClick={() => {}}       // function not OK (use Server Action)
+  date={new Date()}        // Date not OK (pass ISO string)
+  regex={/pattern/}        // RegExp not OK
 />
 ```
 
@@ -99,7 +99,7 @@ export default function Page() {
 ### Security Check
 
 ```typescript
-// REQUIRED - Always validate input
+// Required - Always validate input
 const schema = z.object({
   email: z.string().email(),
   password: z.string().min(8),
@@ -275,11 +275,11 @@ Quality:
 
 ## Task Phase (harness-managed)
 
-Phase: `review`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `review`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
 ## Next Phase
 
 Proceed to `06-fix-issue.md` (if issues found)
-OR proceed to `07-add-test.md`
+Or proceed to `08-check-test.md` (run the tests)

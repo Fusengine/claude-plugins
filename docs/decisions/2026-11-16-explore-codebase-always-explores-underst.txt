@@ -1,0 +1,1 @@
+- **2026-11-16** — `explore-codebase` always explores and understands the whole project; the project skill and roadmap never narrow or replace that exploration (owner: « explore code doit comprendre un projet tu sais ca », rejecting the idea of scoping exploration from the project skill).

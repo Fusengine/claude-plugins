@@ -1,6 +1,6 @@
 ---
 name: macrostructure-bank
-description: "Bank of eight hero treatments — how the FIRST SCREEN is composed, and the forbidden centered-hero default. The order of the body's sections comes from body-sequence-bank.md, not from here."
+description: "Bank of eight hero treatments — how the first screen is composed, and the forbidden centered-hero default. The order of the body's sections comes from body-sequence-bank.md, not from here."
 when-to-use: "When planning a page's first screen (generate step 4, redesign, any macrostructure pick) — always paired with a body-sequence pick from body-sequence-bank.md; naming one without the other is an incomplete plan."
 keywords: hero, first-screen, macrostructure, variety, anti-slop, skeleton
 priority: high
@@ -26,8 +26,8 @@ principle that decides its order and what it drops from the canon.
 ## The forbidden default
 
 A centered hero (headline + subtext + two CTAs) immediately followed by a 3-column grid of
-icon cards. Banned as a skeleton, in both halves: the hero shape AND the grid that follows.
-Pick ONE treatment below, or a deliberate variant of one, and name it in the plan.
+icon cards. Banned as a skeleton, in both halves: the hero shape and the grid that follows.
+Pick one treatment below, or a deliberate variant of one, and name it in the plan.
 
 Each entry is a composition of the first screen, not a finished design —
 `../../design-web/references/layout-discipline.md` still owns the numeric limits (hero
@@ -47,7 +47,7 @@ treatment reused by reflex across briefs becomes its own template, whichever one
    sections" break; each viewport reveals the next beat (product-tour / storytelling sites).
 4. **Sidebar-anchored** — a persistent left/right rail (nav, filters, or a running visual
    motif) with the main content scrolling independently. Common for docs/tool marketing.
-5. **Bento-first** — the hero itself IS an asymmetric bento grid (mixed cell sizes, at
+5. **Bento-first** — the hero itself is an asymmetric bento grid (mixed cell sizes, at
    least one large hero cell), not a plain text stack — see bento cell-count rule.
 6. **Diagonal/broken-grid** — deliberately off-axis sections (rotated panels, overlapping
    layers, non-rectangular section boundaries) instead of a stacked-rectangle rhythm.

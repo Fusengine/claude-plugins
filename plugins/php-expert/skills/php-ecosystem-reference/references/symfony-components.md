@@ -7,7 +7,7 @@ keywords: symfony, components, console, process, httpfoundation, eventdispatcher
 
 # Symfony Standalone Components (Orientation)
 
-Load when you need ONE reusable library without pulling in a full framework. These are decoupled,
+Load when you need one reusable library without pulling in a full framework. These are decoupled,
 independently versioned packages, each installable with `composer require symfony/<name>`. This is a
 map — for exact current APIs, have the research agent verify on symfony.com/doc.
 

@@ -1,7 +1,7 @@
 ---
 name: 08-check-test
 description: Run and verify all tests pass
-prev_step: references/07-add-test.md
+prev_step: references/06-fix-issue.md
 next_step: references/09-create-pr.md
 ---
 
@@ -58,7 +58,9 @@ If tests fail:
 1. Fix the bug or test
 2. Run failed test only (faster)
 3. Run full suite again
-4. Repeat until all pass
+4. Still failing → new hypothesis, up to the attempt cap (rule 00,
+   exit contract); past it, stop and report the check as failed,
+   never as passed
 ```
 
 ---
@@ -263,10 +265,10 @@ Full suite: <5 minutes
 
 ## Task Phase (harness-managed)
 
-Phase: `check-test`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `check-test`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
 ## Next Phase
 
-→ Proceed to `05-review.md` (self-review)
+→ Proceed to `09-create-pr.md`

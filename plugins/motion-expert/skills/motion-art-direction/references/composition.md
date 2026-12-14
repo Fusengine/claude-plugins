@@ -65,7 +65,7 @@ hierarchy.
 
 ## 2D camera — one canvas, motivated moves
 
-Everything lives on ONE world (`#world`, e.g. 2160×3840) and the camera is a translate +
+Everything lives on one world (`#world`, e.g. 2160×3840) and the camera is a translate +
 scale on it. Scenes sit side by side on the world, so a pan genuinely travels between
 them — the same technique as the single-canvas variant in `motion-render`
 references/templates/timeline-seek.md (log-space zoom).

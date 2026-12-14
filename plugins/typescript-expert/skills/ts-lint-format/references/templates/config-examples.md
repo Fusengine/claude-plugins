@@ -6,7 +6,7 @@ keywords: template, biome.json, eslint.config.mjs, prettier, package.json, ci
 
 # Template: Lint/Format Configs (Both Stacks)
 
-Pick ONE stack. Do not run Biome and Prettier on the same files.
+Pick one stack. Do not run Biome and Prettier on the same files.
 
 ---
 

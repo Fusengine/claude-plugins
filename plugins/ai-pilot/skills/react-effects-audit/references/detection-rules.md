@@ -24,7 +24,7 @@ related: anti-patterns.md, fix-patterns.md
 ```
 useEffect\(\s*\(\)\s*=>\s*\{[^}]*set[A-Z]\w+\(
 ```
-**Confirm**: Effect body ONLY contains setState calls derived from other state/props. No API calls, no DOM manipulation, no subscriptions.
+**Confirm**: Effect body only contains setState calls derived from other state/props. No API calls, no DOM manipulation, no subscriptions.
 
 ---
 
@@ -54,7 +54,7 @@ useEffect\(\s*\(\)\s*=>\s*\{[^}]*set\w+\(\s*(null|''|""|0|\[\]|\{\}|undefined|fa
 ```
 useEffect\([^)]*\{[^}]*(fetch\(|post\(|navigate|showNotification|alert\(|redirect)
 ```
-**Confirm**: The fetch/navigation/notification is triggered by a user action (form submit, button click), NOT by component display. If triggered by display (analytics), it is valid.
+**Confirm**: The fetch/navigation/notification is triggered by a user action (form submit, button click), not by component display. If triggered by display (analytics), it is valid.
 
 ---
 
@@ -103,9 +103,9 @@ If Step 1 matches but Step 2 does not, flag as CRITICAL.
 ```
 useEffect\([^)]*\{[^}]*(addEventListener|\.subscribe\(|\.on\()
 ```
-**Confirm**: File does NOT use `useSyncExternalStore`. If it does, the Effect might be a legacy leftover alongside proper implementation.
+**Confirm**: File does not use `useSyncExternalStore`. If it does, the Effect might be a legacy leftover alongside proper implementation.
 
-**Cross-check** (should NOT exist in same file):
+**Cross-check** (should not exist in same file):
 ```
 useSyncExternalStore
 ```
@@ -124,9 +124,9 @@ useEffect\(\s*\(\)\s*=>\s*\{[^}]*(loadData|checkAuth|initApp|initialize|localSto
 
 ## False Positive Checklist
 
-Before confirming ANY finding, verify it is NOT:
+Before confirming any finding, verify it is not:
 - Syncing with a non-React widget (jQuery, D3, map library)
 - Syncing with browser API (IntersectionObserver, ResizeObserver)
 - Managing focus, scroll position, or animations
-- A legitimate data fetching Effect WITH proper cleanup
+- A legitimate data fetching Effect with proper cleanup
 - Inside a custom hook that abstracts the Effect properly

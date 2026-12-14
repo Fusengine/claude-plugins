@@ -8,7 +8,7 @@ description: Pre-PR and code quality checklists for the APEX workflow
 ## Before PR
 
 ```text
-□ sniper passes (ZERO errors)
+□ sniper passes (zero errors)
 □ All tests pass
 □ Build succeeds
 □ Self-review complete

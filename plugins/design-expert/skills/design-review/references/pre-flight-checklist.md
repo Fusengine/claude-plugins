@@ -38,7 +38,7 @@ CAP=$(( (SECTIONS + 2) / 3 ))          # ceil(sections/3)
 Over-labeling every section with a small uppercase eyebrow is a template tell. Hero
 counts as 1.
 
-## 3. Zero theme-flip mid-scroll — a THEME lock, not a background lock
+## 3. Zero theme-flip mid-scroll — a theme lock, not a background lock
 
 ```bash
 # one theme (light | dark | auto) for the whole page — no section inverts mid-page
@@ -55,11 +55,11 @@ it and both pass.
 hand-written stylesheet could invert a band and sail through. Neither pattern is
 exhaustive — read the hits, and read the page.
 
-### What this check does NOT forbid — arbitration with `premium-patterns/PATTERNS.md`
+### What this check does not forbid — arbitration with `premium-patterns/PATTERNS.md`
 
 This check and the flatness table in
 `../../design-web/references/premium-patterns/PATTERNS.md` used to contradict each other:
-that table offered "ONE inverted band" as a cure for a page where every section shares one
+that table offered "one inverted band" as a cure for a page where every section shares one
 background, while this check failed any section that inverted. This check won by default,
 because only it blocks mechanically. **Both were adjusted, on a count taken across the
 corpus — re-taken at fifteen pages, and one number moved:**
@@ -107,7 +107,7 @@ others do not.
 ```bash
 grep -qiE 'transition|@keyframes|animate|motion' "$FILE"   # must find motion
 ```
-Fusengine operationalization — NOT a verbatim taste-skill §14 item. It couples two real
+Fusengine operationalization — not a verbatim taste-skill §14 item. It couples two real
 taste-skill concepts: the `MOTION_INTENSITY` dial (taste-skill §1, values 1–10) and the
 §14 "Motion motivated" check. Rule: if the design read set `MOTION_INTENSITY > 4`, the
 artifact must actually contain motion code. A high motion dial with no
@@ -133,9 +133,9 @@ appears in nearly every AI premium-consumer output; its presence by default is a
 
 ## 7. Hero ≤ 4 text elements
 
-Count the direct text children of the hero block (eyebrow OR brand strip, headline,
+Count the direct text children of the hero block (eyebrow or brand strip, headline,
 subtext, CTAs). More than 4 — e.g. a tiny tagline below the CTAs or a trust micro-strip
-inside the hero — is a fail. Move the logo wall UNDER the hero.
+inside the hero — is a fail. Move the logo wall under the hero.
 
 ## 8. Cluster #1 signature co-occurrence, undeclared
 
@@ -174,8 +174,8 @@ else should animate `transform`/`opacity` only — see
 
 ## 11. Rendered-layout check — text overflow, overlap, CTA wrap, contrast
 
-Checks 1-10 are greps: they read the SOURCE. This one loads the page in a headless
-browser and measures the RENDERED result at six widths. It is the only check that can
+Checks 1-10 are greps: they read the source. This one loads the page in a headless
+browser and measures the rendered result at six widths. It is the only check that can
 catch a wrapping CTA label, a label sitting on top of a button, or a contrast ratio
 computed on resolved colors (`oklch()`, `color-mix()`, alpha over an inherited background).
 
@@ -185,7 +185,7 @@ bun run layout-check.ts "$FILE" --out /tmp/layout-check.json    # exit 0 = clean
 ```
 
 Any entry in `violations` is a hard fail — the values are measured, not judged: fix and
-re-run. Entries in `warnings` are NOT failures: they are the cases the script cannot
+re-run. Entries in `warnings` are not failures: they are the cases the script cannot
 decide (contrast over a gradient/image, text hidden by a scroll reveal). Each warning
 must be resolved by eye on a screenshot, or by re-running with `--warmup`.
 
@@ -297,7 +297,7 @@ grep -nE '(nav|header|\.nav|\.header|\.container|\.wrap|\.shell)[^{]*\{[^}]*(max
 # (c) no section overrides the container max-width
 grep -nE '(section|\.section)[^{]*\{[^}]*(max-width|width)\s*:\s*(100vw|[0-9]{3,}px)' *.css
 ```
-Then **verify on capture at 1440 AND 1920** — measured, not eyeballed: the container's
+Then **verify on capture at 1440 and 1920** — measured, not eyeballed: the container's
 left and right offsets inside the viewport must be equal (`getBoundingClientRect().left`
 vs `innerWidth - .right`), and the nav's `left` must equal the content's `left`. Re-run
 check 11 at the wide viewport in the same pass:
@@ -339,7 +339,7 @@ could reach:**
    available photograph is a fail here, and `design-method/SKILL.md` §*The screen-holding
    floor* now says the same thing at the plan stage.
 
-**Which banks, which licence, which URL form is NOT decided here** —
+**Which banks, which licence, which URL form is not decided here** —
 `design-web/references/photos-images.md` owns image sourcing and image quality (sources,
 licence, URL form, resolution floors, focal point, alt text). This check only counts what
 the delivered page carries and whether it matches what the page claims. One rule, one home.

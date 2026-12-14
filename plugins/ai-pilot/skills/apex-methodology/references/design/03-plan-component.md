@@ -12,7 +12,7 @@ next_step: references/design/04-code-component.md
 ## When to Use
 
 - After finding inspiration (02-search-inspiration)
-- Before writing ANY code
+- Before writing any code
 - For multi-file components
 
 ---

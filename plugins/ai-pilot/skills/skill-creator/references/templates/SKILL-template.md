@@ -28,9 +28,9 @@ related-skills: <related-skill-a>, <related-skill-b>
 
 # <Skill Title>
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY implementation, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any implementation, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Analyze existing <domain> patterns
 2. **fuse-ai-pilot:research-expert** - Verify latest <library> docs via Context7/Exa
@@ -116,12 +116,12 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ## Best Practices
 
-### DO
+### Do
 - <Best practice 1>
 - <Best practice 2>
 - <Best practice 3>
 
-### DON'T
+### Don't
 - <Anti-pattern 1>
 - <Anti-pattern 2>
 - <Anti-pattern 3>

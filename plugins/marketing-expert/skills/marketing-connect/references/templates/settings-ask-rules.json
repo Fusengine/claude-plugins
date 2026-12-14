@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__treg__call",
+      "mcp__treg__call_media",
+      "mcp__treg-publish__call",
+      "mcp__treg-publish__call_media",
+      "mcp__tiktok-ads__*",
+      "mcp__google-ads__assets_*",
+      "mcp__google-ads__labels_*",
+      "mcp__google-ads__criteria_*",
+      "mcp__meta-ads__ads_create_*",
+      "mcp__meta-ads__ads_update_*",
+      "mcp__meta-ads__ads_delete_*",
+      "mcp__meta-ads__ads_activate_*",
+      "mcp__meta-ads__ads_boost_*",
+      "mcp__meta-ads__ads_experiment_*",
+      "mcp__meta-ads__ads_catalog_*",
+      "mcp__meta-ads__ads_pixel_*"
+    ]
+  }
+}

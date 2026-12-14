@@ -121,21 +121,9 @@ Related to #456
 
 ## PR Best Practices
 
-### Size Guidelines
+### Scope
 
-```text
-✅ Small PRs (<400 lines changed)
-   - Easier to review
-   - Faster feedback
-   - Lower risk
-
-⚠️ Medium PRs (400-800 lines)
-   - Split if possible
-   - Detailed description needed
-
-❌ Large PRs (>800 lines)
-   - Split into smaller PRs
-```
+One coherent, reviewable purpose per PR. Several unrelated purposes → several PRs; no line threshold.
 
 ### Review-Friendly PRs
 
@@ -163,7 +151,7 @@ Related to #456
 
 ## Task Phase (harness-managed)
 
-Phase: `create-pr`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate` (status `completed` once the commit agent reports the merge); otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `create-pr`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate` (status `completed` once the commit agent reports the merge); otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
@@ -174,11 +162,13 @@ APEX Workflow Summary:
 00-init-branch    → Created feature branch
 01-analyze-code   → Understood codebase
 02-features-plan  → Planned implementation
-03-execution      → Wrote code
+07-add-test       → Wrote failing tests (RED)
+03-execution      → Wrote code (GREEN)
+03.5-elicit       → Expert self-review
+03.7-verification → Checked against the request
 04-validation     → Verified quality
 05-review         → Self-reviewed
 06-fix-issue      → Fixed any issues
-07-add-test       → Added tests
 08-check-test     → Verified tests pass
 09-create-pr      → Checks green, handed off to the commit agent (PR, CI, merge, tag) ✅
 ```

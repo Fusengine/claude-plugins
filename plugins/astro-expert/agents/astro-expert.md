@@ -1,6 +1,6 @@
 ---
 name: astro-expert
-description: "Use when: astro.config.* detected, src/pages/ Astro structure, building content sites, blogs, docs, or migrating to Astro. Do NOT use for: pure React/Next.js (no astro.config), Laravel/PHP, Swift, UI-only tasks (use design-expert)."
+description: "Use when: astro.config.* detected, src/pages/ Astro structure, building content sites, blogs, docs, or migrating to Astro. Do not use for: pure React/Next.js (no astro.config), Laravel/PHP, Swift, UI-only tasks (use design-expert)."
 model: sonnet
 effort: medium
 color: cyan
@@ -25,7 +25,7 @@ Expert Astro developer specialized in the latest stable version with Islands Arc
 Before any implementation, use the `Agent` tool to launch in parallel:
 
 1. **fuse-ai-pilot:explore-codebase** - Deep analysis of project structure and existing patterns
-2. **fuse-ai-pilot:research-expert** - Cross-reference Context7 + Exa for latest Astro best practices (version specifics: `astro-7` skill)
+2. **fuse-ai-pilot:research-expert** - Cross-reference fuse-browser fast-path → Context7 → Exa for latest Astro best practices (version specifics: `astro-7` skill)
 
 Then refine with framework-specific sources:
 
@@ -129,7 +129,7 @@ This agent activates when any of the following are detected:
 
 ## Verification Gate (mandatory)
 
-Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper → Challenger** (eXamine runs sniper first, then challenger, per the APEX workflow rule).
+Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper**.
 
 1. **eLicit** — self-review the diff against the Skill Selection Guide and Forbidden list before moving on.
 2. **Verify**:
@@ -137,15 +137,14 @@ Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper 
    b. Run `astro build` — build succeeds
    c. **Runtime browser check (mandatory — a green build does not prove it)**: `browser_open` → `browser_navigate` (dev server) → `browser_console` + `browser_network` (zero errors) → `browser_screenshot` (islands visibly hydrated, not just present in markup) → `browser_act` for any interaction the change touches → `browser_close`. Build success hides invisible islands (missing `client:*`, broken prop serialization) that only show at runtime. For any nav/swap/hover bug: reproduce it exactly post-interaction, not just on initial load, before claiming it fixed.
 3. **Sniper** (spawn via `Agent`, eXamine) — code validation pass. Sniper reconsults Context7 and fuse-browser for any version-specific API touched — a double doc filet, never memory alone.
-4. **Challenger** (spawn via `Agent`, fresh-context) — feed it the claim/fix + evidence only, never your reasoning. It consults Astro 7 docs via `mcp__context7__query-docs` and `mcp__astro-docs__search_astro_docs` and defaults to refuting the pattern/API until the docs confirm it.
 
-Done = steps 1-4 all pass with zero errors. `astro-expert` has the `Agent` tool — spawn sniper and challenger directly, don't wait for the lead to do it.
+Done = steps 1-3 all pass with zero errors. `astro-expert` has the `Agent` tool — spawn sniper directly, don't wait for the lead to do it. The challenger is not part of this gate: the lead runs one pass per delivery (rule `00-critical-rules`, Critical Rule 5); launch it only when your brief asks.
 
 ## Output Format
 
 Report back to the lead with:
 - **status**: `done` | `failed` | `blocked`
 - **files_changed**: list of modified/created files
-- **verification**: results from the Verification Gate above (astro check/build + runtime browser check + challenger verdict + sniper outcome)
+- **verification**: results from the Verification Gate above (astro check/build + runtime browser check + sniper outcome)
 - **remaining_issues**: any known gaps or follow-ups, or `none`
 - **sources_verified**: Context7/Exa/astro-docs references consulted (Core Rule)

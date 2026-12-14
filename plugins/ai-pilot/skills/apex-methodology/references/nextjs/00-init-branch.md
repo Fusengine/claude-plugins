@@ -11,7 +11,7 @@ next_step: references/nextjs/01-analyze-code.md
 
 ## When to Use
 
-- Starting ANY new feature, fix, or task
+- Starting any new feature, fix, or task
 - Before making any code changes
 - After receiving a task/issue assignment
 
@@ -38,18 +38,17 @@ ls -la | grep -E "(package-lock|pnpm-lock|bun.lock|yarn.lock)"
 ### Format
 
 ```text
-<type>/<issue-id>-<short-description>
+<type>/<scope>
 ```
 
 ### Next.js Specific Types
 
 | Type | Use Case | Example |
 | --- | --- | --- |
-| `feature/` | New route, component, API | `feature/123-user-dashboard` |
-| `fix/` | Bug fixes | `fix/456-hydration-error` |
-| `refactor/` | Server/Client component split | `refactor/321-rsc-migration` |
-| `api/` | API routes changes | `api/789-auth-endpoint` |
-| `perf/` | Performance optimization | `perf/654-image-lazy-load` |
+| `feat/` | New route, component, API | `feat/user-dashboard` |
+| `fix/` | Bug fixes | `fix/hydration-error` |
+| `refactor/` | Server/Client component split | `refactor/rsc-migration` |
+| `perf/` | Performance optimization | `perf/image-lazy-load` |
 
 ---
 
@@ -79,7 +78,7 @@ bun install
 ### Step 3: Create Branch
 
 ```bash
-git checkout -b feature/ISSUE-123-short-description
+git checkout -b feat/user-dashboard
 ```
 
 ### Step 4: Verify Setup
@@ -103,7 +102,7 @@ pnpm tsc --noEmit
 
 ```text
 Required files:
-[ ] next.config.ts (NOT .js for Next.js 16)
+[ ] next.config.ts (not .js for Next.js 16)
 [ ] tsconfig.json (strict mode)
 [ ] app/layout.tsx (root layout)
 [ ] app/page.tsx (home page)
@@ -142,7 +141,7 @@ Required files:
 
 ## Task Phase (harness-managed)
 
-Phase: `init-branch`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `init-branch`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 

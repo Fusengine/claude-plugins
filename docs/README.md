@@ -6,13 +6,13 @@
 
 ## Workflow
 - [APEX Methodology](workflow/apex.md) - Analyze → Plan → Execute → eLicit → eXamine
-- [Agents](workflow/agents.md) - 42 specialized agents
+- [Agents](workflow/agents.md) - 43 specialized agents
 - [Agent Teams](workflow/agent-teams.md) - Delegation, parallel execution, coordination
-- [Skills](workflow/skills.md) - 240 specialized skills
+- [Skills](workflow/skills.md) - 256 specialized skills
 - [Commands](workflow/commands.md) - 35 slash commands
 
 ## Plugins
-- [ai-pilot](plugins/ai-pilot.md) - APEX orchestrator, sniper, research
+- [ai-pilot](plugins/ai-pilot.md) - APEX orchestrator, sniper, research, decision journal, connection tools
 - [commit-pro](plugins/commit-pro.md) - Smart conventional commits
 - [laravel](plugins/laravel.md) - Laravel 13 expert
 - [nextjs](plugins/nextjs.md) - Next.js 16+ expert
@@ -31,6 +31,7 @@
 - [prompt-engineer](plugins/prompt-engineer.md) - Prompt optimization
 - [motion](plugins/motion.md) - Product motion films and demos (HTML scenes to mp4/GIF, owner gates, critic review)
 - [devops](plugins/devops.md) - Self-hosted IT/DevOps expert (Docker, Kubernetes, Linux, Proxmox, OpenStack, IaC, observability)
+- [marketing](plugins/marketing.md) - Digital marketing expert (Meta, TikTok, YouTube, LinkedIn, Google Ads; accounts through Treg)
 - [go](plugins/go.md) - Go expert (idioms, concurrency, golangci-lint v2 / govulncheck)
 - [rust](plugins/rust.md) - Rust expert (2024 edition, tokio / axum)
 - [hermes](plugins/hermes.md) - Hermes Agent chief-of-staff deployment and configuration
@@ -42,5 +43,5 @@
 - [Architecture](reference/architecture.md) - Repository structure
 - [Hooks](reference/hooks.md) - Hook system documentation
 - [Cache System](reference/cache-system.md) - 4-level cache (explore, doc, lessons, tests)
-- [MCP Servers](reference/mcp-servers.md) - Context7, Exa, Magic, shadcn
+- [MCP Servers](reference/mcp-servers.md) - Context7, Exa, Magic, shadcn, Treg (optional token)
 - [Creating Skills & Agents](reference/creating-skills-agents.md) - Build custom skills/agents

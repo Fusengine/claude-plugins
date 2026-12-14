@@ -1,8 +1,8 @@
 ---
 name: 07-add-test
 description: Write tests with Vitest and Testing Library
-prev_step: references/react/06-fix-issue.md
-next_step: references/react/08-check-test.md
+prev_step: references/react/02-features-plan.md
+next_step: references/react/03-execution.md
 ---
 
 # 07 - Add Test (React/Vite)
@@ -11,7 +11,7 @@ next_step: references/react/08-check-test.md
 
 ## When to Use
 
-- After implementation complete
+- First step of Execute: the failing test before the code (RED)
 - Before creating PR
 - When fixing bugs (TDD approach)
 
@@ -239,10 +239,10 @@ beforeEach(() => {
 
 ## Task Phase (harness-managed)
 
-Phase: `add-test`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `add-test`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
 ## Next Phase
 
--> Proceed to `08-check-test.md` (run tests)
+-> Proceed to `03-execution.md` (write the code that passes, GREEN)

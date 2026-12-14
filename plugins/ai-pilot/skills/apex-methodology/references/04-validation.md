@@ -11,9 +11,9 @@ next_step: references/05-review.md
 
 ## Gate — Required Proof Artefacts
 
-**Validation does NOT start** without both proofs for the current task, each carried by the agent REPORT or by its optional record under `docs/verify/` (slug from the git branch, per the `verification` skill — never under `.claude/`, which the harness protects):
-- **eLicit** — the Step 5 report (techniques, verdicts, evidence, challenge verdict), or `docs/verify/elicit-<branch-slug>.json`.
-- **Verify** — one evidence item per criterion + the challenge verdict, or `docs/verify/<branch-slug>.md`.
+**Validation does not start** without both proofs for the current task, each carried by the agent REPORT or by its optional record under `docs/verify/` (slug from the git branch, per the `verification` skill — never under `.claude/`, which the harness protects):
+- **eLicit** — the Step 5 report (techniques, verdicts, evidence), or `docs/verify/elicit-<branch-slug>.json`.
+- **Verify** — one evidence item per criterion, or `docs/verify/<branch-slug>.md`.
 
 A claim made in context ("I already verified/elicited this") is not proof — only the reported evidence or the record is:
 
@@ -32,11 +32,11 @@ fi
 if [ -f "docs/verify/${BRANCH_SLUG}.md" ]; then
   echo "✅ Verify record: docs/verify/${BRANCH_SLUG}.md"
 else
-  echo "ℹ️ No docs/verify/${BRANCH_SLUG}.md — the Verify proof must be in the agent REPORT (evidence per criterion + challenge verdict). No such report → go back to the verification skill first."
+  echo "ℹ️ No docs/verify/${BRANCH_SLUG}.md — the Verify proof must be in the agent REPORT (evidence per criterion). No such report → go back to the verification skill first."
 fi
 ```
 
-Only once both proofs are present does this phase proceed. The challenger runs SYSTEMATICALLY at every eLicit round and every Verify gate (Step 4.5 of `03.5-elicit.md`, Step 6 of the `verification` skill), no exceptions; its verdict (`CONFIRMED` / `REFUTED` / `UNCERTAIN`) travels in the Verify REPORT (or the `docs/verify/<branch-slug>.md` record). A `REFUTED` verdict must be resolved or explicitly owner-accepted before this gate is considered passed.
+Only once both proofs are present does this phase proceed. The challenger is not part of this gate: the lead launches one pass per delivery, at the end, after sniper (rule `00-critical-rules`, Critical Rule 5).
 
 ---
 
@@ -44,16 +44,16 @@ Only once both proofs are present does this phase proceed. The challenger runs S
 
 - After execution phase complete
 - Before any code review
-- After ANY code modification
+- Once all code changes are finished (rule `00-critical-rules`, Critical Rule 4)
 
 ---
 
 ## Launch sniper Agent
 
-### Mandatory After Every Change
+### Mandatory, One Global Pass
 
 ```text
-sniper agent performs 6-phase validation:
+sniper agent performs 7-phase validation:
 
 Phase 1: explore-codebase
 → Verify file structure
@@ -66,16 +66,19 @@ Phase 3: grep usages
 → Find all references
 → Check for breaks
 
-Phase 4: run linters
+Phase 4: jscpd DRY scan
+→ Detect duplicated code
+
+Phase 5: run linters
 → Language-specific linters
 → Type checks
 → Style violations
 
-Phase 5: apply fixes
+Phase 6: apply fixes
 → Auto-fix what's possible
 → Manual fixes for complex issues
 
-Phase 6: ZERO errors
+Phase 7: zero errors
 → Must pass completely
 → No warnings ignored
 ```
@@ -195,7 +198,9 @@ Fix: Verify path, check exports, check package installed
 2. Identify root cause
 3. Fix in correct file
 4. Re-run validation
-5. Repeat until ZERO errors
+5. Still failing → new hypothesis, up to the attempt cap (rule 00,
+   exit contract); past it, stop and report the check as failed,
+   never as passed
 ```
 
 ### Common Fixes
@@ -210,7 +215,7 @@ Fix: Verify path, check exports, check package installed
 
 ### Fix Discipline (Hypothesis-Driven)
 
-**Fix discipline (hypothesis-driven).** One candidate cause documented before any edit → one atomic change → retest immediately. If it still fails, the hypothesis was wrong: the same fix is FORBIDDEN — run a fresh research round (Context7 → Exa) for a new hypothesis. Cap: 3 cycles per error; at the 3rd failure STOP and escalate (`status: fail` + root-cause: what was tried, sources, why each failed). Never stack two unverified corrections. Canonical implementation: sniper's Fix Retry Loop.
+**Fix discipline (hypothesis-driven).** One candidate cause documented before any edit → one atomic change → retest immediately. If it still fails, the hypothesis was wrong: the same fix is forbidden — run a fresh research round (fuse-browser fast-path → Context7 → Exa, cross-checked) for a new hypothesis. Cap: 3 cycles per error; at the 3rd failure stop and escalate (`status: fail` + root-cause: what was tried, sources, why each failed). Never stack two unverified corrections. Canonical implementation: sniper's Fix Retry Loop.
 
 ---
 
@@ -243,9 +248,9 @@ Fix: Verify path, check exports, check package installed
 
 ```text
 □ sniper agent launched
-□ All 6 phases completed
-□ ZERO linter errors
-□ ZERO type errors
+□ All 7 phases completed
+□ Zero linter errors
+□ Zero type errors
 □ All files within `FUSE_SOLID_MAX_LINES` verified
 □ Build successful
 □ No regressions detected
@@ -255,11 +260,11 @@ Fix: Verify path, check exports, check package installed
 
 ## Task Phase (harness-managed)
 
-Phase: `validation`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `validation`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
 ## Next Phase
 
 → Proceed to `05-review.md` (self-review)
-→ OR `07-add-test.md` (if tests needed first)
+→ or `08-check-test.md` (run the tests)

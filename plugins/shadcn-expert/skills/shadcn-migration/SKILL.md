@@ -6,7 +6,7 @@ versions:
   radix-ui: "1.x"
   base-ui: "1.x"
 user-invocable: true
-allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Task
+allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Agent
 references: references/radix-to-baseui.md, references/baseui-to-radix.md, references/templates/migration-dialog.md
 related-skills: shadcn-detection, shadcn-components
 ---

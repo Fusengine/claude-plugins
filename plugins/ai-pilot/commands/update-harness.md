@@ -44,7 +44,7 @@ PLUGINS_DIR=~/.claude/plugins/marketplaces/fusengine-plugins/plugins
 7. **Report**: `installed X.Y.Z → Y.Y.Z`, the CHANGELOG entry (`$PLUGINS_DIR/node_modules/@fusengine/harness/CHANGELOG.md`, top section), and any expected marker missing from the dist.
 
 **Notes**:
-- Also bump the dep in the DEV source repo (`<repo>/plugins/package.json`) if you are working from it, so the committed marketplace matches.
+- Also bump the dep in the dev source repo (`<repo>/plugins/package.json`) if you are working from it, so the committed marketplace matches.
 - This never runs `npm publish` — publishing a new harness version is a separate step in the harness repo.
 
 **Arguments**:

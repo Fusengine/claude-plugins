@@ -163,7 +163,7 @@ const service = createUserService()
 **Bad:**
 ```typescript
 // modules/users/src/services/user.service.ts
-export interface User { id: string } // WRONG LOCATION
+export interface User { id: string } // wrong location
 ```
 
 **Good:**

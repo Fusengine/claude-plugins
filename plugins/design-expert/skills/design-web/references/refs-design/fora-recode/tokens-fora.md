@@ -60,7 +60,7 @@ of pure black is enough to lose that contrast.
 ## 1. The trap in the source: `opacity:0` is not design
 
 243 occurrences of `opacity:0` / `opacity:0.001` in the HTML, plus 10
-`data-framer-appear-id` attributes. **These are PRE-animation states**, not rendered
+`data-framer-appear-id` attributes. **These are pre-animation states**, not rendered
 values. Copying them delivers a page half of which is invisible.
 
 Two families to distinguish:
@@ -363,7 +363,7 @@ noise: the reader has already seen the block.
 
 **Scroll inertia is reproduced, with three safeguards.** The source loads Lenis
 1.3.19 (`<link href=".../lenis@1.3.19/dist/lenis.css">`). `motion.js` reimplements it in about
-twenty lines: the wheel no longer scrolls the document directly, it feeds a TARGET
+twenty lines: the wheel no longer scrolls the document directly, it feeds a target
 position toward which the real position glides on each frame, with `LERP = 0.1` —
 Lenis's default value.
 
@@ -399,8 +399,8 @@ Measured:
   height:100%;…pointer-events:none;z-index:1;…position:absolute;top:0;left:0}`
   contains **four empty divs**: `#intro-1`, `#intro-2`, `#intro-3`, `#intro4`.
 
-> **This `opacity:0.25` is a REST state, not a pre-animation state.**
-> It's the OPPOSITE trap of the 243 `opacity:0`s in § 1. "Fixing" it to 1 doesn't
+> **This `opacity:0.25` is a rest state, not a pre-animation state.**
+> It's the opposite trap of the 243 `opacity:0`s in § 1. "Fixing" it to 1 doesn't
 > repair anything: it removes the effect. The only way to tell the difference is
 > to look at the variant's name — `Idle` denotes a rest state, an appear-id
 > denotes an entrance.
@@ -570,7 +570,7 @@ a « L Primary »           the button
    button — then the description switches back to `text-align:left`. It's this contrast
    that gives the card its footing; centering everything would make it float.
 3. **`backdrop-filter: blur(10px)` on an already opaque avatar** (`background:#fff`). With
-   no visible effect here, it's a leftover from a shared component — a detail NOT to
+   no visible effect here, it's a leftover from a shared component — a detail not to
    reproduce out of mimicry.
 
 **Bleed.** The mockup overflows its column by 272px and gets cut by the

@@ -9,22 +9,22 @@ related: ../../design-web/references/buttons-guide.md, ../../design-web/referenc
 
 # Motion Patterns
 
-## PHILOSOPHY
+## Philosophy
 
 **Orchestrated > Scattered**
 
-- ONE cohesive page load animation with stagger
-- Purposeful hover states on ALL interactive elements
+- One cohesive page load animation with stagger
+- Purposeful hover states on all interactive elements
 - CSS-only when possible, Framer Motion for complex
 
-## FORBIDDEN
+## Forbidden
 
 - Random animations everywhere
 - bounce, pulse without purpose
 - Heavy JS when CSS suffices
 - Animations that distract from content
 
-## ORCHESTRATED PAGE LOAD (CSS)
+## Orchestrated Page Load (CSS)
 
 ```css
 @keyframes reveal {
@@ -43,7 +43,7 @@ related: ../../design-web/references/buttons-guide.md, ../../design-web/referenc
 .element-3 { animation: reveal 0.6s ease 0.3s backwards; }
 ```
 
-## FRAMER MOTION STAGGER
+## Framer Motion Stagger
 
 ```tsx
 const container = {
@@ -66,7 +66,7 @@ const item = {
 </motion.div>
 ```
 
-## HOVER STATES (MANDATORY)
+## Hover States (mandatory)
 
 ```css
 /* Card hover */
@@ -90,7 +90,7 @@ const item = {
 }
 ```
 
-## FRAMER MOTION HOVER
+## Framer Motion Hover
 
 ```tsx
 <motion.div
@@ -102,7 +102,7 @@ const item = {
 </motion.div>
 ```
 
-## FOCUS STATES (A11Y)
+## Focus States (a11y)
 
 ```css
 /* Always visible focus */

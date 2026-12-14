@@ -4,12 +4,12 @@ The core discipline of Test-Driven Development. Each phase has strict rules.
 
 ---
 
-## RED Phase: Write ONE Failing Test
+## RED Phase: Write One Failing Test
 
 **Goal**: Define the next behavior with a test that does not pass.
 
 **Rules**:
-1. Write exactly ONE test — not two, not a suite
+1. Write exactly one test — not two, not a suite
 2. Use a clear name that describes the expected behavior
 3. Test real code — avoid mocks unless absolutely unavoidable
 4. The test must compile/parse (syntax errors are not valid RED)
@@ -26,7 +26,7 @@ creates_user_with_hashed_password
 
 ## VERIFY RED: Confirm Expected Failure
 
-**Goal**: Prove the test fails for the RIGHT reason.
+**Goal**: Prove the test fails for the right reason.
 
 **Run the test suite.** Then verify:
 
@@ -36,7 +36,7 @@ creates_user_with_hashed_password
 | Failure reason is correct | A compilation error is not the same as a logic failure |
 | Error message is clear | You should understand what broke from the output alone |
 
-**If the test passes on first run**: STOP. Either the behavior already exists (remove the test) or the test is wrong (fix it).
+**If the test passes on first run**: Stop. Either the behavior already exists (remove the test) or the test is wrong (fix it).
 
 ---
 
@@ -45,7 +45,7 @@ creates_user_with_hashed_password
 **Goal**: Make the failing test pass with minimum code.
 
 **Rules**:
-1. Write the SIMPLEST code that makes the test pass
+1. Write the simplest code that makes the test pass
 2. Do not add error handling that no test requires
 3. Do not add features that no test requires
 4. Do not refactor yet — ugly code is fine
@@ -57,9 +57,9 @@ creates_user_with_hashed_password
 
 ## VERIFY GREEN: Confirm All Tests Pass
 
-**Goal**: The new test passes AND no existing tests broke.
+**Goal**: The new test passes and no existing tests broke.
 
-**Run the FULL test suite.** Then verify:
+**Run the full test suite.** Then verify:
 
 | Check | Why |
 |-------|-----|
@@ -77,7 +77,7 @@ creates_user_with_hashed_password
 
 **Rules**:
 1. All tests must stay green throughout refactoring
-2. Run tests after EVERY change — not just at the end
+2. Run tests after every change — not just at the end
 3. Extract duplication, rename for clarity, simplify logic
 4. Apply SOLID principles where appropriate
 5. Keep files within `FUSE_SOLID_MAX_LINES` — split by responsibility before reaching it
@@ -88,7 +88,7 @@ creates_user_with_hashed_password
 - Long functions that do multiple things
 - Magic numbers or strings
 
-**What NOT to refactor**:
+**What not to refactor**:
 - Working test names (they document behavior)
 - Code unrelated to the current feature
 
@@ -110,7 +110,7 @@ After refactoring, pick the next behavior and return to RED.
 
 | Quality | Description |
 |---------|-------------|
-| Minimal | Tests ONE specific behavior |
+| Minimal | Tests one specific behavior |
 | Clear | Name describes what is tested |
 | Intent-showing | Demonstrates desired API usage |
 | Real | Mocks only when unavoidable |

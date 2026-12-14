@@ -7,12 +7,12 @@ related-skills: apex-methodology, exploration
 ---
 
 <objective>
-Modularize converts an existing, non-modular codebase to a modular architecture. It detects the framework (Laravel + FuseCore, standard Laravel, Next.js with modules/, or plain React) and delegates to the matching framework expert, but owns the process itself: explore the full structure, build and present a file-by-file migration map, wait for explicit user confirmation, execute the move step by step, and run `fuse-ai-pilot:sniper` after every file change.
+Modularize converts an existing, non-modular codebase to a modular architecture. It detects the framework (Laravel + FuseCore, standard Laravel, Next.js with modules/, or plain React) and delegates to the matching framework expert, but owns the process itself: explore the full structure, build and present a file-by-file migration map, wait for explicit user confirmation, execute the move step by step with a check at each step, and run `fuse-ai-pilot:sniper` once at the end.
 
 The core constraint it enforces is that shared logic always routes through a central core -- never module-to-module imports directly.
 </objective>
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 detect framework → explore structure → build migration plan → confirm with user → execute → sniper
 
@@ -31,7 +31,7 @@ detect framework → explore structure → build migration plan → confirm with
 2. **Show migration map** — present file-by-file plan before touching any code
 3. **User confirms** — never move or modify files without explicit approval
 4. **Cores = central hub** — no module-to-module imports; all shared logic goes through core
-5. **Sniper after each file** — run `fuse-ai-pilot:sniper` after every file moved or created
+5. **Check each step, sniper once** — after each step, confirm imports and types still resolve; run `fuse-ai-pilot:sniper` once all moves are finished (rule `00-critical-rules`, Critical Rule 4)
 
 ## Workflow Steps
 
@@ -40,7 +40,7 @@ detect framework → explore structure → build migration plan → confirm with
 3. Build migration plan: list every file to create, move, or refactor
 4. Present plan to user — wait for explicit confirmation before proceeding
 5. Execute step by step; stop and report any conflict immediately
-6. Run sniper validation after each file change
+6. Run sniper validation once, when every move is finished
 7. Final report: list all changes made and any remaining manual steps
 
 ## Reference Guide
@@ -50,8 +50,8 @@ detect framework → explore structure → build migration plan → confirm with
 | Laravel (FuseCore or standard) | `references/laravel-fusecore.md` |
 | Next.js / React | `references/nextjs-react-modules.md` |
 
-## DO / DON'T
+## Do / Don't
 
-**DO:** explore before planning — plan before executing — confirm before touching files — sniper every step
+**Do:** explore before planning — plan before executing — confirm before touching files — check every step — sniper once at the end
 
-**DON'T:** assume structure — skip confirmation — import between modules directly — batch changes without validation
+**Don't:** assume structure — skip confirmation — import between modules directly — batch changes without validation

@@ -30,7 +30,7 @@ Before any tooling/security change, launch two agents in parallel, one `Agent` c
 
 Then call `mcp__context7__query-docs` directly (an MCP tool call, not an agent) to check the current Go 1.27 `go fix` modernizer set.
 
-After changes, follow the Verification Gate of the `go-expert` agent: run the CI gate commands first, then **fuse-ai-pilot:sniper**, then the challenger.
+After changes, follow the Verification Gate of the `go-expert` agent: run the CI gate commands first, then **fuse-ai-pilot:sniper**.
 
 ---
 

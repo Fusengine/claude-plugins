@@ -63,15 +63,15 @@ managed cloud databases.
 
 # DevOps Databases
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY change on a database host or cluster, spawn in parallel, one `Agent` call each with a `name`:
+Before any change on a database host or cluster, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find existing configs, migrations, operator manifests, backup jobs
 2. **fuse-ai-pilot:research-expert** - verify the parameter or command for the server's major version at postgresql.org/docs, pgbackrest.org, patroni.readthedocs.io, cloudnative-pg.io
 3. **mcp__context7__query-docs** - `/websites/postgresql`, `/pgbackrest/pgbackrest`, `/patroni/patroni`, `/pgbouncer/pgbouncer`, `/cloudnative-pg/cloudnative-pg`
 
-Then read the target read-only (`SELECT version()`, `SHOW ALL`, backup `info`, replication state) BEFORE proposing anything. After writing files, run **fuse-ai-pilot:sniper**.
+Then read the target read-only (`SELECT version()`, `SHOW ALL`, backup `info`, replication state) before proposing anything. After writing files, run **fuse-ai-pilot:sniper**.
 
 ## Versions (checked 2026-12-12)
 

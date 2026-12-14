@@ -86,9 +86,9 @@ related: patterns-buttons.md, patterns-navigation.md, ../../design-web/reference
 
 ---
 
-## Alert/Callout Patterns (NO border-left)
+## Alert/Callout Patterns (no border-left)
 
-### Icon-Led Alert (PREFERRED)
+### Icon-Led Alert (preferred)
 
 ```tsx
 <div className="flex gap-3 rounded-xl bg-blue-50 p-4 dark:bg-blue-950/50">
@@ -208,7 +208,7 @@ const statusShadows = {
 
 ---
 
-## CHECKLIST: Card Patterns
+## Checklist: Card Patterns
 
 - [ ] Clear visual hierarchy in cards
 - [ ] Consistent padding and spacing

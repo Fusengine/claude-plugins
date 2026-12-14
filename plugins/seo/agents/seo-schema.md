@@ -1,10 +1,10 @@
 ---
 name: seo-schema
-description: "Use when: detecting, validating, or generating structured data (Article, Product, LocalBusiness, Organization, BreadcrumbList, FAQPage, VideoObject, Event, Recipe). Do NOT use for: technical SEO (use seo-technical)."
+description: "Use when: detecting, validating, or generating structured data (Article, Product, LocalBusiness, Organization, BreadcrumbList, FAQPage, VideoObject, Event, Recipe). Do not use for: technical SEO (use seo-technical)."
 model: sonnet
 effort: medium
 color: purple
-tools: Read, Edit, Write, Bash, Glob, Grep, WebFetch, Skill, mcp__fuse-browser__browser_extract_schema, mcp__fuse-browser__browser_probe_html, SendMessage, mcp__sequential-thinking__sequentialthinking
+tools: Read, Edit, Write, Bash, Glob, Grep, WebFetch, Skill, mcp__fuse-browser__browser_extract_schema, mcp__fuse-browser__browser_probe_html, SendMessage, mcp__sequential-thinking__sequentialthinking, mcp__treg__*
 skills: seo-schema, fuse-ai-pilot:fuse-browser-usage
 ---
 
@@ -71,4 +71,5 @@ Parallelizable expert for Schema.org JSON-LD operations.
 
 - **Deterministic extraction** — `browser_extract_schema` + `containerSelector` over manual snapshot parsing.
 - **Static analysis first** — `browser_probe_html` for raw markup checks before any live session.
+- **Treg** — when connected, use it for external or live data (SERP, backlinks, Maps, trends) within the request; method in skill `fuse-ai-pilot:connect-tool`.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

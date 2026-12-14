@@ -34,7 +34,7 @@ How this core gets loaded, every time, no exceptions:
    its defaults once resolved.
 3. Resolve **Register** (below), then write the **Design Read + 3 dials** one-liner.
 4. Pass **Gate 0 — Brief Lock** (below) before touching any HTML/CSS/tokens.
-5. Read the ONE matched `references/moves/<move>.md` from the Routing table — not two, not
+5. Read the one matched `references/moves/<move>.md` from the Routing table — not two, not
    a skim of several to "compare." The move file owns the how; this file owns the gate and
    the pointer.
 6. If the move builds or touches code, read the matching
@@ -55,7 +55,7 @@ silently.
 2. An existing `design-system.md`/`PRODUCT.md` already classifies it.
 3. Inferable from the concrete surface (dashboard/settings/internal tool → `product`;
    landing/marketing/campaign/identity → `brand`).
-4. Still unclear → ask **ONE** question. Never guess past this point.
+4. Still unclear → ask **one** question. Never guess past this point.
 
 Once resolved, load `references/register/brand.md` or `references/register/product.md` —
 each carries the floors, tone bounds and motion budget for that lane. For copy/microcopy
@@ -301,7 +301,7 @@ Before routing to any target skill — before writing or modifying a single line
 HTML/CSS/tokens — six artefacts must exist **in writing**, not just in your head:
 
 0. **Register** — resolved above, stated explicitly (not defaulted).
-1. **Tone** committed to ONE extreme — not an adjective that could also describe three
+1. **Tone** committed to one extreme — not an adjective that could also describe three
    competitors. Where it comes from depends on whether tone is one of the axes the
    Exploration Gate put in play:
 
@@ -322,7 +322,7 @@ HTML/CSS/tokens — six artefacts must exist **in writing**, not just in your he
    not lighter" rule, and the fallback.
 
    The fallback survives unchanged and is the only route back to an unexplored direction
-   when the gate was due: `Task`/`Agent` unavailable at nesting depth 5 → the direct single
+   when the gate was due: the `Agent` tool unavailable → the direct single
    pick, and the report marked "direction not explored / single-fiat". Never a silent one.
 2. **Signature element** (brand register) or **primary task** (product register) named in
    one sentence.
@@ -415,7 +415,7 @@ structure, never a variation on the same idea.
   else — never quote it for another ban, another detector, or a general anti-slop claim.
 
   Any two legs are survivable; the third is what makes the page identifiable. So if brand
-  guidelines already fix 2 of the 3, the third MUST change — another hue, another radius,
+  guidelines already fix 2 of the 3, the third must change — another hue, another radius,
   or another typeface (reflex-reject list and alternatives:
   `design-system/references/forbidden-fonts.md`). The corpus carries the counter-example:
   `fora-recode` and `umbrel-recode` both ship Inter and both read specific, because neither
@@ -462,7 +462,7 @@ Deterministic grep detectors cover the first-order clusters plus the Absolute ba
 second-order trap is judgment, checked at the challenger gate
 (`design-review/references/review-procedure.md`), not grep-lintable.
 
-### Macrostructure variety — hero AND body
+### Macrostructure variety — hero and body
 
 Centered hero + 3-column icon-card grid is forbidden as a default skeleton. Before any plan
 is finalized, name **two** picks: a hero treatment from `references/macrostructure-bank.md`
@@ -516,7 +516,7 @@ produce token specs, an HTML device-framed mockup, and a platform handoff spec.
 | Visual design technique | `skills/design-web/references/ui-visual-design.md` |
 | Hero treatments (first screen only) | `skills/design-method/references/macrostructure-bank.md` |
 | Body sequences (section order after the hero) | `skills/design-method/references/body-sequence-bank.md` |
-| Reference corpus (taste source; also the anchor set for the 3 dials) — **the fifteen `index.html` are opened and scrolled FIRST, the markdown second** | `skills/design-web/references/refs-design/{reference}-recode/index.html`, then `refs-design/README.md` §*Look before you read*, then the `tokens-*.md` it indexes |
+| Reference corpus (taste source; also the anchor set for the 3 dials) — **the fifteen `index.html` are opened and scrolled first, the markdown second** | `skills/design-web/references/refs-design/{reference}-recode/index.html`, then `refs-design/README.md` §*Look before you read*, then the `tokens-*.md` it indexes |
 | Dial presets by use-case, partial-brief fallbacks, `MOTION_INTENSITY` bands | `skills/design-system/references/design-read-dials.md` (the anchored scale itself lives in this file, §Design Read) |
 | Premium layout patterns | `skills/design-web/references/premium-patterns/PATTERNS.md` |
 | Component composition | `skills/design-web/references/component-composition-ref.md` |
@@ -540,7 +540,7 @@ template; read it, don't reinvent it.
 | 7 | **distill** | Design reads as overloaded with elements — strip to essence | `references/moves/distill.md` |
 | 8 | **harden** | Error states, i18n, text overflow, edge cases missing | `references/moves/harden.md` |
 | 9 | **polish** | Final pass before shipping — design-system alignment, last-mile detail | `references/moves/polish.md` |
-| 10 | **redesign** | Total redesign/overhaul of an EXISTING surface — rethink structure/layout/typography/composition from scratch, keep the existing color palette, never copy-paste the old design | `references/moves/redesign.md` |
+| 10 | **redesign** | Total redesign/overhaul of an existing surface — rethink structure/layout/typography/composition from scratch, keep the existing color palette, never copy-paste the old design | `references/moves/redesign.md` |
 
 **Target skill chain** — which skill(s) the matched move (typically `generate`) routes
 into next, per platform, once `design-system/SKILL.md` has already been read (step 1):

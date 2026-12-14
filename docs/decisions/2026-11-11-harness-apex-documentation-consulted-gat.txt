@@ -1,0 +1,1 @@
+- **2026-11-11** — The harness APEX "documentation consulted" gate must accept a search made with Codex's native web tool, like MCP and WebFetch (owner, on the real-CLI finding that the gate rejects it: « il doit le prendre »). Sent to the harness session as its own lot; same strictness as an ordinary WebFetch, other hosts unchanged. No install or release decided.

@@ -29,7 +29,7 @@ $table->foreignId('author_id')->constrained('users');
 // With cascade
 $table->foreignId('user_id')->constrained()->cascadeOnDelete();
 
-// Nullable (IMPORTANT: nullable BEFORE constrained)
+// Nullable (important: nullable before constrained)
 $table->foreignId('category_id')->nullable()->constrained()->nullOnDelete();
 
 // UUID foreign key

@@ -28,9 +28,9 @@ non-TS build tooling are not covered.
 
 # TypeScript Config (TS 7.0)
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before writing any tsconfig, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before writing any tsconfig, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Detect runtime (Bun/Node/bundler), existing tsconfig, `package.json` `type`
 2. **fuse-ai-pilot:research-expert** - Confirm current flags on typescriptlang.org release notes + runtime docs

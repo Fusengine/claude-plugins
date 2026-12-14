@@ -148,8 +148,8 @@ class TeamSeatService
             'change' => $newQuantity - $current,
             'amount' => $invoice->total / 100,
             'description' => $newQuantity > $current
-                ? "Adding {$newQuantity - $current} seat(s)"
-                : "Removing {$current - $newQuantity} seat(s)",
+                ? 'Adding ' . ($newQuantity - $current) . ' seat(s)'
+                : 'Removing ' . ($current - $newQuantity) . ' seat(s)',
         ];
     }
 }

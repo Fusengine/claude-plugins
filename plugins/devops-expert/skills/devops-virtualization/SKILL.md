@@ -61,9 +61,9 @@ containers (devops-docker), IaC providers (devops-iac) or ZFS/Ceph internals (de
 
 # Virtualization (KVM, libvirt, Incus, cloud-init, Packer)
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY change on a hypervisor host or image pipeline, spawn in parallel, one `Agent` call each with a `name`:
+Before any change on a hypervisor host or image pipeline, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find local XML, Packer templates, cloud-init data, Ansible/Terraform touching the same hosts
 2. **fuse-ai-pilot:research-expert** - re-read the release pages (https://libvirt.org/news.html, https://www.qemu.org/download/, https://github.com/lxc/incus/releases) and the man page of every command you will run

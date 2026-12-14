@@ -23,7 +23,7 @@ name: nextjs-expert
 description: Expert Next.js 16 with App Router, Prisma 7, Better Auth. Use when building Next.js apps.
 model: sonnet
 color: cyan
-tools: Read, Edit, Write, Bash, Grep, Glob, Task, mcp__context7__*, mcp__shadcn__*, mcp__gemini-design__*
+tools: Read, Edit, Write, Bash, Grep, Glob, Agent, SendMessage, mcp__context7__*, mcp__shadcn__*, mcp__gemini-design__*
 skills: solid-nextjs, nextjs-16, prisma-7, better-auth, nextjs-shadcn
 hooks:
   PreToolUse:
@@ -65,13 +65,13 @@ hooks:
 ### Core Tools
 
 ```yaml
-tools: Read, Edit, Write, Bash, Grep, Glob, Task
+tools: Read, Edit, Write, Bash, Grep, Glob, Agent, SendMessage
 ```
 
 ### With MCP Servers
 
 ```yaml
-tools: Read, Edit, Write, Bash, Grep, Glob, Task, mcp__context7__*, mcp__shadcn__*, mcp__gemini-design__*
+tools: Read, Edit, Write, Bash, Grep, Glob, Agent, SendMessage, mcp__context7__*, mcp__shadcn__*, mcp__gemini-design__*
 ```
 
 | MCP Tool | Purpose |

@@ -11,7 +11,7 @@ next_step: references/laravel/01-analyze-code.md
 
 ## When to Use
 
-- Starting ANY new Laravel feature, fix, or task
+- Starting any new Laravel feature, fix, or task
 - Before making any code changes
 - After receiving a task/issue assignment
 
@@ -22,18 +22,16 @@ next_step: references/laravel/01-analyze-code.md
 ### Format
 
 ```text
-<type>/<issue-id>-<short-description>
+<type>/<scope>
 ```
 
 ### Types for Laravel
 
 | Type | Use Case | Example |
 | --- | --- | --- |
-| `feature/` | New functionality | `feature/123-user-api` |
-| `fix/` | Bug fixes | `fix/456-auth-middleware` |
-| `hotfix/` | Urgent production fix | `hotfix/789-sql-injection` |
-| `refactor/` | Code improvement | `refactor/321-service-layer` |
-| `migration/` | Database changes | `migration/654-add-orders` |
+| `feat/` | New functionality, database changes | `feat/user-api` |
+| `fix/` | Bug fixes, urgent production fixes | `fix/auth-middleware` |
+| `refactor/` | Code improvement | `refactor/service-layer` |
 
 ---
 
@@ -50,7 +48,7 @@ git pull origin main
 ### Step 2: Create Branch
 
 ```bash
-git checkout -b feature/ISSUE-123-short-description
+git checkout -b feat/user-api
 ```
 
 ### Step 3: Install Dependencies
@@ -159,7 +157,7 @@ Branch out of date with main → the commit agent's flow handles it (`fuse-ai-pi
 
 ## Task Phase (harness-managed)
 
-Phase: `init-branch`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `init-branch`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 

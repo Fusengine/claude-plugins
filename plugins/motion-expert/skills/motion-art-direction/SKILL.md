@@ -9,7 +9,7 @@ related-skills: motion-method, motion-craft, motion-render, motion-review, motio
 ---
 
 <objective>
-Own the ART DIRECTION of a film: the visual system every state is built inside. It is
+Own the art direction of a film: the visual system every state is built inside. It is
 locked in `.motion/look.md` and its 3 key frames, which the owner sees and approves at
 **G0** before any scene code. It also owns the first templates of the scene step.
 
@@ -33,7 +33,7 @@ to those files instead of copying them.
 
 # Motion Art Direction
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 Contract §8 order. It is the only order, in every fuse-motion file:
 
@@ -41,7 +41,7 @@ Contract §8 order. It is the only order, in every fuse-motion file:
 |------|-----|------|
 | Brief + beat map | `motion-expert` via `motion-method` | `.motion/brief.md` (`genre`, register) + `.motion/beats.md` |
 | 1 Sketches | `motion-expert` | 3 text-only tone candidates ([gate-zero.md](references/gate-zero.md)) |
-| 2 Tone lock | `fuse-ai-pilot:challenger` | Judges the 3 sketches blind and locks ONE tone |
+| 2 Tone lock | `fuse-ai-pilot:challenger` | Judges the 3 sketches blind and locks one tone |
 | 3 Board | `motion-expert` + fuse-browser | 6 refs = 3 traits × 2 for the locked tone → `board.png`, `refs.md` ([reference-board.md](references/reference-board.md)) |
 | 4 Look | `motion-expert` | Every field of [templates/look.md](references/templates/look.md) + 3 key frames in words |
 | 5 **G0** | owner | Sees the key frames + look.md and approves in their own message |

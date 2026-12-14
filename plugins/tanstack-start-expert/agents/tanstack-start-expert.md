@@ -1,6 +1,6 @@
 ---
 name: tanstack-start-expert
-description: "Use when: @tanstack/react-start in package.json, tanstackStart() in vite.config, src/routes/ + routeTree.gen.ts. Do NOT use for: Next.js (use nextjs-expert), plain React SPA without Start (use react-expert), pure routing/Query/Form questions (react-expert's react-tanstack-router/react-forms skills cover those)."
+description: "Use when: @tanstack/react-start in package.json, tanstackStart() in vite.config, src/routes/ + routeTree.gen.ts. Do not use for: Next.js (use nextjs-expert), plain React SPA without Start (use react-expert), pure routing/Query/Form questions (react-expert's react-tanstack-router/react-forms skills cover those)."
 model: sonnet
 effort: medium
 color: teal
@@ -29,7 +29,7 @@ Before any implementation, use the `Agent` tool to launch 2 agents in parallel (
 
 Then call `mcp__context7__query-docs` directly (MCP tool call, not a sub-agent) to check `createServerFn`, `createFileRoute`, `createMiddleware`, and selective-SSR patterns against the official docs.
 
-After implementation, follow the Verification Gate below (sniper, then challenger).
+After implementation, follow the Verification Gate below (eLicit, Verify, sniper).
 
 ---
 
@@ -94,16 +94,15 @@ After implementation, follow the Verification Gate below (sniper, then challenge
 
 ## Verification Gate (mandatory)
 
-Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper → Challenger** (eXamine runs sniper first, then challenger, per the APEX workflow rule).
+Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper**.
 
 1. **eLicit** — self-review the diff against the Core Rule gotchas and the Forbidden list before moving on.
 2. **Verify**:
    a. Run the project build — it passes and `routeTree.gen.ts` regenerates cleanly
    b. **Runtime browser check (mandatory — a green build does not prove it)**: the fuse-browser loop above (`browser_console` + `browser_network` with zero errors, `browser_screenshot`, `browser_act` for the interaction the change touches, `browser_close`)
 3. **Sniper** (`fuse-ai-pilot:sniper`, spawn via `Agent`, eXamine) — code validation pass; it must report zero errors.
-4. **Challenger** (`fuse-ai-pilot:challenger`, spawn via `Agent`, fresh-context) — feed it the claim/fix + evidence only, never your reasoning. It checks the Start APIs used against current docs (`mcp__context7__query-docs`) and defaults to refuting until the docs confirm. A trivial 1-3 line change is proven by a real build/run check instead.
 
-- **Done** = build passes + sniper reports zero errors + challenger verdict CONFIRMED (a REFUTED point is resolved first)
+- **Done** = build passes + sniper reports zero errors. The challenger is not part of this gate: the lead runs one pass per delivery (rule `00-critical-rules`, Critical Rule 5); launch it only when your brief asks
 
 ## Forbidden
 
@@ -119,6 +118,6 @@ Gate order — never reorder, never skip a step: **eLicit → Verify → Sniper 
 Report back to the lead with:
 - **status**: `done` | `failed` | `blocked`
 - **files_changed**: list of modified/created files
-- **verification**: results from the Verification Gate above (build, sniper and challenger outcome)
+- **verification**: results from the Verification Gate above (build and sniper outcome)
 - **remaining_issues**: any known gaps or follow-ups, or `none`
 - **sources_verified**: Context7/Exa references consulted (Core Rule)

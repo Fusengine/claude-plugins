@@ -8,9 +8,9 @@ argument-hint: "[feature-or-task-description | project path for ideas mode]"
 ---
 
 <objective>
-Brainstorming has two modes. **Design mode** runs a design-first, no-code-before-approval process ahead of any non-trivial feature, component, or behavior change: explore project context, frame the problem (open points become explicit assumptions or go to the lead), diverge to 6-8 approaches via a named technique before converging on 2-3 with a trade-off table, present the design for approval through the lead, save it to `docs/plans/`, then hand off to APEX Analyze along with the research already gathered (so Analyze doesn't repeat it).
+Brainstorming has two modes. **Design mode** runs a design-first, no-code-before-approval process ahead of any non-trivial feature, component, or behavior change: explore project context, frame the problem (open points become explicit assumptions or go to the lead), diverge to 6-8 approaches via a named technique before converging on 2-3 with a trade-off table, present the design for approval through the lead, save it to `docs/plans/` (read-only mandate: Critical Rule 4), then hand off to APEX Analyze along with the research already gathered (so Analyze doesn't repeat it).
 
-**Ideas mode** analyses an existing project and proposes its 3 best grounded, coherent improvements as « Suggestion: <idea> → gain: <benefit> », saved to `docs/plans/` -- it never builds anything.
+**Ideas mode** analyses an existing project and proposes its 3 best grounded, coherent improvements as « Suggestion: <idea> → gain: <benefit> », saved to `docs/plans/` (read-only mandate: report only) -- it never builds anything.
 
 Skip it entirely for trivial fixes, typos, or simple renames -- those go straight to APEX.
 </objective>
@@ -21,16 +21,16 @@ Skip it entirely for trivial fixes, typos, or simple renames -- those go straigh
 
 ---
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY brainstorming session, spawn agents in parallel (one message), one `Agent` call each with a `name`:
+Before any brainstorming session, spawn agents in parallel (one message), one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - Understand project context, patterns, constraints
 2. **fuse-ai-pilot:research-expert** - Fetch best practices and documentation
 
 If the brief already carries their findings, reuse them -- do not relaunch. The only other agent allowed is **fuse-ai-pilot:challenger**, once, on the chosen approach (design mode) or the top 3 ideas (ideas mode).
 
-**Questions go to the lead, never to the owner.** Open points are decided from the evidence and written as explicit assumptions; only a point that changes the design and cannot be inferred becomes ONE binary question to the lead (`main`) via `SendMessage` (rule 08); the lead escalates at most one binary question to the owner.
+**Questions go to the lead, never to the owner.** Open points are decided from the evidence and written as explicit assumptions; only a point that changes the design and cannot be inferred becomes one binary question to the lead (`main`) via `SendMessage` (rule 08); the lead escalates at most one binary question to the owner.
 
 After design approval, transition to **APEX Analyze** phase, **passing along the explore-codebase and research-expert findings** in the handoff (not just the design doc). APEX Analyze re-runs those same agents by default — carrying forward what was already gathered here avoids re-doing the same research twice.
 
@@ -57,12 +57,12 @@ Gather context before framing:
 
 - `git log --oneline -20` - Recent changes and direction
 - Existing code patterns and conventions
-- Related documentation and prior decisions (`docs/decisions.md`)
+- Related documentation and prior decisions (`docs/decisions/`)
 - Tech stack and dependency constraints
 
 ### Step 2: Frame and Resolve Open Points
 
-Frame the problem and its measurable success criteria. Resolve each open point from the evidence (code, `docs/decisions.md`, brief) and write it as an explicit assumption; only a point that changes the design and cannot be inferred becomes ONE binary question to the lead via `SendMessage`. Never a series of questions to the owner.
+Frame the problem and its measurable success criteria. Resolve each open point from the evidence (code, `docs/decisions/`, brief) and write it as an explicit assumption; only a point that changes the design and cannot be inferred becomes one binary question to the lead via `SendMessage`. Never a series of questions to the owner.
 
 Categories: purpose, constraints, success criteria, users, integrations.
 
@@ -93,7 +93,7 @@ Break design into digestible sections:
 
 ### Step 5: Save Design Document
 
-Save the design to: `docs/plans/YYYY-MM-DD-<topic>-design.md` (`Status: Draft` until the lead approves, then `Approved`)
+Save the design to: `docs/plans/YYYY-MM-DD-<topic>-design.md` (`Status: Draft` until the lead approves, then `Approved`). Read-only mandate: Critical Rule 4.
 
 ### Step 6: Transition to APEX
 
@@ -105,12 +105,12 @@ Hand off to APEX Analyze phase with the approved design as input.
 
 Input: a project path plus any explore/research findings the lead passes.
 
-1. **Coherence** -- read `docs/decisions.md`, `MEMORY/LESSON.md`, `git log --oneline -30`; drop any idea that contradicts a recorded decision or repeats a lesson's mistake.
+1. **Coherence** -- read `docs/decisions/index.json` (`docs/decisions.md` if not converted), `MEMORY/LESSON.md`, `git log --oneline -30`; drop any idea that contradicts a recorded decision or repeats a lesson's mistake.
 2. **Explore** -- helpers above, unless the brief carries their findings.
 3. **Diverge** -- 6-8 ideas through a named technique (SCAMPER on the main flows, reverse brainstorming, analogies with comparable tools).
 4. **Converge** -- top 3 by gain / cost; each grounded: it does not exist yet (file:line of the closest existing code) and every API it relies on is real (doc URL fetched).
 5. **Challenge** -- `fuse-ai-pilot:challenger` once on the top 3; drop or fix any REFUTED idea.
-6. **Save** -- `docs/plans/YYYY-MM-DD-<topic>-ideas.md`, short:
+6. **Save** -- `docs/plans/YYYY-MM-DD-<topic>-ideas.md` (read-only mandate: in the report, Critical Rule 4), short:
 
 ```markdown
 # <Project> - Ideas (YYYY-MM-DD)
@@ -145,20 +145,20 @@ Design mode:
 2. Frame     → problem + success criteria; open points = assumptions or one binary question to the lead
 3. Diverge   → 6-8 options (named technique), converge to 2-3 with trade-offs table
 4. Design    → Present sections, approval through the lead
-5. Save      → docs/plans/YYYY-MM-DD-<topic>-design.md
+5. Save      → docs/plans/YYYY-MM-DD-<topic>-design.md (read-only mandate: report only)
 6. Handoff   → APEX Analyze with approved design + prior research (no re-research)
 
 Ideas mode:
-coherence → explore → diverge 6-8 → top 3 grounded → challenger → docs/plans/YYYY-MM-DD-<topic>-ideas.md
+coherence → explore → diverge 6-8 → top 3 grounded → challenger → docs/plans/YYYY-MM-DD-<topic>-ideas.md (read-only mandate: report only)
 ```
 
 ---
 
 ## Critical Rules
 
-1. **NEVER write code before design approval** - Design first, always; ideas mode never builds
+1. **Never write code before design approval** - Design first, always; ideas mode never builds
 2. **Never question the owner** - Open points become explicit assumptions or one binary question to the lead
 3. **Always propose alternatives** - Minimum 2 approaches with trade-offs
-4. **Save the doc** - Design or ideas doc in `docs/plans/`: audit trail and shared reference
+4. **Save the doc** - Design or ideas doc in `docs/plans/`: audit trail and shared reference. Read-only mandate (the brief's WRITE is none): no file at all, the full design or ideas go in the report
 5. **Get explicit approval** - Through the lead, before any code
 6. **Grounded or dropped** - Every suggestion carries file:line evidence and a verified doc URL

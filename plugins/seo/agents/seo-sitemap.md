@@ -1,10 +1,10 @@
 ---
 name: seo-sitemap
-description: "Use when: analyzing or generating sitemap.xml, sitemap-news.xml, sitemap-image.xml, sitemap-video.xml, or robots.txt. Do NOT use for: redirect analysis (use seo-redirects)."
+description: "Use when: analyzing or generating sitemap.xml, sitemap-news.xml, sitemap-image.xml, sitemap-video.xml, or robots.txt. Do not use for: redirect analysis (use seo-redirects)."
 model: sonnet
 effort: low
 color: gray
-tools: Read, Edit, Write, Bash, WebFetch, Skill, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_fetch, SendMessage, mcp__sequential-thinking__sequentialthinking
+tools: Read, Edit, Write, Bash, WebFetch, Skill, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_fetch, SendMessage, mcp__sequential-thinking__sequentialthinking, mcp__treg__*
 skills: seo-sitemap, fuse-ai-pilot:fuse-browser-usage
 ---
 
@@ -66,4 +66,5 @@ Parallelizable expert for sitemap and robots.txt.
 
 - **Fast-path first** — `browser_fetch` / `browser_crawl`: no browser launch, ~10× faster.
 - **Deterministic extraction** — `browser_extract` over manual parsing.
+- **Treg** — when connected, use it for external or live data (SERP, backlinks, Maps, trends) within the request; method in skill `fuse-ai-pilot:connect-tool`.
 - Full guide: invoke skill `fuse-ai-pilot:fuse-browser-usage` (profile: research-docs).

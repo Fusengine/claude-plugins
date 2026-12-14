@@ -1,0 +1,1 @@
+- **2026-11-10** — Plugin `fuse-devops` ships without a `hooks/hooks.json` (owner asked « hooks pourquoi un hook pour devops »; measured: `core-guards` already runs the same harness command on every Write/Edit, a per-plugin copy only adds one more harness launch).

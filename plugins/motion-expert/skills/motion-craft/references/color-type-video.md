@@ -23,10 +23,10 @@ The dials (VALUE_CONTRAST, TYPE_SCALE, HOLD) and their values are locked per fil
 |------|------|-----|
 | **Ink** | Near-black (or near-white on a dark film) — all body type | Maximum value contrast |
 | **Paper** | The opposite end of the value range — the ground | Contrast is the richness |
-| **Accent** | ONE hue, used as a **full-bleed field** (the whole ground flips to it) or on the one focus word | A field flip is a beat; a sprinkled accent is noise |
+| **Accent** | One hue, used as a **full-bleed field** (the whole ground flips to it) or on the one focus word | A field flip is a beat; a sprinkled accent is noise |
 | **No neutral mid-tones** | No fill with OKLCH L 30-85 and chroma < 0.03 (grey panels, tints, greyed text) | Mid-tones flatten the frame; >5 % of a frame is a hard-fail ([anti-slop-video.md](anti-slop-video.md)) |
 
-Status colors (red/green) only when they ARE the message — otherwise they act as a second accent. If the product UI in a screenshot shows other colors, crop tighter rather than recoloring — recoloring invents UI.
+Status colors (red/green) only when they are the message — otherwise they act as a second accent. If the product UI in a screenshot shows other colors, crop tighter rather than recoloring — recoloring invents UI.
 
 ---
 

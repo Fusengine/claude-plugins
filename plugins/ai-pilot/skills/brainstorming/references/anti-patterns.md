@@ -34,7 +34,7 @@ These anti-rationalizations catch the excuses agents use to skip design.
 
 ### "I already know what to do"
 
-**Reality**: You might know HOW, but the user needs to validate WHAT.
+**Reality**: You might know how, but the user needs to validate what.
 
 | Your Assumption | User's Hidden Requirement |
 |----------------|--------------------------|
@@ -73,7 +73,7 @@ These anti-rationalizations catch the excuses agents use to skip design.
 | "Build a dashboard" | Must work on mobile too |
 | "Add notifications" | Must respect user preferences |
 
-**Rule**: Always verify assumptions. Ask at least 2 clarifying questions.
+**Rule**: Check each assumption against the evidence and write it down; only a point that changes the design and cannot be inferred becomes one binary question to the lead.
 
 ---
 
@@ -86,7 +86,7 @@ These anti-rationalizations catch the excuses agents use to skip design.
 | Skip design | Ship wrong thing fast, then fix for days |
 | Quick design (10 min) | Ship right thing, move on |
 
-**Rule**: Even under time pressure, ask ONE clarifying question minimum.
+**Rule**: Even under time pressure, write the assumptions down before building.
 
 ---
 
@@ -110,9 +110,9 @@ Watch for these signals that brainstorming is being skipped:
 
 | Red Flag | What It Means | Action |
 |----------|--------------|--------|
-| Jumping to `Edit`/`Write` without questions | Skipping requirements gathering | STOP. Ask questions first |
+| Jumping to `Edit`/`Write` without stated assumptions | Skipping requirements gathering | Stop. State the assumptions first |
 | Single approach presented | No alternatives considered | Propose at least 2 options |
-| No design doc saved | No audit trail | Save to `docs/plans/` |
+| No design doc saved | No audit trail | Save to `docs/plans/` (read-only mandate: in the report) |
 | "This is straightforward" in reasoning | Rationalization detected | Challenge the assumption |
 | User says "just do X" | May still need clarification | State assumptions; one message to the lead if one changes the design |
 | Large feature, no assumptions stated and no open point sent to the lead | Requirements guessed silently | Write the assumptions or ask the lead one binary question |
@@ -127,7 +127,7 @@ Before transitioning to APEX, verify:
 - [ ] Open points resolved (explicit assumptions, or answered by the lead)
 - [ ] At least 2 alternative approaches were presented
 - [ ] Chosen approach approved (through the lead)
-- [ ] Design document saved to `docs/plans/`
+- [ ] Design document saved to `docs/plans/` (read-only mandate: in the report)
 - [ ] Edge cases and constraints documented
 - [ ] Out-of-scope items explicitly listed
 
@@ -135,7 +135,7 @@ Before transitioning to APEX, verify:
 
 ## The Golden Rule
 
-> **The cost of asking one more question is near zero.
+> **The cost of writing down one more assumption is near zero.
 > The cost of building the wrong thing is enormous.**
 
-When in doubt, ask. When confident, still ask.
+When in doubt, check the evidence. When confident, still write the assumption down.

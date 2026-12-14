@@ -1,7 +1,7 @@
 # Artifact Contract
 
 The eLicit verdict always travels in the agent REPORT (Step 5 report: mode,
-techniques applied with verdict + evidence, corrections, challenge verdict).
+techniques applied with verdict + evidence, corrections).
 When it must survive the session (long mandate, several agents, a later pass
 expected), Step 5 also writes `docs/verify/elicit-<branch-slug>.json`: a list
 of `{technique_id, verdict, correction_applied, evidence}` per technique

@@ -243,7 +243,7 @@ interface FormFieldProps {
  * FormField Component
  *
  * Demonstrates pattern 5: form.Field subscribes to one field only.
- * Only re-renders when THIS field's state changes.
+ * Only re-renders when this field's state changes.
  * Other form fields changing won't trigger this component's re-render.
  *
  * @param form - TanStack Form instance
@@ -359,7 +359,7 @@ function PhoneField({ form }: { form: ProfileForm }) {
  * Form metadata display
  *
  * Uses pattern 2: Multiple values from store via custom hook.
- * Only re-renders when isPhoneVisible OR savedAt changes.
+ * Only re-renders when isPhoneVisible or savedAt changes.
  */
 function FormMetadata() {
   /**
@@ -681,7 +681,7 @@ const isPhoneVisible = useFormStore((state) => state.isPhoneVisible);
 ```typescript
 /**
  * useShallow (Zustand 5) compares the returned object shallowly:
- * no re-render if BOTH values are unchanged. Without it, a selector that
+ * no re-render if both values are unchanged. Without it, a selector that
  * returns a new object makes the component loop or re-render every time.
  */
 const { isPhoneVisible, savedAt } = useFormStore(
@@ -779,7 +779,7 @@ function FormField({ form, name, label }) {
     <form.Field
       name={name}
       children={(field) => (
-        // This component only re-renders when THIS field changes
+        // This component only re-renders when this field changes
         <input
           value={field.state.value}
           onChange={(e) => field.handleChange(e.target.value)}

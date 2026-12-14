@@ -17,7 +17,7 @@ User: "Add user authentication"
 
 Claude:
 1. Detects: Next.js project → nextjs-expert
-2. Launches: explore-codebase + research-expert (parallel)
+2. Launches: explore-codebase + research-expert + the domain expert (parallel)
 3. Plans: Implementation steps
 4. Codes: With nextjs-expert
 5. Validates: sniper checks

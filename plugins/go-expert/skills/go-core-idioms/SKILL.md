@@ -30,7 +30,7 @@ Before any implementation, launch two agents in parallel, one `Agent` call each 
 
 Then call `mcp__context7__query-docs` directly (an MCP tool call, not an agent) to confirm stdlib signatures (errors, log/slog).
 
-After implementation, follow the Verification Gate of the `go-expert` agent: `go vet`, `golangci-lint run` and `go test -race` first, then **fuse-ai-pilot:sniper**, then the challenger.
+After implementation, follow the Verification Gate of the `go-expert` agent: `go vet`, `golangci-lint run` and `go test -race` first, then **fuse-ai-pilot:sniper**.
 
 ---
 

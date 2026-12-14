@@ -15,7 +15,7 @@ related: color-system.md, typography.md
 
 - Monochrome or stark contrast (black/white + neon accent)
 - Heavy typography (900 weight, uppercase)
-- Sharp edges, NO rounded corners
+- Sharp edges, no rounded corners
 - Grid-based rigid layouts
 - Raw, exposed structure
 

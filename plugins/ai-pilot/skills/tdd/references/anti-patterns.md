@@ -4,7 +4,7 @@ Common mistakes, rationalizations, and red flags that break the TDD cycle.
 
 ---
 
-## Common Rationalizations (ALL INVALID)
+## Common Rationalizations (all invalid)
 
 Every excuse below has been used to skip writing tests first. None hold up.
 
@@ -24,15 +24,15 @@ Every excuse below has been used to skip writing tests first. None hold up.
 
 ## Red Flags (Restart Immediately)
 
-If any of these occur, STOP and return to the RED phase:
+If any of these occur, stop and return to the RED phase:
 
 | Red Flag | Problem | Action |
 |----------|---------|--------|
 | Writing code before tests | Violates the Iron Law | Delete code, write test first |
 | Test passes on first run | Test is wrong or behavior exists | Investigate, fix or remove test |
-| "I'll test later" | Tests written after code prove nothing | Stop, write the test NOW |
+| "I'll test later" | Tests written after code prove nothing | Stop, write the test now |
 | Cannot explain why test failed | You don't understand the behavior | Read the error, understand it |
-| Multiple tests written at once | Losing focus on ONE behavior | Keep only the first, delete rest |
+| Multiple tests written at once | Losing focus on one behavior | Keep only the first, delete rest |
 | Modifying tests to match code | Tests should drive code, not follow it | Revert test, fix the code instead |
 | Skipping VERIFY steps | Cannot confirm the cycle is working | Run tests before proceeding |
 
@@ -76,10 +76,10 @@ Test-After: Code -> Test -> Pass (immediately) -> False confidence
 
 When you realize TDD discipline has been broken:
 
-1. **STOP** writing production code immediately
-2. **IDENTIFY** what untested behavior was just written
-3. **DELETE** the untested production code
-4. **WRITE** a failing test for that behavior
-5. **VERIFY** the test fails (it must, since you deleted the code)
-6. **RE-IMPLEMENT** following GREEN phase rules
-7. **CONTINUE** the normal RED-GREEN-REFACTOR cycle
+1. **Stop** writing production code immediately
+2. **Identify** what untested behavior was just written
+3. **Delete** the untested production code
+4. **Write** a failing test for that behavior
+5. **Verify** the test fails (it must, since you deleted the code)
+6. **Re-implement** following GREEN phase rules
+7. **Continue** the normal RED-GREEN-REFACTOR cycle

@@ -1,7 +1,7 @@
 ---
 name: 08-check-test
 description: Run and verify all Next.js tests pass
-prev_step: references/nextjs/07-add-test.md
+prev_step: references/nextjs/06-fix-issue.md
 next_step: references/nextjs/09-create-pr.md
 ---
 
@@ -240,7 +240,7 @@ Quality:
 
 ## Task Phase (harness-managed)
 
-Phase: `check-test`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `check-test`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 

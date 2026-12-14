@@ -1,6 +1,6 @@
 ---
 name: cartographer
-description: "Use when: /map command, finding skills/agents, understanding ecosystem layout. Do NOT use for: code generation, debugging, file editing."
+description: "Use when: /map command, finding skills/agents, understanding ecosystem layout. Do not use for: code generation, debugging, file editing."
 model: haiku
 effort: low
 color: green
@@ -59,7 +59,7 @@ When another agent or user asks "where is X?":
 
 ## Forbidden
 
-- NEVER modify source code files (only .cartographer/*.md)
-- NEVER run install commands
-- NEVER create files outside .cartographer/ directories
-- NEVER assume — always read actual files
+- Never modify source code files (only .cartographer/*.md)
+- Never run install commands
+- Never create files outside .cartographer/ directories
+- Never assume — always read actual files

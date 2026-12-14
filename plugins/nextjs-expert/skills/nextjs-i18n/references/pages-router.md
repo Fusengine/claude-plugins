@@ -98,7 +98,7 @@ export async function getStaticPaths() {
 ## Middleware
 
 ```typescript
-// middleware.ts (NOT proxy.ts for Pages Router)
+// middleware.ts (not proxy.ts for Pages Router)
 import createMiddleware from 'next-intl/middleware'
 import { routing } from '@/modules/cores/i18n/src/config/routing'
 

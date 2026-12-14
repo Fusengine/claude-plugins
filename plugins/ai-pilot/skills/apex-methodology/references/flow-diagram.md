@@ -15,13 +15,13 @@ description: ASCII flow diagram of the full APEX workflow, start to finish
                       │
                       ▼
               ┌───────────────┐
-              │ 00.5-brain-   │ ← brainstorming skill (NEW)
-              │ storm         │   questions → design → approval
+              │ 00.5-brain-   │ ← brainstorming skill (new)
+              │ storm         │   assumptions → alternatives → design doc
               └───────┬───────┘
                       │
                       ▼
               ┌───────────────┐
-              │ 01-analyze    │ ← explore + research
+              │ 01-analyze    │ ← explore + research + domain expert
               └───────┬───────┘
                       │
                       ▼
@@ -41,7 +41,7 @@ description: ASCII flow diagram of the full APEX workflow, start to finish
                       │
                       ▼
               ┌───────────────┐
-              │ 03.7-verify   │ ← verification skill (NEW)
+              │ 03.7-verify   │ ← verification skill (new)
               └───────┬───────┘   functional resolution check
                       │
                       ▼

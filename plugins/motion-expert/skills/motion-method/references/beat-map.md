@@ -30,7 +30,7 @@ write any code", "render one frame per beat before the full render").
 |--------|---------|------|
 | `t_in` / `t_out` | Beat start / end (s) | Contiguous; 0.25-1 s on the grid; only the last (CTA) beat runs longer, for its final still |
 | `beat` | What the viewer learns | One clause, traceable to the brief's state chain |
-| `gesture` | The ONE primary gesture | From the vocabulary (`travel`, `stagger`, `slam`, `scale`, `split`, `push`, `wipe`, `grow`, `morph`, `assemble`, `flip`, `click`, `drag`, …); never twice in a row; never a fade |
+| `gesture` | The one primary gesture | From the vocabulary (`travel`, `stagger`, `slam`, `scale`, `split`, `push`, `wipe`, `grow`, `morph`, `assemble`, `flip`, `click`, `drag`, …); never twice in a row; never a fade |
 | `g_dur` | How long the primary runs | ≤ the beat |
 | `details` | Secondary gestures (`draw@0.25+0.25`) | Smaller than the primary: rules, underlines, counters, motion paths |
 | `words` | New on-screen words | `words × HOLD` ≤ the beat (HOLD ≥ 0.25 s/word); long copy → more beats |
@@ -90,7 +90,7 @@ the draft. The three key frames of G0 (open, mid, CTA) are among them.
 | Order | hook (0-3 s, the pain in the prospect's words, landing word by word) → pain → solution → CTA ([ad-genre.md](ad-genre.md)) |
 | Grid | Every `t_in` / `t_out` on a beat or half-beat (120 BPM → 0.5 / 0.25 s) |
 | Beats | Tighten toward the end |
-| CTA | ONE CTA, built over its last 2-4 beats (the actor becomes it), then a still ≤ 1.2 s, inside the safe zone |
+| CTA | One CTA, built over its last 2-4 beats (the actor becomes it), then a still ≤ 1.2 s, inside the safe zone |
 | Brand | Never before the pain beat |
 
 ---

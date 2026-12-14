@@ -38,7 +38,7 @@ Query examples:
 [ ] Compatible with existing typography
 [ ] Fits spacing patterns
 [ ] Has appropriate animation level
-[ ] NOT generic AI slop (no purple gradients)
+[ ] Not generic AI slop (no purple gradients)
 ```
 
 ---
@@ -69,7 +69,7 @@ Query: "[component]-demo" or "example-[component]"
 
 ## Anti-AI Slop Filter
 
-### REJECT if contains
+### Reject if contains
 
 ```text
 - Inter, Roboto, Arial fonts
@@ -80,7 +80,7 @@ Query: "[component]-demo" or "example-[component]"
 - Missing hover states
 ```
 
-### ACCEPT if shows
+### Accept if shows
 
 ```text
 - Distinctive typography

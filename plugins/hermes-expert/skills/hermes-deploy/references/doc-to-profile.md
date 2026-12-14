@@ -23,7 +23,7 @@ the fact "a credential exists for X" is kept, and its `.env` NAME is chosen.
 ### Reading exported pages
 
 In card or page exports (Notion, web pages, PDFs made from slides) a line of
-agent or person names often comes BEFORE the heading it belongs to (a badge
+agent or person names often comes before the heading it belongs to (a badge
 printed above its title), so reading top-down attaches it to the previous
 section. Before assigning a role, or reporting a "duplicate role" or an
 "unassigned agent":
@@ -116,7 +116,7 @@ plugin). Read it as if it were the owner's document:
 | Team table: managers, domain, "employees do", "manager keeps", pilot/later/no | one `managers[]` entry per row; `keeps` from "manager keeps"; `employees.enabled: true` only for "Pilot" rows; "Later"/"No" → `false` |
 | "up to six temporary employees", "effort medium", "one level only" | `max_concurrent_children: 6`, `employees.reasoning_effort: medium`, `max_spawn_depth: 1` |
 | Rhythm table (07:30 daily, 17:30 daily, Monday 07:30, start of month) | `morning_brief: "30 7 * * *"`, `evening_review: "30 17 * * *"`, `weekly_review: "30 7 * * 1"`, `monthly_dashboard: "0 8 1 * *"` |
-| Mail triage "every 2 hours, three mailboxes", one source ignored on purpose | `mail_triage: "every 2h"`, three `mailboxes[]`, `ignore_senders` - addresses are NOT in the example → owner question |
+| Mail triage "every 2 hours, three mailboxes", one source ignored on purpose | `mail_triage: "every 2h"`, three `mailboxes[]`, `ignore_senders` - addresses are not in the example → owner question |
 | Voice "a tested backup voice", incident to a manager | `voice.primary_tts`, `voice.fallback_tts`, `voice.incident_to` - provider names from the live `tts.*` or owner question |
 | "Nothing leaves without an explicit go", the supplier-quote incident | `irreversible_actions` incl. `send_email`; `outbound.send_mechanism` = the existing send mechanism found by discovery |
 | "Notifications to a decisions channel and a daily conversation reset" | `channels.decisions_channel` (target id from live platform config or owner question), `daily_reset.method` |

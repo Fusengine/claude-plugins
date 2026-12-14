@@ -12,14 +12,14 @@ next_step: references/02-features-plan.md
 ## When to Use
 
 - After creating feature branch
-- Before writing ANY code
+- Before writing any code
 - When unfamiliar with affected areas
 
 ---
 
-## Dual-Agent Analysis
+## Three-Agent Analysis
 
-### Launch in Parallel (ONE message)
+### Launch in Parallel (one message)
 
 ```text
 Agent 1: explore-codebase
@@ -31,6 +31,9 @@ Agent 2: research-expert
 → Verify official documentation
 → Confirm API methods/patterns
 → Check framework best practices
+
+Agent 3: the domain expert (rule `01-project-detection`)
+→ Check the area to change against the stack's patterns
 ```
 
 ---
@@ -162,6 +165,7 @@ Agent 2: research-expert
 ```text
 □ explore-codebase completed
 □ research-expert completed
+□ domain expert completed
 □ Existing patterns documented
 □ APIs verified with docs
 □ Change locations identified
@@ -172,7 +176,7 @@ Agent 2: research-expert
 
 ## Task Phase (harness-managed)
 
-Phase: `analyze-code`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `analyze-code`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 

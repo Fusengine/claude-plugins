@@ -1,11 +1,13 @@
 ---
 name: 07-add-test
 description: Write tests using Swift Testing and XCTest frameworks
-prev_step: references/swift/06-fix-issue.md
-next_step: references/swift/08-check-test.md
+prev_step: references/swift/02-features-plan.md
+next_step: references/swift/03-execution.md
 ---
 
 # Swift Testing Patterns
+
+First step of Execute: the failing test before the code (RED).
 
 ## Swift Testing Framework (iOS 18+)
 
@@ -95,9 +97,9 @@ Tests/
 
 ## Task Phase (harness-managed)
 
-Phase: `add-test`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `add-test`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ## Next Phase
 
-→ Proceed to `08-check-test.md`
+→ Proceed to `03-execution.md` (write the code that passes, GREEN)
 ```

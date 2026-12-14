@@ -46,9 +46,9 @@ security audit (fuse-security:security-expert).
 
 # DevOps Kubernetes
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY manifest or cluster change, spawn in parallel, one `Agent` call each with a `name`:
+Before any manifest or cluster change, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find existing manifests, overlays, charts, the target namespace layout
 2. **fuse-ai-pilot:research-expert** - verify the API fields for the cluster's minor at kubernetes.io / gateway-api.sigs.k8s.io

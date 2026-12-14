@@ -1,0 +1,1 @@
+- **2026-11-09** — Codex rules hooks use `additionalContextLimit: 0`: the full rules corpus is re-injected on every message, on purpose (owner: « il sait que la reinjection ce fait a chaque fois », « Oui, passe à 0 »).

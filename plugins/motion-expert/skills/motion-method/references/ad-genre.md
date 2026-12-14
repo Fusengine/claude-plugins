@@ -25,7 +25,7 @@ A premium ad is watched because of value contrast, type as a large object, compo
 | **Hook** | 0-3 s | The prospect's pain **in their words** (a phrase lifted from a review, ticket, comment), set huge | novoads (first 3 s; "the problem in their words"), klaivo |
 | **Pain** | ~3-7 s | Make it their problem: the daily cost, specific, one idea per beat | klaivo (hook · pain · solution · CTA) |
 | **Solution** | ~7-10 s | The product doing the job — real UI, brand appears here at the earliest | klaivo |
-| **CTA** | last 3-4 s | ONE action, on screen longest: built over its last beats (the actor becomes it, the name slams, the URL staggers), then a still ≤ 1.2 s, inside the safe zone | framenotion (CTA on screen longer than other lines); klaivo reports 3-5 s; density rule: owner, 2026-10-11 |
+| **CTA** | last 3-4 s | One action, on screen longest: built over its last beats (the actor becomes it, the name slams, the URL staggers), then a still ≤ 1.2 s, inside the safe zone | framenotion (CTA on screen longer than other lines); klaivo reports 3-5 s; density rule: owner, 2026-10-11 |
 
 **Brand never before the pain.** Meta and Google advise showing the brand early; what fails is a logo card that says nothing about the viewer's problem (novoads). This plugin resolves it one way: pain first, brand from the solution beat on.
 
@@ -39,11 +39,11 @@ state but never a still longer than 1.2 s.
 | Rule | Value | Source |
 |------|-------|--------|
 | Words per hero beat | **2-6** | novoads ("most strong overlays use two to six words"); framenotion (3-6-word chunks) |
-| Ideas per beat | ONE | klaivo, framenotion |
+| Ideas per beat | One | klaivo, framenotion |
 | Hold per word | ≥ the HOLD dial in `look.md` (floor 0.25 s/word) | framenotion tests 0.3-0.5 s/word |
 | Hero word | One per beat, set as a large object; accent on it or as the field | `motion-craft` → color-type-video |
 | Sound-off | Mute the draft: text + picture carry the whole message | novoads ("write the muted version first"), framenotion |
-| Message / CTA | ONE each | klaivo |
+| Message / CTA | One each | klaivo |
 
 ---
 
@@ -108,7 +108,7 @@ Hard-fails and their detection: `motion-review` → hard-fails.md. Bans: `motion
 | Demo pacing reused for an ad | New beat map on the tempo grid |
 | Logo intro "for brand recall" | Brand from the solution beat |
 | Marketing copy as the hook | The prospect's own words |
-| Feature list | ONE message; other features = other ads |
+| Feature list | One message; other features = other ads |
 | Agent self-locks the ad brief | Owner confirms message, then G0 |
 
 ---

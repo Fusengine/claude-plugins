@@ -80,7 +80,7 @@ curl -vI https://app.example.com 2>&1 | grep -E 'SSL|subject|expire|issuer|HTTP/
 | Command | Effect |
 |---------|--------|
 | `certbot revoke --cert-name X` (or `--cert-path`) | Revokes at the CA; add the same `--staging`/`--server` flag used at issuance; use only on key compromise; clients holding it get errors |
-| `certbot delete --cert-name X` | Irreversible; deletes lineage files; does NOT revoke; services referencing `live/X` break on next reload |
+| `certbot delete --cert-name X` | Irreversible; deletes lineage files; does not revoke; services referencing `live/X` break on next reload |
 | Deleting `acme.json` / account key | Loses issued certs and the ACME account; re-issue counts against rate limits |
 
 Propose with ACTION / EFFECT / PROOF; issue and deploy the replacement before revoking.

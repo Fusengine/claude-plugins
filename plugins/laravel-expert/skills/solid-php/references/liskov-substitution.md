@@ -137,7 +137,7 @@ interface HasProfileInterface
 public array $bindings = [
     Contracts\CacheInterface::class => Services\RedisCacheService::class,
 ];
-// Then ALL cache consumers must work unchanged
+// Then all cache consumers must work unchanged
 ```
 
 ---

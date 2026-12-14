@@ -29,7 +29,7 @@ All source-file types (component, hook, service, store, other) use `FUSE_SOLID_M
 
 ---
 
-## How to Split? - MODULAR PATHS
+## How to Split? - Modular Paths
 
 When file approaches limit, split using this structure:
 

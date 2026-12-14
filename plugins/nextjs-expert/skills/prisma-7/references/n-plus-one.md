@@ -11,12 +11,12 @@ keywords: [n-plus-one, query, performance, relations, include]
 ### Classic N+1 Anti-Pattern
 
 ```typescript
-// lib/examples/n-plus-one-antipattern.ts - NEVER DO THIS!
+// lib/examples/n-plus-one-antipattern.ts - never do this!
 
 /**
  * @deprecated This demonstrates an N+1 problem antipattern
  * @description Fetches 1 user + N posts queries = O(N) complexity
- * @returns Promise<User[]> Users with posts (INEFFICIENT)
+ * @returns Promise<User[]> Users with posts (inefficient)
  */
 export async function getNPlusOneAntipattern(): Promise<any[]> {
   // ❌ BAD: Fetches user once, then post per user

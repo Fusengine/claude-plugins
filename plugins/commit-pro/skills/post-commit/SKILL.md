@@ -5,7 +5,7 @@ allowed-tools: Bash, Read, Edit
 ---
 
 <objective>
-Runs universal post-commit actions after any non-wip/amend/undo code commit. Detects repo type: if `.claude-plugin/marketplace.json` exists, follows the Marketplace Path (bump each modified plugin's version, bump the suite version, recompute every README shields.io badge from the filesystem, check documentation parity for newly-added plugins); otherwise follows the Standard Path (CHANGELOG only). Updates `CHANGELOG.md` with a new entry and commits the bump as a commit separate from the code change. The git tag itself is NOT created here — it is created POST-MERGE by the `commit` command's Step 8 (or locally in LOCAL/DEGRADED mode when no remote/`gh` is available).
+Runs universal post-commit actions after any non-wip/amend/undo code commit. Detects repo type: if `.claude-plugin/marketplace.json` exists, follows the Marketplace Path (bump each modified plugin's version, bump the suite version, recompute every README shields.io badge from the filesystem, check documentation parity for newly-added plugins); otherwise follows the Standard Path (CHANGELOG only). Updates `CHANGELOG.md` with a new entry and commits the bump as a commit separate from the code change. The git tag itself is not created here — it is created post-merge by the `commit` command's Step 8 (or locally in LOCAL/DEGRADED mode when no remote/`gh` is available).
 </objective>
 
 # Post-Commit Skill
@@ -51,7 +51,7 @@ else
 fi
 ```
 
-- `bump: skipped` → STOP, report that line. A branch already bumped with nothing new since (a CI-fix or review round that only re-pushes) never stacks a second bump.
+- `bump: skipped` → stop, report that line. A branch already bumped with nothing new since (a CI-fix or review round that only re-pushes) never stacks a second bump.
 - `bump: due` → continue. If the branch was already bumped, only what changed after that bump is bumped again (plugin B added after plugin A's bump is never merged unbumped).
 - `PR_BASE`: the commit agent sets it to the branch the PR targets (`develop` in Git Flow) — `origin/HEAD` is the default branch, too far back for a PR into `develop`: other features' bump commits would land in the range.
 - Steps 1, M1 read the range `${since:+"$since.."}HEAD ${base:+"^$base"}` (the `^"$base"` drops commits merged in from the base branch; plain `HEAD` in a single-commit repo); M3.5 diffs from `$base`. Never `HEAD~1` outside the fallback above. New shell → re-run this block.
@@ -72,8 +72,8 @@ Save these subjects for the CHANGELOG entry: one line per subject, each under it
 
 Check if `.claude-plugin/marketplace.json` exists in the repo root.
 
-- **EXISTS** → Follow **Marketplace Path** (Steps M1–M5)
-- **DOES NOT EXIST** → Follow **Standard Path** (Steps S1–S2)
+- **Exists** → Follow **Marketplace Path** (Steps M1–M5)
+- **Does not exist** → Follow **Standard Path** (Steps S1–S2)
 
 ## Standard Path (any repo without marketplace.json)
 
@@ -97,7 +97,7 @@ EOF
 )"
 ```
 
-STOP. Output summary. **No tag here** — it is created POST-MERGE by the `commit` command's Step 8 (or locally-only in LOCAL/DEGRADED mode when no remote/`gh` is available — see the Step 7 decision tree in `commands/commit.md`). Load `references/tag-timing.md` for the full post-merge rationale and the standalone-use exception.
+Stop. Output summary. **No tag here** — it is created post-merge by the `commit` command's Step 8 (or locally-only in LOCAL/DEGRADED mode when no remote/`gh` is available — see the Step 7 decision tree in `commands/commit.md`). Load `references/tag-timing.md` for the full post-merge rationale and the standalone-use exception.
 
 ## Marketplace Path (repo with .claude-plugin/marketplace.json)
 
@@ -117,7 +117,7 @@ For each modified plugin: read `plugins/{name}/.claude-plugin/plugin.json`, incr
 
 Read `metadata.version` from `.claude-plugin/marketplace.json`, increment PATCH (`X.Y.Z` → `X.Y.(Z+1)`), write it back.
 
-Then recompute EVERY shields.io badge in `README.md` from the filesystem — never hand-maintain counts (they drift). Load `references/badge-recompute.md` for the exact count commands and `sed` replacements (version/plugins/agents/skills tokens).
+Then recompute every shields.io badge in `README.md` from the filesystem — never hand-maintain counts (they drift). Load `references/badge-recompute.md` for the exact count commands and `sed` replacements (version/plugins/agents/skills tokens).
 
 ### Step M3.5: Documentation Parity
 
@@ -144,13 +144,13 @@ EOF
 )"
 ```
 
-This MUST be a separate commit from the code changes. Never combine. **No tag here** — same post-merge rationale as Step S2. Load `references/tag-timing.md` for details.
+This must be a separate commit from the code changes. Never combine. **No tag here** — same post-merge rationale as Step S2. Load `references/tag-timing.md` for details.
 
 ## Version Bump Rules
 
-- ALL commit types trigger **PATCH** bump only
+- All commit types trigger **PATCH** bump only
 - MINOR/MAJOR bumps are **manual user decisions**, never automatic
-- The bump commit is always SEPARATE from code changes
+- The bump commit is always separate from code changes
 
 ## CHANGELOG Type Mapping
 

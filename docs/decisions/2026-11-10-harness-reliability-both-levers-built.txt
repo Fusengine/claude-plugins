@@ -1,0 +1,1 @@
+- **2026-11-10** — Harness reliability: both levers are built — fewer wrongful stop-gate triggers AND recovery of a sub-agent's real report on the parent side when its last message is a hook reply (the gate keeps blocking) (owner, on the harness session's two-lever proposal: « on améliore la fiabilité »).

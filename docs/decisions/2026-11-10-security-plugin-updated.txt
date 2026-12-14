@@ -1,0 +1,1 @@
+- **2026-11-10** — The security plugin (`plugins/security-expert`: agent `security-expert` and its skills) is updated; the harness is not touched (owner: « on met a jours l'agent et ces skill? on ne touche pas au harness »). Consequence: the harness `scan` CLI stays as it is, so the skills must describe its real limits instead of fixing them.

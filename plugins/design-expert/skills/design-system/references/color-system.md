@@ -9,7 +9,7 @@ related: typography.md, theme-presets.md
 
 # Color System
 
-## COLOR PSYCHOLOGY (Source: UI+UX Guide 2.0)
+## Color Psychology (Source: UI+UX Guide 2.0)
 
 | Color | Emotions | Use Cases |
 |-------|----------|-----------|
@@ -21,16 +21,16 @@ related: typography.md, theme-presets.md
 | **Pink** | Femininity, romance, gentleness | Cosmetics, fashion, Airbnb |
 | **Purple** | Luxury, power, uniqueness | Premium products, Twitch, Yahoo |
 
-## FORBIDDEN
+## Forbidden
 
 - Purple gradients (from-purple-* to-pink-*)
 - Indigo/blue defaults
 - Random hex codes without system
 - Timid, evenly-distributed palettes
-- Hard-coded hex values (NEVER)
+- Hard-coded hex values (never)
 - Default Recharts colors
 
-## CSS VARIABLES (MANDATORY - OKLCH)
+## CSS Variables (mandatory - OKLCH)
 
 ```css
 :root {
@@ -81,7 +81,7 @@ related: typography.md, theme-presets.md
 }
 ```
 
-## INSPIRATION SOURCES
+## Inspiration Sources
 
 ### IDE Themes
 
@@ -96,7 +96,7 @@ related: typography.md, theme-presets.md
 - Brutalism (monochrome + neon accent)
 - Swiss Design (clean, geometric)
 
-## PALETTE EXAMPLES (OKLCH)
+## Palette Examples (OKLCH)
 
 ### Cyberpunk
 
@@ -125,7 +125,7 @@ related: typography.md, theme-presets.md
 --color-charcoal: oklch(35% 0.02 240);
 ```
 
-## TAILWIND V4 USAGE
+## Tailwind v4 Usage
 
 ```css
 /* index.css - Map CSS vars to Tailwind */
@@ -160,7 +160,7 @@ related: typography.md, theme-presets.md
 <Cell fill="var(--color-chart-2)" />
 ```
 
-## PALETTE CREATION WORKFLOW (7 Steps)
+## Palette Creation Workflow (7 Steps)
 
 ### Step 1: Choose Primary Color
 Based on color psychology and brand values.
@@ -191,7 +191,7 @@ Set Saturation to 20 (cold) or 0 (neutral), Lightness from 10% to 100%.
 10% → Primary/Accent (CTAs, buttons)
 ```
 
-## COLOR WHEEL STRATEGIES
+## Color Wheel Strategies
 
 | Strategy | Description | Use Case |
 |----------|-------------|----------|
@@ -201,7 +201,7 @@ Set Saturation to 20 (cold) or 0 (neutral), Lightness from 10% to 100%.
 | **Triadic** | Equilateral triangle | Balanced, playful |
 | **Split-Complementary** | One + two adjacent opposites | Reliable harmony |
 
-## KEY TERMINOLOGY
+## Key Terminology
 
 - **Hue**: The color itself (red, blue, green)
 - **Saturation**: From pure color to gray (0-100%)

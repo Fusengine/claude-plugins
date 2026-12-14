@@ -7,12 +7,12 @@ next_step: steps/step-01-analyze-code.md
 
 # Step 0: Initialize Elicitation
 
-## MANDATORY EXECUTION RULES:
+## Mandatory execution rules:
 
-- 🔴 NEVER skip this step
-- ✅ ALWAYS detect execution mode first
-- ✅ ALWAYS load expert context from Execute phase
-- 🔍 FOCUS on understanding what was coded
+- 🔴 Never skip this step
+- ✅ Always detect execution mode first
+- ✅ Always load expert context from Execute phase
+- 🔍 Focus on understanding what was coded
 
 ---
 
@@ -32,7 +32,7 @@ next_step: steps/step-01-analyze-code.md
 
 ---
 
-## YOUR TASK:
+## Your task:
 
 ### 1. Detect Execution Mode
 

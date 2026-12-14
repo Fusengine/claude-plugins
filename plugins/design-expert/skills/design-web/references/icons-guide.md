@@ -9,7 +9,7 @@ related: buttons-guide.md, ui-visual-design.md
 
 # Icon Design Guide
 
-## ICON TYPES
+## Icon Types
 
 | Type | Purpose | Example |
 |------|---------|---------|
@@ -18,7 +18,7 @@ related: buttons-guide.md, ui-visual-design.md
 | **Decorative** | Visual embellishment | Illustrations |
 | **Favicon** | Browser tab identification | Site logo 16x16/32x32 |
 
-## ICON SIMPLICITY (CRITICAL)
+## Icon Simplicity (critical)
 
 ```
 ✅ Simple icons = Universal recognition
@@ -30,9 +30,9 @@ related: buttons-guide.md, ui-visual-design.md
 - Profile, Menu, Close, Back
 - These are universal - keep them standard!
 
-## SCALABILITY REQUIREMENTS
+## Scalability Requirements
 
-Icons MUST remain readable at ALL sizes:
+Icons must remain readable at all sizes:
 
 | Size | Use Case |
 |------|----------|
@@ -50,11 +50,11 @@ Icons MUST remain readable at ALL sizes:
 <Icon className="h-8 w-8" />  // 32px
 ```
 
-**RULE**: If icon is unreadable at 16px, it's too complex.
+**Rule**: If icon is unreadable at 16px, it's too complex.
 
-## LINE WIDTH CONSISTENCY
+## Line Width Consistency
 
-All icons in a project MUST have same stroke width:
+All icons in a project must have same stroke width:
 
 ```tsx
 // ✅ Consistent - All icons from same pack
@@ -83,9 +83,9 @@ All icons in a project MUST have same stroke width:
 </div>
 ```
 
-## CORNER ROUNDNESS CONSISTENCY
+## Corner Roundness Consistency
 
-Pick ONE style and maintain throughout:
+Pick one style and maintain throughout:
 
 | Style | Appearance | Vibe |
 |-------|------------|------|
@@ -102,7 +102,7 @@ Pick ONE style and maintain throughout:
 <Lucide.Settings />
 ```
 
-## ICON LIBRARIES (RECOMMENDED)
+## Icon Libraries (recommended)
 
 ### Lucide React (Default for shadcn)
 ```tsx
@@ -124,7 +124,7 @@ import { IconHome } from '@tabler/icons-react';
 <IconHome size={24} stroke={1.5} />
 ```
 
-## FILLED vs OUTLINE
+## Filled vs Outline
 
 | State | Style |
 |-------|-------|
@@ -141,7 +141,7 @@ import { IconHome } from '@tabler/icons-react';
 </nav>
 ```
 
-## ICON BUTTON PATTERNS
+## Icon Button Patterns
 
 ### With Label
 ```tsx
@@ -159,7 +159,7 @@ import { IconHome } from '@tabler/icons-react';
 </Button>
 ```
 
-## COLOR USAGE
+## Color Usage
 
 ### Inherit Parent Color (Recommended)
 ```tsx
@@ -176,7 +176,7 @@ import { IconHome } from '@tabler/icons-react';
 <Info className="text-primary" />
 ```
 
-## FAVICON REQUIREMENTS
+## Favicon Requirements
 
 | Size | Use Case |
 |------|----------|
@@ -190,7 +190,7 @@ import { IconHome } from '@tabler/icons-react';
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 ```
 
-## FORBIDDEN PATTERNS
+## Forbidden Patterns
 
 - Mixing icon libraries in same project
 - Inconsistent stroke widths
@@ -199,7 +199,7 @@ import { IconHome } from '@tabler/icons-react';
 - Icon-only buttons without labels/aria
 - Using emojis as icons (use real icons)
 
-## ACCESSIBILITY CHECKLIST
+## Accessibility Checklist
 
 - [ ] Interactive icons have labels
 - [ ] Icon buttons have aria-label

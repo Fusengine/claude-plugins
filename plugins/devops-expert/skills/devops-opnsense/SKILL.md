@@ -48,9 +48,9 @@ Covers day-to-day and risky operations on an OPNsense firewall: network objects,
 
 # DevOps OPNsense
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY change, spawn in parallel, one `Agent` call each with a `name`:
+Before any change, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find existing OPNsense IaC (Terraform/OpenTofu, Ansible), exported `config.xml` and runbooks
 2. **fuse-ai-pilot:research-expert** - verify menu paths, API endpoints and plugin names against docs.opnsense.org for the installed release
@@ -81,7 +81,7 @@ See the frontmatter `versions` map and the "Sources" of each reference. Communit
 2. **Out-of-band access before any change** to interfaces, rules on the management path, restores, upgrades or HA actions
 3. **Backup before change**: download `config.xml`, snapshot (ZFS) or VM snapshot; keep copies off-box and encrypted
 4. **Read-only first**: GUI views, `GET` API calls, `pfctl -s ...`; never `pfctl -d` or a state flush on a remote box without the format
-5. **One change at a time**, verified from a NEW session before the next
+5. **One change at a time**, verified from a new session before the next
 6. **Never invent a menu path, endpoint, command or flag**: unknown = "not verified" (every reference ends with that list)
 7. **Secrets stay out of output and Git**: API key/secret and WireGuard keys only through environment variables or a secret store (`devops-secrets`)
 8. **HA**: change the master, sync to the backup; a backup node never holds sync settings
@@ -92,7 +92,7 @@ See the frontmatter `versions` map and the "Sources" of each reference. Communit
 
 | Topic | Reference | When to Consult |
 |-------|-----------|-----------------|
-| **Safe changes** | [safe-opnsense-changes.md](references/safe-opnsense-changes.md) | Before ANY change that can cut access or lose state |
+| **Safe changes** | [safe-opnsense-changes.md](references/safe-opnsense-changes.md) | Before any change that can cut access or lose state |
 | **Upgrades** | [upgrade-rollback.md](references/upgrade-rollback.md) | Release line, minor/major upgrades, snapshots, rollback |
 | **Rules and NAT** | [firewall-nat-interfaces.md](references/firewall-nat-interfaces.md) | Interfaces, rule order, aliases, NAT modes |
 | **DNS/DHCP** | [dns-dhcp.md](references/dns-dhcp.md) | Unbound, Dnsmasq, Kea, relay |

@@ -31,7 +31,7 @@ related: ["vs-typeorm", "vs-sequelize", "mongodb"]
 ```prisma
 // Module: prisma/schema.prisma
 // Purpose: MongoDB schema definition (SOLID: SRP - schema only)
-// Prisma 6.19: MongoDB is NOT supported in any Prisma 7.x release (through 7.10),
+// Prisma 6.19: MongoDB is not supported in any Prisma 7.x release (through 7.10),
 // so this comparison uses the v6 `prisma-client-js` setup (url in schema, @prisma/client)
 datasource db {
   provider = "mongodb"
@@ -127,7 +127,7 @@ interface UserWithPosts extends IUser {
 
 /**
  * Find user by email with posts
- * Type safety NOT guaranteed - manual casting needed
+ * Type safety not guaranteed - manual casting needed
  */
 async function findUserWithPosts(
   email: string

@@ -1,6 +1,6 @@
 # Roadmap
 
-Outcomes only. Reasons and owner decisions: `docs/decisions.md`. Shipped versions: `CHANGELOG.md`.
+Outcomes only. Reasons and owner decisions: `docs/decisions/` (history before the switch: `docs/decisions.md`). Shipped versions: `CHANGELOG.md`.
 
 ## Done
 
@@ -14,18 +14,21 @@ Release 1, refreshed skills:
 - Four check scripts in `scripts/check/`: skills, packages, snippets, private data.
 - Personal information replaced by fictional examples in the published files.
 
-## In progress
-
 Release 2, common rules and tools:
 
 - Common rules: one challenger pass per delivery, self-verification, residue cleanup.
+- Commit protections: no commit on a protected branch, no merge with a failed check.
 - Reusable project scripts and the `connect-tool` skill.
 - Treg offered in the installer's MCP server list.
-- `/watch` repaired, contradicting hook texts fixed (both in the harness).
-- Decisions journal as a JSON index, with one text file per decision.
+- Decisions journal as a JSON index, with one text file per decision, and a check for it.
 - Emphasis capitals removed from agents and skills.
-- Coherence review of the template, rules, skills, agents and hook texts.
+- Coherence review of the template, rules, skills, agents and hook texts, and its fixes.
 - Repetitions removed from the CLAUDE.md template.
+- Digital marketing plugin (`fuse-marketing`): one agent and 15 skills for Meta, TikTok, YouTube, LinkedIn and Google Ads, accounts connected through Treg, acting on the user's request by default.
+- Treg available to the other agents that need external data.
+(PRD: release-2-finish)
+
+## In progress
 
 Separate work:
 
@@ -33,7 +36,7 @@ Separate work:
 
 ## Next
 
-- Release 3: digital marketing plugin, and Treg available to the other agents.
+- On hold, in the harness: `/watch` repair and the contradicting hook texts.
 - Release 4:
   - Blind skill evaluation (no skill, old, new) with a broken-reference check.
   - Learning from the owner's corrections, one rule with its reason.

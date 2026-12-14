@@ -127,7 +127,7 @@ function AnimatedComponent() {
 
 ---
 
-## CHECKLIST: WCAG 2.2 AA
+## Checklist: WCAG 2.2 AA
 
 - [ ] 4.5:1 contrast for text
 - [ ] 3:1 contrast for UI components

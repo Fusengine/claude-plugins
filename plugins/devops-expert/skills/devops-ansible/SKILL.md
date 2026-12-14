@@ -60,9 +60,9 @@ Molecule) and execution environments. Does not cover Terraform/OpenTofu
 
 # DevOps Ansible
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
-Before ANY playbook, role or inventory change, spawn in parallel, one `Agent` call each with a `name`:
+Before any playbook, role or inventory change, spawn in parallel, one `Agent` call each with a `name`:
 
 1. **fuse-ai-pilot:explore-codebase** - find `ansible.cfg`, `inventories/`, `roles/`, `collections/requirements.yml`, `group_vars/`, vault files
 2. **fuse-ai-pilot:research-expert** - verify module options for the installed collection versions at docs.ansible.com
@@ -123,7 +123,7 @@ infra-ansible/
 | **Inventory and variables** | [inventory-variables.md](references/inventory-variables.md) | Static/dynamic inventory, precedence, groups |
 | **Playbooks, roles, collections** | [playbooks-roles-collections.md](references/playbooks-roles-collections.md) | Layout, FQCN, galaxy, requirements.yml, Jinja2 |
 | **Idempotency and errors** | [idempotency-handlers-errors.md](references/idempotency-handlers-errors.md) | changed_when, handlers, block/rescue/always, tags |
-| **Safe execution** | [safe-run-protocol.md](references/safe-run-protocol.md) | ANY run against real hosts, become, reboot, state: absent |
+| **Safe execution** | [safe-run-protocol.md](references/safe-run-protocol.md) | Any run against real hosts, become, reboot, state: absent |
 | **Vault and secrets** | [vault-secrets.md](references/vault-secrets.md) | Encrypting values, vault ids, no_log |
 | **Performance** | [performance-tuning.md](references/performance-tuning.md) | forks, pipelining, fact caching, strategies |
 | **Testing** | [testing-lint-molecule.md](references/testing-lint-molecule.md) | ansible-lint profiles, Molecule, ansible-test |

@@ -25,7 +25,7 @@ modules/[feature]/
 ├── api/                    # API routes
 ├── components/             # UI components
 └── src/
-    ├── interfaces/         # Types and contracts ONLY
+    ├── interfaces/         # Types and contracts only
     ├── services/           # Business logic
     ├── queries/            # Prisma queries, TanStack Query definitions
     ├── hooks/              # Other React hooks

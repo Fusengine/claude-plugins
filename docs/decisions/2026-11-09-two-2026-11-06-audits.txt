@@ -1,0 +1,1 @@
+- **2026-11-09** — The two 2026-11-06 audits (hooks, lead corrections) are AUDITED first, read-only, no fix: hooks A1–A8 by the fuse-harness session, rules F1–F10 + 2.8 in this repo; fixes only after the owner reads both reports (owner: « j'ai dit auditer », « Oui, audite »).

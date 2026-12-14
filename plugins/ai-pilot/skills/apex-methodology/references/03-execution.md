@@ -1,7 +1,7 @@
 ---
 name: 03-execution
 description: Implement code following plan (APEX Phase E)
-prev_step: references/02-features-plan.md
+prev_step: references/07-add-test.md
 next_step: references/03.5-elicit.md
 ---
 
@@ -22,11 +22,12 @@ next_step: references/03.5-elicit.md
 ### Strict Sequence
 
 ```text
-1. Interfaces/Types/Protocols FIRST
-2. Constants/Config
-3. Utilities/Helpers
-4. Main implementation
-5. Integration points
+1. Interfaces/Types/Protocols first
+2. Tests first (RED): `07-add-test.md`
+3. Constants/Config
+4. Utilities/Helpers
+5. Main implementation
+6. Integration points
 ```
 
 ### Why This Order?
@@ -42,11 +43,11 @@ next_step: references/03.5-elicit.md
 
 ## Code Quality Rules
 
-### File Size (ABSOLUTE)
+### File Size (absolute)
 
 ```text
 🚨 Approaching `FUSE_SOLID_MAX_LINES` → Split by responsibility immediately
-❌ NEVER exceed `FUSE_SOLID_MAX_LINES` (the hook blocks it)
+❌ Never exceed `FUSE_SOLID_MAX_LINES` (the hook blocks it)
 📊 One responsibility per file; set no cap of your own
 ```
 
@@ -54,7 +55,7 @@ next_step: references/03.5-elicit.md
 
 ```text
 If approaching `FUSE_SOLID_MAX_LINES`:
-1. STOP writing
+1. Stop writing
 2. Identify logical boundaries
 3. Extract to new file
 4. Import and continue
@@ -156,7 +157,7 @@ After each task:
 If you encounter:
 
 1. Unexpected complexity
-   → STOP, reassess, update plan
+   → Stop, reassess, update plan
 
 2. Missing dependency
    → Add to plan, implement first
@@ -204,10 +205,10 @@ If you encounter:
 
 ## Task Phase (harness-managed)
 
-Phase: `execution`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `execution`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
 ## Next Phase
 
-→ Proceed to `04-validation.md`
+→ Proceed to `03.5-elicit.md`

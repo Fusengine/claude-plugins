@@ -118,6 +118,6 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
 
 - Keep each factory within `FUSE_SOLID_MAX_LINES` and focused on one construction responsibility
 - Location: `modules/[feature]/src/factories/`; `modules/cores/factories/` only when it imports nothing from a feature module
-- Export factory function AND return type
+- Export factory function and return type
 - JSDoc for all exports
 - Use for dependency injection

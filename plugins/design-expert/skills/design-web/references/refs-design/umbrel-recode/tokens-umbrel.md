@@ -22,7 +22,7 @@ the numbers.
 ### P1 — Almost no drop shadows. Descending gradients.
 
 The relief comes from a **very short vertical gradient, light at the top,
-dark at the bottom**, applied to both the background AND the hairline. A button, a card,
+dark at the bottom**, applied to both the background and the hairline. A button, a card,
 a pill: same recipe.
 
 ```css
@@ -66,7 +66,7 @@ element, no pseudo-element.
 It's this lighter-at-the-top hairline that simulates a raking
 light — where a `box-shadow` would have weighed down the page.
 
-### P3 — Block backgrounds are radials anchored AT THE TOP
+### P3 — Block backgrounds are radials anchored at the top
 
 Never a flat fill, never a vertical linear. Always
 `radial-gradient(… at 50% 0)` or `at 52.4614% 0`: a saturated start at
@@ -440,7 +440,7 @@ screenshot 438 × 230, radius 20, at top: 320px / left: 30px
 Two decisions make the entire card, and neither is
 intuitive:
 
-1. **The icon is anchored to `top: 0` of the WRAPPER, not of the card.**
+1. **The icon is anchored to `top: 0` of the wrapper, not of the card.**
    Since the card starts 32px lower, the icon overlaps its top
    edge: it floats half outside. It's this overflow that gives
    the depth — without it, the card is a plain rectangle.
@@ -474,7 +474,7 @@ bands 40, hero 130 at the top, product band 700 tall minimum.
 
 ### 5.4 Spec grids
 
-**A skeleton mistake not to repeat**: these grids are NOT a
+**A skeleton mistake not to repeat**: these grids are not a
 full-width band under the duo section. Each one is **nested inside
 its column** — the hardware grid under Umbrel Home, the
 software grid under umbrelOS — and is 605px wide inside a 720px
@@ -496,7 +496,7 @@ children of different content sizes come out exactly the same width —
 `flex: 1` alone isn't enough, the content's intrinsic basis otherwise
 enters the calculation.
 
-And each tile **IS** a render: its two-tone title (first
+And each tile **is** a render: its two-tone title (first
 line white, second grayed) is baked into the image. Nothing should
 be overlaid on it.
 

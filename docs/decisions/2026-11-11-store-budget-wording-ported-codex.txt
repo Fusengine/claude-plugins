@@ -1,0 +1,1 @@
+- **2026-11-11** — The store-budget wording is ported to the Codex and Kimi plugin repos (owner: « Oui, Codex et Kimi »), wording only, WIP commit, no release asked. Cursor is not concerned: `cursor-plugins` carries no store-cap text.

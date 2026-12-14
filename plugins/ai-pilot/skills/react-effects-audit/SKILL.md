@@ -21,7 +21,7 @@ Scan React codebases to detect unnecessary `useEffect` usage based on official R
 
 ---
 
-## Agent Workflow (MANDATORY)
+## Agent Workflow (mandatory)
 
 ```
 PHASE 1: Scan target files (Glob *.tsx, *.jsx, *.ts, *.js)
@@ -70,7 +70,7 @@ PHASE 4: Generate report with fixes
 | [fix-patterns-advanced.md](references/fix-patterns-advanced.md) | Fix examples #6-9 |
 | [report-format.md](references/report-format.md) | Generating audit report |
 
-### SOLID Cross-References (MANDATORY)
+### SOLID Cross-References (mandatory)
 
 This audit complements existing SOLID skills. Always cross-reference:
 
@@ -116,7 +116,7 @@ This audit complements existing SOLID skills. Always cross-reference:
 
 ## Forbidden Behaviors
 
-- Do NOT auto-fix without showing the finding first
-- Do NOT flag Effects that synchronize with external systems (valid use)
-- Do NOT flag data fetching Effects that have proper cleanup
-- Do NOT ignore context: always Read the file before confirming a finding
+- Do not auto-fix without showing the finding first
+- Do not flag Effects that synchronize with external systems (valid use)
+- Do not flag data fetching Effects that have proper cleanup
+- Do not ignore context: always Read the file before confirming a finding

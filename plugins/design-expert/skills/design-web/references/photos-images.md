@@ -9,13 +9,13 @@ related: ../../design-system/references/gradients-guide.md, ui-visual-design.md
 
 # Photos & Images Guide
 
-## WHERE THE IMAGE COMES FROM (SOURCING)
+## Where the Image Comes From (sourcing)
 
 **A page with zero `<img>` is a defect, not a style.** If the brief mentions
 photographs — "shot by a pro", "our workshop", "the team" — the page must
 contain photographs. Drawn matter (SVG) is never the answer to "we have photos".
 
-### FIRST — does this visual DOCUMENT the client, or ILLUSTRATE?
+### First — does this visual document the client, or illustrate?
 
 Answer this **before** the hierarchy below: it decides whether the bank is open
 to you at all.
@@ -26,8 +26,8 @@ to you at all.
 
 | | Meaning | Allowed sources |
 |---|---|---|
-| **DOCUMENTS** | The image *is* a piece of the client: their portfolio, their finished projects, their team, their premises, their vehicles, their products. | **a** or **c** only. **The bank is NOT a valid source**, however beautiful the photo. |
-| **ILLUSTRATES** | The image claims nothing about the client: atmosphere, material, texture, trade context, a generic subject. | **a**, then **b** — the normal route. |
+| **Documents** | The image *is* a piece of the client: their portfolio, their finished projects, their team, their premises, their vehicles, their products. | **a** or **c** only. **The bank is not a valid source**, however beautiful the photo. |
+| **Illustrates** | The image claims nothing about the client: atmosphere, material, texture, trade context, a generic subject. | **a**, then **b** — the normal route. |
 
 The real failure this prevents: a page headed **"COMPLETED AND PHOTOGRAPHED"**
 sitting above a stock photo of somebody else's building. Technically an image,
@@ -50,7 +50,7 @@ to provide.
 | **c** | **Explicit placeholder** | Either the visual **documents** and no client file exists, or a and b are both impossible. Same format and ratio as the final visual, **visibly marked as a placeholder**, and listed in the delivery report. Never a default for want of searching. |
 | **d** | **Drawn matter (SVG)** | Legitimate on its own merits — but it does **not** replace an available photograph. It adds to one, or stands in only where no photograph exists (diagrams, abstract concepts, empty states). |
 
-**RULE**: Never use low-res Google Images. Never `src` an image you have not
+**Rule**: Never use low-res Google Images. Never `src` an image you have not
 confirmed resolves.
 
 ### Banks — what was actually verified
@@ -58,13 +58,13 @@ confirmed resolves.
 Read on the official pages, july 2026. Anything not listed here was **not**
 verified — do not invent a URL shape, a parameter, or a licence clause.
 
-#### Unsplash — DEFAULT SOURCE, direct URL, no key
+#### Unsplash — default source, direct URL, no key
 
 **This is the normal route.** Search Unsplash with `mcp__fuse-browser__*`, take
 the `images.unsplash.com/…` URL, put it in the `src`. No key, no build step, no
 download. Do this first; fall back to Pexels only if the subject is not there.
 
-⚠️ **First run the DOCUMENTS/ILLUSTRATES test at the top of this section.**
+⚠️ **First run the documents/illustrates test at the top of this section.**
 Unsplash being this easy makes that test *more* important, not less: a beautiful
 Unsplash photo under "our completed projects" is still the exact lie described
 there. Easy access is not permission to misrepresent.
@@ -117,7 +117,7 @@ required. Verified on
 
 Its licence is the most permissive of the two, and it was read in full — but
 unlike Unsplash the direct-URL route has not been sanctioned here, so reach for
-it only when Unsplash does not have the shot. Same DOCUMENTS/ILLUSTRATES test.
+it only when Unsplash does not have the shot. Same documents/illustrates test.
 
 Verified on `pexels.com/license`, `pexels.com/terms-of-service` and
 `pexels.com/api/documentation`:
@@ -174,7 +174,7 @@ the finished visual of a real client.
 Both are **source d**, not a substitute for a photograph. Their terms were not
 re-read for this section — check before shipping a client project.
 
-## RESOLUTION REQUIREMENTS
+## Resolution Requirements
 
 ### Minimum Resolutions
 - **Hero images**: 1920x1080 or higher
@@ -184,6 +184,8 @@ re-read for this section — check before shipping a client project.
 
 ### Responsive Images
 ```tsx
+import Image from 'next/image';
+
 <Image
   src="/hero.jpg"
   width={1920}
@@ -193,10 +195,10 @@ re-read for this section — check before shipping a client project.
 />
 ```
 
-## SINGLE FOCAL POINT (CRITICAL)
+## Single Focal Point (critical)
 
 ### Choose Images That:
-- Have ONE clear subject
+- Have one clear subject
 - Guide user attention naturally
 - Don't require searching the entire image
 
@@ -208,7 +210,7 @@ re-read for this section — check before shipping a client project.
 <Image src="/cluttered-desk.jpg" alt="Various items on desk" />
 ```
 
-## BACKGROUND IMAGES
+## Background Images
 
 ### Problem: Text Readability
 Text on photos varies in readability based on placement.
@@ -217,6 +219,8 @@ Text on photos varies in readability based on placement.
 
 #### 1. Gradient Overlay
 ```tsx
+import Image from 'next/image';
+
 <div className="relative">
   <Image src="/hero.jpg" className="object-cover" fill />
   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -228,6 +232,8 @@ Text on photos varies in readability based on placement.
 
 #### 2. Color Overlay
 ```tsx
+import Image from 'next/image';
+
 <div className="relative">
   <Image src="/hero.jpg" className="object-cover" fill />
   <div className="absolute inset-0 bg-primary/60" />
@@ -239,6 +245,8 @@ Text on photos varies in readability based on placement.
 
 #### 3. Scrim/Vignette
 ```tsx
+import Image from 'next/image';
+
 <div className="relative">
   <Image src="/hero.jpg" className="object-cover" fill />
   <div className="absolute inset-0 bg-black/40" />
@@ -250,6 +258,8 @@ Text on photos varies in readability based on placement.
 
 #### 4. Blur Background
 ```tsx
+import Image from 'next/image';
+
 <div className="relative">
   <Image src="/hero.jpg" className="object-cover blur-sm" fill />
   <div className="relative z-10 backdrop-blur-md bg-white/10 p-6 rounded-xl">
@@ -258,7 +268,7 @@ Text on photos varies in readability based on placement.
 </div>
 ```
 
-## VISUAL CONSISTENCY
+## Visual Consistency
 
 ### Apply Unified Treatment
 All images in a section should share:
@@ -267,6 +277,8 @@ All images in a section should share:
 - Same aspect ratio
 
 ```tsx
+import Image from 'next/image';
+
 // Color overlay for consistency
 <div className="grid grid-cols-3 gap-4">
   {images.map(img => (
@@ -278,7 +290,7 @@ All images in a section should share:
 </div>
 ```
 
-## ASPECT RATIOS
+## Aspect Ratios
 
 | Ratio | Use Case | Tailwind |
 |-------|----------|----------|
@@ -289,12 +301,14 @@ All images in a section should share:
 | 21:9 | Cinematic hero | `aspect-[21/9]` |
 
 ```tsx
+import Image from 'next/image';
+
 <div className="aspect-video overflow-hidden rounded-lg">
   <Image src="/video-thumb.jpg" fill className="object-cover" />
 </div>
 ```
 
-## CHOOSING THE PHOTO (POSITIVE CRITERIA)
+## Choosing the Photo (positive criteria)
 
 A list of bans tells you what to reject; it never tells you what to pick — and
 an agent with only bans rationally picks nothing. These are the criteria that
@@ -317,7 +331,7 @@ Search the **thing**, not the feeling: `pottery workshop wheel clay hands`, not
 Before accepting a photo, name its dominant hue and its light. Then check it
 against the page tokens: a cold blue-grey photo in a warm ochre page fights the
 system. Either the photo already agrees, or you unify it deliberately (see
-*VISUAL CONSISTENCY* — one shared overlay, one shared treatment).
+*Visual Consistency* — one shared overlay, one shared treatment).
 → positive face of *"Inconsistent image treatments"*.
 
 ### 3. One large photo beats five thumbnails
@@ -326,11 +340,11 @@ If you have one good image, give it the width and the height it deserves.
 A grid of small crops reads as filler; a single full-bleed frame reads as
 intent. Multiply only when the set itself is the content (a portfolio, a
 product range) — and then all of them share ratio and treatment.
-→ positive face of *"Too busy/cluttered"* and of *SINGLE FOCAL POINT*.
+→ positive face of *"Too busy/cluttered"* and of *Single Focal Point*.
 
 ### 4. The framing must survive the responsive crop you planned
 
-Pick the ratio first (see *ASPECT RATIOS*), then check the subject still reads
+Pick the ratio first (see *Aspect Ratios*), then check the subject still reads
 once `object-cover` crops it — a 21:9 hero on desktop becomes near-square on
 mobile. Leave air around the subject on the axis that will be cut, and set
 `object-position` where the subject actually sits rather than accepting `center`.
@@ -343,7 +357,7 @@ Someone chose that frame for a reason you can state in one sentence. If you
 cannot say what the photo is *of* and why it is here, it is decoration — cut it
 or replace it.
 
-## BAD PHOTOS (AVOID)
+## Bad Photos (avoid)
 
 ### Red Flags
 - Low resolution (pixelated)
@@ -354,6 +368,8 @@ or replace it.
 
 ### Example
 ```tsx
+import Image from 'next/image';
+
 // ❌ Wrong context - Street photo for travel landing
 // Even if technically fine, doesn't match "explore Paris" theme
 
@@ -361,7 +377,7 @@ or replace it.
 <Image src="/eiffel-tower.jpg" alt="Eiffel Tower" />
 ```
 
-## IMAGE EFFECTS
+## Image Effects
 
 ### Rounded Corners
 ```tsx
@@ -383,7 +399,7 @@ or replace it.
 <Image className="ring-4 ring-primary/20 rounded-full" />
 ```
 
-## OPTIMIZATION
+## Optimization
 
 ### Next.js Image
 ```tsx
@@ -407,7 +423,7 @@ import Image from 'next/image';
 - Provide multiple sizes (srcSet)
 - Lazy load below-fold images
 
-## EVERY `<img>` — LOCAL OR REMOTE
+## Every `<img>` — Local or Remote
 
 **These four apply to every image tag you write, whatever the source** — a
 client file served from `/images/`, a bank URL, a placeholder. Nothing here
@@ -417,7 +433,7 @@ depends on the image being remote.
   layout reflows when the image lands. Not optional, local files included.
 - **`alt`**: a real sentence describing what is in the frame — never the file
   name, never the section title. `alt=""` only for genuinely decorative matter.
-  (See *ACCESSIBILITY* for the full checklist.)
+  (See *Accessibility* for the full checklist.)
 - **`loading` / `decoding` by position**: the hero image, above the fold, gets
   `loading="eager" fetchpriority="high"` — lazy-loading it delays LCP.
   Everything below the fold gets `loading="lazy" decoding="async"`.
@@ -426,7 +442,7 @@ depends on the image being remote.
   the text legible against that background alone — never rely on the photo's
   own darkness for contrast.
 
-### What a REMOTE url adds on top
+### What a remote url adds on top
 
 A hotlinked image lives on someone else's CDN. It can be purged, rate-limited,
 or simply slow. That is the accepted trade — the page must degrade, not break.
@@ -450,7 +466,7 @@ Everything above still applies; the fallback background stops mattering
 image (`mcp__fuse-browser__browser_fetch` on the URL, or a screenshot of the
 rendered page). A `src` that 404s is worse than no image at all.
 
-## ILLUSTRATIONS VS PHOTOS
+## Illustrations vs Photos
 
 | Use Photos | Use Illustrations |
 |------------|-------------------|
@@ -460,6 +476,8 @@ rendered page). A `src` that 404s is worse than no image at all.
 | Testimonials | Features explanation |
 
 ```tsx
+import Image from 'next/image';
+
 // Empty state with illustration
 <div className="text-center py-12">
   <Image src="/illustrations/no-data.svg" width={200} height={200} />
@@ -468,14 +486,14 @@ rendered page). A `src` that 404s is worse than no image at all.
 </div>
 ```
 
-## 3D ILLUSTRATIONS (2026 TREND)
+## 3D Illustrations (2026 trend)
 
 Isometric 3D illustrations add modern visual appeal:
 - Use sparingly (hero sections, landing pages)
 - Animate for extra impact
 - Match color palette to design system
 
-## FORBIDDEN PATTERNS
+## Forbidden Patterns
 
 - Low-resolution images
 - Obvious stock photos (forced smiles, pointing)
@@ -484,12 +502,12 @@ Isometric 3D illustrations add modern visual appeal:
 - Missing alt text
 - Non-optimized large files
 - A bank photo placed where the page claims it is the client's own (portfolio,
-  team, premises, vehicles, products) — see the DOCUMENTS/ILLUSTRATES test
+  team, premises, vehicles, products) — see the documents/illustrates test
 - Drawn matter (SVG) substituted for a photograph that was available
 - A page claiming photographs in its copy and containing no `<img>`
 - `<img>` without explicit `width`/`height` on a remote URL
 
-## ACCESSIBILITY
+## Accessibility
 
 - [ ] All images have descriptive alt text
 - [ ] Decorative images have `alt=""`

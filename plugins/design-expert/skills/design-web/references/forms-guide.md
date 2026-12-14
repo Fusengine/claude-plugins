@@ -9,7 +9,7 @@ related: buttons-guide.md, ui-visual-design.md
 
 # Form Design Guide
 
-## FORM ELEMENTS
+## Form Elements
 
 | Element | Purpose |
 |---------|---------|
@@ -20,7 +20,7 @@ related: buttons-guide.md, ui-visual-design.md
 | **Radio** | Single choice from visible options |
 | **Slider** | Numeric range selection |
 
-## INPUT STATES (MANDATORY)
+## Input States (mandatory)
 
 ### 1. Normal (Inactive)
 ```tsx
@@ -49,9 +49,9 @@ related: buttons-guide.md, ui-visual-design.md
 <Input disabled className="opacity-50 cursor-not-allowed" />
 ```
 
-## LAYOUT RULES
+## Layout Rules
 
-### Single Column (MANDATORY)
+### Single Column (mandatory)
 ```tsx
 // ✅ CORRECT - Single column layout
 <form className="space-y-4">
@@ -68,9 +68,9 @@ related: buttons-guide.md, ui-visual-design.md
 </form>
 ```
 
-**WHY**: Multi-column forms disrupt vertical momentum and cause incorrect field grouping.
+**Why**: Multi-column forms disrupt vertical momentum and cause incorrect field grouping.
 
-## QUESTION ORDER
+## Question Order
 
 1. Start with introduction/context
 2. Ask for name (First, Last)
@@ -96,7 +96,7 @@ related: buttons-guide.md, ui-visual-design.md
 </form>
 ```
 
-## SHADOW EFFECTS
+## Shadow Effects
 
 ### Inner Shadow (Conversion Boost)
 ```tsx
@@ -115,7 +115,7 @@ related: buttons-guide.md, ui-visual-design.md
 <Input className="shadow-md border-0" />
 ```
 
-## VALIDATION PATTERNS
+## Validation Patterns
 
 ### Inline Validation (On Blur)
 ```tsx
@@ -140,9 +140,9 @@ const [error, setError] = useState<string | null>(null);
 <p>Email must include @ symbol</p>
 ```
 
-**STAT**: 98% of sites fail at adaptive error messages (Baymard Institute).
+**Stat**: 98% of sites fail at adaptive error messages (Baymard Institute).
 
-## LABEL PLACEMENT
+## Label Placement
 
 ### Above Input (Recommended)
 ```tsx
@@ -165,7 +165,7 @@ const [error, setError] = useState<string | null>(null);
 </div>
 ```
 
-## PLACEHOLDER TEXT
+## Placeholder Text
 
 - **DO**: Use for format hints (e.g., "name@example.com")
 - **DON'T**: Use as label replacement (disappears on focus)
@@ -179,7 +179,7 @@ const [error, setError] = useState<string | null>(null);
 <Input placeholder="Enter your email address" />
 ```
 
-## HELPER TEXT
+## Helper Text
 
 ```tsx
 <div className="space-y-2">
@@ -191,7 +191,7 @@ const [error, setError] = useState<string | null>(null);
 </div>
 ```
 
-## FORM SECTIONS (Long Forms)
+## Form Sections (Long Forms)
 
 ### Divide by Category
 ```tsx
@@ -222,7 +222,7 @@ const [error, setError] = useState<string | null>(null);
 </div>
 ```
 
-## ACCESSIBILITY REQUIREMENTS
+## Accessibility Requirements
 
 - [ ] Labels linked to inputs via `htmlFor`/`id`
 - [ ] Error messages have `aria-describedby`
@@ -231,7 +231,7 @@ const [error, setError] = useState<string | null>(null);
 - [ ] Focus order follows visual order
 - [ ] Keyboard navigation works
 
-## FORBIDDEN PATTERNS
+## Forbidden Patterns
 
 - Multi-column layouts for forms
 - Placeholder as only label

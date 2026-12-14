@@ -167,7 +167,7 @@ ESTABLISHED PATTERNS:
 
 ---
 
-## CHECKLIST: Laws of UX
+## Checklist: Laws of UX
 
 - [ ] Max 5-7 navigation items
 - [ ] Information chunked into groups

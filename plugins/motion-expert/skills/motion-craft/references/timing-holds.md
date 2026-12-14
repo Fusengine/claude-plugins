@@ -15,7 +15,7 @@ Two failures sit on either side of a good beat. Too short: a word leaves before 
 Too long: the frame goes dead and the film reads as a slideshow. The owner's verdict on the
 approved still look — "c'est bien mais ça manque d'animation" — sets the rule:
 
-> **CONTINUOUS PURPOSEFUL MOTION.** At every moment at least one gesture is in progress.
+> **Continuous purposeful motion.** At every moment at least one gesture is in progress.
 > No span longer than **0.75 s** without one. The only near-still moment is the final CTA
 > still, **≤ 1.2 s**. Beats change every **0.5-1 s** on the tempo grid (120 BPM → 0.5 s
 > beats, 0.25 s subdivisions), ≥ **1.5** gesture onsets per second on average. Every word

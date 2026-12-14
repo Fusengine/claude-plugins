@@ -83,11 +83,11 @@ className="font-bold text-[40px]"
 ### Forbidden Patterns
 
 ```tsx
-// ❌ NEVER - AI Slop
+// ❌ Never - AI Slop
 className="border-l-4 border-purple-500"  // border-left indicator
 className="bg-gradient-to-r from-purple-500 to-pink-500"  // purple gradient
 
-// ✅ INSTEAD
+// ✅ Instead
 className="bg-emerald-500/10 rounded-xl"  // with icon
 className="bg-gradient-to-b from-primary/20 to-transparent"
 ```

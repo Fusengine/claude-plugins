@@ -30,7 +30,7 @@ verification (docs.rs/crates.io → Context7 → Exa).
 
 ## Agent Workflow (mandatory)
 
-Before any crate selection, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before any crate selection, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Read existing `Cargo.toml` to match established choices
 2. **fuse-ai-pilot:research-expert** - Confirm the current version, maintenance status and RustSec advisories on crates.io via Context7/Exa

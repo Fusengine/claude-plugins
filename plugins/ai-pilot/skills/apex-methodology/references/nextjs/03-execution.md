@@ -1,7 +1,7 @@
 ---
 name: 03-execution
 description: Implement Next.js features following SOLID principles
-prev_step: references/nextjs/02-features-plan.md
+prev_step: references/nextjs/07-add-test.md
 next_step: references/nextjs/03.5-elicit.md
 ---
 
@@ -237,7 +237,7 @@ export default async function UsersPage() {
 ## Execution Rules
 
 ```text
-MUST:
+Must:
 [ ] Files within `FUSE_SOLID_MAX_LINES`
 [ ] Interfaces in modules/[feature]/src/interfaces/
 [ ] JSDoc on all exports
@@ -245,7 +245,7 @@ MUST:
 [ ] Server Components by default
 [ ] 'use client' only when needed
 
-MUST NOT:
+Must not:
 [ ] Business logic in app/ pages
 [ ] Database calls in components
 [ ] useEffect for data fetching
@@ -270,10 +270,10 @@ MUST NOT:
 
 ## Task Phase (harness-managed)
 
-Phase: `execution`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `execution`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
 ## Next Phase
 
-Proceed to `04-validation.md`
+Proceed to `03.5-elicit.md`

@@ -7,12 +7,12 @@ next_step: steps/step-03-apply-review.md
 
 # Step 2: Select Techniques
 
-## MANDATORY EXECUTION RULES:
+## Mandatory execution rules:
 
-- 🔴 NEVER present more than 5 techniques in manual mode
-- ✅ ALWAYS base selection on Step 1 analysis
-- ✅ ALWAYS respect user's mode choice
-- 🔍 FOCUS on most impactful techniques
+- 🔴 Never present more than 5 techniques in manual mode
+- ✅ Always base selection on Step 1 analysis
+- ✅ Always respect user's mode choice
+- 🔍 Focus on most impactful techniques
 
 ---
 
@@ -30,7 +30,7 @@ next_step: steps/step-03-apply-review.md
 
 ---
 
-## YOUR TASK:
+## Your task:
 
 **Before selecting**: if `docs/elicit-profile.md` exists, apply its
 `Exclude` / `Always Apply` / `Add for Code Type` precedence (see

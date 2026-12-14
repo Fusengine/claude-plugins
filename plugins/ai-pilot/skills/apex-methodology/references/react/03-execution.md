@@ -1,7 +1,7 @@
 ---
 name: 03-execution
 description: Implement React code following SOLID principles
-prev_step: references/react/02-features-plan.md
+prev_step: references/react/07-add-test.md
 next_step: references/react/03.5-elicit.md
 ---
 
@@ -22,22 +22,22 @@ next_step: references/react/03.5-elicit.md
 ### Strict Sequence
 
 ```text
-1. Interfaces/Types FIRST
-2. Hooks (logic)
-3. Components (presentation)
-4. Integration (routes, stores)
-5. Tests
+1. Interfaces/Types first
+2. Tests first (RED)
+3. Hooks (logic)
+4. Components (presentation)
+5. Integration (routes, stores)
 ```
 
 ---
 
 ## Code Quality Rules
 
-### File Size (ABSOLUTE)
+### File Size (absolute)
 
 ```text
 Approaching FUSE_SOLID_MAX_LINES -> Split by responsibility immediately
-NEVER exceed FUSE_SOLID_MAX_LINES (the hook blocks it)
+Never exceed FUSE_SOLID_MAX_LINES (the hook blocks it)
 One responsibility per file; set no cap of your own
 ```
 
@@ -195,10 +195,10 @@ import { useUser } from '../src/queries/useUser'
 
 ## Task Phase (harness-managed)
 
-Phase: `execution`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `execution`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ---
 
 ## Next Phase
 
--> Proceed to `04-validation.md`
+-> Proceed to `03.5-elicit.md`

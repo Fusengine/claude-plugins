@@ -184,6 +184,7 @@ async function main() {
 	const { stage, jobs, sub } = args(process.argv.slice(2));
 	const started = Date.now();
 	console.log(`› stage ${stage}${jobs > 1 ? ` · ${jobs} jobs` : ""}${sub > 1 ? ` · ${sub} subframes` : ""}`);
+	/** @type {{ outputs: Record<string, number>, sha256?: string, gate?: string, problems?: string[] }} */
 	const result = stage === "stills" ? await stills() : stage === "draft" ? await draft(jobs) : await master(jobs, sub);
 	const seconds = +((Date.now() - started) / 1000).toFixed(1);
 	const count = logBudget(BUDGET_LOG, { stage, at: new Date(started).toISOString(), seconds, outputs: result.outputs, sha256: result.sha256 });

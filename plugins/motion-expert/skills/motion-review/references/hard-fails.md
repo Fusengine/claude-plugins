@@ -1,7 +1,7 @@
 ---
 name: hard-fails
 description: Single source of the hard-fail IDs that make a film FAIL whatever the scores — Flat F1-F11 (value contrast, display type, centered, type scale, mid-tone, full bleed, gesture-free span > 0.75 s, under-animated < 1 onset/s), Motion M1-M3 (opacity blend, drift, zoom yo-yo), Decorative effect D1-D9 (with the bounded swap blur, master motion blur, ≤ 3 % overshoot and purposeful 3D — flat or lit — allowances), Legibility L1-L4, Slop X1-X4, Safety/delivery S1-S6 — with thresholds, the pack item that detects each, and a worked example on the rejected flat ad
-when-to-use: Every critic pass, BEFORE scoring; any match forces the FAIL verdict
+when-to-use: Every critic pass, before scoring; any match forces the FAIL verdict
 keywords: hard fail, flat, value contrast, area-weighted, planes, display type, type scale, centered, mid-tone, full bleed, freeze, under-animated, gesture rate, motion density, crossfade, dissolve, opacity reveal, drift, zoom, gradient, blur, glow, shadow, grain, glass, 3D, particles, overshoot, contrast, safe zone, hook, cta, look-alike, placeholder
 priority: high
 related: rubric.md, review-pack.md, symptom-cause.md, verdict-format.md

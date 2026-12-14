@@ -13,7 +13,7 @@ For capturing what a page looks like — responsive breakpoints, light/dark, and
 
 | Need | Tool | Note |
 |------|------|------|
-| Responsive + dark in ONE call | `browser_screenshot { viewports:[...], colorScheme }` | Rule 3 — one call |
+| Responsive + dark in one call | `browser_screenshot { viewports:[...], colorScheme }` | Rule 3 — one call |
 | N URLs shot at once | `browser_shots_batch { urls:[...] }` | Not a per-URL loop |
 | Every page of one site | `browser_site_shots { url }` | Crawl + shoot |
 | Regression vs baseline | `browser_visual_diff { baseline, current }` | Pixel/structural delta |
@@ -48,7 +48,7 @@ browser_visual_diff { baseline: "home-v1.png", current: "http://localhost:4321/"
 - One `browser_screenshot` with a `viewports` array + `colorScheme` beats N single shots. Same for `shots_batch` over looping.
 - `browser_metrics` returns fuse-browser server counters, not Core Web Vitals; when the visual check also needs performance evidence, run Lighthouse (the seo plugin's `scripts/check-cwv.ts`).
 
-## Full design pipeline — do NOT reimplement here
+## Full design pipeline — do not reimplement here
 
 This profile is raw capture only. For identity → research → generate → motion → audit, use the design plugin, which already owns that flow and the deterministic quality gate:
 

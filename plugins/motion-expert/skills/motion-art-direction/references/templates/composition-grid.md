@@ -1,6 +1,6 @@
 ---
 name: composition-grid
-description: Complete composition template for a 1080×1920 scene, the SECOND block of the scene step — 6-col grid tokens (72 px margins, 24 px gutter, 160 px rows), flush-left placement, bleeding word-object, ink/accent planes, a 2D camera on one world canvas whose moves start on a cut and last ≤ 2 beats (no drift, no zoom in-then-out), and a per-frame audit (TYPE_SCALE, largest type px, centered, area-weighted VALUE_CONTRAST, full bleed, mid-tone fills) for stills
+description: Complete composition template for a 1080×1920 scene, the second block of the scene step — 6-col grid tokens (72 px margins, 24 px gutter, 160 px rows), flush-left placement, bleeding word-object, ink/accent planes, a 2D camera on one world canvas whose moves start on a cut and last ≤ 2 beats (no drift, no zoom in-then-out), and a per-frame audit (TYPE_SCALE, largest type px, centered, area-weighted VALUE_CONTRAST, full bleed, mid-tone fills) for stills
 keywords: grid, 6 columns, margins, rows, safe zone, bleed, crop, word-object, plane, band, scale contrast, 2d camera, pan, zoom, log zoom, drift, world, audit, value contrast, full bleed, seek
 ---
 
@@ -190,7 +190,7 @@ sha256 before G1.
 		const maxType = sizes.length ? Math.max(...sizes) : 0;
 		const typeScale = sizes.length ? maxType / Math.min(...sizes) : 0;
 		const centered = texts.filter((el) => {
-			const r = el.getBoundingClientRect(), cs = getComputedStyle(el), ps = getComputedStyle(el.parentElement);
+			const r = el.getBoundingClientRect(), cs = getComputedStyle(el), ps = getComputedStyle(el.parentElement ?? el);
 			const mid = Math.abs((r.left + r.right) / 2 - (frame.left + frame.right) / 2) < 0.02 * frame.width;
 			const offMargin = r.left > frame.left + 72 + 2;
 			return cs.textAlign === "center" || [ps.justifyContent, ps.placeContent, ps.justifyItems].includes("center") || (mid && offMargin);

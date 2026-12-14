@@ -48,7 +48,7 @@ const error = touched && !isValid(value);
 
 ## Adaptive Error Messages (98% of sites fail this)
 
-| Generic (BAD) | Adaptive (GOOD) |
+| Generic (bad) | Adaptive (good) |
 |---------------|-----------------|
 | `Invalid card` | `Your card number is incomplete (need 16 digits)` |
 | `Invalid card` | `Card numbers don't start with 0` |
@@ -147,7 +147,7 @@ const error = touched && !isValid(value);
 
 ---
 
-## CHECKLIST: UX Patterns
+## Checklist: UX Patterns
 
 ### Forms
 - [ ] Inline validation on blur

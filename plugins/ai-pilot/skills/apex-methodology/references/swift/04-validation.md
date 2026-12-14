@@ -9,9 +9,9 @@ next_step: references/swift/05-review.md
 
 ## Gate — Required Proof Artefacts
 
-**Validation does NOT start** without both proofs for the current task, each carried by the agent REPORT or by its optional record under `docs/verify/` (slug from the git branch, per the `verification` skill — never under `.claude/`, which the harness protects):
-- **eLicit** — the Step 5 report (techniques, verdicts, evidence, challenge verdict), or `docs/verify/elicit-<branch-slug>.json`.
-- **Verify** — one evidence item per criterion + the challenge verdict, or `docs/verify/<branch-slug>.md`.
+**Validation does not start** without both proofs for the current task, each carried by the agent REPORT or by its optional record under `docs/verify/` (slug from the git branch, per the `verification` skill — never under `.claude/`, which the harness protects):
+- **eLicit** — the Step 5 report (techniques, verdicts, evidence), or `docs/verify/elicit-<branch-slug>.json`.
+- **Verify** — one evidence item per criterion, or `docs/verify/<branch-slug>.md`.
 
 A claim made in context is not proof — only the reported evidence or the record is:
 
@@ -30,7 +30,7 @@ fi
 if [ -f "docs/verify/${BRANCH_SLUG}.md" ]; then
   echo "✅ Verify record: docs/verify/${BRANCH_SLUG}.md"
 else
-  echo "ℹ️ No docs/verify/${BRANCH_SLUG}.md — the Verify proof must be in the agent REPORT (evidence per criterion + challenge verdict). No such report → go back to the verification skill first."
+  echo "ℹ️ No docs/verify/${BRANCH_SLUG}.md — the Verify proof must be in the agent REPORT (evidence per criterion). No such report → go back to the verification skill first."
 fi
 ```
 
@@ -42,14 +42,12 @@ Only once both proofs are present does this phase proceed.
 included: [Sources, Tests]
 excluded: [Pods, .build, DerivedData]
 
-disabled_rules: [trailing_whitespace, todo]
+# File size is checked by the hook (FUSE_SOLID_MAX_LINES)
+disabled_rules: [trailing_whitespace, todo, file_length]
 opt_in_rules: [empty_count, closure_spacing, modifier_order]
 
 line_length:
   warning: 120
-  error: 150
-file_length:
-  warning: 100
   error: 150
 identifier_name:
   min_length: 2
@@ -106,7 +104,7 @@ swiftlint --strict && swift-format lint --strict Sources/
 
 ## Fix Discipline (Hypothesis-Driven)
 
-**Fix discipline (hypothesis-driven).** One candidate cause documented before any edit → one atomic change → retest immediately. If it still fails, the hypothesis was wrong: the same fix is FORBIDDEN — run a fresh research round (Context7/apple-docs → Exa) for a new hypothesis. Cap: 3 cycles per error; at the 3rd failure STOP and escalate (`status: fail` + root-cause: what was tried, sources, why each failed). Never stack two unverified corrections. Canonical implementation: sniper's Fix Retry Loop.
+**Fix discipline (hypothesis-driven).** One candidate cause documented before any edit → one atomic change → retest immediately. If it still fails, the hypothesis was wrong: the same fix is forbidden — run a fresh research round (fuse-browser fast-path → Context7/apple-docs → Exa, cross-checked) for a new hypothesis. Cap: 3 cycles per error; at the 3rd failure stop and escalate (`status: fail` + root-cause: what was tried, sources, why each failed). Never stack two unverified corrections. Canonical implementation: sniper's Fix Retry Loop.
 
 ## Validation Checklist
 
@@ -120,7 +118,7 @@ swiftlint --strict && swift-format lint --strict Sources/
 
 ## Task Phase (harness-managed)
 
-Phase: `validation`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions.md`.
+Phase: `validation`. `.claude/apex/task.json` is read-only for agents and the lead: the harness maintains it (TaskCreate/TaskUpdate PostToolUse sync) and protects `.claude/apex/`, so never create or write anything there. When task tools are loaded, move the task with `TaskUpdate`; otherwise state the phase in your REPORT and keep tracking in the agents' REPORTs and `docs/decisions/`.
 
 ## Next Phase
 

@@ -40,7 +40,7 @@ so `tsc` flags these before runtime.
 
 ## Hard limits (tsconfig is ignored at runtime)
 
-Node does **not** read `tsconfig.json` when running. So these do NOT apply:
+Node does **not** read `tsconfig.json` when running. So these do not apply:
 
 - `paths` / path aliases → use Node [subpath imports](https://nodejs.org/api/packages.html#subpath-imports) (`#name`) instead
 - `target` downleveling (recent ECMAScript stays as-is)

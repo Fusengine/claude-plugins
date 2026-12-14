@@ -1,6 +1,6 @@
 ---
 name: php-standards
-description: Use when setting up PHP-package autoloading, coding style, or PSR interfaces — PSR-4, PER Coding Style 3.1, composer.json. Do NOT use for syntax or Laravel.
+description: Use when setting up PHP-package autoloading, coding style, or PSR interfaces — PSR-4, PER Coding Style 3.1, composer.json. Do not use for syntax or Laravel.
 versions:
   per-coding-style: "3.1"
   psr-4: "accepted"
@@ -22,7 +22,7 @@ Do not use this skill for language syntax or feature questions — that is php-l
 
 ## Agent Workflow (mandatory)
 
-Before applying a standard, spawn 3 agents in parallel, one `Agent` call each with a `name`:
+Before applying a standard, spawn 2 agents in parallel, one `Agent` call each with a `name`, plus one MCP tool call:
 
 1. **fuse-ai-pilot:explore-codebase** - Detect existing style config (`.php-cs-fixer.php`, `phpcs.xml`), `composer.json` autoload
 2. **fuse-ai-pilot:research-expert** - Verify a PSR's current status on php-fig.org before recommending it

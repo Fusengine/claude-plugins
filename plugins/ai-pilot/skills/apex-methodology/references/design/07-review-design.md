@@ -38,12 +38,12 @@ next_step: references/design/08-sniper-check.md
 ### Anti-AI Slop Check
 
 ```text
-[ ] Typography: NOT Inter/Roboto/Arial
+[ ] Typography: not Inter/Roboto/Arial
 [ ] Colors: NO purple/pink gradients
 [ ] Cards: NO cookie-cutter 3-column grids
 [ ] Indicators: NO border-left colors
-[ ] Backgrounds: NOT flat white/gray
-[ ] Hover: ALL interactive elements have feedback
+[ ] Backgrounds: not flat white/gray
+[ ] Hover: all interactive elements have feedback
 ```
 
 ---

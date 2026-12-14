@@ -1,6 +1,6 @@
 {
   "name": "fuse-shadcn-ui",
-  "version": "1.0.24",
+  "version": "1.0.25",
   "description": "Expert shadcn/ui with Base UI, Radix UI, React Aria and UI SDK detection, component patterns, registries, theming, and migration",
   "author": {
     "name": "Fusengine",

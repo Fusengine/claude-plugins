@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Professional Claude Code plugins with APEX workflow, SOLID principles, and expert development agents for Next.js, Laravel, Swift, Tailwind CSS, and more",
-    "version": "1.40.14"
+    "version": "1.40.15"
   },
   "core": [
     {
@@ -126,7 +126,7 @@
       "name": "fuse-laravel",
       "source": "./plugins/laravel-expert",
       "description": "Expert Laravel 13 + PHP 8.3+ with SOLID principles, first-class PHP Attributes, Laravel AI SDK, JSON:API Resources, native vector search (pgvector), Eloquent, Livewire, queues with routing, and comprehensive documentation",
-      "version": "1.2.17",
+      "version": "1.2.18",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"
@@ -210,7 +210,7 @@
       "name": "fuse-solid",
       "source": "./plugins/solid",
       "description": "SOLID principles enforcement with automatic project detection and validation for all languages",
-      "version": "1.0.25",
+      "version": "1.0.26",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"
@@ -397,7 +397,7 @@
       "name": "fuse-go",
       "source": "./plugins/go-expert",
       "description": "Expert Go 1.27+ — idioms, concurrency, backend services, tooling (golangci-lint v2, govulncheck), with SOLID principles",
-      "version": "1.0.13",
+      "version": "1.0.14",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"

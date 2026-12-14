@@ -67,6 +67,8 @@ treg (`https://treg.to/mcp/`, HTTP) is never preselected: tick it to install it.
 - **treg already configured** (for example a working browser sign-in): running the installer again asks nothing and leaves the existing entry untouched. To add, change or drop the token later, run `claude mcp remove treg`, set or remove `TREG_TOKEN` in `~/.claude/.env`, then run the setup again and select treg.
 - **Load the variable before starting Claude Code**: the header holds the reference `${TREG_TOKEN}`, so `TREG_TOKEN` must be set in the environment Claude Code starts in (open a new shell after setup). If it is not, Claude Code sends the literal text `Bearer ${TREG_TOKEN}`, the connection fails and the browser sign-in is not tried.
 
+The `fuse-marketing` plugin uses treg to reach ad and social accounts. It adds no server by itself: treg comes from this installer list, or the agent adds it in user scope on request. See [marketing](../plugins/marketing.md).
+
 ## API Key Variables
 
 Keys are stored in `~/.claude/.env`:

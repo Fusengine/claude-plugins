@@ -1,6 +1,6 @@
 # Agents
 
-42 specialized agents across all plugins.
+43 specialized agents across all plugins.
 
 ## Core Agents (fuse-ai-pilot)
 
@@ -39,6 +39,7 @@
 | `motion-expert` | fuse-motion | Product motion films and ads: brief, beat map, G0 art direction (sketches, blind tone lock, board, look.md + key frames), HTML scene, mp4/GIF render |
 | `motion-critic` | fuse-motion | Blind motion reviewer (writes only review-pack frames; write sandbox enforced by the harness `motion` scope): frame-based PASS / REVISE / FAIL / UNCERTAIN verdict |
 | `devops-expert` | fuse-devops | Self-hosted IT/DevOps: Docker, Kubernetes, Linux, networking, Proxmox, KVM/Incus, OpenStack, Terraform/OpenTofu, Ansible, CI/CD, observability, storage and backup, secrets, databases; discovery, dry-run, one go, verify, rollback; no public clouds |
+| `marketing-expert` | fuse-marketing | Digital marketing on Meta, TikTok, YouTube, LinkedIn and Google Ads: strategy, audits, creative, organic publishing, tracking, measurement, email, landing pages, compliance; accounts connected through Treg; acts on request, reads the result back and logs it |
 | `hermes-expert` | fuse-hermes | Nous Research Hermes Agent: deploy a chief-of-staff system from a free-form company description over SSH (dry-run, apply after one go, verify); configure, audit, upgrade installs (config.yaml, SOUL.md, profiles, delegation, cron, gateways, security) |
 
 ## SEO Agents
@@ -83,9 +84,9 @@ Agents are launched automatically based on project detection, or manually:
 User: "Use nextjs-expert to fix the routing"
 ```
 
-Or via Task tool:
+Or via the Agent tool:
 ```typescript
-Task({
+Agent({
   subagent_type: "fuse-nextjs:nextjs-expert",
   prompt: "Fix the routing issue"
 })

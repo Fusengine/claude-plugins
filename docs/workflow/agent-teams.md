@@ -35,7 +35,7 @@ A teammate is an `Agent` call with a `name`: the name is its address for `SendMe
 
 ### 1. Lead = Coordinator Only
 
-The lead receives the owner's request, splits it, briefs, follows and verifies. It writes no project file itself, except the decision journal (`docs/decisions/`) and its own scratchpad.
+The lead receives the owner's request, splits it, briefs, follows and verifies. It writes no project file itself, except the decision journal (`docs/decisions/`), the PRD task file and router entry, and its own memory and scratchpad.
 
 ### 2. One Named Agent per Task
 
@@ -101,7 +101,7 @@ The lead synthesizes their reports before **Plan**. After all executors finish: 
 ## Known Limitations
 
 - `/resume` does not restore in-process teammates
-- Teammates never spawn executors or teammates; they may launch the helpers `explore-codebase`, `research-expert`, `sniper` and `challenger` for their own task, within three layers below the main conversation ([sub-agents docs](https://code.claude.com/docs/en/sub-agents))
+- Teammates never spawn executors or teammates; they may launch the helpers `explore-codebase`, `research-expert` and `sniper` for their own task (`challenger` only when the brief asks for it), within three layers below the main conversation ([sub-agents docs](https://code.claude.com/docs/en/sub-agents))
 - A message does not stop a running agent: it is read between its turns
 
 ## Example Workflow

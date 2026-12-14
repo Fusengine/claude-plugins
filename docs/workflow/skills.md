@@ -1,13 +1,13 @@
 # Skills
 
-241 specialized skills across all plugins.
+256 specialized skills across all plugins.
 
 ## fuse-ai-pilot (20 skills)
 
 | Skill | Description |
 |-------|-------------|
 | `apex-methodology` | APEX workflow for any development task (feature, fix, refactor, hotfix) |
-| `brainstorming` | Refine requirements via structured questioning before Analyze |
+| `brainstorming` | Assumptions, alternatives and a design doc, before or alongside Analyze |
 | `research` | Technical research methodology |
 | `exploration` | Codebase discovery techniques |
 | `code-quality` | Validation with linters, DRY detection (jscpd) |
@@ -350,6 +350,26 @@
 | `devops-sre-ops` | SLOs, burn-rate alerts, incident response, postmortems, change management |
 | `devops-storage-backup` | ZFS, Ceph, S3 storage, 3-2-1-1-0, restic/borg/Velero, restore tests, DR |
 | `devops-virtualization` | KVM/QEMU/libvirt, Incus/LXC, cloud-init NoCloud, Packer |
+
+## fuse-marketing (15 skills)
+
+| Skill | Description |
+|-------|-------------|
+| `marketing-connect` | Treg setup, permission levels, acting on request, paid reads, official ad servers, limits per platform, evidence and cleanup, supervised mode |
+| `marketing-method` | Offer, customer, voice, goals, funnel, campaign plan, calendar, launch |
+| `marketing-research` | Audience, personas, competitors, ad libraries, with provenance |
+| `marketing-creative` | Angles, hooks, copy, video scripts, format specs, creative tests |
+| `marketing-meta-ads` | Campaign structure, Advantage+, audiences, learning phase, audit |
+| `marketing-tiktok-ads` | Smart+, Spark Ads, Shop, audit |
+| `marketing-linkedin-ads` | B2B audiences, formats, lead forms, account-based campaigns, audit |
+| `marketing-google-youtube-ads` | Search, Performance Max, Demand Gen, YouTube video ads, audit |
+| `marketing-organic-social` | Publishing per platform, comments and messages, moderation, crisis |
+| `marketing-influencer` | Creator vetting, brief, contract points, usage rights, results |
+| `marketing-tracking` | Pixels, server events, consent, UTM, GA4, deduplication |
+| `marketing-measurement` | Attribution limits, lift, test statistics, weekly and monthly reports |
+| `marketing-email-lifecycle` | Flows, segments, consent, deliverability |
+| `marketing-landing-cro` | Message match, offer, proof, forms, test backlog |
+| `marketing-compliance` | Privacy, platform policies, claims, endorsements, AI disclosure |
 
 ## fuse-typescript (7 skills)
 

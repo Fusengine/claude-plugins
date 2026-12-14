@@ -6,9 +6,9 @@
 
 ## Workflow
 - [APEX Methodology](workflow/apex.md) - Analyze → Plan → Execute → eLicit → eXamine
-- [Agents](workflow/agents.md) - 42 specialized agents
+- [Agents](workflow/agents.md) - 43 specialized agents
 - [Agent Teams](workflow/agent-teams.md) - Delegation, parallel execution, coordination
-- [Skills](workflow/skills.md) - 241 specialized skills
+- [Skills](workflow/skills.md) - 256 specialized skills
 - [Commands](workflow/commands.md) - 35 slash commands
 
 ## Plugins
@@ -31,6 +31,7 @@
 - [prompt-engineer](plugins/prompt-engineer.md) - Prompt optimization
 - [motion](plugins/motion.md) - Product motion films and demos (HTML scenes to mp4/GIF, owner gates, critic review)
 - [devops](plugins/devops.md) - Self-hosted IT/DevOps expert (Docker, Kubernetes, Linux, Proxmox, OpenStack, IaC, observability)
+- [marketing](plugins/marketing.md) - Digital marketing expert (Meta, TikTok, YouTube, LinkedIn, Google Ads; accounts through Treg)
 - [go](plugins/go.md) - Go expert (idioms, concurrency, golangci-lint v2 / govulncheck)
 - [rust](plugins/rust.md) - Rust expert (2024 edition, tokio / axum)
 - [hermes](plugins/hermes.md) - Hermes Agent chief-of-staff deployment and configuration

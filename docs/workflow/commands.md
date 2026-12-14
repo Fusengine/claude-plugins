@@ -79,7 +79,7 @@
 
 ## Skills invocable as slash commands
 
-Three examples of skills invocable as `/name`. They are skills, not command files, so they do not count in the 35 slash commands above. Most skills are invocable: 148 of 236 (120 with `user-invocable: true`, 28 without the field, which defaults to true). See [Skills](skills.md) for the list.
+Three examples of skills invocable as `/name`. They are skills, not command files, so they do not count in the 35 slash commands above. Most skills are invocable: 164 of 256 (136 with `user-invocable: true`, 28 without the field, which defaults to true). See [Skills](skills.md) for the list.
 
 | Command | Plugin | Description |
 |---------|--------|-------------|

@@ -103,7 +103,7 @@ hooks:
 ### Required Sections
 
 1. **Agent Workflow (MANDATORY)** - launch `explore-codebase` + `research-expert` + the domain expert in parallel, in one message
-2. **MANDATORY SKILLS USAGE** - Skill mapping table
+2. **Mandatory skills usage** - Skill mapping table
 3. **SOLID Rules** - Reference to solid-[stack]
 4. **Local Documentation** - Skill paths
 5. **Gemini Design** (UI agents) - MCP tools

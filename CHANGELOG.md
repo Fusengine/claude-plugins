@@ -1,5 +1,12 @@
 # Release Notes
 
+## [1.40.18] - 15-12-2026
+
+- chore(deps): the shared plugins install pins `@fusengine/harness` to `^0.1.126` (was `^0.1.125`)
+- Bumped: suite only (no plugin changed)
+- Verified: `bun test` 658 pass / 0 fail in `scripts`, 665 pass / 0 fail at the root, type check clean; skills and private data checks 0 defects; three PreToolUse payloads (force push deny, `ls` allow, `.ts` Write deny) give byte-identical output on 0.1.125 and 0.1.126, run directly and through the hooks loader; a headless Claude Code session with 0.1.126 installed ran 32 hooks, all with status 0
+- Not verified: Linux was not tried
+
 ## [1.40.17] - 15-12-2026
 
 - fix(scripts): the hooks loader skips the plugins Claude Code already runs natively (installed and enabled in the user, project, local or managed settings), so their hooks no longer run twice; the project settings are read from `CLAUDE_PROJECT_DIR`, which stays at the session start directory when the hook payload's cwd follows a `cd`

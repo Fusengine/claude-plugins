@@ -56,11 +56,22 @@ export interface HookInput {
 	type?: string;
 	notification_type?: string;
 	agent_type?: string;
+	cwd?: string;
 }
 
 /** Plugin scanner configuration */
 export interface ScannerConfig {
 	pluginsDir: string;
+}
+
+/** Inputs to detect plugins that Claude Code already runs natively */
+export interface NativePluginOptions {
+	/** Marketplace plugins dir (.../marketplaces/<marketplace>/plugins) */
+	pluginsDir: string;
+	/** Claude config dir (CLAUDE_CONFIG_DIR or ~/.claude) */
+	configDir: string;
+	/** Project dir, for project and local settings */
+	cwd: string;
 }
 
 /** Information about a scanned plugin */

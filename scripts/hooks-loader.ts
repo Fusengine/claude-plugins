@@ -8,6 +8,7 @@ import type { HookInput } from "./src/interfaces/hooks";
 import { getManagedDepsTargets } from "./src/services/deps-targets";
 import { ensureDeps } from "./src/services/ensure-deps";
 import { executeHooks } from "./src/services/hook-executor";
+import { getNativePluginDirs, resolveProjectDir } from "./src/services/native-plugins";
 import { extractHooks, scanPlugins } from "./src/services/plugin-scanner";
 
 const HOME = process.env.HOME || process.env.USERPROFILE || "";
@@ -60,7 +61,16 @@ async function main(): Promise<void> {
 	}
 
 	// Scan plugins
-	const plugins = scanPlugins({ pluginsDir: PLUGINS_DIR });
+	// Skip plugins Claude Code already runs natively (installed + enabled):
+	// running them here too would execute every hook twice.
+	const native = getNativePluginDirs({
+		pluginsDir: PLUGINS_DIR,
+		configDir: process.env.CLAUDE_CONFIG_DIR || join(HOME, ".claude"),
+		cwd: resolveProjectDir(input.cwd),
+	});
+	const plugins = scanPlugins({ pluginsDir: PLUGINS_DIR }).filter(
+		(plugin) => !native.has(plugin.name),
+	);
 
 	// Extract matching hooks
 	const hooks = extractHooks(plugins, hookType, toolName, notifType, agentType);

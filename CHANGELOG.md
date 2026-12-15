@@ -1,5 +1,12 @@
 # Release Notes
 
+## [1.40.17] - 15-12-2026
+
+- fix(scripts): the hooks loader skips the plugins Claude Code already runs natively (installed and enabled in the user, project, local or managed settings), so their hooks no longer run twice; the project settings are read from `CLAUDE_PROJECT_DIR`, which stays at the session start directory when the hook payload's cwd follows a `cd`
+- Bumped: suite only (no plugin changed)
+- Verified: `bun test` 658 pass / 0 fail, type check clean; headless Claude Code 2.1.347 with the patched loader: SessionStart of the loader 873 ms before, 85 ms after (81 ms on the final commit), hooks run by the loader 84 before, 18 after, the natively run plugins still finish their own hooks; the core-guards deny of a force push to `main` is still returned by the new loader when it is run directly with the project directory and a payload cwd in a subfolder
+- Not verified: the deny case was replayed on the loader directly, not inside a Claude Code session; Linux was not tried
+
 ## [1.40.16] - 14-12-2026
 
 - fix(skills): SOLID Go examples (architecture patterns, dependency inversion, open/closed, errors): 15 compile errors fixed; PostgreSQL placeholders (`$1`) and named columns

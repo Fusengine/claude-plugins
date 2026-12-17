@@ -12,7 +12,7 @@ Done when the built plugin shows, by executed templates:
 
 1. Every new template runs with `bun run` (or `python3 -I`, 3.9-safe) and exits non-zero when its own check fails; uv appears only in fenced ```` ```python uv-only ```` blocks marked "not executed: requires uv".
 2. Each template ships a negative control that is executed and fails as expected (leaked feature caught, shuffled labels score at chance, clean data stays under the alert budget, a hand-edited report number is rejected).
-3. Forecasting, inference, bootstrap and backtests are loaded from `science-statistics-forecasting`, not rewritten (grep shows no second MASE or bootstrap implementation in the new skills).
+3. Forecasting, inference, bootstrap and backtests are loaded from `science-statistics-forecasting`, not rewritten (grep shows no second MASE implementation in the new skills). Exception, decided by the sniper (standalone templates): `bootstrapCi` in `eval-core.ts` and `bootstrap_ci` in `eval_core.py` are accepted copies of the percentile rule of `resample-inference`, each kept so a template runs on its own.
 4. `bun scripts/check/skills.ts science-expert`, `packages.ts`, `snippets.ts`, `private.ts` and `scripts/validate-agents.sh` pass.
 
 ## 2. Diverge (technique: SCAMPER on the phase-1 layout + analogies with scikit-learn / dbt / Great Expectations)

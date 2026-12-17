@@ -2,11 +2,12 @@
 
 A **mathematician-physicist** agent that computes and proves. Every figure comes from executed code or an official source, never from memory. The agent may invent an algorithm, but it delivers only what it has proven to work. Method knowledge lives in the skills; every result carries its runtime, command and proof.
 
-## Agent
+## Agents (2)
 
 | Agent | Description |
 |-------|-------------|
 | **math-physics-expert** | Computes, verifies and invents algorithms, numerical methods, simulations, solvers, statistical models and accounting calculations; proves each against a reference with differential, property and official-vector tests; hands production code to the language expert through the lead |
+| **data-scientist** | Analyses the user's own data: loads and cleans exports, detects anomalies with a measured false-alarm rate, trains simple models judged on a sealed held-out set, and writes reports where every figure traces to its command; new mathematics goes to `math-physics-expert` |
 
 ## Proof Runtime
 
@@ -18,7 +19,7 @@ uv is optional. The agent uses the first runtime that covers the task:
 
 It never installs uv. When a result needs uv and uv is absent, the report says `not verified — needs uv for <library>`.
 
-## Skills (11)
+## Skills (15)
 
 | Skill | Description |
 |-------|-------------|
@@ -33,6 +34,10 @@ It never installs uv. When a result needs uv and uv is absent, the report says `
 | `science-accounting` | Decimal money, rounding, double entry, tax computation, amortization, depreciation, reconciliation |
 | `science-statistics-forecasting` | Inference with stated uncertainty, regression, resampling, Bayesian estimation, backtested forecasts |
 | `science-signals-sensors` | Sampling, spectra, filter design, noise and calibration, Kalman filters, sensor fusion |
+| `science-data-preparation` | Loading CSV/JSON/logs, schema and time-zone checks, missing values, joins, profiles, provenance, pseudonymisation |
+| `science-anomaly-detection` | Robust baselines, CUSUM and EWMA, isolation forest, thresholds from an alert budget, suspicious-login patterns |
+| `science-ml-modelling` | Logistic regression, naive Bayes, shallow trees, k-NN, k-means segmentation, co-occurrence recommendations, honest evaluation, model card |
+| `science-data-reporting` | Written reports, honest charts, zero-dependency SVG, static HTML dashboard, figure traceability |
 
 ## Rules of the Agent
 
@@ -47,6 +52,11 @@ It never installs uv. When a result needs uv and uv is absent, the report says `
 - Animation easing and springs: `fuse-motion`, `fuse-design`.
 - Marketing attribution and ad-test reading: `fuse-marketing`.
 - GPU rendering and game engines: `fuse-swift-apple-expert`.
+- Legal or tax advice that replaces an accountant.
+- Deep learning, LLM fine-tuning and GPU training.
+- Metrics and log pipelines, PromQL and alert routing: `fuse-devops`.
+
+Analysis of the user's own data (preparation, anomalies, simple models, reports) goes to `data-scientist`; mathematics, algorithms and calculations go to `math-physics-expert`. `data-scientist` takes its statistical methods (intervals, bootstrap, backtests) from `science-statistics-forecasting` instead of redefining them.
 
 ## Installation
 

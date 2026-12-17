@@ -83,7 +83,7 @@ Then confirm each library call with `mcp__context7__query-docs` (an MCP call, no
 4. **Rare positives: PR-AUC, precision@k, alerts per day**, never accuracy alone.
 5. **Negative controls are executed and shown failing**: permuted labels at exact chance, a leakage canary caught, a wrong split caught.
 6. **Hand implementations, proven** (known answers, differential with the stdlib port); stale npm ML packages only behind a differential test.
-7. **Bootstrap and forecasting are loaded, not rewritten**: [resampling.md](../science-statistics-forecasting/references/resampling.md) owns the bootstrap method, [forecast-evaluation.md](../science-statistics-forecasting/references/forecast-evaluation.md) the backtest.
+7. **Bootstrap and forecasting methods are loaded, not redefined**: [resampling.md](../science-statistics-forecasting/references/resampling.md) owns the bootstrap method, [forecast-evaluation.md](../science-statistics-forecasting/references/forecast-evaluation.md) the backtest. `bootstrapCi` in eval-core is the only local copy: the same percentile rule as `bootstrapMeanCi`, applied to a paired (label, score) metric, so the templates run on their own.
 8. **Bun first, python3 stdlib second, uv last and optional**; never install uv; a scikit-learn-only figure without uv is `not verified - needs uv for scikit-learn`.
 9. **Fictional, seeded data in every example**; the user's data stays local and appears in reports only as aggregates or pseudonymised identifiers.
 

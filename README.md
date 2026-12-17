@@ -1,6 +1,6 @@
 # Fusengine Claude Code Plugins
 
-![version](https://img.shields.io/badge/version-v1.40.19-blue?style=flat-square) ![plugins](https://img.shields.io/badge/plugins-30-brightgreen?style=flat-square) ![agents](https://img.shields.io/badge/agents-44-blueviolet?style=flat-square) ![skills](https://img.shields.io/badge/skills-267-orange?style=flat-square) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square) ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-soon-orange?style=flat-square)
+![version](https://img.shields.io/badge/version-v1.40.19-blue?style=flat-square) ![plugins](https://img.shields.io/badge/plugins-30-brightgreen?style=flat-square) ![agents](https://img.shields.io/badge/agents-45-blueviolet?style=flat-square) ![skills](https://img.shields.io/badge/skills-271-orange?style=flat-square) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square) ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-soon-orange?style=flat-square)
 
 > A plugin ecosystem that turns Claude Code into a supervised, multi-agent development environment. Expert agents write code, hooks enforce quality in real-time, skills inject framework-specific knowledge, and **intelligent cartography auto-maps plugins and projects** — so Claude never guesses, never duplicates, and always follows your architecture.
 
@@ -18,7 +18,7 @@
 
 - **Expert agents** detect your project type (Next.js, Laravel, React, Astro, Swift...) and load framework-specific documentation via MCP servers before writing a single line
 - **60+ hook checks** intercept Write/Edit/Bash **and** agent/session lifecycle events to enforce the file-size ceiling (`FUSE_SOLID_MAX_LINES`), block code duplication (DRY), require SOLID reference reads, gate documentation lookup, and block destructive shell commands
-- **267 skills** inject copy-paste-ready templates, architecture patterns, and best practices directly into agent context — no hallucination needed
+- **271 skills** inject copy-paste-ready templates, architecture patterns, and best practices directly into agent context — no hallucination needed
 - **APEX workflow** structures every task through Analyze → Plan → Execute (TDD) → Review → Validate — preventing the "just write code and hope" approach
 - **Sniper agent** — a 7-phase post-edit quality check (explore → research → grep usages → lint → fix → zero errors) run once on every code change, after all agents have finished, followed by one independent challenger pass on each consequential delivery
 
@@ -95,7 +95,7 @@ Each plugin provides an **expert agent** that auto-activates when it detects the
 | [fuse-motion](docs/plugins/motion.md) | Product motion films and demos — brief lock, beat map, deterministic HTML scenes rendered to mp4/GIF; owner gates on stills and draft, independent critic review |
 | [fuse-hermes](docs/plugins/hermes.md) | Nous Research Hermes Agent deployments — from a free-form description of your organisation to a verified chief-of-staff install over SSH: profile, delegation, cron, gateways, security, mail triage, dry run, one go, rollback |
 | [fuse-marketing](docs/plugins/marketing.md) | Digital marketing on Meta, TikTok, YouTube, LinkedIn and Google Ads — accounts connected through Treg with your own sign-in; audits, creative, publishing, tracking, measurement, email, landing pages and compliance. Acts on your request with no second confirmation by default; a supervised mode is available on demand |
-| [fuse-science](docs/plugins/science.md) | Mathematician-physicist agent that computes and proves — algorithms, numerics, units and geodesy, physics simulation, optimization, differential testing, security mathematics, accounting calculations, statistics and signals; every result backed by executed code on Bun, Python stdlib or optional uv, invented algorithms delivered only with proof |
+| [fuse-science](docs/plugins/science.md) | Mathematician-physicist agent that computes and proves — algorithms, numerics, units and geodesy, physics simulation, optimization, differential testing, security mathematics, accounting calculations, statistics and signals, plus a data-scientist agent for data preparation, anomaly detection, simple ML models and reports; every result backed by executed code on Bun, Python stdlib or optional uv, invented algorithms delivered only with proof |
 | [fuse-statusline](docs/plugins/statusline.md) | Responsive statusline mod above the prompt — pill cards on the desktop app, classic segments on the terminal; cache hit/expiry timer, 5h/7d usage, effort — replaces the classic status line |
 
 ### Infrastructure & Operations — Self-Hosted Expert

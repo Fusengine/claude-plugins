@@ -1,6 +1,6 @@
 # Skills
 
-267 specialized skills across all plugins.
+271 specialized skills across all plugins.
 
 ## fuse-ai-pilot (20 skills)
 
@@ -371,7 +371,7 @@
 | `marketing-landing-cro` | Message match, offer, proof, forms, test backlog |
 | `marketing-compliance` | Privacy, platform policies, claims, endorsements, AI disclosure |
 
-## fuse-science (11 skills)
+## fuse-science (15 skills)
 
 | Skill | Description |
 |-------|-------------|
@@ -386,6 +386,10 @@
 | `science-accounting` | Decimal money, double entry, tax, amortization, depreciation, reconciliation |
 | `science-statistics-forecasting` | Inference, regression, resampling, Bayesian, backtested forecasts |
 | `science-signals-sensors` | Sampling, spectra, filter design, Kalman filters, sensor fusion |
+| `science-data-preparation` | Loading CSV/JSON/log exports, schema checks, timestamps, missing values, joins, quality profiles, provenance, pseudonymisation |
+| `science-anomaly-detection` | Robust baselines, CUSUM/EWMA, isolation forest, alert-budget thresholds, measured false-alarm rate |
+| `science-ml-modelling` | Honest evaluation protocol, classification, k-means segmentation, recommendations, model card |
+| `science-data-reporting` | Written reports, honest charts, SVG charts and static HTML dashboards, figure traceability |
 
 ## fuse-typescript (7 skills)
 

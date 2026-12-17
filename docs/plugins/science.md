@@ -1,12 +1,13 @@
 # fuse-science
 
-Mathematician-physicist agent that computes and proves — algorithms, numerics, units and geodesy, physics simulation, optimization, differential testing, security mathematics, accounting calculations, statistics and signals.
+Two agents on one proof base. The mathematician-physicist computes and proves — algorithms, numerics, units and geodesy, physics simulation, optimization, differential testing, security mathematics, accounting calculations, statistics and signals. The data scientist analyses the user's own data — preparation, anomaly detection, simple models, traceable reports.
 
-## Agent (1)
+## Agents (2)
 
 | Agent | Description |
 |-------|-------------|
 | `math-physics-expert` | Computes, verifies and invents algorithms and models; every result carries its runtime, command and proof (differential, property and official-vector tests); production code is handed to the language expert through the lead |
+| `data-scientist` | Loads and cleans the user's data, detects anomalies with a measured false-alarm rate, trains simple models judged on a sealed held-out set, and writes reports where every figure traces to its command |
 
 ## Proof Protocol
 
@@ -26,7 +27,7 @@ uv is never installed by the agent. Without it, a tier-3 result is reported `not
 
 The agent may invent an algorithm; it delivers only with an executed reference, a differential test against a known-good baseline, property tests and measured complexity. An invented cryptographic scheme is labelled "works, attack resistance unproven". Accounting output states the official source (URL and date) and "to be validated by a qualified accountant".
 
-## Skills (11)
+## Skills (15)
 
 | Skill | Description |
 |-------|-------------|
@@ -41,6 +42,10 @@ The agent may invent an algorithm; it delivers only with an executed reference, 
 | `science-accounting` | Decimal money, double entry, tax, amortization, reconciliation |
 | `science-statistics-forecasting` | Inference, regression, resampling, backtested forecasts |
 | `science-signals-sensors` | Sampling, spectra, filters, Kalman, sensor fusion |
+| `science-data-preparation` | Loading, schema and time-zone checks, missing values, joins, profiles, provenance, pseudonymisation |
+| `science-anomaly-detection` | Robust baselines, CUSUM and EWMA, isolation forest, alert-budget thresholds |
+| `science-ml-modelling` | Simple classifiers, segmentation, recommendations, honest evaluation, model card |
+| `science-data-reporting` | Written reports, honest charts, zero-dependency SVG, static HTML dashboard |
 
 ## Out of Scope
 
@@ -49,6 +54,10 @@ The agent may invent an algorithm; it delivers only with an executed reference, 
 - Marketing attribution and ad-test reading: `fuse-marketing`.
 - GPU rendering and game engines: `fuse-swift-apple-expert`.
 - Legal or tax advice that replaces an accountant.
+- Deep learning, LLM fine-tuning and GPU training.
+- Metrics and log pipelines, PromQL and alert routing: `fuse-devops`.
+
+Boundary between the agents: analysis of the user's own data goes to `data-scientist`; mathematics, algorithms and calculations go to `math-physics-expert`. New general statistical methods live in `science-statistics-forecasting`, which both agents load.
 
 Requests are handled within Anthropic's Usage Policy: https://www.anthropic.com/legal/aup
 

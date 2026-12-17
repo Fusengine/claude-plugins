@@ -36,7 +36,7 @@ Never shuffle time-ordered logs. At split time, print a sha256 of the test rows.
 | Alerts per day on clean data | alerts / clean days | the cost that decides whether anyone reads the alerts |
 | Precision | true alerts / all alerts in the test window | depends on the base rate: injected test weeks are richer in attacks than reality |
 | Precision@k | true alerts among the k highest scores | what an analyst who reads k alerts sees |
-| Average precision (PR-AUC) | sum over thresholds of (R_n - R_{n-1}) P_n, not interpolated (scikit-learn) | threshold-free ranking quality on labelled data; avoid ROC-AUC alone on rare events |
+| Average precision (PR-AUC) | sum over thresholds of (R_n - R_{n-1}) P_n, not interpolated (scikit-learn); reuse `averagePrecision` of [eval-core-ts.md](../../science-ml-modelling/references/templates/eval-core-ts.md) (ties form one threshold, known answer checked), never a second implementation | threshold-free ranking quality on labelled data; avoid ROC-AUC alone on rare events |
 
 Never report accuracy on anomaly data: with 0.1 % anomalies, "never alert" scores 99.9 %. Attach an interval to rates estimated from few events. Bootstrap by day, not by event, because events within a day are dependent; resampling lives in science-statistics-forecasting.
 

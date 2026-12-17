@@ -1,6 +1,6 @@
 # Skills
 
-256 specialized skills across all plugins.
+267 specialized skills across all plugins.
 
 ## fuse-ai-pilot (20 skills)
 
@@ -370,6 +370,22 @@
 | `marketing-email-lifecycle` | Flows, segments, consent, deliverability |
 | `marketing-landing-cro` | Message match, offer, proof, forms, test backlog |
 | `marketing-compliance` | Privacy, platform policies, claims, endorsements, AI disclosure |
+
+## fuse-science (11 skills)
+
+| Skill | Description |
+|-------|-------------|
+| `science-compute-verify` | Runtime detection (Bun, python3 stdlib, optional uv), exact arithmetic, constants with provenance |
+| `science-algorithm-design` | Complexity, graphs, dynamic programming, inventing an algorithm with an oracle |
+| `science-numerics` | Floating-point error, conditioning, linear algebra, roots, quadrature, ODEs |
+| `science-units-geodesy` | Units, dimensional analysis, datums, projections, geodesics, time scales |
+| `science-physics-simulation` | Models, 3D rotations, integrators, conservation checks, validation |
+| `science-optimization-solvers` | LP/MILP, CP-SAT, convex, nonlinear, SAT/SMT, certificates |
+| `science-differential-testing` | Reference against production, property and metamorphic tests, vectors, benchmarks |
+| `science-security-math` | Number theory, entropy, bounds, constant time, crypto test vectors |
+| `science-accounting` | Decimal money, double entry, tax, amortization, depreciation, reconciliation |
+| `science-statistics-forecasting` | Inference, regression, resampling, Bayesian, backtested forecasts |
+| `science-signals-sensors` | Sampling, spectra, filter design, Kalman filters, sensor fusion |
 
 ## fuse-typescript (7 skills)
 

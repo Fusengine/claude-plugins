@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Professional Claude Code plugins with APEX workflow, SOLID principles, and expert development agents for Next.js, Laravel, Swift, Tailwind CSS, and more",
-    "version": "1.40.18"
+    "version": "1.40.19"
   },
   "core": [
     {
@@ -500,6 +500,33 @@
         "treg"
       ],
       "category": "productivity",
+      "strict": true
+    },
+    {
+      "name": "fuse-science",
+      "source": "./plugins/science-expert",
+      "description": "Mathematician-physicist agent that computes and proves — algorithms, numerics, units and geodesy, physics simulation, optimization, differential testing, security mathematics, accounting calculations, statistics and signals — every result backed by executed code on Bun, Python stdlib or optional uv",
+      "version": "1.0.0",
+      "author": {
+        "name": "Fusengine",
+        "url": "https://github.com/fusengine"
+      },
+      "homepage": "https://github.com/fusengine/agents",
+      "repository": "https://github.com/fusengine/agents",
+      "license": "MIT",
+      "keywords": [
+        "mathematics",
+        "physics",
+        "algorithms",
+        "numerics",
+        "optimization",
+        "statistics",
+        "forecasting",
+        "accounting",
+        "proof",
+        "testing"
+      ],
+      "category": "development",
       "strict": true
     },
     {

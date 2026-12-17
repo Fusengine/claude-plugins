@@ -1,0 +1,1 @@
+- **2026-12-17** — Owner: « on doit pouvoir ce passé de ca uv non » (2026-12-17), after the lead asked to install uv; the lead measured Bun 1.4.5 present and required by core-guards hooks, Python 3.9.6 stdlib usable.

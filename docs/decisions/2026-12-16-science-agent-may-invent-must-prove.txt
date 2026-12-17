@@ -1,0 +1,1 @@
+- **2026-12-16** — The planned math/physics agent may invent, but must prove it works (owner: « il peut inventer mais il doit prouvé que ca marche »), answering the lead's proposal never to invent cryptography. Earlier the same day: « on ne code rien encore »; nothing is built.

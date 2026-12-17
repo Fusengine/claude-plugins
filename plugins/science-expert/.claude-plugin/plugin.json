@@ -1,0 +1,25 @@
+{
+  "name": "fuse-science",
+  "version": "1.0.0",
+  "description": "Mathematician-physicist agent that computes and proves — algorithms, numerics, units and geodesy, physics simulation, optimization, differential testing, security mathematics, accounting calculations, statistics and signals — every result backed by executed code on Bun, Python stdlib or optional uv",
+  "author": {
+    "name": "Fusengine",
+    "email": "hello@fusengine.ch",
+    "url": "https://github.com/fusengine"
+  },
+  "homepage": "https://github.com/fusengine/agents",
+  "repository": "https://github.com/fusengine/agents",
+  "license": "MIT",
+  "keywords": [
+    "mathematics",
+    "physics",
+    "algorithms",
+    "numerics",
+    "optimization",
+    "statistics",
+    "forecasting",
+    "accounting",
+    "proof",
+    "testing"
+  ]
+}

@@ -1,5 +1,13 @@
 # Release Notes
 
+## [1.40.19] - 17-12-2026
+
+- feat(science): new plugin `fuse-science` 1.0.0 with the `math-physics-expert` agent and 11 skills (compute-verify, algorithm-design, numerics, units-geodesy, physics-simulation, optimization-solvers, differential-testing, security-math, accounting, statistics-forecasting, signals-sensors); every result is proven by executed code, Bun + TypeScript or the Python standard library first, uv + PEP 723 optional and detected at run time for heavy Python libraries only (fuse-science 1.0.0)
+- fix(science): uv rules deduplicated, uv-only blocks fenced, skill counter fixed (fuse-science 1.0.0)
+- Bumped: fuse-science 1.0.0 (new plugin, first release), suite 1.40.19
+- Verified: `bun test` 665 pass / 0 fail at the root; skills, packages, private data and decisions checks 0 defects; snippets check 0 wrong examples on each of the 11 skills; agents validation no critical error; a headless Claude Code session loaded the plugin from source (`--agent fuse-science:math-physics-expert`), exit 0, and its invoice VAT figures and 10.00 discount allocation (2.84 + 1.49 + 5.67) matched an independent recomputation
+- Not verified: Linux was not tried; the optional uv route was not exercised in the real run
+
 ## [1.40.18] - 15-12-2026
 
 - chore(deps): the shared plugins install pins `@fusengine/harness` to `^0.1.126` (was `^0.1.125`)

@@ -1,5 +1,13 @@
 # Release Notes
 
+## [1.40.20] - 17-12-2026
+
+- feat(science): new `data-scientist` agent in `fuse-science` and four data skills (data preparation, anomaly detection, simple ML modelling with honest evaluation, traceable reports); it analyses the user's own data and proves each figure by executed code, Bun first, Python standard library second, uv optional (fuse-science 1.1.0)
+- feat(science): phase 2 finish: links, plugin and marketplace descriptions, evaluation and forecasting references corrected after review; repo counters 45 agents / 271 skills, `fuse-science` 2 agents / 15 skills (fuse-science 1.1.0)
+- Bumped: fuse-science 1.1.0 (MINOR, new agent), suite 1.40.20
+- Verified: `bun test` 665 pass / 1 skip / 0 fail at the root, type check clean in `scripts`; skills (29 plugins), packages, snippets (57 blocks compiled), private data and decisions checks 0 defects; agents validation no critical error; a headless Claude Code session loaded the plugin from source (`--agent fuse-science:data-scientist`) on a synthetic 14-day login log, exit 0, with a sealed test window, negative controls and no package installed
+- Not verified: Linux was not tried; the optional uv route was not exercised in the real run
+
 ## [1.40.19] - 17-12-2026
 
 - feat(science): new plugin `fuse-science` 1.0.0 with the `math-physics-expert` agent and 11 skills (compute-verify, algorithm-design, numerics, units-geodesy, physics-simulation, optimization-solvers, differential-testing, security-math, accounting, statistics-forecasting, signals-sensors); every result is proven by executed code, Bun + TypeScript or the Python standard library first, uv + PEP 723 optional and detected at run time for heavy Python libraries only (fuse-science 1.0.0)

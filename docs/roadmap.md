@@ -30,8 +30,11 @@ Release 2, common rules and tools:
 
 Science plugin:
 
-- Science plugin (`fuse-science`): agent `math-physics-expert` and 11 skills (exact computation, algorithms, numerics, units and geodesy, physics simulation, optimization, differential testing, security math, accounting, statistics and forecasting, signals and sensors); every result proven by executed code, Bun first, Python standard library second, uv optional.
+- Science plugin (`fuse-science`): 2 agents (`math-physics-expert`, `data-scientist`) and 15 skills; every result proven by executed code, Bun first, Python standard library (`python3`) second, uv optional.
+  - Math side, 11 skills: exact computation, algorithms, numerics, units and geodesy, physics simulation, optimization, differential testing, security math, accounting, statistics and forecasting, signals and sensors.
+  - Data side, 4 skills: data preparation, anomaly detection, simple ML with honest evaluation, traceable reports.
 (PRD: fuse-science)
+(PRD: data-scientist)
 
 ## In progress
 
@@ -41,8 +44,7 @@ Separate work:
 
 ## Next
 
-- Data-scientist agent in `fuse-science` (analysis, forecasting, anomaly detection, simple ML), reusing its base.
-- Port `fuse-science` to Codex, Kimi and Cursor.
+- Port `fuse-science` (both agents, `math-physics-expert` and `data-scientist`, and their 15 skills) to Codex, Kimi and Cursor.
 - On hold, in the harness: `/watch` repair and the contradicting hook texts.
 - Release 4:
   - Blind skill evaluation (no skill, old, new) with a broken-reference check.

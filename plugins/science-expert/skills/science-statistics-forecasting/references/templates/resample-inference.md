@@ -10,6 +10,8 @@ keywords: bootstrap, permutation test, cohen d, coverage simulation, seeded PRNG
 
 Interval for a mean, test for a difference of two groups and effect size, with no distribution table. The script proves itself: it repeats the experiment 400 times on data with a known true mean and counts how often the interval covers it. Install once: `bun add simple-statistics` (8.0.0 on npm, checked 2026-12-17); it is used only to cross-check `mean` and the sample standard deviation. Record the seed (`2026` here) with every result.
 
+`bootstrapMeanCi` is the reference for the percentile rule. Its one copy, `bootstrapCi` in [eval-core-ts.md](../../../science-ml-modelling/references/templates/eval-core-ts.md), uses the same quantile ranks for a paired model metric. Change both together.
+
 ---
 
 ## `resample-inference.ts`

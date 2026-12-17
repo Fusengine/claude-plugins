@@ -1,6 +1,6 @@
 ---
 name: science-statistics-forecasting
-description: Use when data must answer a question with stated uncertainty - descriptive statistics, confidence and credible intervals, hypothesis tests and their assumptions, regression and its diagnostics, bootstrap and permutation tests, Bayesian estimation, general power and sample size, time-series decomposition and forecasting (Holt-Winters, ARIMA) with rolling-origin backtests against naive baselines - proven with Bun + TypeScript or the Python standard library, with statsmodels only as an optional uv tier. Not for ad-test and attribution reading (marketing-measurement), Kalman filters and sensor fusion (science-signals-sensors) or machine-learning pipelines (the later data-scientist agent).
+description: Use when data must answer a question with stated uncertainty - descriptive statistics, confidence and credible intervals, hypothesis tests and their assumptions, regression and its diagnostics, bootstrap and permutation tests, Bayesian estimation, general power and sample size, time-series decomposition and forecasting (Holt-Winters, ARIMA) with rolling-origin backtests against naive baselines - proven with Bun + TypeScript or the Python standard library, with statsmodels only as an optional uv tier. Not for ad-test and attribution reading (marketing-measurement), Kalman filters and sensor fusion (science-signals-sensors) or machine-learning pipelines (science-ml-modelling, owned by the data-scientist agent).
 versions:
   bun: "1.4.5 (route A, executed here)"
   simple-statistics: "8.0.0 (2026-10-28, ISC; Bun/npm route, cross-check of the templates)"
@@ -36,9 +36,11 @@ Covers every question where data must be turned into a claim with its uncertaint
 and tests with their assumptions, regression with residual diagnostics, resampling,
 Bayesian updates, sample-size planning, and time-series forecasting judged by backtest. Each
 method is proven by simulation (coverage, power) or against a known answer, never by assertion.
-The evaluation protocol is written to be loaded by a later data-scientist agent. Not covered:
+The evaluation protocol is loaded by the `fuse-science:data-scientist` agent
+([agent](../../agents/data-scientist.md)), whose [science-ml-modelling](../science-ml-modelling/SKILL.md)
+and [science-anomaly-detection](../science-anomaly-detection/SKILL.md) skills reuse it. Not covered:
 ad tests and attribution (marketing-measurement), state-space filters (science-signals-sensors),
-ML pipelines.
+ML pipelines ([science-ml-modelling](../science-ml-modelling/SKILL.md)).
 </objective>
 
 # Statistics and Forecasting

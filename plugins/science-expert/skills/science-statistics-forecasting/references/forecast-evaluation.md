@@ -40,4 +40,4 @@ Run the model on a series it must reproduce exactly (noiseless trend + season). 
 
 ## Out of scope here
 
-Kalman filters and state-space tracking: science-signals-sensors. Machine-learning forecasting pipelines (feature stores, deep models): the later data-scientist agent, which loads this skill for the evaluation protocol. Ad attribution and test reading: `plugins/marketing-expert/skills/marketing-measurement/references/test-statistics.md`.
+Kalman filters and state-space tracking: science-signals-sensors. Machine-learning pipelines on tabular data: the `fuse-science:data-scientist` agent ([agent file](../../../agents/data-scientist.md)) with [science-ml-modelling](../../science-ml-modelling/SKILL.md), and anomaly detection with [science-anomaly-detection](../../science-anomaly-detection/SKILL.md); both reuse this evaluation protocol. Deep models are out of scope for the plugin. Ad attribution and test reading: `plugins/marketing-expert/skills/marketing-measurement/references/test-statistics.md`.

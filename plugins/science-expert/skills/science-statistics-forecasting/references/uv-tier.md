@@ -10,13 +10,15 @@ Verified: 2026-12-17 | Sources: PyPI JSON (statsmodels 0.15.0 requires Python >=
 
 ## Rules
 
+Generic uv rules (inline metadata, exact pins, `exclude-newer`, lock file, commands) are owned by [uv-pep723.md](../../science-compute-verify/references/uv-pep723.md); this page adds only the statistics libraries.
+
 1. Detect: `command -v uv`. Absent: use the Bun or stdlib route, or report `not verified - needs uv for statsmodels`. Never install uv.
 2. System `python3` here is 3.9, too old for statsmodels 0.15.0 (Python >=3.10) and for numpy and scipy (>=3.12); declare `requires-python = ">=3.12"` and let uv supply the interpreter.
 3. Everything below is **not executed here (no uv)**. Run it first; compare with the Bun template on the same series; only then quote numbers.
 
 ## ETS forecast (statsmodels)
 
-```python
+```python uv-only
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["statsmodels", "numpy"]
@@ -35,7 +37,7 @@ print(np.max(np.abs(fit.forecast(12) - y[84:])))  # expect a value near rounding
 
 ## ARIMA forecast with an interval (statsmodels)
 
-```python
+```python uv-only
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["statsmodels", "numpy"]

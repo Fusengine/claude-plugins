@@ -17,9 +17,10 @@ Bun and the standard library solve small problems exactly and can prove them. La
 
 ## Rules
 
+Generic uv rules (inline metadata, exact pins, `exclude-newer`, lock file, commands) are owned by [uv-pep723.md](../../science-compute-verify/references/uv-pep723.md); this page adds only the solver rules.
+
 - **Detect and never install.** `command -v uv`; missing means "not verified" for these parts.
 - **Python version.** scipy 1.18.1 needs Python >=3.12, cvxpy 1.9.4 >=3.11: the script header declares `requires-python = ">=3.12"`; how uv selects or downloads that interpreter was not verified here.
-- **Pin and date.** exact versions and `[tool.uv] exclude-newer` in the inline block.
 - **CP-SAT is integer-only.** Multiply fractional data by a common factor, solve, divide back, and state the factor.
 - **CVXPY: DCP first.** If `is_dcp()` is false, the problem is not accepted as convex: reformulate or leave the solver; do not silence it.
 - **Z3 answers.** `unsat` proves the negated property for the encoded model; the encoding is the part to review, so state it in plain language beside the query. An `unknown` result is "not verified".

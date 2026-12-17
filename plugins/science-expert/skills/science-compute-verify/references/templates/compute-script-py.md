@@ -87,7 +87,7 @@ for figure in figures:
 
 Use only when `command -v uv` succeeds and the figure needs a library the standard library lacks: here `mpmath` (arbitrary-precision reference) and `sympy` (symbolic check). Without uv, report "not verified - needs uv for mpmath/sympy". Do not install uv from the agent. The block follows PEP 723 and the uv scripts guide; the dependencies are pinned and `exclude-newer` freezes the resolution date.
 
-```python
+```python uv-only
 # compute_uv.py
 # /// script
 # requires-python = ">=3.9"

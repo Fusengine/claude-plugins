@@ -16,9 +16,10 @@ PROJ holds the authoritative datum-transformation database (grids, time-dependen
 
 ## Rules
 
+Generic uv rules (inline metadata, exact pins, `exclude-newer`, lock file, commands) are owned by [uv-pep723.md](../../science-compute-verify/references/uv-pep723.md); this page adds only the geodesy rules.
+
 - **Detect, never install.** `command -v uv`; if absent, report "not verified: needs uv for pyproj" and stop that part of the task.
 - **Python version.** pyproj 3.8.0 and Pint 0.26.2 require Python >=3.12, newer than the system Python 3.9 on the reference machine: the script header must say `requires-python = ">=3.12"` and uv must be able to fetch an interpreter. How `uv run` selects or downloads a Python was not verified in this skill.
-- **Pin and date.** Pin exact versions and set `[tool.uv] exclude-newer` in the inline block (uv scripts guide), so a rerun next year resolves the same packages.
 - **Same proof as the other routes.** The pyproj result must reproduce the published value 54 972.271 m within 1 mm; a tier that does not is not an oracle.
 - **Mark the output.** Every figure from this tier carries "uv run, pyproj 3.8.0" in its provenance line; the template in this skill is "not executed here".
 

@@ -34,7 +34,7 @@ sha256:     2d201cfa61d1bf95e6f5d07d96634b4a348b31e8eaa277ad7c8d09677b7a743f
 declared:   174 tests (numberOfTests)
 ```
 
-Keep the downloaded file out of the repository unless the licence and size allow it; record the hash so a rerun proves the same input.
+Keep the downloaded file out of the repository unless the licence and size allow it; record the hash so a rerun proves the same input. This record covers a downloaded file; a vector transcribed by hand uses the per-vector record of [test-vectors.md](../../science-differential-testing/references/test-vectors.md).
 
 ## Reading a Wycheproof MAC file
 

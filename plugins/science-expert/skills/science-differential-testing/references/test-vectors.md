@@ -26,6 +26,8 @@ An official vector is an oracle written by someone else, usually reviewed by man
 | NIST CAVP | validation vectors, e.g. block-cipher modes (page read 2026-12-17) | NIST response files | other algorithm families have their own pages on the same site; open the page of the algorithm before citing it |
 | Standard bodies and agencies | geodesy, time, units conversion tables | PDFs, tables | cite table and edition |
 
+Cryptographic vector files (Wycheproof, CAVP): the file-level provenance record (commit, sha256, declared count) and the complete runner with its negative control are owned by [test-vectors-crypto.md](../../science-security-math/references/test-vectors-crypto.md). This page owns the per-vector record below.
+
 ## Storing vectors
 
 Keep each vector with the data needed to trust and re-find it: `id`, inputs, expected output, `source` URL, the section or file name, and the retrieval date. A single vector file is shared by every language's test, so a transcription error is fixed once.

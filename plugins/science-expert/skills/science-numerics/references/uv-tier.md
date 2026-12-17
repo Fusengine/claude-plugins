@@ -10,13 +10,15 @@ Verified: 2026-12-17 | Sources: PyPI JSON (numpy 2.5.5 requires Python >=3.12, s
 
 ## Rules
 
+Generic uv rules (inline metadata, exact pins, `exclude-newer`, lock file, commands) are owned by [uv-pep723.md](../../science-compute-verify/references/uv-pep723.md); this page adds only the numerics libraries.
+
 1. Detect first: `command -v uv`. If absent, do not install it; use the Bun or `python3` route, or report `not verified - needs uv for <library>`.
 2. The system `python3` here is 3.9: numpy and scipy need Python >=3.12, so these scripts must declare `requires-python = ">=3.12"` and let uv provide the interpreter. Not verified in this repository: the exact `uv run --python` behaviour.
 3. Every block below is marked **not executed: requires uv** in this repository. Run it before quoting any number from it, and add the proof line with its output.
 
 ## Dense solve with conditioning (numpy, scipy)
 
-```python
+```python uv-only
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "scipy"]
@@ -37,7 +39,7 @@ print("cond2", np.linalg.cond(a), "error", np.max(np.abs(x - 1)))
 
 ## ODE with a stiff method (scipy)
 
-```python
+```python uv-only
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["scipy"]
@@ -53,7 +55,7 @@ print(sol.y[0, -1])  # compare with exp(-50) = 1.93e-22
 
 ## Sparse solves (scipy)
 
-```python
+```python uv-only
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["scipy"]
@@ -73,7 +75,7 @@ print(np.max(np.abs(x - grid * (1 - grid) / 2)))  # analytic solution of -u'' = 
 
 ## Arbitrary-precision reference (mpmath)
 
-```python
+```python uv-only
 # /// script
 # requires-python = ">=3.9"
 # dependencies = ["mpmath"]

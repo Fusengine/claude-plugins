@@ -28,6 +28,11 @@ Release 2, common rules and tools:
 - Treg available to the other agents that need external data.
 (PRD: release-2-finish)
 
+Science plugin:
+
+- Science plugin (`fuse-science`): agent `math-physics-expert` and 11 skills (exact computation, algorithms, numerics, units and geodesy, physics simulation, optimization, differential testing, security math, accounting, statistics and forecasting, signals and sensors); every result proven by executed code, Bun first, Python standard library second, uv optional.
+(PRD: fuse-science)
+
 ## In progress
 
 Separate work:
@@ -36,6 +41,8 @@ Separate work:
 
 ## Next
 
+- Data-scientist agent in `fuse-science` (analysis, forecasting, anomaly detection, simple ML), reusing its base.
+- Port `fuse-science` to Codex, Kimi and Cursor.
 - On hold, in the harness: `/watch` repair and the contradicting hook texts.
 - Release 4:
   - Blind skill evaluation (no skill, old, new) with a broken-reference check.

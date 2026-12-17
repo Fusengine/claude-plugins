@@ -23,7 +23,7 @@ Versions (PyPI, read 2026-12-17): scipy 1.18.1 and numpy 2.5.5, both need Python
 
 ## `signal_oracle.py`
 
-```python
+```python uv-only
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "scipy"]

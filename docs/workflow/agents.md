@@ -1,6 +1,6 @@
 # Agents
 
-43 specialized agents across all plugins.
+44 specialized agents across all plugins.
 
 ## Core Agents (fuse-ai-pilot)
 
@@ -40,6 +40,7 @@
 | `motion-critic` | fuse-motion | Blind motion reviewer (writes only review-pack frames; write sandbox enforced by the harness `motion` scope): frame-based PASS / REVISE / FAIL / UNCERTAIN verdict |
 | `devops-expert` | fuse-devops | Self-hosted IT/DevOps: Docker, Kubernetes, Linux, networking, Proxmox, KVM/Incus, OpenStack, Terraform/OpenTofu, Ansible, CI/CD, observability, storage and backup, secrets, databases; discovery, dry-run, one go, verify, rollback; no public clouds |
 | `marketing-expert` | fuse-marketing | Digital marketing on Meta, TikTok, YouTube, LinkedIn and Google Ads: strategy, audits, creative, organic publishing, tracking, measurement, email, landing pages, compliance; accounts connected through Treg; acts on request, reads the result back and logs it |
+| `math-physics-expert` | fuse-science | Computes and proves: algorithms, numerics, units and geodesy, physics simulation, optimization, differential testing, security mathematics, accounting calculations, statistics, signals; may invent an algorithm but delivers only with executed proof; Bun first, python3 stdlib, uv optional |
 | `hermes-expert` | fuse-hermes | Nous Research Hermes Agent: deploy a chief-of-staff system from a free-form company description over SSH (dry-run, apply after one go, verify); configure, audit, upgrade installs (config.yaml, SOUL.md, profiles, delegation, cron, gateways, security) |
 
 ## SEO Agents

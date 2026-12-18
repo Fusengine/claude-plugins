@@ -1,5 +1,12 @@
 # Release Notes
 
+## [1.40.21] - 18-12-2026
+
+- feat(ai-pilot): new `cleaner` agent (sonnet) that ends the commit cycle automatically: the lead launches it right after the commit agent reports the merge; it moves the mandate's residue and the folders of linked worktrees whose branch is merged into `origin/main` to the Trash with `mv` under a unique name, then runs `git worktree prune`; anything it is not sure about (branch not proven merged, dirty or locked worktree, path outside its input, credentials) is left untouched and returned to the lead as one question; the commit agent and `/fuse-commit-pro:commit` emit a `cleanup:` block for it; lead-orchestration, the brief template and rules 03/06/08 point to it (fuse-ai-pilot 1.2.59, fuse-commit-pro 1.2.36, fuse-rules 1.0.35)
+- Bumped: fuse-ai-pilot 1.2.59, fuse-commit-pro 1.2.36, fuse-rules 1.0.35, suite 1.40.21
+- Verified: `bun test` 665 pass / 0 fail; agents validation, skills, decisions, private data and packages checks 0 defects; a headless Claude Code session (`claude -p --permission-mode auto`) ran the cleaner on throwaway repos: the mandate's worktree and residue went to the Trash, a zero-commit branch and a recently modified worktree were kept, 0 permission denials
+- Not verified: Linux was not tried
+
 ## [1.40.20] - 17-12-2026
 
 - feat(science): new `data-scientist` agent in `fuse-science` and four data skills (data preparation, anomaly detection, simple ML modelling with honest evaluation, traceable reports); it analyses the user's own data and proves each figure by executed code, Bun first, Python standard library second, uv optional (fuse-science 1.1.0)

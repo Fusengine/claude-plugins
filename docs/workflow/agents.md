@@ -1,6 +1,6 @@
 # Agents
 
-45 specialized agents across all plugins.
+46 specialized agents across all plugins.
 
 ## Core Agents (fuse-ai-pilot)
 
@@ -16,6 +16,7 @@
 | `brainstorming` | Requirements refinement for new features, before Analyze |
 | `challenger` | Tries to break a delivery's acceptance checks, once, before "done" (launched by the lead) |
 | `commit` | WIP commits and the end-of-mandate release flow |
+| `cleaner` | Closes a merged commit cycle: residue and merged worktree folders moved to the Trash (Sonnet, launched by the lead) |
 
 ## Framework Experts
 

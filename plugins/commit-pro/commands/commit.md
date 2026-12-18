@@ -280,11 +280,16 @@ The release tag points to the **bump commit** captured in Step 7.0 (`base_branch
 Only runs once Step 7 actually merged the PR (never before — a tag created before the merge is validated could end up on a commit that CI rejects or that never reaches the base branch). Every step is chained: any failure prints `TAG FAILED` and stops, never ✅. An existing tag is accepted only if it already points at `bump_sha` (idempotent re-run).
 
 ```bash
-if [ -z "$bump_sha" ]; then
+# After every merge, bump commit or not: put the checkout on the base branch, synced with the remote.
+sync_failed=
+git checkout "$base_branch" && git pull --ff-only origin "$base_branch" && git fetch --prune \
+  || { sync_failed=1; echo "BASE SYNC FAILED: $base_branch (see the error above)" >&2; }
+if [ -n "$sync_failed" ]; then
+  echo "TAG FAILED: base branch $base_branch not synced, no tag" >&2; false
+elif [ -z "$bump_sha" ]; then
   echo "no tag: no bump commit between the fork point and HEAD (Step 7.0)"
 else
-  git checkout "$base_branch" && git pull --ff-only origin "$base_branch" && git fetch --prune \
-    && { git merge-base --is-ancestor "$bump_sha" "$base_branch" || { echo "bump commit $bump_sha not in $base_branch (merge not landed?)" >&2; false; }; } \
+  { git merge-base --is-ancestor "$bump_sha" "$base_branch" || { echo "bump commit $bump_sha not in $base_branch (merge not landed?)" >&2; false; }; } \
     && { existing="$(git rev-parse -q --verify "refs/tags/v$version^{commit}")"
          if [ -z "$existing" ]; then git tag "v$version" "$bump_sha"
          elif [ "$existing" != "$bump_sha" ]; then echo "v$version already exists on $existing, not on $bump_sha" >&2; false; fi; } \

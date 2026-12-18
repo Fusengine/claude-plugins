@@ -54,7 +54,7 @@ N. Negative -- `git diff --stat` shows no change under X
 - <what this task must not do, files it must not touch>
 - No challenger launch: the lead runs the single pass at the end (rule 00 Critical Rule 5). <Drop this line only when this brief asks for that pass.>
 - No commit, push, tag or publish yourself: the lead has the commit agent make a WIP commit once your task is verified.
-- No deletion outside your files; a needed deletion is reported to the lead, never executed. Your residue stays until the lead tells you to clean it (rule 08 "Residue").
+- No deletion outside your files; a needed deletion is reported to the lead, never executed. Your residue stays until the owner validates or the commit-cycle merge; list its exact paths, the cleaner moves them after the merge (rule 08 "Residue").
 - No cap, timeout or limit not stated here or by the hook (FUSE_SOLID_MAX_LINES).
 
 ## TEAM

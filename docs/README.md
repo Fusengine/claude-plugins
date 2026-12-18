@@ -6,7 +6,7 @@
 
 ## Workflow
 - [APEX Methodology](workflow/apex.md) - Analyze → Plan → Execute → eLicit → eXamine
-- [Agents](workflow/agents.md) - 45 specialized agents
+- [Agents](workflow/agents.md) - 46 specialized agents
 - [Agent Teams](workflow/agent-teams.md) - Delegation, parallel execution, coordination
 - [Skills](workflow/skills.md) - 271 specialized skills
 - [Commands](workflow/commands.md) - 35 slash commands

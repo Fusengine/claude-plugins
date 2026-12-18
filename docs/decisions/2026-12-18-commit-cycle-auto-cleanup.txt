@@ -1,0 +1,5 @@
+- **2026-12-18** — Owner, 2026-12-18, after the manual cleanup of worktrees and residue: « tous ca devrai etre automatique dans le cycle commit avec vidage de residu intégrale  et worktree  et basculer la branche en main sync avec le depot mais avant de lancer ca je nettoie l'ordinateur je redemarre ». Extends after-commit-cycle-merge-main and local-repo-always-up-date, which existed but were not applied automatically.
+
+Amended 2026-12-18 (owner): « okay ca doit lancé un sous agent sonnet nettoyeur si il est pas sur il te remonte la question »
+
+Amended 2026-12-18 (owner): « le nettoyeur met juste en corbeille cest sufisant » — no harness reopening, Trash moves only.

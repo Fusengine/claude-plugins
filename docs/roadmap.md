@@ -28,6 +28,10 @@ Release 2, common rules and tools:
 - Treg available to the other agents that need external data.
 (PRD: release-2-finish)
 
+Commit cycle cleanup:
+
+- Automatic cleanup at the end of the commit cycle: new agent `fuse-ai-pilot:cleaner` (Sonnet) moves the mandate's residue and its merged worktree to the Trash and asks one question on any doubt; the commit agent syncs main after every merge. (PRD: commit-cycle-cleaner)
+
 Science plugin:
 
 - Science plugin (`fuse-science`): 2 agents (`math-physics-expert`, `data-scientist`) and 15 skills; every result proven by executed code, Bun first, Python standard library (`python3`) second, uv optional.

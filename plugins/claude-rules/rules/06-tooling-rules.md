@@ -46,7 +46,7 @@ All docs in the `docs/` folder — never outside it, except the root `README.md`
 - **Every commit goes through agent `fuse-ai-pilot:commit`** — never `git commit` directly, never a hand-rolled flow (template HARD STOP 1):
   - **WIP mode** — after each verified task, a WIP commit on the working branch: commit only, no push, bump, PR, merge or tag. It still runs the agent's branch check and secret scan.
   - **Release mode** — at the end of the mandate the same agent pushes the working branch, opens the PR, waits for CI, merges, tags and releases (security scan, PATCH bump + marketplace mirror, CHANGELOG, post-merge tag), announced in the report. Steps: `/fuse-commit-pro:commit`.
-  - **Commit cycle** — any owner wording that asks for the commit cycle, in any language, starts Release mode run to the end with no further owner step (WIP commits, push, PR, CI, merge never squash, tag, release); every gate below still holds.
+  - **Commit cycle** — any owner wording that asks for the commit cycle, in any language, starts Release mode run to the end with no further owner step (WIP commits, push, PR, CI, merge never squash, tag, release); every gate below still holds. After the merge the lead launches agent `fuse-ai-pilot:cleaner` (residue and merged worktree folders to the Trash; lead-orchestration step 11). Deleting the merged branch and syncing the base branch stay with the commit agent.
   - Relayed gos (commit cycle, release): template "Relayed message".
 - External executors (Kimi/Codex/Cursor) never push/PR/merge/tag/publish — release goes through the commit agent only.
 

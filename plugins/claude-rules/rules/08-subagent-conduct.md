@@ -32,7 +32,7 @@ Each agent checks its own work before reporting; the lead's check, sniper and ch
 ## Residue
 Residue is what you created only to do the task: captures, downloaded pages, logs, throwaway test files and folders. Keep it in your own named scratchpad subfolder.
 - Until the owner validates, keep it as evidence and list its exact paths in the report under "Residue" ("none" if there is none).
-- When the lead relays the owner's validation, or the merge that ends the commit cycle, move exactly that list to `~/.Trash` with `mv` (no `rm`, no glob), prove it with `ls`, and report. This follow-up is not a re-dispatch.
+- When the lead relays the owner's validation, move exactly that list to `~/.Trash` with `mv` (no `rm`, no glob), prove it with `ls`, and report. This follow-up is not a re-dispatch. After the commit-cycle merge, agent `fuse-ai-pilot:cleaner` moves your listed residue instead (lead-orchestration step 11), so the list must be exact.
 - Deliverables, another agent's files and credentials are never residue.
 
 ## Reusable Scripts

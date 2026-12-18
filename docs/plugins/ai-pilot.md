@@ -10,6 +10,7 @@ APEX workflow orchestrator with sniper validation and research capabilities.
 | `sniper-faster` | Quick validation, minimal output |
 | `skill-creator` | Scaffolds/restructures/repairs SKILL.md + references/ structure |
 | `explore-codebase` | Architecture discovery |
+| `cleaner` | Post-merge cleanup (Sonnet, launched by the lead): residue and merged worktree folders moved to the Trash |
 | `research-expert` | Documentation with Context7/Exa |
 | `websearch` | Quick web research |
 | `seo-expert` | SEO/SEA/GEO optimization |

@@ -122,4 +122,9 @@ export async function GET() {
   })
   return new Response(stream, { headers: { 'Content-Type': 'text/plain' } })
 }
+
+// Bodyless HEAD, as for every streaming GET above (GHSA-88fg-wmqf-r2vf)
+export function HEAD() {
+  return new Response(null, { headers: { 'Content-Type': 'text/plain' } })
+}
 ```

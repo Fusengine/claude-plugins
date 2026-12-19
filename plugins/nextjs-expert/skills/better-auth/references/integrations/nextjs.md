@@ -70,14 +70,21 @@ export async function getUser() {
 import { auth } from "@/modules/auth/src/services/auth"
 import { NextRequest, NextResponse } from "next/server"
 
+/** Pathnames reachable without a session; everything else redirects to /login. */
+const PUBLIC_PATHS = new Set(["/", "/login", "/signup"])
+
 export default async function proxy(request: NextRequest) {
   const session = await auth.api.getSession({ headers: request.headers })
-  const protectedRoutes = ["/dashboard", "/settings"]
-  const isProtected = protectedRoutes.some(r => request.nextUrl.pathname.startsWith(r))
-  if (isProtected && !session) {
+  if (!session && !PUBLIC_PATHS.has(request.nextUrl.pathname)) {
     return NextResponse.redirect(new URL("/login", request.url))
   }
   return NextResponse.next()
+}
+
+// Skips only the `api/` and `_next/` segments. A path that contains a dot (`/robots.txt`) skips
+// the proxy too: keep checking the session on the server in pages, Server Actions and Route Handlers.
+export const config = {
+  matcher: ["/((?!api/|_next/|.*\\..*).*)"]
 }
 ```
 

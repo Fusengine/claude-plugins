@@ -1,7 +1,7 @@
 ---
 name: middleware
 description: Optimistic session redirects with proxy.ts; the session and role are verified again on the server
-when-to-use: redirect visitors without a session early, redirect authenticated users away from login/signup
+when-to-use: redirect visitors without a session early; send signed-in users away from login/signup from the page, not the proxy
 keywords: proxy.ts, middleware, optimistic redirect, dashboard redirect, session cookie
 priority: high
 requires: basic-usage.md, session.md
@@ -15,7 +15,7 @@ Proxy is not an authorization boundary (https://nextjs.org/blog/december-2026-se
 ## When to Use
 
 - Redirect visitors without a session cookie before rendering (dashboard, settings, admin)
-- Redirect authenticated users away from login/signup
+- Not for sending signed-in users away from login/signup: do it in the login page after a verified session (below), because a forged or expired cookie would loop between `/dashboard` and `/login`
 - Never as the only role check: roles are checked where the data is read
 
 ## Why proxy.ts (Not middleware.ts)
@@ -46,26 +46,22 @@ proxy.ts        ← Project root, same level as app/
 import { NextRequest, NextResponse } from "next/server"
 import { getSessionCookie } from "better-auth/cookies"
 
+/** Pathnames reachable without a session cookie; everything else redirects to /login. */
+const PUBLIC_PATHS = new Set(["/", "/login", "/signup"])
+
 export function proxy(request: NextRequest) {
   const session = getSessionCookie(request)
   const { pathname } = request.nextUrl
 
-  const protectedRoutes = ["/dashboard", "/settings", "/profile"]
-  const isProtected = protectedRoutes.some(r => pathname.startsWith(r))
-
-  if (!session && isProtected) {
+  if (!session && !PUBLIC_PATHS.has(pathname)) {
     return NextResponse.redirect(new URL("/login", request.url))
-  }
-
-  if (session && ["/login", "/signup"].includes(pathname)) {
-    return NextResponse.redirect(new URL("/dashboard", request.url))
   }
 
   return NextResponse.next()
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/settings/:path*", "/profile/:path*", "/login", "/signup"]
+  matcher: ["/((?!api/|_next/|.*\\..*).*)"]
 }
 ```
 
@@ -84,22 +80,46 @@ export default async function DashboardPage() {
 }
 ```
 
-Do the same in every protected Server Action and route handler. Every path listed in `protectedRoutes` must also appear in `matcher`, or the proxy never runs for it.
+The login page is where a signed-in visitor is sent on to the dashboard, after the same verified check:
+
+```typescript
+// app/login/page.tsx
+import { headers } from "next/headers"
+import { redirect } from "next/navigation"
+import { auth } from "@/modules/auth/src/services/auth"
+
+export default async function LoginPage() {
+  const session = await auth.api.getSession({ headers: await headers() })
+  if (session) redirect("/dashboard")
+  return <form action="/api/auth/sign-in/email" method="post" />
+}
+```
+
+Do the same in every protected Server Action and route handler. The list is of public paths, so a new page is protected by default. The matcher skips only the `api/` and `_next/` segments (`/api-keys` still goes through the proxy). A path that contains a dot (`/robots.txt`, `/export.csv`) skips the proxy, which is one more reason for the server check.
 
 ## With Cookie Cache
 
 `getCookieCache` reads the signed session copy from the cookie without a database call, so it is only as fresh as the cache (`maxAge`): a revoked session still passes until it expires. Use it for redirects only; the page check above stays.
 
+`getCookieCache` returns `null` when `session.cookieCache` is not enabled in the auth config, or once the cache is older than `maxAge`, even though the session is valid. Used alone, a signed-in user is then sent to `/login` (tested: with the login page redirecting signed-in users to `/dashboard`, that is a loop). Fall back to `getSessionCookie` so a missing or expired cache lets the request through to the server check.
+
 ```typescript
 import { NextRequest, NextResponse } from "next/server"
-import { getCookieCache } from "better-auth/cookies"
+import { getCookieCache, getSessionCookie } from "better-auth/cookies"
+
+const PUBLIC_PATHS = new Set(["/", "/login", "/signup"])
 
 export async function proxy(request: NextRequest) {
-  const session = await getCookieCache(request)
-  if (!session && request.nextUrl.pathname.startsWith("/dashboard")) {
+  const session = (await getCookieCache(request)) ?? getSessionCookie(request)
+  if (!session && !PUBLIC_PATHS.has(request.nextUrl.pathname)) {
     return NextResponse.redirect(new URL("/login", request.url))
   }
   return NextResponse.next()
+}
+
+// same matcher as above
+export const config = {
+  matcher: ["/((?!api/|_next/|.*\\..*).*)"]
 }
 ```
 

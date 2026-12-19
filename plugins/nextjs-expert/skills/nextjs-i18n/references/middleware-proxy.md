@@ -75,7 +75,7 @@ const PUBLIC_PATHS = new Set(['/', '/login', '/signup'])
 
 export default function proxy(request: NextRequest) {
   // Skip API routes
-  if (request.nextUrl.pathname.startsWith('/api')) {
+  if (request.nextUrl.pathname.startsWith('/api/')) {
     return NextResponse.next()
   }
 
@@ -89,9 +89,11 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|.*\\..*).*)']
+  matcher: ['/((?!api/|_next/|.*\\..*).*)']
 }
 ```
+
+The matcher skips only the `api/` and `_next/` segments (`/api-keys` still goes through the proxy). A path that contains a dot (`/robots.txt`) skips the proxy too, which is one more reason to check the session on the server.
 
 ## Matcher Patterns
 

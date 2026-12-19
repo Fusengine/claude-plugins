@@ -62,7 +62,6 @@ import type { NextRequest } from 'next/server'
 
 /** Pathnames reachable without a token; everything else redirects to /login. */
 const PUBLIC_PATHS = new Set(['/', '/login', '/signup'])
-const authRoutes = ['/login', '/signup']
 
 export function proxy(request: NextRequest) {
   const token = request.cookies.get('auth-token')?.value
@@ -74,11 +73,8 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
-  // Redirect to dashboard if accessing auth routes with token
-  if (token && authRoutes.includes(pathname)) {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
-  }
-
+  // No redirect away from /login here: an expired or forged token would loop with the page's own
+  // check. Send signed-in users on from the login page, after a verified session.
   return NextResponse.next()
 }
 

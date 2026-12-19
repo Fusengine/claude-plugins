@@ -88,7 +88,7 @@ export const config = {
 ```
 
 ## Optimistic Session Redirect
-Reads only the cookie (no database call) to send visitors without a session to the login page early. It does not prove the session is real, so every protected page, Server Action and Route Handler still calls `verifySession()` above.
+Reads only the cookie (no database call) to send visitors without a session to the login page early. `session` is a placeholder cookie name; with Better Auth read it with `getSessionCookie(request)` from `better-auth/cookies` (its cookie is `better-auth.session_token`). It does not prove the session is real, so every protected page, Server Action and Route Handler still calls `verifySession()` above.
 ```typescript
 // proxy.ts
 import { NextResponse } from 'next/server'
@@ -104,14 +104,25 @@ export function proxy(request: NextRequest) {
   if (!token && !PUBLIC_PATHS.has(pathname)) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
-  if (token && pathname === '/login') {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
-  }
   return NextResponse.next()
 }
 
 export const config = {
   matcher: ['/((?!api/|_next/|.*\\..*).*)']
+}
+```
+
+Do not redirect away from `/login` when a cookie is present: an expired or forged cookie would loop (`/dashboard` -> `verifySession()` sends to `/login` -> the proxy sends back to `/dashboard`). Redirect signed-in visitors in the login page, after a verified session:
+
+```tsx
+// app/login/page.tsx
+import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { getSession } from '@/modules/auth/src/services/session'
+
+export default async function LoginPage() {
+  if (await getSession(await headers())) redirect('/dashboard')
+  return <form action="/api/auth/sign-in/email" method="post" />
 }
 ```
 

@@ -143,8 +143,10 @@ export const prisma = new PrismaClient({ adapter })
 ## PlanetScale (MySQL)
 
 ```bash
-bun add @prisma/adapter-planetscale@7 @planetscale/database
+bun add @prisma/adapter-planetscale@7 @planetscale/database@1
 ```
+
+`@prisma/adapter-planetscale@7` depends on `@planetscale/database` `^1.19`. Keep the same major: a `Client` from `@planetscale/database@2` is not assignable to the adapter's parameter (TypeScript error on `new PrismaPlanetScale(client)`). Without a `Client` of your own, pass `{ url }` to `PrismaPlanetScale` instead.
 
 ```typescript
 // modules/cores/db/src/adapters/planetscaleAdapter.ts

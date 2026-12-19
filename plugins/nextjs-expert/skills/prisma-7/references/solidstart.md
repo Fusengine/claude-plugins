@@ -234,7 +234,7 @@ import { createAsync, type RouteSectionProps } from '@solidjs/router'
 import { getPostComments } from '~/server/queries'
 
 export default function PostPage(props: RouteSectionProps) {
-  const comments = createAsync(() => getPostComments(props.params.postId))
+  const comments = createAsync(() => getPostComments(props.params.postId!))
 
   return (
     <For each={comments()}>

@@ -95,6 +95,7 @@ export const User = model<IUser>("User", userSchema);
 
 **Prisma: Type-safe queries (SOLID: DIP - abstraction layer)**
 ```typescript
+// fragment: Prisma 6.19 code (MongoDB is unsupported in 7.x), compiles against 6.19 only
 // Module: src/queries/user.ts
 // Purpose: Type-safe user queries (SOLID: SRP - query logic only)
 import type { PrismaClient } from "@prisma/client"; // Prisma 6.19 (MongoDB unsupported in 7.x)

@@ -9,8 +9,8 @@
 | `execute_code` script in a gateway/API session | whole-script approval | local interactive sessions approve only its `terminal()` calls |
 | Write-capable tool on an MCP server marked `trust: untrusted` | per-call prompt | Once / Session / Always |
 | Paid MCP call that would exceed `spend_limit` | always asks | even in YOLO; refused in cron / `chat -q` |
-| Agent memory writes | opt-in `memory.write_approval: true` | staged, `/memory pending|approve` |
-| Agent skill writes | opt-in `skills.write_approval: true` | staged, `/skills pending|approve` |
+| Agent memory writes | opt-in `memory.write_approval: true` | staged, `/memory pending\|approve` |
+| Agent skill writes | opt-in `skills.write_approval: true` | staged, `/skills pending\|approve` |
 | Editing `~/.ssh/config` with write_file/patch | approval-gated | keys and `authorized_keys` hard-blocked |
 | `/clear`, `/new`, `/reset`, `/undo` | `approvals.destructive_slash_confirm` | |
 | `/reload mcp` (was `/reload-mcp` before v1.0.0) | `approvals.mcp_reload_confirm` | rebuilding the tool set invalidates the prompt cache |

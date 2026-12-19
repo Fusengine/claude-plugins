@@ -57,7 +57,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 | Styling | Tailwind CSS 4 | `tailwindcss` |
 | i18n | next-intl 4.17 (patched minimum 4.17.3) | `nextjs-i18n` |
 
-TypeScript 7: `next build` type checks with the project's `tsc` CLI by default; install `typescript@^7` (details and caveats in `nextjs-16` installation.md).
+TypeScript 7: `next build` type checks with the project's `tsc` CLI by default; install `typescript@^7` (details and caveats in `nextjs-16` installation.md). With Prisma 7 (peer range `typescript >=5.4.0`, Prisma docs say 5.4+, no TypeScript 7 statement) TypeScript 7.1.2 and 6.0.3 both passed `prisma generate` + `tsc --noEmit` on 2026-12-19, so 7 is allowed but untested by Prisma itself (`prisma-7` installation.md).
 
 ---
 

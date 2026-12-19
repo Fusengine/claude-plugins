@@ -127,7 +127,7 @@ const nextConfig = {
 
 ## Security: patched minimum
 
-Run Next.js 16.5.2 or later (15.5.31 or later on the 15.x line). This is the single place that states the minimum; other pages point here. 16.5.3 (current stable) adds no security content.
+Run Next.js 16.5.2 or later (15.5.31 or later on the 15.x line). This page owns the minimum; other pages only repeat it, so update it here first. 16.5.3 (current stable) adds no security content.
 
 **December 2026 release (2026-12-15)**, https://nextjs.org/blog/december-2026-security-release. The eight advisories are fixed in 16.5.2 and 15.5.31. Affected ranges are listed per advisory; for example GHSA-rq6j-fh97-5944 and GHSA-88fg-wmqf-r2vf both cover 16.0.0 to 16.5.1, so 16.4.5 is still exposed:
 

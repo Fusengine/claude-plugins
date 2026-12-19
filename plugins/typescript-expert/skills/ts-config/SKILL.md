@@ -3,7 +3,7 @@ name: ts-config
 description: "Use when creating or migrating a tsconfig.json, choosing module/moduleResolution, or fixing TS 6.0 deprecations that are hard errors in TS 7.0. Not for language syntax (ts-language-patterns)."
 versions:
   typescript: "7.1"
-  node: "24"
+  node: "26"
   bun: "1.4"
 user-invocable: false
 references: references/bundler-track.md, references/node-track.md, references/deprecations-6.md, references/typescript-7-1.md, references/templates/tsconfig.bundler.md, references/templates/tsconfig.node.md

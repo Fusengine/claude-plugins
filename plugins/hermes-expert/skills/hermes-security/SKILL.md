@@ -78,17 +78,17 @@ apply guidance from this skill to a newer version without that check.
 5. **Write guards are not a sandbox**: write_file/patch are guarded, the
    terminal is not. The agent's OS user must not be able to read any send
    credential.
-5b. **Code that changes without a human is part of the attack surface.**
+6. **Code that changes without a human is part of the attack surface.**
    Refuse any server below 1.0.1 (four published advisories), decide
    `plugins.auto_apply` explicitly (it is `true` by default since the 1.0.x
    patch line), set `security.require_https_downloads: true` where a mirror is
    used, and never serve a public webhook route from a profile that holds
    personal memory ([supply-chain.md](references/supply-chain.md)).
-6. **`terminal.env_passthrough` reaches both the terminal and Hermes cron
+7. **`terminal.env_passthrough` reaches both the terminal and Hermes cron
    scripts** - a send credential never goes there.
-7. **Review `command_allowlist` after every setup session**; each "Always"
+8. **Review `command_allowlist` after every setup session**; each "Always"
    widens access on every surface, cron included.
-8. **Never ship or install a send script.** After the go, the send runs
+9. **Never ship or install a send script.** After the go, the send runs
    through the mechanism already on the owner's server; audit it (sends only
    after an explicit go? from which account?) and report. No mechanism → an
    owner decision in the checklist, never an invented one.

@@ -22,9 +22,12 @@ Proxy is for optimistic checks, redirects and headers. A request can bypass it (
 
 ```typescript
 // modules/auth/src/services/session.ts
-/** Your session lookup (with Better Auth: `auth.api.getSession({ headers })`). */
+import { auth } from './auth'
+
+/** Session lookup with Better Auth: it checks the cookie against the database, so a made-up cookie gives `null`. */
 export async function getSession(headers: Headers): Promise<{ userId: string } | null> {
-  return headers.get('cookie') ? { userId: 'u1' } : null
+  const session = await auth.api.getSession({ headers })
+  return session ? { userId: session.user.id } : null
 }
 ```
 
@@ -91,14 +94,14 @@ Reads only the cookie (no database call) to send visitors without a session to t
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
+/** Pathnames reachable without a session cookie; everything else redirects to /login. */
+const PUBLIC_PATHS = new Set(['/', '/login', '/signup'])
+
 export function proxy(request: NextRequest) {
   const token = request.cookies.get('session')?.value
   const { pathname } = request.nextUrl
 
-  const protectedRoutes = ['/dashboard', '/settings', '/profile']
-  const isProtected = protectedRoutes.some(r => pathname.startsWith(r))
-
-  if (!token && isProtected) {
+  if (!token && !PUBLIC_PATHS.has(pathname)) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
   if (token && pathname === '/login') {
@@ -108,9 +111,11 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/settings/:path*', '/login']
+  matcher: ['/((?!api/|_next/|.*\\..*).*)']
 }
 ```
+
+The matcher skips only the `api/` and `_next/` segments, so `/api-keys` and `/apidocs` still go through the proxy. A path that contains a dot (`/robots.txt`, but also `/export.csv`) skips the proxy too, which is one more reason to check the session on the server.
 
 ## Matcher Patterns
 ```typescript

@@ -57,7 +57,7 @@ bun add -D @types/react @types/react-dom
 
 ## TypeScript 7
 
-TypeScript 7 does not provide the JavaScript compiler API, so Next.js type checks `next build` with the project-local `tsc` CLI by default (supports TypeScript 6 and enables TypeScript 7):
+TypeScript 7 does not provide the TypeScript 6 JavaScript compiler API (7.1 ships a new, different one), so Next.js type checks `next build` with the project-local `tsc` CLI by default (supports TypeScript 6 and enables TypeScript 7):
 
 ```bash
 bun add -D typescript@^7

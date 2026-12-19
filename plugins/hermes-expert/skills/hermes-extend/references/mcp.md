@@ -27,8 +27,8 @@ reconnect, enable or disable it, or sign in or out, including servers bundled
 inside plugins (Desktop's Connections page does the same). A bare `hermes mcp` opens
 it too on a terminal (otherwise it lists the servers and prints usage), and
 `hermes mcp enable|disable <name>` exist (v1.0.0 notes; source
-`hermes_cli/mcp_config.py` and `hermes_cli/subcommands/mcp.py` at v1.0.2) even
-though the 1.0.2 CLI reference page still describes a bare `hermes mcp` as a list
+`hermes_cli/mcp_config.py` and `hermes_cli/subcommands/mcp.py`, checked at v1.0.2 and v1.0.7) even
+though the 1.0.7 CLI reference page still describes a bare `hermes mcp` as a list
 and has no `enable|disable` row. Restarted
 servers reconnect on their own; a server that cannot start backs off from 5
 minutes up to hourly; a server that rejects its configured token stops retrying

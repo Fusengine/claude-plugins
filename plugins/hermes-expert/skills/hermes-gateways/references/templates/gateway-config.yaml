@@ -1,5 +1,5 @@
 # gateway-config.yaml - merge into ONE profile's config.yaml (hermes -p <profile> config edit).
-# Hermes Agent 1.0.2. Placeholders in <angle brackets>. Secrets NEVER here: see profile.env.example.
+# Hermes Agent 1.0.7. Placeholders in <angle brackets>. Secrets NEVER here: see profile.env.example.
 # Keys verified in: user-guide/messaging/*.md (incl. gateway.delivery_ledger, webhooks.mdx), multi-profile-gateways.md,
 # configuration.mdx (gateway.api_port), features/tts.md, voice-mode.md, user-guide/security.md (unauthorized_dm_behavior).
 
@@ -61,7 +61,7 @@ tts:
 
 stt:
   enabled: true
-  provider: "local"                 # explicit = strict, no silent engine switch
+  provider: "local"                 # explicit = strict, no silent engine switch; unset in 1.0.7 = Nous plan if signed in, else local (an API key alone never selects a cloud engine)
   language: "<iso-639-1, or empty for auto-detect>"
   local:
     model: "base"

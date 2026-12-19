@@ -1,5 +1,5 @@
 <!--
-.hermes.md template - Hermes Agent 1.0.2.
+.hermes.md template - Hermes Agent 1.0.7.
 Place at the workspace root (= terminal.cwd of the profile, or the git root above it).
 Highest-priority project context: when it exists, AGENTS.md / CLAUDE.md are not loaded.
 Loaded by interactive sessions, by subagents (parent workspace), and by cron jobs only with --workdir.

@@ -2,7 +2,7 @@
 name: hermes-migration
 description: Use when moving an existing Hermes Agent install to a chief-of-staff operating model - back up the current SOUL, workflow, config and cron jobs, rebuild around the eight rules, add outbound control, build the commitments registry from existing cards, add the rhythm jobs, verify private/company sealing, fix voice with a tested fallback, set the decisions channel and daily reset, run a real test day, and measure before/after (instruction size, tokens re-read per call, failures, broken promises). Not for upgrading Hermes versions (hermes-core) or first installs (hermes-core, hermes-deploy).
 versions:
-  hermes-agent: "1.0.2"
+  hermes-agent: "1.0.7"
 user-invocable: false
 references:
   - references/steps.md
@@ -36,9 +36,11 @@ go.
 Before writing or changing any Hermes config, run `hermes --version` and
 `hermes update --check`, then read
 https://github.com/NousResearch/hermes-agent/releases/latest. If the installed
-or latest version is newer than 1.0.2, read every release note since 1.0.2
-("Upgrade notes" first) and adjust. Never apply guidance from this skill to a
-newer version without that check.
+or latest version is newer than 1.0.7, read every release note since 1.0.7
+("Upgrade notes" first) and adjust; patch tags defer their notes to the next
+minor, so until it is published compare the tagged sources (hermes-core
+`release-watch.md`). Never apply guidance from this skill to a newer version
+without that check.
 
 ## The sequence
 

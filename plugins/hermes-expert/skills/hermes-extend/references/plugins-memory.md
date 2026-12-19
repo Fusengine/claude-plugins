@@ -29,6 +29,7 @@ hermes plugins enable|disable <name>
 hermes plugins list                     # Source column shows git pinned@<sha8>
 hermes plugins check-updates            # read-only
 hermes plugins update [<name>] [--yes]  # all at once without a name
+hermes plugins auto-update [on|off]     # show or set unattended updates (plugins.auto_apply)
 hermes plugins remove <name>
 hermes plugins capabilities [<name>]    # declared vs granted capabilities
 ```
@@ -39,8 +40,15 @@ hermes plugins capabilities [<name>]    # declared vs granted capabilities
 plugins:
   enabled: [<plugin-name>]
   disabled: [<plugin-name>]     # deny-list, always wins
-  auto_apply: false             # opt-in auto-update (v0.23.0); breaking updates are held back
+  auto_apply: false             # DEFAULT IS true in 1.0.7 (it was false at 1.0.2): unattended plugin updates; write false to opt out
+  auto_update_check_hours: 24   # 0 disables the update check AND auto_apply
 ```
+
+Unattended updates go through the same security scan as `hermes plugins update`;
+a widened catalog pin or new capabilities are never accepted unattended, and
+pinned, manual, drifted and pip-distribution rows are skipped (plugins docs,
+"Auto-update"). Code of an updated plugin loads in new sessions. Still a
+supply-chain surface: see hermes-security.
 
 Also: `plugins.clone_timeout_seconds` (300), `plugins.hook_callback_timeout`
 (30, timed-out `pre_tool_call` fails closed), `plugins.load_timeout_seconds`
@@ -104,6 +112,7 @@ Related gates: `memory.write_approval: true` stages memory writes
 - https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers
 - https://hermes-agent.nousresearch.com/docs/user-guide/multi-profile-gateways (per-profile memory-provider credentials)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0 (auto-update, catalog growth, Verified tier)
+- https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.4 (body: "plugin auto-update on by default") and `hermes_cli/config_defaults.py` / `hermes_cli/subcommands/plugins.py` at v1.0.7 (`auto_apply` default `True`, `auto-update` subcommand)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Upgrade notes: ByteRover and RetainDB moved to plugins; Plugin catalog; Plugins from the terminal)
-- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.2/plugin-catalog/retaindb.yaml and byterover.yaml (Hermes Labs plugins)
-- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.2/plugin-catalog/hermes-session-reset-policy.yaml (community, opt-in idle/daily reset)
+- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.7/plugin-catalog/retaindb.yaml and byterover.yaml (Hermes Labs plugins)
+- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.7/plugin-catalog/hermes-session-reset-policy.yaml (community, opt-in idle/daily reset)

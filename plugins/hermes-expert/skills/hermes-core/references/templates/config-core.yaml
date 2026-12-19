@@ -1,4 +1,4 @@
-# Hermes Agent 1.0.2 - core config.yaml fragment for one profile.
+# Hermes Agent 1.0.7 - core config.yaml fragment for one profile.
 # Path: ~/.hermes/config.yaml (default profile) or ~/.hermes/profiles/<PROFILE>/config.yaml
 # Every key below is in cli-config.yaml.example or user-guide/configuration.md, except
 # platform_toolsets (source cited inline).
@@ -31,7 +31,7 @@ memory:
 
 # Toolsets PER PLATFORM - what this profile may call on each surface (written by the setup wizard;
 # `hermes -p <profile> tools enable kanban [--platform <p>]` edits it). Kanban workers run as `cli`.
-# At 1.0.2 the per-platform list is the Kanban opt-in (features/kanban.md); a top-level `toolsets: [kanban]`
+# At 1.0.7 the per-platform list is the Kanban opt-in (features/kanban.md); a top-level `toolsets: [kanban]`
 # is honoured only as a legacy fallback when no platform selection was saved, so the root line is kept
 # for profiles that predate the per-platform lists (0.23.0 reads it in tools/kanban_tools.py).
 # Start a new chat after changing it: existing conversations keep their tool schemas.

@@ -43,7 +43,7 @@ Rules: the manager answers for the result; employees never act outside
 (no send, pay, delete; write only in the card's folder); one level only.
 Proposed per-manager keys: `delegation.model` = cheaper model,
 `delegation.reasoning_effort` = medium, `delegation.max_spawn_depth` = 1 -
-pending the owner's go. Note from research (v0.23.0, still in the 1.0.2 code
+pending the owner's go. Note from research (v0.23.0, still in the 1.0.7 code
 defaults): `delegation.reasoning_effort` is absent from the documented key list and the employee model id must be checked with
 `hermes model`.
 

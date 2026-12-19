@@ -2,7 +2,7 @@
 name: hermes-core
 description: Use when installing, updating, or configuring Nous Research Hermes Agent itself - install.sh, update channels, profiles and the multiplexed gateway, config.yaml keys, models/providers, SOUL.md / .hermes.md / AGENTS.md resolution, sessions and context resets, logs and health checks, release watching. Not for subagent settings (hermes-delegation), scheduled jobs (hermes-cron), messaging adapters (hermes-gateways) or approvals/sandbox (hermes-security).
 versions:
-  hermes-agent: "1.0.2"
+  hermes-agent: "1.0.7"
 user-invocable: false
 references:
   - references/install-update.md
@@ -27,7 +27,7 @@ related-skills:
 
 <objective>
 Install, update and configure Nous Research Hermes Agent (open source, MIT,
-github.com/NousResearch/hermes-agent) at version 1.0.2 (1.0.0 is "The Olympus Release"):
+github.com/NousResearch/hermes-agent) at version 1.0.7 (1.0.0 is "The Olympus Release"):
 the install script and update channels, profiles and the single multiplexed
 gateway, the real `config.yaml` keys with their defaults, model/provider
 selection, the identity and project-context files (SOUL.md, .hermes.md,
@@ -43,9 +43,11 @@ release. Every key written here was read in the official docs or source.
 Before writing or changing any Hermes config, run `hermes --version` and
 `hermes update --check`, then read
 https://github.com/NousResearch/hermes-agent/releases/latest. If the installed
-or latest version is newer than 1.0.2, read every release note since 1.0.2
-("Upgrade notes" first) and adjust. Never apply guidance from this skill to a
-newer version without that check.
+or latest version is newer than 1.0.7, read every release note since 1.0.7
+("Upgrade notes" first) and adjust; patch tags defer their notes to the next
+minor, so until it is published compare the tagged sources
+([release-watch.md](references/release-watch.md)). Never apply guidance from
+this skill to a newer version without that check.
 
 ## Decision map
 
@@ -82,7 +84,9 @@ newer version without that check.
    with `--workdir` (see hermes-cron).
 7. **Defaults move between releases** (v1.0.0 removed the subagent step cap:
    `delegation.max_iterations` is unlimited unless set, like `agent.max_turns`
-   already was; `sessions.auto_prune` flipped twice before). When two official sources
+   already was; `sessions.auto_prune` flipped twice before; inside the 1.0.x
+   patch line `compression.prepare_ahead` and `plugins.auto_apply` both became
+   `true` by default, with no mention in any release note). When two official sources
    disagree, or a default matters to you, set the value explicitly instead of
    relying on it.
 8. **Prompt caching manages itself.** `prompt_caching.cache_ttl`
@@ -99,7 +103,7 @@ curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash   # Linux/mac
 source ~/.bashrc            # or ~/.zshrc
 hermes setup                # first run: ONE question, how to power Hermes (the free model needs no account or key);
                             # an already-configured install gets the full reconfigure wizard
-hermes setup model          # sections: model | tts | terminal | gateway | tools | agent (also: hermes model, hermes tools)
+hermes setup model          # sections: model | tts | terminal | gateway | tools | telemetry | agent (also: hermes model, hermes tools)
 hermes doctor               # exit 1 while a problem remains
 hermes --version
 ```

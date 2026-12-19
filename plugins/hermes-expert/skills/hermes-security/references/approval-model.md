@@ -1,6 +1,6 @@
 # Approval model: what Hermes asks a human for, natively
 
-## What requires human approval (1.0.2)
+## What requires human approval (1.0.7)
 
 | Action | Native gate | Notes |
 |--------|-------------|-------|
@@ -23,13 +23,13 @@ moving or deleting mail through a skill's CLI, paying through an API.
 the server's existing send mechanism - see
 [locked-send-pattern.md](locked-send-pattern.md).
 
-`send_message` is not an agent-callable tool at v1.0.2: `tools/toolsets.py`
+`send_message` is not an agent-callable tool at v1.0.2 or v1.0.7: `tools/toolsets.py`
 still says "there is deliberately no agent-callable send_message tool" (cron
 delivery, `hermes send`, the Kanban notifier and an opt-in MCP server use its
 helpers). The docs still name it (Slack page, delegation blocked-tool lists).
 Check `hermes tools list` on the installed version; the agent-reachable send
 paths are `hermes send` and sending CLIs through the terminal. Source:
-https://github.com/NousResearch/hermes-agent/blob/v1.0.2/tools/toolsets.py
+https://github.com/NousResearch/hermes-agent/blob/v1.0.7/tools/toolsets.py
 (comment above `hermes-acp`; the v0.23.0 locations were
 `tools/send_message_tool.py` L28-30 and `toolsets.py` L186-187).
 
@@ -125,5 +125,5 @@ commands in children instead of asking. Keep it false.
 - https://raw.githubusercontent.com/NousResearch/hermes-agent/main/cli-config.yaml.example (`delegation.subagent_auto_approve`)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0 ("Approval gate catches more")
 - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Highlights "Agents nobody is watching cannot ship code"; Approvals and security)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/apps/docs/content/en/user-guide/security.md (`approvals.cron_mode|single_query_mode|unattended_mode` default `deny`)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/tools/toolsets.py (no agent-callable `send_message`)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/apps/docs/content/en/user-guide/security.md (`approvals.cron_mode|single_query_mode|unattended_mode` default `deny`)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/tools/toolsets.py (no agent-callable `send_message`)

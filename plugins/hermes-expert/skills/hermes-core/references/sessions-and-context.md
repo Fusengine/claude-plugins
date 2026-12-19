@@ -19,8 +19,11 @@ Ways to get a fresh context:
 
 A cron-triggered `/new` is not documented; do not promise it.
 
-Context compression stays automatic (`compression.*`, opt-in
-`compression.prepare_ahead` in v0.23.0). Since v1.0.0 it is also cache-aware:
+Context compression stays automatic (`compression.*`). `compression.prepare_ahead`
+(the next compaction summary prepared in the background and reused by
+`/compress`) was opt-in in v0.23.0 and is `true` by default in 1.0.7
+(`hermes_cli/config_defaults.py:678`; it was `false` at 1.0.2); set `false`
+to opt out. Since v1.0.0 compression is also cache-aware:
 
 - `prompt_caching.cache_ttl: auto` (default) picks the 5-minute or 1-hour tier per
   session; a chat you type into starts on `5m` and moves to `1h` the first time its
@@ -47,7 +50,7 @@ Sessions live in the profile's SQLite `state.db`.
 
 **`sessions.auto_prune` default - set it explicitly.** v0.22.0 turned it on
 by default (ended sessions inactive 90 days deleted at startup); v0.23.0 made it
-opt-in again ("Hermes asks once when the disk runs low"), and at 1.0.2 the
+opt-in again ("Hermes asks once when the disk runs low"), and at 1.0.2 and 1.0.7 the
 configuration page and `cli-config.yaml.example` agree: off by default, and
 `/autoprune on|off|later` answers the low-disk prompt. The default has flipped
 before, so keep the value explicit.
@@ -92,7 +95,7 @@ memory across profiles needs an external memory provider plugin
 
 - https://hermes-agent.nousresearch.com/docs/user-guide/messaging/ (Session continuity)
 - https://hermes-agent.nousresearch.com/docs/reference/cli-commands (`hermes sessions`)
-- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.2/cli-config.yaml.example (Session Storage Retention)
+- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.7/cli-config.yaml.example (Session Storage Retention)
 - https://hermes-agent.nousresearch.com/docs/user-guide/configuration (Prompt caching, Context compression: `idle_compact_after_seconds`)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Prompt caching and compaction)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.22.0 (reset timers retired, auto_prune on)

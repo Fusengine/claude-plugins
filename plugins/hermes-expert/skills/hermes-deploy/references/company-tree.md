@@ -37,7 +37,7 @@ knowledge, dossiers), the company tree holds agent definitions.
 in his language; rename it to the owner's language if he prefers, but keep one
 name across profiles so `deploy.sh` can collect them.
 
-## Install flow (flags verified with `--help` on 0.23.0; still valid at 1.0.2: `hermes_cli/subcommands/profile.py` defines `install ... -y/--yes`, `update ... -y/--yes`, `describe`; the CLI reference page lists `-y` and `info <name>`)
+## Install flow (flags verified with `--help` on 0.23.0; still valid at 1.0.2 and 1.0.7: `hermes_cli/subcommands/profile.py` defines `install ... -y/--yes`, `update ... -y/--yes`, `describe`; the CLI reference page lists `-y` and `info <name>`)
 
 ```bash
 # per business profile, from a staging copy (profile dir + shared skills + brand)
@@ -92,6 +92,6 @@ exact commands, created paused after the go (apply-verify-rollback.md).
 
 - `hermes profile install --help`, `hermes profile update --help`, `hermes profile describe --help` on 0.23.0
 - `hermes_cli/profile_distribution.py` (`DistributionManifest`, `EnvRequirement`) v0.23.0
-- https://hermes-agent.nousresearch.com/docs/reference/cli-commands (`hermes profile`, 1.0.2: `install`, `update`, `info`)
+- https://hermes-agent.nousresearch.com/docs/reference/cli-commands (`hermes profile`, checked at 1.0.7: `install`, `update`, `info`)
 - https://hermes-agent.nousresearch.com/docs/user-guide/profiles
 - https://hermes-agent.nousresearch.com/docs/user-guide/features/cron (scripts under `$HERMES_HOME/scripts/`)

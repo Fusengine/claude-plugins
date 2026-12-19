@@ -10,7 +10,8 @@ session for CLI, TUI, Desktop, editors, bots and cron.
 - Key: `gateway.multiplex_profiles` (also accepted top-level as
   `multiplex_profiles`; env override `GATEWAY_MULTIPLEX_PROFILES`).
 - **Unset = on when safe.** At each boot the default gateway runs the same
-  preflight as `hermes gateway migrate --multiplex`: two or more profiles, no
+  preflight that `hermes gateway migrate --dry-run` prints (plan and blockers; the
+older `--multiplex` flag is hidden at 1.0.7): two or more profiles, no
   secondary still running its own gateway, no duplicate bot credential, no
   port-binding platform without a `/p/<profile>/` ingress. If safe it
   multiplexes and writes `gateway.multiplex_profiles: true` into the default
@@ -58,7 +59,7 @@ Resolved from the routed profile on every turn, never from the default one:
 provider keys, bot tokens and `${VAR}` references; authorization
 (`GATEWAY_ALLOWED_USERS`, `GATEWAY_ALLOW_ALL_USERS`, every platform allowlist);
 slash-command gating; adapter settings (`require_mention`, `allow_bots`, ...);
-outbound egress (cron delivery, `hermes send`, restart notices; `send_message` is not registered as a model tool at v1.0.2, tools/toolsets.py - a profile with no bot for a
+outbound egress (cron delivery, `hermes send`, restart notices; `send_message` is not registered as a model tool at v1.0.2 or v1.0.7, tools/toolsets.py - a profile with no bot for a
 platform fails clearly, never posts through another profile's bot); session
 namespace (`agent:<profile>:...`, default keeps `agent:main:...`) and its own
 `state.db`; logs; `terminal.*` sandbox settings; command approvals and
@@ -81,11 +82,10 @@ A generic sender must send `X-Webhook-Signature-V2` plus `X-Webhook-Timestamp`
 (HMAC-SHA256 hex of `<timestamp>.<body>`; the timestamp, in Unix seconds, must
 be within +-300 s of the server clock) or Standard Webhooks headers.
 GitHub (`X-Hub-Signature-256`), GitLab (`X-Gitlab-Token`) and Linear headers
-keep working. Status code: the v1.0.0 release notes say 401, but the v1.0.2
-code (`gateway/platforms/webhook.py`: `_validate_signature` returns `None` for
-the V1 family, then the handler answers `404` "Unknown route: <name>", the same
-as an unknown route so route names cannot be probed) and the v1.0.2 webhooks
-page both say 404. Expect 404 in a sender's log, and a one-time warning per
+keep working. Status code: the v1.0.0 release notes say 401, but the v1.0.2 and
+v1.0.7 code (`gateway/platforms/webhook.py`: the V1 family fails validation and
+the handler answers `404` "Unknown route: <name>", the same as an unknown route
+so route names cannot be probed) and the webhooks page both say 404. Expect 404 in a sender's log, and a one-time warning per
 route in the gateway log naming `X-Webhook-Signature-V2`. A route with a bad
 `signature` pin or a missing secret answers 403.
 Pin every route with `signature: generic|github|gitlab|linear` so it accepts
@@ -113,9 +113,18 @@ unattended: it cannot merge, release or push to `main` (hermes-security).
   `hermes gateway tickets (--probe | --serve) [--json]` let your own apps and
   SSH-tunnel clients get a single-use ticket for the gateway.
 - **Old dashboard/serve backends:** `hermes gateway migrate --backends` only
-  reports them; `--backends --apply --dry-run` prints the plan without changing
-  anything; `--backends --apply [--yes]` moves them onto the gateway and
-  `--restore` undoes a move (cli-commands.md). `dashboard.sessions`
+  lists them and previews the move; `--backends --apply --dry-run` prints the
+  plan without changing anything; `--backends --apply [--yes]` moves them onto
+  the gateway; `--backends --restore` undoes a finished backend move from its
+  manifest (`backend_migration.json` in the home) and `--backends --status`
+  shows the last or ongoing one (hermes_cli/subcommands/gateway.py at v1.0.7).
+  **That is the only reversible migration.** A plain `hermes gateway migrate`
+  consolidates per-profile gateways onto the default gateway, removes the
+  secondary gateway services and has no rollback (its own help text); `--restore`
+  does not apply to it, and `hermes update` can fold them automatically unless a
+  boundary blocks it (different service manager, several units, different UNIX
+  user, `HERMES_HOME` outside `profiles/`). Run `migrate --dry-run` first and
+  take a `hermes backup`. `dashboard.sessions`
   defaults to `gateway` (set `legacy` for the old in-process mode) and both
   `hermes dashboard` and `hermes serve` print a deprecation notice pointing at
   the Webapp (`hermes webapp`) and Desktop.
@@ -184,7 +193,7 @@ notice instead of the answer (observed in production).
 - `gateway.loop_watchdog` (default on), `gateway.systemd_watchdog_seconds`
   (Linux/systemd, regenerate with `hermes gateway install --force`).
 - `gateway.delivery_ledger` (default on, documented on the messaging page at
-  1.0.2): at-least-once redelivery of final replies after a crash,
+  1.0.2 and 1.0.7): at-least-once redelivery of final replies after a crash,
   labelled "Recovered reply" when ambiguous; `false` restores the old behaviour.
 - Keep the host awake (macOS `caffeinate`, Linux `loginctl enable-linger`).
 
@@ -194,13 +203,13 @@ notice instead of the answer (observed in production).
 - https://hermes-agent.nousresearch.com/docs/user-guide/messaging/ (Gateway Commands, watchdog, delivery reliability, `/platforms`)
 - https://hermes-agent.nousresearch.com/docs/reference/cli-commands (`hermes webhook --route-profile`)
 - https://github.com/NousResearch/hermes-agent/blob/main/gateway/config.py (`multiplex_profiles` resolution order)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/apps/docs/content/en/user-guide/messaging/webhooks.mdx (HMAC signature validation, Pin the signature scheme)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/gateway/platforms/webhook.py (V1 rejected, 404 "Unknown route"; pin errors 403)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/apps/docs/content/en/user-guide/messaging/index.md (`gateway.delivery_ledger`, watchdogs)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/apps/docs/content/en/user-guide/configuration.mdx (`gateway.api_port`, Native clients' listener port)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/apps/docs/content/en/reference/cli-commands.md (`hermes gateway attach|tickets|migrate --backends`, `hermes dashboard`/`serve` deprecation)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/apps/docs/content/en/reference/slash-commands.md (`/mute`)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/apps/docs/content/en/getting-started/updating.md (`hermes update --force`)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/apps/docs/content/en/user-guide/messaging/webhooks.mdx (HMAC signature validation, Pin the signature scheme)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/gateway/platforms/webhook.py (V1 rejected, 404 "Unknown route"; pin errors 403)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/apps/docs/content/en/user-guide/messaging/index.md (`gateway.delivery_ledger`, watchdogs)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/apps/docs/content/en/user-guide/configuration.mdx (`gateway.api_port`, Native clients' listener port)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/hermes_cli/subcommands/gateway.py (`migrate --backends --apply|--restore|--status`, plain `migrate` has no rollback) and https://github.com/NousResearch/hermes-agent/blob/v1.0.7/apps/docs/content/en/reference/cli-commands.md (`hermes gateway attach|tickets|migrate --backends`, `hermes dashboard`/`serve` deprecation)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/apps/docs/content/en/reference/slash-commands.md (`/mute`)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/apps/docs/content/en/getting-started/updating.md (`hermes update --force`)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0
 - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Upgrade notes: webhook signatures, dashboard.sessions, start at login; Messaging gateway; v1.0.1 `gateway.api_port`)
 - `plugins/platforms/a2a/{README.md,tools.py}` v0.23.0 (`a2a_agents`, `platforms.a2a.extra`, `A2A_*` env vars)

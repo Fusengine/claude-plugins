@@ -35,7 +35,7 @@ Model IDs are provider-specific. Never copy a model id from a document or a
 release note into config without confirming it in `hermes model` on the
 target machine. If no model was ever chosen, Hermes silently lands on GLM-5.3
 (`PREFERRED_SILENT_DEFAULT_MODEL = "z-ai/glm-5.3"` in
-`hermes_cli/models_catalog_static.py` at 1.0.2; the remote catalog can change
+`hermes_cli/models_catalog_static.py` at 1.0.2 and 1.0.7; the remote catalog can change
 it), so choose one with `hermes model`. v1.0.0
 added new ids (Gemini 4, GPT-6.2, Claude Mythos 5.2 with `/fast` and 1M context):
 pickers drop delisted ids, so a pinned id can disappear - re-check with

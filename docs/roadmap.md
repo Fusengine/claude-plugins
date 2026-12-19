@@ -40,6 +40,13 @@ Science plugin:
 (PRD: fuse-science)
 (PRD: data-scientist)
 
+TypeScript, Hermes and Next.js refresh:
+
+- TypeScript skills at 7.1, Hermes skills at Hermes Agent 1.0.7.
+- Next.js skills at the December 2026 patched minimums (16.5.2, or 15.5.31 on 15.x); session and proxy examples corrected and run in a real app.
+- Prisma 7 and TanStack Start examples corrected.
+(PRD: refresh-ts-hermes-next)
+
 ## In progress
 
 Separate work:

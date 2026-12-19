@@ -1,18 +1,18 @@
 # fuse-typescript
 
-Expert **pure TypeScript** development — CLI tools, libraries, scripts, and backends with no UI framework. Targets TypeScript 7.0 (native Go compiler) on Node 26 LTS ("Lithium", Active LTS since 2026-10-28; Node 24 "Krypton" is Maintenance LTS) or Bun 1.4, with strict typing, ESM-first packaging, and SOLID principles.
+Expert **pure TypeScript** development — CLI tools, libraries, scripts, and backends with no UI framework. Targets TypeScript 7.1 (native Go compiler) on Node 26 LTS ("Lithium", Active LTS since 2026-10-28; Node 24 "Krypton" is Maintenance LTS) or Bun 1.4, with strict typing, ESM-first packaging, and SOLID principles.
 
 ## Agent
 
 | Agent | Description |
 |-------|-------------|
-| **typescript-expert** | Expert pure-TypeScript developer (TS 7.0, Node 26 LTS / Bun 1.4) |
+| **typescript-expert** | Expert pure-TypeScript developer (TS 7.1, Node 26 LTS / Bun 1.4) |
 
 ## Skills
 
 | Skill | Description |
 |-------|-------------|
-| ts-config | `tsconfig.json`, compiler options, module resolution, TS 7.0 hard errors (6.0 deprecations) |
+| ts-config | `tsconfig.json`, compiler options, module resolution, TS 7.0 hard errors (6.0 deprecations), TS 7.1 features |
 | ts-language-patterns | Type-level patterns — generics, discriminated unions, `satisfies`, const objects |
 | ts-runtime-node | Node 26 / 24 LTS runtime — native type stripping, ESM, `node:` built-ins |
 | ts-runtime-bun | Bun 1.4 runtime — `Bun.*` APIs, native TS execution, bundler, test runner |

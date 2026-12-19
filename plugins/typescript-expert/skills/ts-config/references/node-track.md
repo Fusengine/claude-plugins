@@ -7,7 +7,7 @@ keywords: nodenext, type stripping, erasableSyntaxOnly, rewriteRelativeImportExt
 # Node Track (native type stripping)
 
 Load when code runs directly on Node.js (`node file.ts`) or emits `.js` for Node.
-Source of truth: nodejs.org/api/typescript.html + TypeScript 6.0 / 7.0 release notes.
+Source of truth: nodejs.org/api/typescript.html + TypeScript 6.0 / 7.x release notes.
 
 Node.js runs TypeScript by **stripping types** — it replaces type syntax with whitespace
 and performs no type checking and no JS code generation. `tsc` remains your checker.

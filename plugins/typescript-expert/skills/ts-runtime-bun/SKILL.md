@@ -3,7 +3,7 @@ name: ts-runtime-bun
 description: Use when running TypeScript on Bun — bunfig.toml, bun test, Bun.build/--compile, or Bun workspaces. Not for Node.js runtime setup (ts-runtime-node).
 versions:
   bun: "1.4.x"
-  typescript: "5.8+ (latest stable 7.0)"
+  typescript: "5.8+ (latest stable 7.1)"
 references: references/bunfig-test.md, references/build-compile.md, references/workspaces.md, references/bun-vs-node.md, references/templates/bun-project-setup.md
 related-skills: ts-runtime-node, ts-lint-format, solid-generic
 ---

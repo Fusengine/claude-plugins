@@ -3,7 +3,7 @@ name: ts-runtime-node
 description: Use when running TypeScript directly on Node.js without a build step — native type stripping, its limits, or when to reach for tsx. Not for Bun (ts-runtime-bun).
 versions:
   node: "26 LTS (Active LTS since 2026-10-28); 24 LTS (Maintenance)"
-  typescript: "5.8+ (latest stable 7.0)"
+  typescript: "5.8+ (latest stable 7.1)"
   tsx: "4.x"
 references: references/type-stripping.md, references/tsx-when-needed.md, references/node24-features.md, references/templates/node-esm-setup.md
 related-skills: ts-runtime-bun, ts-lint-format, solid-generic

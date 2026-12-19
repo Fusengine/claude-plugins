@@ -1,13 +1,13 @@
 ---
 name: tsconfig.node
-description: Complete pure-Node.js tsconfig.json with native type stripping (Node 26 LTS / 24 LTS, TS 7.0)
+description: Complete pure-Node.js tsconfig.json with native type stripping (Node 26 LTS / 24 LTS, TS 7.1)
 keywords: tsconfig, node, nodenext, type stripping, template, erasableSyntaxOnly
 ---
 
 # Complete Pure-Node `tsconfig.json`
 
 For code executed directly by Node (`node file.ts`) or emitted to `.js` for Node.
-Mirrors the settings recommended at nodejs.org/api/typescript.html, TS 6.0/7.0-ready.
+Mirrors the settings recommended at nodejs.org/api/typescript.html, TS 6.0/7.x-ready.
 
 ```jsonc
 {

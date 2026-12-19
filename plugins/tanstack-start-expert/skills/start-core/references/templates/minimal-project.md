@@ -41,7 +41,8 @@ then `npm run dev` → http://localhost:3000. The plugin generates
 > `@tanstack/react-start` peers on `vite >=8`; `@vitejs/plugin-react` 6 requires
 > `vite ^8`. The official `start-basic` example keeps `typescript` on 6.x through
 > the npm alias `npm:@typescript/typescript6` and adds TypeScript 7 as the alias
-> `@typescript/native` (`npm:typescript@^7.0.2`). `@typescript/native` is an alias
+> `@typescript/native` (`npm:typescript@^7.1.2`), because tools such as typescript-eslint 8.x
+> and `tsup --dts` have not adopted the 7.1 compiler API. `@typescript/native` is an alias
 > name, not a registry package: do not `npm i @typescript/native`.
 
 ## `tsconfig.json`

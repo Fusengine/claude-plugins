@@ -2,16 +2,16 @@
 name: ts-language-patterns
 description: "Use when writing or reviewing modern TS syntax — const type parameters, using/await using, standard decorators, satisfies, or LLM anti-patterns (legacy enum/namespace). Not for tsconfig (ts-config)."
 versions:
-  typescript: "7.0"
+  typescript: "7.1"
 user-invocable: false
 references: references/resource-management.md, references/generics-and-inference.md, references/decorators.md, references/llm-pitfalls.md, references/templates/modern-patterns.md, references/templates/resource-management.md
 related-skills: ts-config, solid-generic
 ---
 
 <objective>
-This skill covers TypeScript 7.0 language features and idioms (7.0 keeps 6.0's type-checking
-behavior): const type parameters (<const T>) for narrowest-literal inference without as const,
-using/await using for deterministic Symbol.dispose/asyncDispose cleanup, standard ECMAScript
+This skill covers TypeScript 7.x language features and idioms (7.0 keeps 6.0's type-checking
+behavior; 7.1 makes distributive conditional types stricter): const type parameters (<const T>)
+for narrowest-literal inference without as const, using/await using for deterministic Symbol.dispose/asyncDispose cleanup, standard ECMAScript
 decorators (never experimentalDecorators), satisfies for narrow-type validation, the 6.0
 inference change making method-syntax callbacks order-independent, and 7.0's Unicode-aware
 template-literal inference.
@@ -24,7 +24,7 @@ Out of scope: tsconfig/compiler flags belong to ts-config; SOLID structure and f
 rules belong to solid-generic; framework-specific APIs are not covered.
 </objective>
 
-# TypeScript Language Patterns (TS 7.0)
+# TypeScript Language Patterns (TS 7.1)
 
 ## Agent Workflow (mandatory)
 
@@ -48,6 +48,7 @@ After writing, run **fuse-ai-pilot:sniper** for validation.
 | **`satisfies`** | Validate a value against a type while keeping its narrow inferred type |
 | **6.0 inference** | Method-syntax callbacks are no longer contextually sensitive → order-independent inference |
 | **7.0 template literals** | Inference splits on Unicode code points, not UTF-16 surrogate halves |
+| **7.1 distributive types** | A distributed type parameter no longer satisfies constraints written against the original; see generics-and-inference.md |
 
 ---
 

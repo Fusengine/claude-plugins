@@ -59,7 +59,7 @@ For any of these, use a full loader → [tsx-when-needed.md](tsx-when-needed.md)
 
 ## Recommended tsconfig
 
-Node docs recommend TypeScript **5.8 or newer** (latest stable is 7.0):
+Node docs recommend TypeScript **5.8 or newer** (latest stable is 7.1):
 
 ```json
 {

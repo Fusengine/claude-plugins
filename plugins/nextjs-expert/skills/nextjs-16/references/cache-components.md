@@ -38,7 +38,7 @@ const nextConfig = {
 ```
 Requires the Node.js runtime: remove any `runtime` segment config export (including `'edge'`).
 
-**Security: patched minimum.** Cache Components apps must run 16.4.5 or later: earlier releases disclose cached content across tenants/users (GHSA-mfr8-8qww-v76h when the same `use cache` function is called directly and through `unstable_cache`; GHSA-vc7v-qv4w-wrv8 for nested `use cache` functions reading root params; GHSA-rhh4-g77r-r9qj for binary arguments) — https://nextjs.org/blog/november-2026-security-release. A further security release is announced for 2026-12-15 on 16.5.x (https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026); check https://github.com/vercel/next.js/security/advisories for the newest patched version.
+**Security: patched minimum.** Run 16.5.2 or later (see [upgrade.md](upgrade.md), Security: patched minimum). Cache Components apps in particular need the November 2026 fixes (16.4.5, included in 16.5.2): earlier releases disclose cached content across tenants/users (GHSA-mfr8-8qww-v76h when the same `use cache` function is called directly and through `unstable_cache`; GHSA-vc7v-qv4w-wrv8 for nested `use cache` functions reading root params; GHSA-rhh4-g77r-r9qj for binary arguments) — https://nextjs.org/blog/november-2026-security-release.
 
 ## Keep Routes Static (16.4)
 ```typescript

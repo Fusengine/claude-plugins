@@ -14,7 +14,7 @@ related: routing-config.md, diy-locale-detection.md, pages-router.md
 
 - Locale detection from Accept-Language header
 - Redirect users to their preferred locale
-- Protect routes with auth + i18n combined
+- Redirect early with auth + i18n combined (authorization stays where the data is read)
 - Domain-based locale routing
 
 ## Why proxy.ts (Next.js 16)
@@ -59,6 +59,8 @@ export const routing = defineRouting({
 
 ## Combined Auth + i18n
 
+The proxy only redirects early; it is not an authorization boundary (https://nextjs.org/blog/december-2026-security-release). Authorize where the data is read: pages, layouts, Server Actions, Route Handlers or a data access layer (`verifySession()`, see the `nextjs-16` skill, `proxy.md`). A pathname check that runs before the next-intl middleware can be bypassed with non-normalized paths such as `/en/ad%09min` or `/en/%61dmin` (GHSA-xccw-x2vr-f6qm, fixed in next-intl 4.17.3), and Next.js decodes dynamic segments, so `/%65n/admin` still reaches `app/[locale]/admin`. If you check pathnames anyway, list the public pathnames and redirect everything else, never list the protected ones:
+
 ```typescript
 // proxy.ts
 import createMiddleware from 'next-intl/middleware'
@@ -68,15 +70,18 @@ import { routing } from '@/modules/cores/i18n/src/config/routing'
 
 const intlMiddleware = createMiddleware(routing)
 
+/** Pathnames (without the locale prefix) reachable without a session cookie. */
+const PUBLIC_PATHS = new Set(['/', '/login', '/signup'])
+
 export default function proxy(request: NextRequest) {
   // Skip API routes
   if (request.nextUrl.pathname.startsWith('/api')) {
     return NextResponse.next()
   }
 
-  // Auth check
-  const token = request.cookies.get('token')
-  if (request.nextUrl.pathname.startsWith('/dashboard') && !token) {
+  // Optimistic redirect: allow the public list, send everything else to the login page.
+  const path = request.nextUrl.pathname.replace(/^\/(en|es|de)(?=\/|$)/, '') || '/'
+  if (!PUBLIC_PATHS.has(path) && !request.cookies.has('token')) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 

@@ -15,7 +15,7 @@ related: server-actions.md, middleware.md
 - Next.js App Router setup
 - Server Components with auth
 - Server Actions with session
-- proxy.ts route protection
+- proxy.ts optimistic redirect (authorization stays in Server Components, Server Actions and Route Handlers)
 
 ## Why Next.js Specific
 
@@ -24,7 +24,7 @@ related: server-actions.md, middleware.md
 | API route | `toNextJsHandler` |
 | Server Components | `headers()` async |
 | Server Actions | `"use server"` |
-| Protection | `proxy.ts` (v16+) |
+| Early redirect | `proxy.ts` (v16+), never the only check |
 
 ## API Route
 

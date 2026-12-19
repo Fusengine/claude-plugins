@@ -1,20 +1,22 @@
 ---
 name: middleware
-description: Protect routes using proxy.ts for authentication checks and redirects at edge
-when-to-use: protect routes, redirect authenticated users, role-based access, route guards
-keywords: proxy.ts, middleware, route protection, redirect, dashboard protection, authentication check
+description: Optimistic session redirects with proxy.ts; the session and role are verified again on the server
+when-to-use: redirect visitors without a session early, redirect authenticated users away from login/signup
+keywords: proxy.ts, middleware, optimistic redirect, dashboard redirect, session cookie
 priority: high
 requires: basic-usage.md, session.md
 related: security.md, server-actions.md
 ---
 
-# Route Protection with proxy.ts (Next.js 16)
+# Optimistic Redirects with proxy.ts (Next.js 16)
+
+Proxy is not an authorization boundary (https://nextjs.org/blog/december-2026-security-release): a request can bypass it. Verify the session and the role in Server Components, Server Actions, Route Handlers or a data access layer; the proxy only saves a round trip.
 
 ## When to Use
 
-- Protect routes before rendering (dashboard, settings, admin)
+- Redirect visitors without a session cookie before rendering (dashboard, settings, admin)
 - Redirect authenticated users away from login/signup
-- Role-based access control at edge
+- Never as the only role check: roles are checked where the data is read
 
 ## Why proxy.ts (Not middleware.ts)
 
@@ -23,7 +25,7 @@ related: security.md, server-actions.md
 | Status | Deprecated | Recommended |
 | Location | Root or src/ | Same level as app/ |
 | Performance | Runs after routing | Runs before routing |
-| Use case | Business logic | Network/auth checks |
+| Use case | Business logic | Redirects, headers, optimistic checks |
 
 > **Note**: `middleware.ts` is deprecated. Use `proxy.ts` at **same level as app/**.
 

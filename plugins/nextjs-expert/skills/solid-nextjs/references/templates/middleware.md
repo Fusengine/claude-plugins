@@ -67,6 +67,7 @@ export function proxy(request: NextRequest) {
   const token = request.cookies.get('auth-token')?.value
   const { pathname } = request.nextUrl
 
+  // Optimistic redirect only, not an authorization boundary: verify the session where the data is read
   // Redirect to login if accessing protected route without token
   if (protectedRoutes.some((route) => pathname.startsWith(route))) {
     if (!token) {

@@ -48,14 +48,16 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 | Layer | Technology | Skill Reference |
 |-------|------------|-----------------|
-| Framework | Next.js 16 (App Router, stable 16.5; patched minimum 16.4.5, check the security advisories; Cache Components recommended, default in Next.js 17) | `nextjs-16` |
+| Framework | Next.js 16 (App Router, stable 16.5; patched minimum 16.5.2, see `nextjs-16` upgrade.md; Cache Components recommended, default in Next.js 17) | `nextjs-16` |
 | Database ORM | Prisma 7 (stable 7.10; 8.0 is RC only) | `prisma-7` |
 | Authentication | Better Auth 1.7 (patched minimum 1.7.16) | `better-auth` |
 | UI Components | shadcn/ui CLI 4.24.1 | `nextjs-shadcn` |
 | Forms | TanStack Form | `nextjs-tanstack-form` |
 | State | Zustand | `nextjs-zustand` |
 | Styling | Tailwind CSS 4 | `tailwindcss` |
-| i18n | next-intl 4.17 | `nextjs-i18n` |
+| i18n | next-intl 4.17 (patched minimum 4.17.3) | `nextjs-i18n` |
+
+TypeScript 7: `next build` type checks with the project's `tsc` CLI by default; install `typescript@^7` (details and caveats in `nextjs-16` installation.md).
 
 ---
 

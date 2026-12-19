@@ -127,7 +127,31 @@ const nextConfig = {
 
 ## Security: patched minimum
 
-Upgrade to 16.4.5 or later (15.5.29 or later on 15.x): https://nextjs.org/blog/november-2026-security-release (Cache Components cross-tenant and cross-user disclosures, GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-rhh4-g77r-r9qj, plus other fixes). A further security release is announced for 2026-12-15 on the 16.5.x line (https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026): check https://github.com/vercel/next.js/security/advisories for the newest patched version before pinning.
+Run Next.js 16.5.2 or later (15.5.31 or later on the 15.x line). This is the single place that states the minimum; other pages point here. 16.5.3 (current stable) adds no security content.
+
+**December 2026 release (2026-12-15)**, https://nextjs.org/blog/december-2026-security-release. The eight advisories are fixed in 16.5.2 and 15.5.31. Affected ranges are listed per advisory; for example GHSA-rq6j-fh97-5944 and GHSA-88fg-wmqf-r2vf both cover 16.0.0 to 16.5.1, so 16.4.5 is still exposed:
+
+| Advisory | Severity | Summary |
+|----------|----------|---------|
+| GHSA-4f2j-f7g9-g3gf | High | Server Action redirect chain can disclose platform credentials to an attacker-controlled origin |
+| GHSA-rq6j-fh97-5944 | High | Unsafe `distDir` exposes private build artifacts and Server Action encryption keys |
+| GHSA-88fg-wmqf-r2vf | High | Unauthenticated `HEAD` request to a streaming Route Handler causes unbounded memory growth |
+| GHSA-8887-pcm3-cj28 | High | Image Optimization denial of service via crafted TIFF |
+| GHSA-7v27-pfr2-q832 | High | Image Optimization denial of service via extreme-aspect-ratio PNG |
+| GHSA-v7pf-f7p7-pj9g | Medium | Cross-site scripting via cross-origin `Link` prefetch (segment-cache prefetch) |
+| GHSA-v3w4-h9c5-whmh | Medium | Proxy authorization bypass via duplicate query parameters |
+| GHSA-ccxq-p9j9-rxm5 | Medium | Turbopack font fetching trusts compromised certificate authorities |
+
+Two mitigations that code must keep, whatever the version:
+
+- Never set `distDir` inside `public/` or any other statically served directory (GHSA-rq6j-fh97-5944). The default `.next` is not affected.
+- Every streaming `GET` Route Handler (for example Server-Sent Events) also exports a `HEAD` handler that returns a response without a body (GHSA-88fg-wmqf-r2vf); see [streaming.md](streaming.md).
+
+Proxy is not an authorization boundary: since this release Proxy bypasses are treated as bugs, not vulnerabilities. Authorize where the data is read; see [proxy.md](proxy.md).
+
+**November 2026 release (2026-11-03, 16.4.5 and 15.5.29)**, https://nextjs.org/blog/november-2026-security-release: Cache Components cross-tenant and cross-user disclosures (GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-rhh4-g77r-r9qj), plus other fixes. Superseded by the December release.
+
+Before pinning, check https://github.com/vercel/next.js/security/advisories for anything newer.
 
 ## Minor Releases 16.1 – 16.5
 

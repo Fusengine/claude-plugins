@@ -29,7 +29,7 @@ related: app-router.md
 ## SOLID Architecture
 ```
 project/
-├── proxy.ts                  # Route protection
+├── proxy.ts                  # Redirects, headers, optimistic checks
 ├── instrumentation.ts        # Server monitoring
 ├── next.config.ts
 ├── app/

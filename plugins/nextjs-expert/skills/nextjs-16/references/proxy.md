@@ -1,21 +1,49 @@
 ---
 name: proxy
-description: Route protection with proxy.ts for authentication, redirects, and headers
-when-to-use: protecting routes, authentication, URL rewriting
-keywords: proxy.ts, authentication, redirect, matcher, Node.js runtime
+description: proxy.ts for optimistic checks, redirects, rewrites and headers; not an authorization boundary
+when-to-use: redirecting unauthenticated visitors early, URL rewriting, request/response headers
+keywords: proxy.ts, optimistic check, redirect, matcher, Node.js runtime, authorization
 priority: high
 requires: app-router.md
 related: security.md, middleware-migration.md, cookies-headers.md
 ---
 
-# proxy.ts (Route Protection)
+# proxy.ts (Redirects, Headers, Optimistic Checks)
 
 ## When to Use
 
-- Protecting authenticated routes
-- Implementing redirects
+- Redirecting visitors early (for example to `/login` when no session cookie exists)
+- Implementing redirects and URL rewriting
 - Adding request/response headers
-- URL rewriting
+
+## Proxy Is Not an Authorization Boundary
+
+Proxy is for optimistic checks, redirects and headers. A request can bypass it (a matcher that misses a path, a duplicate query parameter, a non-normalized path), and since the December 2026 security release Next.js treats Proxy bypasses as bugs, not vulnerabilities ([release notes](https://nextjs.org/blog/december-2026-security-release)). Enforce authorization close to the data, in Server Components, Server Actions, Route Handlers or a data access layer, so a request that skips Proxy still gets denied:
+
+```typescript
+// modules/auth/src/services/session.ts
+/** Your session lookup (with Better Auth: `auth.api.getSession({ headers })`). */
+export async function getSession(headers: Headers): Promise<{ userId: string } | null> {
+  return headers.get('cookie') ? { userId: 'u1' } : null
+}
+```
+
+```typescript
+// modules/auth/src/services/verify-session.ts
+import { cache } from 'react'
+import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { getSession } from './session'
+
+/** Verified session, or redirect to /login. Call it in every protected page, Server Action and Route Handler. */
+export const verifySession = cache(async () => {
+  const session = await getSession(await headers())
+  if (!session) redirect('/login')
+  return session
+})
+```
+
+If you still check pathnames in Proxy (for example with an i18n middleware), allow a list of public paths and deny everything else instead of matching the protected ones.
 
 ## Why proxy.ts
 
@@ -56,7 +84,8 @@ export const config = {
 }
 ```
 
-## Authentication Protection
+## Optimistic Session Redirect
+Reads only the cookie (no database call) to send visitors without a session to the login page early. It does not prove the session is real, so every protected page, Server Action and Route Handler still calls `verifySession()` above.
 ```typescript
 // proxy.ts
 import { NextResponse } from 'next/server'

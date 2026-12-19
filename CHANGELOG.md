@@ -1,5 +1,16 @@
 # Release Notes
 
+## [1.40.23] - 19-12-2026
+
+- fix(astro): the middleware, edge middleware and action examples decide login from a session resolved on the server, so a made-up or expired cookie no longer passes; the error-handling example checks the login before the email lookup, so an anonymous caller cannot tell which emails exist; the like button example uses a valid UUID; if you copied the earlier examples, compare your middleware and actions with the new ones (fuse-astro 1.0.21)
+- fix(react): the context example exports the context that a component reads conditionally with `use()`; the deferred sort example defers primitives instead of an object rebuilt on every render, and its missing imports are added (fuse-react 1.0.31)
+- fix(tanstack-start): the workspace middleware examples read the id from a client source instead of a client `context` that does not hold it; a note explains the 500 a loader can return during SSR and its two remedies (fuse-tanstack-start 1.0.16)
+- fix(motion): the review-pack script no longer empties an output folder it did not create; scene URLs are built with `pathToFileURL`, so a path containing `#` loads (fuse-motion 1.0.6)
+- Bumped: fuse-astro 1.0.21, fuse-react 1.0.31, fuse-tanstack-start 1.0.16, fuse-motion 1.0.6, suite 1.40.23
+- Known limits: a review pack made by an older version is refused once and must be moved away; the motion scripts do not run from a path containing `?`, and `render.js` fails on a path containing `%`
+- Verified: `bun test` in `scripts` 658 pass / 1 skip / 0 fail, type check clean, skills and private data checks 0 defects; the Astro, React and TanStack Start examples ran in built apps, the last two in a browser; the motion scripts ran on real files, with the old versions as negative controls
+- Not verified: the TanStack Start runs predate a last edit that changed only comments in those examples; Linux was not tried
+
 ## [1.40.22] - 19-12-2026
 
 - docs(typescript): skills, agent and docs page at TypeScript 7.1, with a new reference page on the compiler API, the `es2026` target, import attributes, source phase imports and content mappers; the TypeScript 6 alias stays for typescript-eslint and `tsup --dts`, which have not adopted the 7.1 API (fuse-typescript 1.0.15)

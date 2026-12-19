@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Professional Claude Code plugins with APEX workflow, SOLID principles, and expert development agents for Next.js, Laravel, Swift, Tailwind CSS, and more",
-    "version": "1.40.22"
+    "version": "1.40.23"
   },
   "core": [
     {
@@ -257,7 +257,7 @@
       "name": "fuse-react",
       "source": "./plugins/react-expert",
       "description": "Expert React 19 with hooks, TanStack Router, TanStack Form, Zustand, Testing Library, shadcn/ui, and SOLID principles",
-      "version": "1.0.30",
+      "version": "1.0.31",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"
@@ -283,7 +283,7 @@
       "name": "fuse-tanstack-start",
       "source": "./plugins/tanstack-start-expert",
       "description": "Expert TanStack Start full-stack React framework: server functions, selective SSR, execution model, middleware, server routes, file-based routing with data loaders, authentication, and deployment, with SOLID principles",
-      "version": "1.0.15",
+      "version": "1.0.16",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"
@@ -650,7 +650,7 @@
       "name": "fuse-astro",
       "source": "./plugins/astro-expert",
       "description": "Expert Astro 7 with Islands Architecture, Content Layer API, Server Actions, Server Islands, UI framework integrations (React/Vue/Svelte/Solid), SEO, Starlight docs, i18n, and deployment",
-      "version": "1.0.20",
+      "version": "1.0.21",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"
@@ -752,7 +752,7 @@
       "name": "fuse-motion",
       "source": "./plugins/motion-expert",
       "description": "Product motion films and demos: brief lock, beat map, deterministic HTML scenes rendered to mp4/GIF, owner gates on stills and draft, independent critic review",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"

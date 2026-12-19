@@ -20,7 +20,9 @@ export const server = {
         postId: z.string().uuid(),
       }),
       handler: async (input, ctx) => {
-        if (!ctx.cookies.has('user-session')) {
+        // `locals.user` is set by middleware from a server-side session lookup
+        // (null when the cookie is missing, forged or expired).
+        if (!ctx.locals.user) {
           throw new ActionError({
             code: 'UNAUTHORIZED',
             message: 'You must be logged in to like posts.',
@@ -79,5 +81,5 @@ export function LikeButton({ postId, initialLikes }: Props) {
 ---
 import { LikeButton } from '../components/LikeButton.tsx';
 ---
-<LikeButton client:load postId="abc-123" initialLikes={42} />
+<LikeButton client:load postId="3f2c1d4e-5a6b-4c7d-8e9f-0a1b2c3d4e5f" initialLikes={42} />
 ```

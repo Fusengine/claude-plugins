@@ -40,11 +40,11 @@ hermes config migrate       # add missing options interactively
 
 `_config_version` is managed by Hermes: never copy it between files.
 
-## Core keys (verified, v1.0.2 docs/example)
+## Core keys (verified, v1.0.7 docs/example)
 
 | Key | Default | Notes |
 |-----|---------|-------|
-| `model.default` | no value to rely on: when no model was ever picked Hermes silently lands on a fallback (`z-ai/glm-5.3` in `hermes_cli/models_catalog_static.py` at 1.0.2, `PREFERRED_SILENT_DEFAULT_MODEL`; the remote catalog can change it without a release); the docs state no such default | `model.model` also accepted; always set with `hermes model` |
+| `model.default` | no value to rely on: when no model was ever picked Hermes silently lands on a fallback (`z-ai/glm-5.3` in `hermes_cli/models_catalog_static.py` at 1.0.2 and 1.0.7, `PREFERRED_SILENT_DEFAULT_MODEL`; the remote catalog can change it without a release); the docs state no such default | `model.model` also accepted; always set with `hermes model` |
 | `model.provider` | `auto` | `auto`, `openrouter`, `nous`, `anthropic`, `custom`, ... (list in models-providers.md) |
 | `model.base_url` | - | for `custom` / OpenAI-compatible endpoints |
 | `fallback_providers` | unset | top-level primary fallback chain (legacy `fallback_model`) |
@@ -62,7 +62,7 @@ hermes config migrate       # add missing options interactively
 | `memory.memory_enabled` / `memory.user_profile_enabled` | `true` / `true` | |
 | `memory.memory_char_limit` / `memory.user_char_limit` | `2200` / `1375` | |
 | `security.redact_secrets` | `true` | redact key patterns in tool output and logs |
-| `sessions.auto_prune` | off (docs and example agree at 1.0.2) | set explicitly anyway; see sessions-and-context.md |
+| `sessions.auto_prune` | off (docs and example agree at 1.0.7) | set explicitly anyway; see sessions-and-context.md |
 | `gateway.multiplex_profiles` | `true` | see profiles-gateway.md |
 | `updates.check` | `true` | see install-update.md |
 | `cron.*` | - | see hermes-cron |
@@ -88,10 +88,10 @@ hermes doctor          # exit 0 = no unresolved problem
 ## Sources
 
 - https://hermes-agent.nousresearch.com/docs/user-guide/configuration
-- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.2/cli-config.yaml.example (`agent.max_turns` comment, auto_prune)
+- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.7/cli-config.yaml.example (`agent.max_turns` comment, auto_prune)
 - https://hermes-agent.nousresearch.com/docs/reference/cli-commands (`hermes config`, `hermes doctor`, `hermes dashboard`/`serve` deprecation)
 - https://hermes-agent.nousresearch.com/docs/user-guide/configuration (Iteration Budget, Prompt caching, Context compression, Native clients' listener port)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/hermes_cli/models_catalog_static.py (`PREFERRED_SILENT_DEFAULT_MODEL`)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/hermes_cli/config_defaults.py (`agent.max_turns`, `delegation.*`, `compression.idle_compact_after_seconds` defaults)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/hermes_cli/models_catalog_static.py (`PREFERRED_SILENT_DEFAULT_MODEL`)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/hermes_cli/config_defaults.py (`agent.max_turns`, `delegation.*`, `compression.idle_compact_after_seconds` defaults)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0 (GLM-5.3 silent default introduced)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Upgrade notes: `dashboard.sessions`, no step cap) and v1.0.1 (`gateway.api_port`)

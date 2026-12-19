@@ -28,7 +28,7 @@ builds and compiles a CLI. Works standalone or as a workspace member.
     "compile": "bun build ./src/cli.ts --compile --outfile ./bin/mycli"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "@types/bun": "latest"
   }
 }

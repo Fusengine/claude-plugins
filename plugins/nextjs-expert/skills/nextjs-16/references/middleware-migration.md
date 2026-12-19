@@ -15,7 +15,7 @@ related: proxy.md, security.md
 - Upgrading from Next.js 15
 - middleware.ts deprecation
 - Moving to Node.js runtime
-- Route protection patterns
+- Redirect and header patterns (proxy is not an authorization boundary, see proxy.md)
 
 ## Why proxy.ts
 

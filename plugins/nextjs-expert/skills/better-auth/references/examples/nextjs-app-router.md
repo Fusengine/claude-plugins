@@ -82,7 +82,9 @@ export const authClient = createAuthClient()
 export const { useSession, signIn, signOut } = authClient
 ```
 
-## 4. Proxy (Protected Routes)
+## 4. Proxy (Optimistic Redirect)
+
+The proxy only redirects early; it is not an authorization boundary. Every protected page, Server Action and Route Handler checks the session again with `auth.api.getSession` (see `middleware.md`).
 
 ```typescript
 // proxy.ts

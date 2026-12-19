@@ -30,7 +30,7 @@ chief -> manager (child with depth below max_spawn_depth) -> workers (leaves)
 
 Requires `max_spawn_depth: 2` on the chief's profile. The runtime decides from
 depth: a child keeps the `delegation` toolset while its depth is below
-`max_spawn_depth`. `delegate_task` has no `role` parameter at 1.0.2 (the older
+`max_spawn_depth`. `delegate_task` has no `role` parameter at 1.0.2 and 1.0.7 (the older
 `role="orchestrator"` is accepted and ignored). `orchestrator_enabled: false`
 makes every child a leaf whatever the depth.
 
@@ -54,7 +54,7 @@ Alternatives that keep every profile at depth 1:
   250); a runaway child is stopped only by the inactivity guards. Set
   `delegation.max_iterations` (a positive integer) to cap fleets of simple tasks.
 - `delegation.reasoning_effort: low|minimal` trims worker thinking (supported
-  at 1.0.2 and in the code defaults, though missing from the documented
+  at 1.0.2 and 1.0.7 and in the code defaults, though missing from the documented
   delegation key list - see delegation-keys.md); `model_map` options can set
   `reasoning_effort` per route and win over it.
 - Subagents use the 5-minute cache tier under `cache_ttl: auto`, and sibling
@@ -69,7 +69,7 @@ Alternatives that keep every profile at depth 1:
 ## Sizing checklist
 
 1. Depth: 1 unless a reviewed design needs 2.
-2. Width: set `max_concurrent_children` explicitly (default 10 everywhere at 1.0.2).
+2. Width: set `max_concurrent_children` explicitly (default 10 everywhere at 1.0.2 and 1.0.7).
 3. Worker model: cheapest model that passes the task's acceptance check.
 4. Iterations: unlimited by default; set `max_iterations` to cap short-task fleets.
 5. Observe one real run in `/agents` (per-branch cost and tokens) before scaling.
@@ -78,6 +78,6 @@ Alternatives that keep every profile at depth 1:
 
 - https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation (Depth Limit, Cost strategy, Key Properties)
 - https://hermes-agent.nousresearch.com/docs/user-guide/configuration (Width and depth)
-- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.2/cli-config.yaml.example (cost warning)
+- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.7/cli-config.yaml.example (cost warning)
 - https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation (Max Iterations, Automatic resume)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Subagents: no step cap; survive restarts and crashes)

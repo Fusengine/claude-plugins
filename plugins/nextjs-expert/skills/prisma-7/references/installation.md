@@ -142,7 +142,7 @@ prisma7.config.ts               # Prisma configuration (7.0–7.9: prisma.config
 | prisma | 7.x (latest stable 7.10.1) |
 | @prisma/client | 7.x (latest stable 7.10.1) |
 | Node.js | ^20.19.0, ^22.12.0 or >= 24.0.0 |
-| TypeScript | >= 5.4.0 (peer range; skill pins 6.x — no Prisma doc/release note confirms TypeScript 7 support yet) |
+| TypeScript | >= 5.4.0 (Prisma system requirements and the peer range of `prisma` / `@prisma/client` 7.10.1). TypeScript 7 is inside that range but Prisma documents no TypeScript 7 statement; tested 2026-12-19: `prisma generate` + `tsc --noEmit` (strict, `skipLibCheck` off) on the generated client and a query example are clean with typescript 7.1.2 and 6.0.3. Both are fine, 7 is untested by Prisma itself |
 
 ---
 

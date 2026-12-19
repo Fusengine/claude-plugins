@@ -23,7 +23,7 @@ related: server-config.md, client.md, server-actions.md
 | 1. Auth instance | Server-side config |
 | 2. API route | Handle auth requests |
 | 3. Client | React hooks and methods |
-| 4. proxy.ts | Route protection |
+| 4. proxy.ts | Optimistic redirect (authorize on the server too) |
 
 ## 1. Create Auth Instance
 
@@ -95,7 +95,7 @@ const session = await auth.api.getSession({ headers: request.headers })
 await authClient.signOut()
 ```
 
-## 8. Protect Routes (proxy.ts)
+## 8. Redirect Early (proxy.ts)
 
 ```typescript
 export default async function proxy(request: NextRequest) {

@@ -1,4 +1,9 @@
-# delegation.* keys (Hermes 1.0.2)
+# delegation.* keys (Hermes 1.0.7)
+
+The `delegation` defaults block of `hermes_cli/config_defaults.py` is identical
+at v1.0.2 and v1.0.7; between the two only the docs changed (leaf block list,
+stop action, `max_summary_chars`). Statements below marked "at 1.0.2" were
+re-checked at 1.0.7 and still hold.
 
 ## How a child is resolved
 
@@ -34,7 +39,8 @@ backends-advanced-delegation.md) or the Kanban board.
 | `max_resumable` | `32` | per profile, children whose worktree stays pinned; the oldest beyond it loses its pin | delegation.md |
 | `child_timeout_seconds` | `0` (no cap) | positive = inactivity cap, floor 30 s; stale-heartbeat monitor always on (450 s idle, 1200 s in a tool) | delegation.md |
 | `subagent_auto_approve` | `false` | dangerous command in a child: `false` auto-denies, `true` approves once | cli-config.yaml.example |
-| `inherit_mcp_toolsets` | `true` | keep parent's MCP toolsets when child toolsets are narrowed | cli-config.yaml.example |
+| `inherit_mcp_toolsets` | `true` | keep parent's MCP toolsets when child toolsets are narrowed; `false` = strict | cli-config.yaml.example, delegation.md (What a worker can inherit and return) |
+| `max_summary_chars` | `24000` | hard ceiling on one child's returned summary (the dynamic budget of the parent's remaining context still applies); `0` removes only the static cap; trimmed text spills to `~/.hermes/cache/delegation/` with a read_file footer, so have workers write big results to a file and return its path | hermes_cli/config_defaults.py, delegation.md (documented at 1.0.7) |
 | `worktree_isolation` | `false` | each child gets its own git worktree (local backend + git only) | configuration.md |
 | `independent_completions` | `false` | each task returns as it finishes | delegation.md |
 | `gateway_mode` | `auto` | `auto`, `inline`, `background` for messaging chats | configuration.md |
@@ -57,7 +63,9 @@ hermes config get delegation.reasoning_effort   # stderr notice = this build may
 - Project context file of the parent's resolved workspace (same priority and
   caps as the main agent). **Not** SOUL.md, not the parent's conversation.
 - Tools of the parent minus blocked ones: leaves cannot call `delegate_task`,
-  `clarify`, `memory`, `send_message`, `cronjob_manage`; a child above the leaf
+  `clarify`, `memory`, `send_message`, `cronjob_manage`, `desktop_project`
+  (`agent/subagents/toolsets.py` `DELEGATE_BLOCKED_TOOLS`; the delegation page names
+  `desktop_project` from 1.0.7); a child above the leaf
   depth (`max_spawn_depth` >= 2) keeps `delegate_task`. Both keep `execute_code`.
 - With `prompt_caching.cache_ttl: auto`, subagents, cron and one-shot runs use the
   5-minute cache tier; they warm only while a tool runs and never compact at the
@@ -67,11 +75,15 @@ hermes config get delegation.reasoning_effort   # stderr notice = this build may
   can get a follow-up with `delegate_task(action="continue", subagent_id=..., message=...)`.
   A continue counts as a dispatch: `max_concurrent_children`, `max_spawn_depth` and a
   closed chat refuse it like a spawn. Not offered in one-shot or managed worker sessions.
+- One child can be stopped with `delegate_task(action="stop", subagent_id=...)` (its
+  synchronous workers are interrupted first; it returns `status="interrupted"` with its
+  last message as `summary`); `/stop` or closing the owning session ends every background
+  child (delegation.md, Lifetime and Durability).
 
 ## Sources
 
 - https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation (Max Iterations, Resumable after a restart, Automatic resume, Depth Limit)
 - https://hermes-agent.nousresearch.com/docs/user-guide/configuration (Delegation, Iteration Budget, Prompt caching)
-- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.2/cli-config.yaml.example (`delegation:`)
+- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.7/cli-config.yaml.example (`delegation:`)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Subagents: "No step cap", "survive restarts and crashes"; Upgrade notes)
-- https://github.com/NousResearch/hermes-agent/blob/v1.0.2/tools/delegate_task_tool.py (per-task `role` is legacy and ignored)
+- https://github.com/NousResearch/hermes-agent/blob/v1.0.7/tools/delegate_task_tool.py (per-task `role` is legacy and ignored)

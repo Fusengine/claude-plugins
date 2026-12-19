@@ -11,7 +11,7 @@ Expert Next.js 16 development with App Router, Server Components, Prisma 7, Bett
 | Skill | Description |
 |-------|-------------|
 | solid-nextjs | SOLID principles for Next.js with modular architecture |
-| nextjs-16 | App Router, Server Components, Server Actions, Caching (Next.js 16.5; patched minimum 16.4.5, check the security advisories) |
+| nextjs-16 | App Router, Server Components, Server Actions, Caching (Next.js 16.5; patched minimum 16.5.2, check the security advisories) |
 | nextjs-stack | Master reference for the full Next.js stack |
 | nextjs-i18n | next-intl and DIY i18n with `[locale]` routing |
 | nextjs-server-components | Server/Client Component boundary |

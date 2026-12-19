@@ -1,5 +1,16 @@
 # Release Notes
 
+## [1.40.22] - 19-12-2026
+
+- docs(typescript): skills, agent and docs page at TypeScript 7.1, with a new reference page on the compiler API, the `es2026` target, import attributes, source phase imports and content mappers; the TypeScript 6 alias stays for typescript-eslint and `tsup --dts`, which have not adopted the 7.1 API (fuse-typescript 1.0.15)
+- docs(hermes): skills at Hermes Agent 1.0.7: automatic plugin updates and prepared compaction are on by default, `hermes cron run` delivers for real to the job's target, the gateway migration has no rollback, minimum safe version 1.0.1 with its advisories, logins shared between profiles; new supply-chain reference (fuse-hermes 1.0.5)
+- docs(nextjs): patched minimums raised to Next.js 16.5.2 / 15.5.31; session and proxy examples made safe: a made-up cookie is no longer accepted as a session, every page is protected unless it is in the list of public paths, an expired cookie no longer causes a redirect loop; if you copied the earlier examples, compare your `proxy.ts` and session check with the new ones (fuse-nextjs 1.1.34)
+- docs(nextjs): Prisma 7 examples corrected, and one rule for using TypeScript 7 with Prisma 7 (fuse-nextjs 1.1.34)
+- docs(tanstack-start): TypeScript pin and TypeScript 7 alias aligned with the official `start-basic` example; examples that need the generated route tree marked as fragments (fuse-tanstack-start 1.0.15)
+- Bumped: fuse-typescript 1.0.15, fuse-hermes 1.0.5, fuse-nextjs 1.1.34, fuse-tanstack-start 1.0.15, suite 1.40.22
+- Verified: `bun test` 665 pass / 1 skip / 0 fail; skills, packages, private data and decisions checks 0 defects; headless Claude Code sessions (`claude -p`) with each of the four plugins loaded from source answered from the new pages; the Better Auth session and proxy examples ran in a Next.js 16.5.3 + Better Auth 1.7.31 app
+- Not verified: the `solid-nextjs` proxy template was not run in an app; Hermes commands were checked in the tagged source, not on a server; Linux was not tried
+
 ## [1.40.21] - 18-12-2026
 
 - feat(ai-pilot): new `cleaner` agent (sonnet) that ends the commit cycle automatically: the lead launches it right after the commit agent reports the merge; it moves the mandate's residue and the folders of linked worktrees whose branch is merged into `origin/main` to the Trash with `mv` under a unique name, then runs `git worktree prune`; anything it is not sure about (branch not proven merged, dirty or locked worktree, path outside its input, credentials) is left untouched and returned to the lead as one question; the commit agent and `/fuse-commit-pro:commit` emit a `cleanup:` block for it; lead-orchestration, the brief template and rules 03/06/08 point to it (fuse-ai-pilot 1.2.59, fuse-commit-pro 1.2.36, fuse-rules 1.0.35)

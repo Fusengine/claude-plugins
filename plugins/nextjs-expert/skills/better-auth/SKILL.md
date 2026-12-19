@@ -9,7 +9,7 @@ related-skills: nextjs-16, prisma-7, solid-nextjs
 ---
 
 <objective>
-Implements Better Auth, a TypeScript-first authentication library, in a Next.js 16 App Router project: server config, client (`createAuthClient`), session management, and the `app/api/auth/[...all]/route.ts` handler, plus `proxy.ts` for route protection (replacing middleware).
+Implements Better Auth, a TypeScript-first authentication library, in a Next.js 16 App Router project: server config, client (`createAuthClient`), session management, and the `app/api/auth/[...all]/route.ts` handler, plus `proxy.ts` for optimistic session redirects (replacing middleware; authorization is verified on the server).
 
 Covers the full surface (Better Auth 1.7.x) — 36 built-in OAuth providers plus generic OAuth (Google, GitHub, Discord, Apple, Microsoft, and more), 20+ plugins (2FA, magic links, passkeys, organizations/multi-tenant, enterprise SSO/SAML, SCIM provisioning, Stripe/Polar billing, JWT/Bearer, API keys), and database adapters (Prisma, Drizzle, MongoDB, raw SQL). Also covers migration paths from Auth.js, Clerk, Auth0, Supabase, and WorkOS. While Better Auth itself is framework-agnostic, this skill's architecture guidance (proxy.ts, App Router API route) is Next.js-specific — for Prisma schema/query details see prisma-7.
 </objective>
@@ -55,7 +55,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 
 ### Version Notes (current stable: 1.7.x)
 
-This skill describes Better Auth **1.7.x**. Every import, method, option and endpoint in the references was type-checked against `better-auth` and its `@better-auth/*` packages at **1.7.30** (latest stable on 2026-12-12).
+This skill describes Better Auth **1.7.x**. Every import, method, option and endpoint in the references was type-checked against `better-auth` and its `@better-auth/*` packages at **1.7.31** (latest stable, released 2026-12-18; the examples compile unchanged against it).
 
 | Since | Change |
 |-------|--------|
@@ -67,7 +67,7 @@ API key, passkey, SSO, SCIM and Stripe are separate packages (`@better-auth/api-
 
 After upgrading to 1.7, regenerate the schema (`npx auth@latest generate`) and follow the official 1.7 upgrade guide.
 
-**Security: patched minimum.** Pin `better-auth` (and any `@better-auth/*` package) to **1.7.16 or later**; latest at time of writing is 1.7.30. Advisories fixed on the 1.7 line: 1.7.3 (SSO provider cross-login), 1.7.7 (OAuth state used as magic link, OAuth Proxy sign-in as another user, critical/high), 1.7.16 (2026-11-03: unverified provider email treated as verified, email OTP attempt race, email-change links, revoked sessions valid with secondary storage or cookie cache, phone numbers claimed before verification, `@better-auth/expo` authorization proxy critical, `@better-auth/electron`, Stripe, passkey origin check, and more). Full list with patched versions: https://github.com/better-auth/better-auth/security/advisories. Upgrade note from 1.7.16: `/admin/update-user` changing a phone number now needs the `user:set-phone` permission, so add `set-phone` to custom admin access-control statements (https://github.com/better-auth/better-auth/releases/tag/v1.7.16). Check the advisories page for anything newer before pinning.
+**Security: patched minimum.** Pin `better-auth` (and any `@better-auth/*` package) to **1.7.16 or later**; latest at time of writing is 1.7.31. 1.7.31 (https://github.com/better-auth/better-auth/releases/tag/v1.7.31) fixes the captcha plugin skipping its sign-up, sign-in and password-reset checks when the auth path comes from `baseURL` or `BETTER_AUTH_URL` (upgrade if you use `captcha`), and raises the default modulus of new `RS256` and `PS256` JWT keys from 2048 to 3072 bits. Advisories fixed on the 1.7 line: 1.7.3 (SSO provider cross-login), 1.7.7 (OAuth state used as magic link, OAuth Proxy sign-in as another user, critical/high), 1.7.16 (2026-11-03: unverified provider email treated as verified, email OTP attempt race, email-change links, revoked sessions valid with secondary storage or cookie cache, phone numbers claimed before verification, `@better-auth/expo` authorization proxy critical, `@better-auth/electron`, Stripe, passkey origin check, and more). Full list with patched versions: https://github.com/better-auth/better-auth/security/advisories. Upgrade note from 1.7.16: `/admin/update-user` changing a phone number now needs the `user:set-phone` permission, so add `set-phone` to custom admin access-control statements (https://github.com/better-auth/better-auth/releases/tag/v1.7.16). Check the advisories page for anything newer before pinning.
 
 ---
 
@@ -104,7 +104,7 @@ Components organized in `modules/auth/` following separation of concerns:
 - **Services**: `betterAuth` configuration and initialization
 - **Hooks**: `createAuthClient` for client-side auth state
 - **API Route**: `app/api/auth/[...all]/route.ts` handler
-- **Proxy**: `proxy.ts` for route protection (replaces middleware)
+- **Proxy**: `proxy.ts` for optimistic session redirects (replaces middleware); authorization is checked again in Server Components, Server Actions and Route Handlers
 
 ---
 

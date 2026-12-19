@@ -1,6 +1,6 @@
 # fuse-hermes
 
-Expert configuration of **Nous Research Hermes Agent** (open source, MIT, [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)) — baseline version 1.0.2, with a mandatory freshness check against the latest release before any config is written. Universal Hermes knowledge lives in the skills; one owner's specifics come from the owner's own description of the organisation, turned by the agent into an internal profile.
+Expert configuration of **Nous Research Hermes Agent** (open source, MIT, [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)) — baseline version 1.0.7, with a mandatory freshness check against the latest release before any config is written. Universal Hermes knowledge lives in the skills; one owner's specifics come from the owner's own description of the organisation, turned by the agent into an internal profile.
 
 ## Agent
 
@@ -17,7 +17,7 @@ Expert configuration of **Nous Research Hermes Agent** (open source, MIT, [NousR
 | hermes-cron | `hermes cron` jobs — schedules, `--workdir`, timezone, catch-up, reasoning effort, delivery, preflight |
 | hermes-gateways | Multiplexed gateway, Slack/Telegram/Discord/email adapters, voice TTS/STT, building a fallback |
 | hermes-extend | Skills system, memory providers, MCP, plugins, `browser_exec` |
-| hermes-security | Approval model, `approvals.deny`, sandbox/terminal backends, secrets, go gate (audit of the server's existing send mechanism, no send script shipped) |
+| hermes-security | Approval model, `approvals.deny`, sandbox/terminal backends, secrets, go gate (audit of the server's existing send mechanism, no send script shipped), supply chain (minimum safe version, unattended plugin updates, public webhook routes) |
 | hermes-chief-of-staff | Chief → managers → employees, three paths, eight rules, private/pro partition, `profile.yaml` template |
 | hermes-rhythm | Morning brief, evening review, weekly review, monthly dashboard, commitments, decisions channel |
 | hermes-outbound | Nothing-internal-leaves checklist, owner's voice, show-exact-before-go, irreversible go gate |
@@ -28,7 +28,7 @@ Expert configuration of **Nous Research Hermes Agent** (open source, MIT, [NousR
 
 ## Freshness
 
-Hermes ships often and its docs can lag its code. Every skill starts with the same check: `hermes --version`, `hermes update --check`, and the [latest release notes](https://github.com/NousResearch/hermes-agent/releases/latest). Newer than 1.0.2 → read every release note since before applying any guidance (patch tags defer their notes to the next minor release, so read that one).
+Hermes ships often and its docs can lag its code. Every skill starts with the same check: `hermes --version`, `hermes update --check`, and the [latest release notes](https://github.com/NousResearch/hermes-agent/releases/latest). Newer than 1.0.7 → read every release note since before applying any guidance. Patch tags (v1.0.3 to v1.0.7 so far) defer their notes to the next minor release, v1.1.0, which is not published yet: until it is, compare the tagged sources (defaults, CLI parsers, docs at the tag) instead.
 
 ## Installation
 

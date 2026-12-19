@@ -12,7 +12,7 @@ Expert Next.js 16+ with App Router, Server Components, Prisma 7, Better Auth.
 
 | Skill | Description |
 |-------|-------------|
-| `nextjs-16` | App Router, Turbopack, Cache Components (Next.js 16.5; patched minimum 16.4.5, check the security advisories) |
+| `nextjs-16` | App Router, Turbopack, Cache Components (Next.js 16.5; patched minimum 16.5.2, check the security advisories) |
 | `nextjs-stack` | Full stack setup |
 | `nextjs-i18n` | next-intl, one JSON file per language in each module |
 | `nextjs-shadcn` | shadcn/ui integration |

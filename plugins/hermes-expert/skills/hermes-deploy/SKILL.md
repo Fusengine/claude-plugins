@@ -2,7 +2,7 @@
 name: hermes-deploy
 description: Use when the owner hands over a free-form description of how an organisation works (PDF, DOCX, Markdown, text or plain conversation) and a server, and expects a working Hermes Agent chief-of-staff install - derive the internal profile from the document, discover the server read-only over SSH, generate everything in a local staging dir with a diff against the live config, then after one go back up, apply, verify and keep a rollback ready. The owner never runs a command and never writes YAML. Not for the design patterns themselves (hermes-chief-of-staff), version upgrades (hermes-core) or a step-by-step move of an existing workflow with measures (hermes-migration).
 versions:
-  hermes-agent: "1.0.2"
+  hermes-agent: "1.0.7"
 user-invocable: false
 references:
   - references/doc-to-profile.md
@@ -43,9 +43,11 @@ verifies and keeps the rollback ready.
 Before writing or changing any Hermes config, run `hermes --version` and
 `hermes update --check`, then read
 https://github.com/NousResearch/hermes-agent/releases/latest. If the installed
-or latest version is newer than 1.0.2, read every release note since 1.0.2
-("Upgrade notes" first) and adjust. Never apply guidance from this skill to a
-newer version without that check.
+or latest version is newer than 1.0.7, read every release note since 1.0.7
+("Upgrade notes" first) and adjust; patch tags defer their notes to the next
+minor, so until it is published compare the tagged sources (hermes-core
+`release-watch.md`). Never apply guidance from this skill to a newer version
+without that check.
 
 Here both commands run **on the target server over SSH** (Phase A); the
 local machine usually has no `hermes` binary.
@@ -112,7 +114,7 @@ into the plugin's skills. Giving any profile a send credential.
 
 - https://hermes-agent.nousresearch.com/docs/reference/cli-commands (`hermes profile`, `hermes config`, `hermes doctor`, `hermes cron`, `hermes backup`, `hermes import`, `hermes gateway`)
 - https://hermes-agent.nousresearch.com/docs/user-guide/profiles
-- `hermes profile install --help`, `hermes profile update --help` on 0.23.0 (`--force-config` is an `update` flag only; same in the 1.0.2 CLI reference)
+- `hermes profile install --help`, `hermes profile update --help` on 0.23.0 (`--force-config` is an `update` flag only; same in the 1.0.2 and 1.0.7 CLI reference and parser)
 - https://hermes-agent.nousresearch.com/docs/user-guide/configuration
 - https://hermes-agent.nousresearch.com/docs/user-guide/features/cron
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0

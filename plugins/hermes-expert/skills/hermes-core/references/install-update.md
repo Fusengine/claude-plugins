@@ -59,7 +59,13 @@ hermes update --channel main         # one run against main, nothing saved
 hermes update --backup               # full pre-update backup of HERMES_HOME
 hermes update --force                # v1.0.0: stop every gateway at once, interrupting running turns, cron jobs and delegations (Linux, macOS)
 hermes update --no-gateway-restart   # stop nothing; you manage the gateways
+hermes update --yes                  # answer the update prompts yes (1.0.7 `-y`; read `--help` for the exact prompts it covers)
 ```
+
+`hermes update` updates Hermes itself; installed plugins update separately and,
+from the 1.0.x patch line, on their own (`plugins.auto_apply` default `true`,
+checked every `plugins.auto_update_check_hours`, default 24): see hermes-extend
+and the supply-chain point in hermes-security.
 
 Without `--force`, an update that needs a gateway restart waits for in-flight
 work (the gateway keeps answering and restarts once idle) instead of cutting
@@ -117,7 +123,7 @@ continuing.
 
 - https://hermes-agent.nousresearch.com/docs/getting-started/installation
 - https://hermes-agent.nousresearch.com/docs/getting-started/updating
-- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.2/cli-config.yaml.example (`updates:` block)
+- https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.7/cli-config.yaml.example (`updates:` block)
 - https://hermes-agent.nousresearch.com/docs/reference/cli-commands (`hermes setup`)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0 (Hermes stays on: restarts politely; Updates finish or roll back cleanly)
 - https://github.com/NousResearch/hermes-agent/releases/tag/v0.22.0 (stable channels)

@@ -205,7 +205,7 @@ export default async function UserPage({ params }: UserPageProps) {
 
 ## With unstable_cache
 
-> **Security:** with Cache Components enabled, prefer a `'use cache'` function (see the `nextjs-16` skill, `cache-components.md`) over `unstable_cache`. Never wrap a `use cache` function inside `unstable_cache` or call it both ways: before Next.js 16.4.5 this disclosed one tenant's cached data to another (GHSA-mfr8-8qww-v76h, https://nextjs.org/blog/november-2026-security-release). Run 16.4.5 or later, and check the Next.js security advisories (a further release is announced for 2026-12-15 on 16.5.x) for the newest patched version.
+> **Security:** with Cache Components enabled, prefer a `'use cache'` function (see the `nextjs-16` skill, `cache-components.md`) over `unstable_cache`. Never wrap a `use cache` function inside `unstable_cache` or call it both ways: before Next.js 16.4.5 this disclosed one tenant's cached data to another (GHSA-mfr8-8qww-v76h, https://nextjs.org/blog/november-2026-security-release). Run 16.5.2 or later (see the `nextjs-16` skill, `upgrade.md`), and check the Next.js security advisories for anything newer.
 
 ```typescript
 // modules/users/src/queries/getCachedUsers.ts

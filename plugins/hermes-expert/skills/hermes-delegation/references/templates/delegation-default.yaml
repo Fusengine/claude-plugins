@@ -1,4 +1,4 @@
-# Hermes Agent 1.0.2 - delegation block, default backend, one-level manager -> workers.
+# Hermes Agent 1.0.7 - delegation block, default backend, one-level manager -> workers.
 # Paste into the manager profile's config.yaml. Replace <PLACEHOLDERS>.
 # Verify after editing: hermes config get delegation.<key> ; hermes doctor
 
@@ -13,7 +13,7 @@ delegation:
   child_timeout_seconds: 0            # 0 = no cap; e.g. 1800 for unattended runs (inactivity, floor 30)
   subagent_auto_approve: false        # children auto-deny dangerous commands
   auto_resume: false                  # true = the gateway re-runs children stopped by a restart/crash/limit (max 2 attempts, spends tokens unattended)
-  # reasoning_effort: low             # supported at 1.0.2 (code default "" = inherit the parent's level) but not in the
+  # reasoning_effort: low             # supported at 1.0.2 and 1.0.7 (code default "" = inherit the parent's level) but not in the
   #                                   # documented delegation key list; none|minimal|low|medium|high|xhigh|max|ultra;
   #                                   # a model_map option's reasoning_effort wins. Verify: hermes config get delegation.reasoning_effort
   # fallback_providers:               # optional child fallback chain; [] disables child fallback

@@ -25,7 +25,7 @@ tests with `node:test`. No bundler, no `ts-node`.
     "test:watch": "node --test --watch"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "@types/node": "^26.0.0"
   }
 }

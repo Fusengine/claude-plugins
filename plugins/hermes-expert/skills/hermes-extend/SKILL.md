@@ -2,7 +2,7 @@
 name: hermes-extend
 description: Use when extending Hermes Agent - writing or installing Hermes skills (SKILL.md format, ~/.hermes/skills, agent-created skills, skill_manage, curator, skills.write_approval), installing and managing plugins (catalog, plugins.enabled, auto-update, pinned refs), choosing a memory provider plugin, adding MCP servers (mcp_servers, trust, tool filters, spend limits), browser automation with browser_exec, or deciding between a skill and a script. Not for messaging adapters (hermes-gateways), approvals and sandboxing (hermes-security) or core config (hermes-core).
 versions:
-  hermes-agent: "1.0.2"
+  hermes-agent: "1.0.7"
 user-invocable: false
 references:
   - references/skills-system.md
@@ -24,7 +24,7 @@ Give a Hermes Agent profile new abilities the supported way: Hermes skills
 (procedures loaded on demand), plugins from the catalog (tools, hooks, memory
 providers, platform and backend plugins), MCP servers (external tools), and the
 `browser_exec` browser - and know when a deterministic script beats all of
-them. Every key and command below was read in the official 1.0.2 docs.
+them. Every key and command below was read in the official 1.0.7 docs and source.
 </objective>
 
 # Hermes Extend
@@ -34,9 +34,11 @@ them. Every key and command below was read in the official 1.0.2 docs.
 Before writing or changing any Hermes config, run `hermes --version` and
 `hermes update --check`, then read
 https://github.com/NousResearch/hermes-agent/releases/latest. If the installed
-or latest version is newer than 1.0.2, read every release note since 1.0.2
-("Upgrade notes" first) and adjust. Never apply guidance from this skill to a
-newer version without that check.
+or latest version is newer than 1.0.7, read every release note since 1.0.7
+("Upgrade notes" first) and adjust; patch tags defer their notes to the next
+minor, so until it is published compare the tagged sources (hermes-core
+`release-watch.md`). Never apply guidance from this skill to a newer version
+without that check.
 
 ## Decision map
 
@@ -49,7 +51,7 @@ newer version without that check.
 | Skill, script, cron script, plugin or MCP? | [skill-vs-script.md](references/skill-vs-script.md) |
 | Ready-to-fill files | [templates/hermes-skill-template.md](references/templates/hermes-skill-template.md) (copy to `~/.hermes/skills/<category>/<name>/SKILL.md`), [templates/extend-config.yaml](references/templates/extend-config.yaml) |
 
-## What changed recently (v0.22.0 - v1.0.2)
+## What changed recently (v0.22.0 - v1.0.7)
 
 - v1.0.0: the MCP catalog is gone (`hermes mcp install|catalog|picker` only print
   `hermes mcp add`); `/mcp` is the picker; `/reload-mcp` and `/reload-skills` are
@@ -63,7 +65,15 @@ newer version without that check.
   Holographic) moved to catalog plugins in v0.23.0; ByteRover and RetainDB
   followed in v1.0.0, so core ships none.
 - Plugin catalog ~600 -> 1,050+ entries, Verified tier, `hermes plugins update`
-  for all, opt-in `plugins.auto_apply`.
+  for all. `plugins.auto_apply` was opt-in (`false`) up to 1.0.2 and is **on by
+  default in 1.0.7** (`hermes_cli/config_defaults.py:1666`): the gateway checks
+  every `plugins.auto_update_check_hours` (24; `0` disables the check and
+  auto_apply) and applies catalog and tracked-Git plugin updates through the
+  same security scan, unattended; a widened catalog pin or new capabilities are
+  never accepted unattended. Turn it off with `hermes plugins auto-update off`
+  or `plugins.auto_apply: false`. Pinned, manual, drifted and pip-distribution
+  rows are not managed by it. On a profile that acts for an owner, decide this
+  explicitly (hermes-security supply-chain point).
 - MCP: per-tool prices (`tool_costs`) and per-chat `spend_limit` that asks even
   in YOLO; `hermes mcp serve` became the `mcp-serve` plugin.
 - Browser: only `browser_exec` drives the browser; the ten old `browser_*`

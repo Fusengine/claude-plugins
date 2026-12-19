@@ -7,8 +7,8 @@ keywords: enum, namespace, import type, any, legacy, migration, anti-pattern
 # LLM / Legacy TypeScript Pitfalls
 
 Load when reviewing or migrating TypeScript that was written from stale training data —
-these patterns compile on old configs but break under TS 6.0/7.0 defaults, `verbatimModuleSyntax`,
-or Node's native type stripping. Source: TypeScript 6.0 / 7.0 release notes + nodejs.org type stripping.
+these patterns compile on old configs but break under TS 6.0/7.x defaults, `verbatimModuleSyntax`,
+or Node's native type stripping. Source: TypeScript 6.0 / 7.x release notes + nodejs.org type stripping.
 
 ## 1. `enum` → `const` object `as const`
 

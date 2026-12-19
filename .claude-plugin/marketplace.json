@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Professional Claude Code plugins with APEX workflow, SOLID principles, and expert development agents for Next.js, Laravel, Swift, Tailwind CSS, and more",
-    "version": "1.40.21"
+    "version": "1.40.22"
   },
   "core": [
     {
@@ -156,7 +156,7 @@
       "name": "fuse-nextjs",
       "source": "./plugins/nextjs-expert",
       "description": "Expert Next.js 16 + React 19 with App Router, Server Components, Prisma 7, Better Auth, TanStack Form, Zustand, shadcn/ui",
-      "version": "1.1.33",
+      "version": "1.1.34",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"
@@ -283,7 +283,7 @@
       "name": "fuse-tanstack-start",
       "source": "./plugins/tanstack-start-expert",
       "description": "Expert TanStack Start full-stack React framework: server functions, selective SSR, execution model, middleware, server routes, file-based routing with data loaders, authentication, and deployment, with SOLID principles",
-      "version": "1.0.14",
+      "version": "1.0.15",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"
@@ -310,8 +310,8 @@
     {
       "name": "fuse-typescript",
       "source": "./plugins/typescript-expert",
-      "description": "Expert TypeScript 7.0 for pure TS projects — CLI tools, libraries, scripts, and backends on Node 26 LTS (24 in Maintenance LTS) or Bun 1.4, with SOLID principles",
-      "version": "1.0.14",
+      "description": "Expert TypeScript 7.1 for pure TS projects — CLI tools, libraries, scripts, and backends on Node 26 LTS (24 in Maintenance LTS) or Bun 1.4, with SOLID principles",
+      "version": "1.0.15",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"
@@ -425,7 +425,7 @@
       "name": "fuse-hermes",
       "source": "./plugins/hermes-expert",
       "description": "Expert Nous Research Hermes Agent 1.0+ — config.yaml, SOUL.md / .hermes.md, profiles, delegation, cron, gateways, security, plus chief-of-staff operating patterns driven by a universal profile.yaml",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"

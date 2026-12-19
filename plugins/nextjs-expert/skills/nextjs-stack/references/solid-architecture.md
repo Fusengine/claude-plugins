@@ -16,7 +16,7 @@ src/
 │   │   └── db/            # Prisma client
 │   ├── auth/              # Authentication module
 │   └── [feature]/         # Feature modules
-└── proxy.ts               # Route protection
+└── proxy.ts               # Redirects, headers, optimistic checks
 ```
 
 ### Module Pattern

@@ -55,7 +55,17 @@ export async function GET() {
     },
   })
 }
+
+// A streaming GET also exports a bodyless HEAD: without it Next.js derives HEAD from GET and a
+// producer that keeps generating can grow memory unbounded (GHSA-88fg-wmqf-r2vf, fixed in 16.5.2).
+export function HEAD() {
+  return new Response(null, {
+    headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' },
+  })
+}
 ```
+
+Every streaming `GET` Route Handler needs its own `HEAD` that returns no body. Source: https://github.com/vercel/next.js/security/advisories/GHSA-88fg-wmqf-r2vf
 
 ## Client EventSource
 ```typescript
@@ -111,5 +121,10 @@ export async function GET() {
     },
   })
   return new Response(stream, { headers: { 'Content-Type': 'text/plain' } })
+}
+
+// Bodyless HEAD, as for every streaming GET above (GHSA-88fg-wmqf-r2vf)
+export function HEAD() {
+  return new Response(null, { headers: { 'Content-Type': 'text/plain' } })
 }
 ```

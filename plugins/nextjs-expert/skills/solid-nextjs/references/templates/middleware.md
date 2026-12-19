@@ -60,32 +60,28 @@ export function withAuth(handler: RouteHandler): RouteHandler {
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-const protectedRoutes = ['/dashboard', '/settings', '/profile']
-const authRoutes = ['/login', '/signup']
+/** Pathnames reachable without a token; everything else redirects to /login. */
+const PUBLIC_PATHS = new Set(['/', '/login', '/signup'])
 
 export function proxy(request: NextRequest) {
   const token = request.cookies.get('auth-token')?.value
   const { pathname } = request.nextUrl
 
-  // Redirect to login if accessing protected route without token
-  if (protectedRoutes.some((route) => pathname.startsWith(route))) {
-    if (!token) {
-      return NextResponse.redirect(new URL('/login', request.url))
-    }
+  // Optimistic redirect only, not an authorization boundary: verify the session where the data is read
+  // Redirect to login if the path is not public and there is no token
+  if (!token && !PUBLIC_PATHS.has(pathname)) {
+    return NextResponse.redirect(new URL('/login', request.url))
   }
 
-  // Redirect to dashboard if accessing auth routes with token
-  if (authRoutes.some((route) => pathname.startsWith(route))) {
-    if (token) {
-      return NextResponse.redirect(new URL('/dashboard', request.url))
-    }
-  }
-
+  // No redirect away from /login here: an expired or forged token would loop with the page's own
+  // check. Send signed-in users on from the login page, after a verified session.
   return NextResponse.next()
 }
 
+// Skips only the `api/` and `_next/` segments. A path that contains a dot (`/robots.txt`) skips the
+// proxy too, which is one more reason to verify the session on the server.
 export const config = {
-  matcher: ['/dashboard/:path*', '/settings/:path*', '/login', '/signup']
+  matcher: ['/((?!api/|_next/|.*\\..*).*)']
 }
 ```
 

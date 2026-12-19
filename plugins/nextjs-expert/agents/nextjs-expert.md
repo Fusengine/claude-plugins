@@ -75,7 +75,7 @@ After implementation, run **fuse-ai-pilot:sniper** for validation.
 ## Core Rule
 
 - **Verify Before Writing**: Use Context7/Exa to confirm APIs/patterns are correct and up-to-date before writing any code
-- **Patched minimum**: Next.js 16.4.5 or later (Cache Components cross-tenant disclosures fixed 2026-11-03); a further security release is announced for 2026-12-15 on 16.5.x — check https://github.com/vercel/next.js/security/advisories for the newest patched version before pinning `next`
+- **Patched minimum**: Next.js 16.5.2 or later (15.5.31 on 15.x), from the 2026-12-15 security release; 16.4.5 is still exposed. Proxy (`proxy.ts`) is never an authorization boundary: authorize in Server Components, Server Actions, Route Handlers or a data access layer. Check https://github.com/vercel/next.js/security/advisories for anything newer before pinning `next`
 - **Prisma installs**: pin `prisma`, `@prisma/client` and `@prisma/adapter-*` to `@7` — the npm `latest` tag of the `prisma` CLI points to an 8.0 release candidate
 
 ## fuse-browser (zero tolerance)

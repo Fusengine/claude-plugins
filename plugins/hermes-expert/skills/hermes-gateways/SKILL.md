@@ -2,7 +2,7 @@
 name: hermes-gateways
 description: Use when wiring Hermes Agent to the outside world - the single multi-profile gateway (default since v0.22.0), one shared bot routed to profiles (`gateway.profile_routes`), agent-to-agent calls (`a2a` platform), messaging adapters (Slack, Telegram, Discord, Email and the other bundled platform plugins), several mailboxes, home channels and routing notifications to a dedicated channel, `hermes send`, voice replies (TTS/STT providers, `/voice`), written-for-the-ear replies, or a backup voice when a TTS provider fails. Not for approvals and send gating (hermes-security), cron schedules (hermes-cron) or plugin/MCP management (hermes-extend).
 versions:
-  hermes-agent: "1.0.2"
+  hermes-agent: "1.0.7"
 user-invocable: false
 references:
   - references/multiplex-gateway.md
@@ -25,7 +25,7 @@ related-skills:
 Connect one or more Hermes Agent profiles to messaging platforms through the
 single multiplexed gateway, route proactive output (briefs, alerts, decisions)
 to the right channel, and give the agent a voice that keeps working. Every key,
-flag and env var below was read in the official 1.0.2 docs or source; anything
+flag and env var below was read in the official 1.0.7 docs or source; anything
 that is a design pattern rather than a Hermes feature is labelled **Pattern**.
 </objective>
 
@@ -36,13 +36,15 @@ that is a design pattern rather than a Hermes feature is labelled **Pattern**.
 Before writing or changing any Hermes config, run `hermes --version` and
 `hermes update --check`, then read
 https://github.com/NousResearch/hermes-agent/releases/latest. If the installed
-or latest version is newer than 1.0.2, read every release note since 1.0.2
-("Upgrade notes" first) and adjust. Never apply guidance from this skill to a
-newer version without that check.
+or latest version is newer than 1.0.7, read every release note since 1.0.7
+("Upgrade notes" first) and adjust; patch tags defer their notes to the next
+minor, so until it is published compare the tagged sources (hermes-core
+`release-watch.md`). Never apply guidance from this skill to a newer version
+without that check.
 
 ## Native vs pattern
 
-| Need | Status in 1.0.2 | Where |
+| Need | Status in 1.0.7 | Where |
 |------|------------------|-------|
 | One gateway process serving every profile | Native, default (`gateway.multiplex_profiles`) | [multiplex-gateway.md](references/multiplex-gateway.md) |
 | Slack / Telegram / Discord / Email adapters | Native, bundled platform plugins (auto-loaded) | [messaging-adapters.md](references/messaging-adapters.md) |
@@ -73,7 +75,7 @@ newer version without that check.
    profiles parks the duplicate adapter (`duplicate_credential`).
 3. **Secrets in each profile's `.env`, never in `config.yaml`.** Credentials,
    allowlists and outbound egress (cron delivery, `hermes send`; `send_message`
-   is not a model-callable tool at v1.0.2 - tools/toolsets.py) are resolved per profile and never fall back to the
+   is not a model-callable tool at v1.0.2 or v1.0.7 - tools/toolsets.py) are resolved per profile and never fall back to the
    default profile.
 4. **Allowlist every adapter.** The gateway denies unlisted users by default;
    never set `GATEWAY_ALLOW_ALL_USERS=true` on a profile with terminal access.

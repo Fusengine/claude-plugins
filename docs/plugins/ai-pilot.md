@@ -135,4 +135,3 @@ Each entry runs one `@fusengine/harness` command (scope `aipilot`), which routes
 
 - Context7 (documentation)
 - Exa (web search, code context)
-- Sequential Thinking (complex reasoning)

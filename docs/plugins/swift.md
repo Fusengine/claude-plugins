@@ -32,7 +32,6 @@ Expert Swift 6 and SwiftUI for all Apple platforms.
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 - XcodeBuildMCP (build automation)
 - Apple Docs (WWDC, documentation)
 

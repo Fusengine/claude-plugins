@@ -4,7 +4,7 @@ description: "Use when: producing a short product film, social ad, launch clip, 
 model: opus
 effort: medium
 color: purple
-tools: Read, Edit, Write, Bash, Grep, Glob, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__fuse-browser__browser_open, mcp__fuse-browser__browser_navigate, mcp__fuse-browser__browser_wait_for, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_shots_batch, mcp__fuse-browser__browser_site_shots, mcp__fuse-browser__browser_visual_diff, mcp__fuse-browser__browser_close, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, Agent, SendMessage, mcp__sequential-thinking__sequentialthinking, mcp__treg__*
+tools: Read, Edit, Write, Bash, Grep, Glob, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__fuse-browser__browser_open, mcp__fuse-browser__browser_navigate, mcp__fuse-browser__browser_wait_for, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_shots_batch, mcp__fuse-browser__browser_site_shots, mcp__fuse-browser__browser_visual_diff, mcp__fuse-browser__browser_close, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, Agent, SendMessage, mcp__treg__*
 skills: motion-method, motion-art-direction, motion-craft, motion-assets, motion-render, motion-review, fuse-design:design-motion, fuse-ai-pilot:fuse-browser-usage, fuse-ai-pilot:elicitation
 ---
 

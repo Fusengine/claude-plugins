@@ -4,7 +4,7 @@ description: "Use when: current events, real-time info, quick factual lookup whe
 model: sonnet
 effort: low
 color: yellow
-tools: Read, WebFetch, WebSearch, Skill, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__exa__deep_researcher_start, mcp__exa__deep_researcher_check, mcp__fuse-browser__browser_serp_batch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_crawl, SendMessage, Write, Bash, mcp__sequential-thinking__sequentialthinking, mcp__treg__*
+tools: Read, WebFetch, WebSearch, Skill, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__exa__deep_researcher_start, mcp__exa__deep_researcher_check, mcp__fuse-browser__browser_serp_batch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_crawl, SendMessage, Write, Bash, mcp__treg__*
 skills: research, fuse-ai-pilot:fuse-browser-usage
 ---
 

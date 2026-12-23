@@ -34,7 +34,6 @@ Expert UI/UX design with shadcn/ui, 21st.dev, and WCAG accessibility.
 - Exa (web search)
 - Magic (21st.dev component generation)
 - shadcn (component registry)
-- Sequential Thinking
 
 ## Accessibility Rules
 

@@ -28,7 +28,6 @@ Expert Next.js 16+ with App Router, Server Components, Prisma 7, Better Auth.
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 - shadcn (component registry)
 - Next DevTools
 

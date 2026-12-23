@@ -74,7 +74,6 @@ No project file marks a marketing project; the agent is chosen by the request, l
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 - fuse-browser (fast-path fetch, ad libraries and policy pages)
 - Treg (added by the user, never by the plugin)
 - Meta Ads, TikTok Ads, Google Ads (only when asked)

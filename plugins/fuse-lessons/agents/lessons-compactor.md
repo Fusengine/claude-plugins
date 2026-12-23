@@ -4,7 +4,7 @@ description: "Use when: MEMORY/LESSON.md has grown or accumulated near-duplicate
 model: opus
 effort: medium
 color: amber
-tools: Read, Write, Bash, Grep, Glob, SendMessage, mcp__sequential-thinking__sequentialthinking
+tools: Read, Write, Bash, Grep, Glob, SendMessage
 ---
 
 <role>

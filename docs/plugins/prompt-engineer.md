@@ -30,7 +30,6 @@ Expert in AI prompt creation and optimization.
 
 - Context7 (documentation)
 - Exa (web search, deep research)
-- Sequential Thinking
 
 ## Techniques
 

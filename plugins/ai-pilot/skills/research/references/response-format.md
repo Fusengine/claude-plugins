@@ -9,7 +9,6 @@ description: Markdown template for reporting research findings, methodology, and
 ## 🔍 Research: [Topic]
 
 ### Methodology
-- Sequential Thinking: [N thoughts, M revisions]
 - Context7: [Library@version consulted]
 - Exa: [Search types performed]
 

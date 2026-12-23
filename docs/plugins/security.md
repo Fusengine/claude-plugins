@@ -58,7 +58,6 @@ OWASP Top 10:2025, OWASP ASVS 5.0.0, OWASP API Security Top 10 2023, OWASP MASVS
 
 - **Context7** - Documentation lookup
 - **Exa** - CVE search, code context
-- **Sequential Thinking** - Structured analysis
 - **fuse-browser** - Documentation fetch, live header/cookie checks
 
 ## Hooks

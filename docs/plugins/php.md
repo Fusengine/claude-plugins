@@ -25,7 +25,6 @@ SOLID principles are provided by the shared `fuse-laravel:solid-php` skill.
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 
 ## SOLID Rules
 

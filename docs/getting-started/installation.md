@@ -45,7 +45,7 @@ This installs:
 - **Statusline**
 - **PRD coordination** — asks `Enable PRD multi-agent coordination (FUSE_PRD=1)? [y/N]` (default **No**). `y` writes `FUSE_PRD=1` to `~/.claude/.env`: the harness then enforces one writer per file across sub-agents and cross-checks task PRDs on Stop (`harness prd status|validate|compact`). Inert until the project has an `apex/prd.json` router. Re-running setup never turns an existing `FUSE_PRD=1` off.
 - **Sub-agent default model** — asks `Default model for sub-agents without an explicit model (CLAUDE_CODE_SUBAGENT_MODEL)?` with `sonnet` (recommended, same model as the executor plugin agents), `opus`, `haiku` or `unset`. The choice is written to `~/.claude/settings.json` → `env`, which Claude Code reads for its own process. It only applies to agents that declare no `model:` in their frontmatter (e.g. `general-purpose`); an agent's own `model:` always wins, and the built-in Explore/Plan agents keep inheriting the session model. An existing value is shown with a keep/replace prompt; `unset` removes the key.
-- **MCP servers** (interactive selection of 24 servers)
+- **MCP servers** (interactive selection of 23 servers)
 
 ## 4. MCP Server Selection
 
@@ -56,7 +56,6 @@ During setup, you'll see an interactive MCP server selector:
 │  ● Yes / ○ No
 
 ◆  Select MCP servers to install globally:
-│  ◻ sequential-thinking  Dynamic problem-solving with step-by-step reasoning
 │  ◻ memory               Knowledge graph-based persistent memory system
 │  ◻ filesystem           Secure local file operations with configurable access
 │  ◻ context7 [✓]         Up-to-date documentation for any library
@@ -69,7 +68,7 @@ During setup, you'll see an interactive MCP server selector:
 
 Use arrow keys to navigate, space to select, enter to confirm.
 
-See [MCP Servers Reference](../reference/mcp-servers.md) for full list of 24 available servers.
+See [MCP Servers Reference](../reference/mcp-servers.md) for full list of 23 available servers.
 
 ## 5. Restart Claude Code
 

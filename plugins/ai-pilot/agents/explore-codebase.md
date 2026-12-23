@@ -4,7 +4,7 @@ description: "Use when: unknown project structure, mapping dependencies, finding
 model: sonnet
 effort: low
 color: yellow
-tools: Read, Glob, Grep, Bash, SendMessage, Write, mcp__sequential-thinking__sequentialthinking
+tools: Read, Glob, Grep, Bash, SendMessage, Write
 skills: exploration
 ---
 

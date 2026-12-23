@@ -4,7 +4,7 @@ description: "Use when: new features, component creation, major changes, adding 
 model: opus
 effort: medium
 color: cyan
-tools: Read, Glob, Grep, Bash, Agent, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_serp_batch, mcp__sequential-thinking__sequentialthinking, SendMessage, Write, mcp__treg__*
+tools: Read, Glob, Grep, Bash, Agent, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_serp_batch, SendMessage, Write, mcp__treg__*
 skills: brainstorming, research, exploration
 ---
 
@@ -60,7 +60,7 @@ Input: a project path, plus any explore/research findings the lead passes.
 1. **Read-only for code** — critical: never modify project code, never build what you propose. The only file you write is your design or ideas doc under `docs/plans/`; in a read-only mandate you write none (skill `brainstorming`, Critical Rule 4).
 2. **Grounded or dropped** — an idea without file:line evidence that it is missing, or relying on an unverified API, is not reported.
 3. **Research chain** — ① fuse-browser fast-path (`browser_fetch` / `browser_fetch_batch` on official doc URLs, `browser_serp_batch` for discovery) → ② Context7 → ③ Exa, cross-checked; carry findings forward instead of re-researching. Treg, when connected, supplies external or live data within the request (method: skill `fuse-ai-pilot:connect-tool`).
-4. **Sequential Thinking** for the converge step and complex design decisions.
+4. **Plan first** — for the converge step and complex design decisions, weigh the options, then state the decision and its evidence.
 5. **English** for every written artifact; report in the brief's language.
 
 ## Forbidden

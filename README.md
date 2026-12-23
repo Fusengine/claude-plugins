@@ -1,6 +1,6 @@
 # Fusengine Claude Code Plugins
 
-![version](https://img.shields.io/badge/version-v1.40.23-blue?style=flat-square) ![plugins](https://img.shields.io/badge/plugins-30-brightgreen?style=flat-square) ![agents](https://img.shields.io/badge/agents-46-blueviolet?style=flat-square) ![skills](https://img.shields.io/badge/skills-271-orange?style=flat-square) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square) ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-soon-orange?style=flat-square)
+![version](https://img.shields.io/badge/version-v1.40.24-blue?style=flat-square) ![plugins](https://img.shields.io/badge/plugins-30-brightgreen?style=flat-square) ![agents](https://img.shields.io/badge/agents-46-blueviolet?style=flat-square) ![skills](https://img.shields.io/badge/skills-271-orange?style=flat-square) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square) ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-soon-orange?style=flat-square)
 
 > A plugin ecosystem that turns Claude Code into a supervised, multi-agent development environment. Expert agents write code, hooks enforce quality in real-time, skills inject framework-specific knowledge, and **intelligent cartography auto-maps plugins and projects** — so Claude never guesses, never duplicates, and always follows your architecture.
 
@@ -123,7 +123,7 @@ Each plugin provides an **expert agent** that auto-activates when it detects the
 | **Decision Journal** | Owner decisions in `docs/decisions/index.json` (one rule per decision, the owner's words in one text file each), loaded at session start; agents execute them instead of re-debating |
 | **[4-Level Cache](docs/reference/cache-system.md)** | Caches exploration, docs, lessons, tests — 60-75% token savings |
 | **Token-efficient by default** | Caps MCP verbosity (Context7/Exa `numResults≤3`, `tokens≤2000`), disk cache for MCP results + WebFetch with TTL (48h / 24h) and ripgrep lookup, auto-cleanup at SessionStart — typically saves ~150-200 KB per research-heavy session |
-| **24 MCP Servers** | Context7, Exa, Astro docs, Gemini Design, shadcn, fuse-browser, Treg (optional token), and more |
+| **23 MCP Servers** | Context7, Exa, Astro docs, Gemini Design, shadcn, fuse-browser, Treg (optional token), and more |
 | **Smart Commits** | Security scan before commit, auto version bump, CHANGELOG, shields.io badge sync; never commits on a protected branch, never merges with a failed check |
 
 ## Documentation

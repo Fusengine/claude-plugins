@@ -4,7 +4,7 @@ description: "Use when: /map command, finding skills/agents, understanding ecosy
 model: haiku
 effort: low
 color: green
-tools: Read, Write, Glob, Grep, SendMessage, Bash, mcp__sequential-thinking__sequentialthinking
+tools: Read, Write, Glob, Grep, SendMessage, Bash
 ---
 
 <role>

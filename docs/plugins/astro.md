@@ -32,7 +32,6 @@ Expert Astro 7 with Islands Architecture, Content Layer API, Server Actions, Ser
 - Astro Docs (official documentation)
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 - shadcn (component registry)
 - Gemini Design (frontend generation)
 

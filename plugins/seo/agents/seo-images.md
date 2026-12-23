@@ -4,7 +4,7 @@ description: "Use when: auditing alt text, filenames, formats (WebP/AVIF), lazy 
 model: sonnet
 effort: low
 color: yellow
-tools: Read, Bash, Glob, WebFetch, Skill, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, SendMessage, Write, mcp__sequential-thinking__sequentialthinking, mcp__treg__*
+tools: Read, Bash, Glob, WebFetch, Skill, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, SendMessage, Write, mcp__treg__*
 skills: seo-images, fuse-ai-pilot:fuse-browser-usage
 ---
 

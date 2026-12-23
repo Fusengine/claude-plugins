@@ -26,7 +26,6 @@ SOLID principles are provided by the shared `fuse-solid:solid-generic` skill.
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 
 ## SOLID Rules
 

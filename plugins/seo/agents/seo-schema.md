@@ -4,7 +4,7 @@ description: "Use when: detecting, validating, or generating structured data (Ar
 model: sonnet
 effort: medium
 color: purple
-tools: Read, Edit, Write, Bash, Glob, Grep, WebFetch, Skill, mcp__fuse-browser__browser_extract_schema, mcp__fuse-browser__browser_probe_html, SendMessage, mcp__sequential-thinking__sequentialthinking, mcp__treg__*
+tools: Read, Edit, Write, Bash, Glob, Grep, WebFetch, Skill, mcp__fuse-browser__browser_extract_schema, mcp__fuse-browser__browser_probe_html, SendMessage, mcp__treg__*
 skills: seo-schema, fuse-ai-pilot:fuse-browser-usage
 ---
 

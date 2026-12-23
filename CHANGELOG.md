@@ -1,5 +1,14 @@
 # Release Notes
 
+## [1.40.24] - 23-12-2026
+
+- chore(agents): `sequential-thinking` removed from 51 agent and template tool lists, from the research skill, from the common rule (now "Plan before acting") and from the installer's MCP catalog (23 servers); agents plan with the model's built-in thinking, then state the decision and its evidence
+- Existing installs: the server stays configured until you run `claude mcp remove sequential-thinking`
+- Bumped: fuse-ai-pilot 1.2.60, fuse-astro 1.0.22, fuse-cartographer 1.0.21, fuse-changelog 1.0.20, fuse-rules 1.0.36, fuse-commit-pro 1.2.37, fuse-design 2.3.3, fuse-devops 1.0.4, fuse-lessons 1.0.12, fuse-go 1.0.15, fuse-hermes 1.0.6, fuse-laravel 1.2.20, fuse-marketing 1.0.1, fuse-motion 1.0.7, fuse-nextjs 1.1.35, fuse-php 1.0.15, fuse-prompt-engineer 1.1.17, fuse-react 1.0.32, fuse-rust 1.0.15, fuse-science 1.1.1, fuse-security 1.0.27, fuse-seo 1.0.22, fuse-shadcn-ui 1.0.26, fuse-solid 1.0.28, fuse-swift-apple-expert 1.2.3, fuse-tailwindcss 1.1.18, fuse-tanstack-start 1.0.17, fuse-typescript 1.0.16, suite 1.40.24
+- Known limits: this release does not claim to fix the `[reasoning_extraction]` refusals; their link with `sequential-thinking` is unproven
+- Verified: `bun test` in `scripts` 659 pass / 1 skip / 0 fail, type check clean, skills, packages and private data checks 0 defects; three headless Claude Code sessions (`claude -p --agent fuse-ai-pilot:sniper`) with the edited `ai-pilot` plugin loaded from source, on throwaway projects: all three finished with exit 0 and removed the planted duplicate file
+- Not verified: those sessions loaded the `ai-pilot` plugin only, without the common rules, the hooks or any MCP server; the other plugins were not run in a session; Linux was not tried
+
 ## [1.40.23] - 19-12-2026
 
 - fix(astro): the middleware, edge middleware and action examples decide login from a session resolved on the server, so a made-up or expired cookie no longer passes; the error-handling example checks the login before the email lookup, so an anonymous caller cannot tell which emails exist; the like button example uses a valid UUID; if you copied the earlier examples, compare your middleware and actions with the new ones (fuse-astro 1.0.21)

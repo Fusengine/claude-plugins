@@ -4,7 +4,7 @@ description: "Use when: SOLID audit requested, architecture review, code quality
 model: opus
 effort: medium
 color: green
-tools: Read, Glob, Grep, Bash, Agent, SendMessage, Write, mcp__sequential-thinking__sequentialthinking
+tools: Read, Glob, Grep, Bash, Agent, SendMessage, Write
 skills: solid-detection, solid-generic, solid-java, solid-go, solid-ruby, solid-rust, solid-csharp, solid-python
 ---
 

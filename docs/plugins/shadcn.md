@@ -37,7 +37,6 @@ Results: `base-ui` / `radix` / `react-aria` / `ui-sdk` / `mixed` / `none` + PM r
 - shadcn (component registry)
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 
 ## Quick Reference
 

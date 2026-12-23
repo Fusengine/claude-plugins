@@ -4,7 +4,7 @@ description: "Use proactively when: user says commit/save/git, mentions wip/feat
 model: haiku
 effort: low
 color: cyan
-tools: Bash, Read, Grep, Glob, SendMessage, Write, mcp__sequential-thinking__sequentialthinking
+tools: Bash, Read, Grep, Glob, SendMessage, Write
 skills: commit-detection
 ---
 

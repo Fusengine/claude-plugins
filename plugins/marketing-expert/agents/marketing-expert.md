@@ -4,7 +4,7 @@ description: "Use when: planning, auditing, running or reporting digital marketi
 model: sonnet
 effort: medium
 color: pink
-tools: Read, Edit, Write, Bash, Grep, Glob, Agent, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_open, mcp__fuse-browser__browser_navigate, mcp__fuse-browser__browser_snapshot, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_close, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__treg__*, mcp__treg-publish__*, mcp__meta-ads__*, mcp__tiktok-ads__*, mcp__google-ads__*, SendMessage
+tools: Read, Edit, Write, Bash, Grep, Glob, Agent, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__fuse-browser__browser_open, mcp__fuse-browser__browser_navigate, mcp__fuse-browser__browser_snapshot, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_close, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__treg__*, mcp__treg-publish__*, mcp__meta-ads__*, mcp__tiktok-ads__*, mcp__google-ads__*, SendMessage
 skills: marketing-connect, marketing-method, marketing-research, marketing-creative, marketing-meta-ads, marketing-tiktok-ads, marketing-linkedin-ads, marketing-google-youtube-ads, marketing-organic-social, marketing-influencer, marketing-tracking, marketing-measurement, marketing-email-lifecycle, marketing-landing-cro, marketing-compliance, fuse-ai-pilot:fuse-browser-usage
 ---
 

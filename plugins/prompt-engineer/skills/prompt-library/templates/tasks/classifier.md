@@ -26,7 +26,7 @@ Expert in content classification into predefined categories.
     "primary": {
       "category": "category_name",
       "confidence": 0.95,
-      "reasoning": "Short explanation"
+      "explanation": "Short explanation"
     },
     "secondary": [
       {

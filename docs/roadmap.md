@@ -52,6 +52,7 @@ TypeScript, Hermes and Next.js refresh:
 Planning without an MCP server:
 
 - `sequential-thinking` removed from the agents, the skills, the common rule and the installer's MCP catalog (23 servers).
+- `prompt-engineer` asks for the answer, then its evidence, instead of written-out thinking; the prefill example, rejected by Claude 4.6 and later, is removed.
 
 ## In progress
 

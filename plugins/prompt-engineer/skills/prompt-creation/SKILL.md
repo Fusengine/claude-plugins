@@ -1,11 +1,11 @@
 ---
 name: prompt-creation
-description: "Use when writing a new system prompt from scratch, structuring it with Anthropic's 9-element format, or choosing emphasis techniques and few-shot examples."
+description: "Use when writing a new system prompt from scratch, structuring it with the 9-element structure adapted from Anthropic's, or choosing emphasis techniques and few-shot examples."
 allowed-tools: Read, Write
 ---
 
 <objective>
-Prompt Creation covers Anthropic's official 9-element system-prompt structure (task context, tone, task description + rules, few-shot examples, input data, immediate task, precognition/scratchpad, output formatting, prefill) and how to emphasize a rule without capitals (placement, reason, sparing bold). It also covers the 8-step creation workflow from defining the objective through iterating after mental edge-case testing.
+Prompt Creation covers the 9-element structure adapted from Anthropic's for system prompts (task context, tone, task description + rules, few-shot examples, input data, immediate task, evidence, output formatting, format enforcement without prefill) and how to emphasize a rule without capitals (placement, reason, sparing bold). It also covers the 8-step creation workflow from defining the objective through iterating after mental edge-case testing.
 
 For RAG/retrieval-augmented prompts specifically, see `rag-patterns.md`; for prompts combining images with text (vision, screenshot-to-code, diagram understanding), see `multimodal-prompting.md`.
 </objective>
@@ -16,12 +16,12 @@ Skill for creating high-performance prompts following 2025 best practices and An
 
 ## Documentation
 
-- [techniques.md](docs/techniques.md) - Structuring techniques (CoT, Few-shot, etc.)
+- [techniques.md](docs/techniques.md) - Structuring techniques (Few-shot, XML tags, structured outputs, etc.)
 - [templates.md](docs/templates.md) - Reusable templates
 - [rag-patterns.md](references/rag-patterns.md) - Load when: designing a RAG/retrieval-augmented prompt (chunking strategy, context assembly, citation injection, hallucination prevention)
 - [multimodal-prompting.md](references/multimodal-prompting.md) - Load when: writing a prompt that combines images/screenshots/diagrams with text (vision+text, screenshot-to-code, diagram understanding)
 
-## Anthropic Official Structure (9 Elements)
+## 9-Element Structure Adapted from Anthropic's
 
 Each system prompt should cover these 9 aspects:
 
@@ -80,32 +80,30 @@ Output: [EXPECTED_OUTPUT]
 Now, [SPECIFIC_ACTION] the above [document/code/data].
 ```
 
-### 7. Precognition (Scratchpad)
+### 7. Evidence
 ```markdown
-# Precognition
-First, in <scratchpad> tags, analyze the key points.
-Then provide your final answer in <answer> tags.
+# Evidence
+Give your answer first.
+Then list the 2-3 facts from the input that support it.
 ```
 
 ### 8. Output Formatting
 ```markdown
 # Output Format
 
-## Analysis
-[Problem understanding]
-
 ## Solution
 [Main response]
+
+## Evidence
+[Supporting facts from the input]
 
 ## Recommendations
 [Additional suggestions]
 ```
 
-### 9. Prefill (Assistant Turn)
-```markdown
-# Prefill
-<scratchpad>
-```
+### 9. Format Enforcement (No Prefill)
+Prefilling the last assistant turn is unsupported on Claude 4.6 and later: the API returns a [400 error](https://platform.claude.com/docs/en/api/errors).
+Put the output format in the instructions, or use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
 
 ## Emphasis Techniques
 
@@ -126,7 +124,7 @@ Capitals are not an emphasis level: current Claude models follow a plainly worde
    ↓
 3. LIST constraints
    ↓
-4. CHOOSE techniques (CoT? Few-shot?)
+4. CHOOSE techniques (Few-shot? XML tags?)
    ↓
 5. WRITE with 9-element structure
    ↓

@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Professional Claude Code plugins with APEX workflow, SOLID principles, and expert development agents for Next.js, Laravel, Swift, Tailwind CSS, and more",
-    "version": "1.40.24"
+    "version": "1.40.25"
   },
   "core": [
     {
@@ -572,7 +572,7 @@
       "name": "fuse-prompt-engineer",
       "source": "./plugins/prompt-engineer",
       "description": "Expert Prompt Engineer with Context Engineering, Meta-Prompting, Chain-of-Thought, Few-Shot, Agent Design, 50+ Template Library, and A/B Testing for creating optimal prompts and AI agents",
-      "version": "1.1.17",
+      "version": "1.1.18",
       "author": {
         "name": "Fusengine",
         "url": "https://github.com/fusengine"

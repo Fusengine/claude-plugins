@@ -1,5 +1,14 @@
 # Release Notes
 
+## [1.40.25] - 23-12-2026
+
+- fix(prompt-engineer): the agent and the `prompt-creation` skill ask for the answer, then its evidence, instead of `<thinking>` / `<scratchpad>` sections; the prefill example is removed, because prefilling returns a 400 error on Claude 4.6 and later; the 9-element structure is described as adapted from Anthropic's (fuse-prompt-engineer 1.1.18)
+- fix(prompt-engineer): in the classifier template, the output field `reasoning` is now `explanation`; if you copied the template and parse its output, rename the field (fuse-prompt-engineer 1.1.18)
+- Bumped: fuse-prompt-engineer 1.1.18, suite 1.40.25
+- Known limits: this release does not change `sniper`, which does not load these files, and does not claim to fix its refusals; two reference pages, `techniques.md` and `improvement-techniques.md`, still show "think step by step" examples
+- Verified: `bun test` in `scripts` 659 pass / 1 skip / 0 fail, type check clean, skills, packages, private data and decisions checks 0 defects; two headless Claude Code sessions (`claude -p --agent fuse-prompt-engineer:prompt-engineer`) with the plugin loaded from source, one reading the edited `prompt-creation` skill and one the edited classifier template: both finished with exit 0, neither generated prompt contains a thinking, scratchpad, reasoning or prefill instruction, and the generated classifier returns `explanation`
+- Not verified: only two sessions, each pointed at the edited file by its path; the generated prompts were not run on real contracts or tickets; Linux was not tried
+
 ## [1.40.24] - 23-12-2026
 
 - chore(agents): `sequential-thinking` removed from 51 agent and template tool lists, from the research skill, from the common rule (now "Plan before acting") and from the installer's MCP catalog (23 servers); agents plan with the model's built-in thinking, then state the decision and its evidence

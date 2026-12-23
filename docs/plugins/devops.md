@@ -54,7 +54,6 @@ Many of the shipped templates (Compose, Kubernetes manifests, Helm values, Terra
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 - fuse-browser (fast-path fetch)
 
 ## SOLID Rules

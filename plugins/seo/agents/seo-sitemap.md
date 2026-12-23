@@ -4,7 +4,7 @@ description: "Use when: analyzing or generating sitemap.xml, sitemap-news.xml, s
 model: sonnet
 effort: low
 color: gray
-tools: Read, Edit, Write, Bash, WebFetch, Skill, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_fetch, SendMessage, mcp__sequential-thinking__sequentialthinking, mcp__treg__*
+tools: Read, Edit, Write, Bash, WebFetch, Skill, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_fetch, SendMessage, mcp__treg__*
 skills: seo-sitemap, fuse-ai-pilot:fuse-browser-usage
 ---
 

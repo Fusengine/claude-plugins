@@ -1,6 +1,6 @@
 ---
 name: tool-usage
-description: Detailed Context7, Exa, and Sequential Thinking call patterns plus per-tool error handling
+description: Detailed Context7 and Exa call patterns plus per-tool error handling
 ---
 
 # Tool Usage
@@ -69,29 +69,6 @@ mcp__exa__deep_researcher_check({ taskId })
 - `exa-research`: Standard depth (15-45s)
 - `exa-research-pro`: Complex topics (45s-2min)
 
-## Sequential Thinking
-
-```typescript
-mcp__sequential-thinking__sequentialthinking({
-  thought: "Analyzing authentication approaches",
-  thoughtNumber: 1,
-  totalThoughts: 5,
-  nextThoughtNeeded: true,
-  // Optional for revisions:
-  isRevision: false,
-  revisesThought: null,
-  branchId: null,
-  branchFromThought: null,
-  needsMoreThoughts: false
-})
-```
-
-**Best Practices**:
-- Start with realistic `totalThoughts`, adjust dynamically
-- Use `isRevision: true` to reconsider hypotheses
-- Create branches (`branchId`) for alternatives
-- Set `needsMoreThoughts: true` if incomplete
-
 ## Error Handling
 
 **Context7 Failures**:
@@ -103,8 +80,3 @@ mcp__sequential-thinking__sequentialthinking({
 - Reduce `numResults`
 - Simplify query
 - Switch `type: "deep"` → `type: "fast"`
-
-**Sequential Thinking Blocks**:
-- Revise with `isRevision: true`
-- Increase `totalThoughts`
-- Create new branch

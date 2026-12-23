@@ -4,7 +4,7 @@ description: "Use when: building keyword clusters from SERP overlap for pillar/c
 model: sonnet
 effort: medium
 color: pink
-tools: Read, WebFetch, Skill, mcp__exa__web_search_exa, mcp__fuse-browser__browser_open, mcp__fuse-browser__browser_navigate, mcp__fuse-browser__browser_snapshot, mcp__fuse-browser__browser_close, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_serp_batch, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_extract, SendMessage, Write, Bash, mcp__treg__*
+tools: Read, WebFetch, Skill, mcp__exa__web_search_exa, mcp__fuse-browser__browser_open, mcp__fuse-browser__browser_navigate, mcp__fuse-browser__browser_snapshot, mcp__fuse-browser__browser_close, mcp__fuse-browser__browser_serp_batch, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_extract, SendMessage, Write, Bash, mcp__treg__*
 skills: seo-cluster, seo-internal-linking, fuse-ai-pilot:fuse-browser-usage
 ---
 

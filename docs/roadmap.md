@@ -49,6 +49,10 @@ TypeScript, Hermes and Next.js refresh:
 - Motion review-pack script no longer empties a folder it did not create.
 (PRD: refresh-ts-hermes-next)
 
+Planning without an MCP server:
+
+- `sequential-thinking` removed from the agents, the skills, the common rule and the installer's MCP catalog (23 servers).
+
 ## In progress
 
 Separate work:
@@ -57,6 +61,7 @@ Separate work:
 
 ## Next
 
+- After the marketplace sync, rerun sniper several times in fresh sessions to check whether the `[reasoning_extraction]` refusals stop; their link with `sequential-thinking` is unproven.
 - Port `fuse-science` (both agents, `math-physics-expert` and `data-scientist`, and their 15 skills) to Codex, Kimi and Cursor.
 - On hold, in the harness: `/watch` repair and the contradicting hook texts.
 - Release 4:

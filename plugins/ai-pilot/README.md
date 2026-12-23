@@ -35,7 +35,7 @@ The `/apex` skill automatically detects the project type and loads framework-spe
 - **cleaner** - After the commit-cycle merge: residue and merged worktree folders moved to the Trash
 
 ### Research
-- **research-expert** - Technical research (Context7, Exa, Sequential Thinking)
+- **research-expert** - Technical research (Context7, Exa)
 - **websearch** - Fast web search with sources
 
 ### SEO

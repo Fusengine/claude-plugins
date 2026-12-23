@@ -4,7 +4,7 @@ description: "Use when: auditing Google Business Profile, NAP consistency, citat
 model: sonnet
 effort: medium
 color: orange
-tools: Read, WebFetch, Skill, mcp__exa__web_search_exa, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_permissions, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_crawl, SendMessage, Write, Bash, mcp__treg__*
+tools: Read, WebFetch, Skill, mcp__exa__web_search_exa, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_permissions, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_crawl, SendMessage, Write, Bash, mcp__treg__*
 skills: seo-local, fuse-ai-pilot:fuse-browser-usage
 ---
 

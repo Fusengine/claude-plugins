@@ -28,7 +28,6 @@ Build with a patched Go release: 1.27.5 or 1.26.12 and newer (security fixes of 
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 - fuse-browser (fast-path fetch of raw docs, no browser launch)
 
 ## SOLID Rules

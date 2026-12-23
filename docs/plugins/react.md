@@ -25,7 +25,6 @@ Expert React 19 with hooks, TanStack Router, Zustand, Testing Library.
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 - shadcn (component registry)
 - Gemini Design (optional, layout drafts)
 - fuse-browser (docs fast-path, runtime verification)

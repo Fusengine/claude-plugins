@@ -31,7 +31,6 @@ Expert Tailwind CSS v4.1 with CSS-first config and Oxide engine.
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 
 ## Best Practices
 

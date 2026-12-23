@@ -55,7 +55,6 @@ Phase 4: REPORT  → [BREAKING], [DEPRECATED], [NEW], [COMMUNITY]
 
 - **Exa** - Web search, page reads
 - **fuse-browser** - Official docs pages (fast-path fetch)
-- **Sequential Thinking** - Structured analysis
 
 ## Hooks
 

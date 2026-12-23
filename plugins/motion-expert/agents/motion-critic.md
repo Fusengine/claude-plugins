@@ -4,7 +4,7 @@ description: "Use when: a motion-expert draft or master video needs a blind, fra
 model: opus
 effort: medium
 color: red
-tools: Read, Glob, Bash, SendMessage, mcp__sequential-thinking__sequentialthinking
+tools: Read, Glob, Bash, SendMessage
 skills: motion-review, motion-craft
 ---
 

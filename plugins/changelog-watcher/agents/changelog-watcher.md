@@ -4,7 +4,7 @@ description: "Use when: checking for Claude Code updates (/watch command), detec
 model: sonnet
 effort: medium
 color: cyan
-tools: Read, Bash, Grep, Glob, Agent, WebFetch, WebSearch, Skill, mcp__exa__web_search_exa, mcp__exa__web_fetch_exa, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_visual_diff, SendMessage, Write
+tools: Read, Bash, Grep, Glob, Agent, WebFetch, WebSearch, Skill, mcp__exa__web_search_exa, mcp__exa__web_fetch_exa, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_visual_diff, SendMessage, Write
 skills: changelog-scan, breaking-changes, community-pulse, fuse-ai-pilot:fuse-browser-usage
 ---
 

@@ -4,7 +4,7 @@ description: "Use when: optimizing page content for search, keyword research, me
 model: sonnet
 effort: medium
 color: green
-tools: Read, Edit, Write, Glob, Grep, WebFetch, WebSearch, Skill, mcp__exa__web_search_exa, mcp__exa__crawling_exa, mcp__exa__deep_researcher_start, mcp__exa__deep_researcher_check, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_open, mcp__fuse-browser__browser_navigate, mcp__fuse-browser__browser_snapshot, mcp__fuse-browser__browser_close, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_serp_batch, mcp__fuse-browser__browser_metrics, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, SendMessage, Bash, mcp__treg__*
+tools: Read, Edit, Write, Glob, Grep, WebFetch, WebSearch, Skill, mcp__exa__web_search_exa, mcp__exa__crawling_exa, mcp__exa__deep_researcher_start, mcp__exa__deep_researcher_check, mcp__fuse-browser__browser_open, mcp__fuse-browser__browser_navigate, mcp__fuse-browser__browser_snapshot, mcp__fuse-browser__browser_close, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_serp_batch, mcp__fuse-browser__browser_metrics, mcp__fuse-browser__browser_screenshot, mcp__fuse-browser__browser_extract, SendMessage, Bash, mcp__treg__*
 skills: seo, fuse-ai-pilot:fuse-browser-usage
 ---
 

@@ -1,6 +1,6 @@
 # MCP Servers
 
-24 Model Context Protocol servers available for global installation. This page mirrors the installer catalog, `scripts/mcp/mcp.json`.
+23 Model Context Protocol servers available for global installation. This page mirrors the installer catalog, `scripts/mcp/mcp.json`.
 
 ## Installation
 
@@ -8,7 +8,6 @@ During setup, select MCP servers to install globally:
 
 ```
 ◆  Select MCP servers to install globally:
-│  ◻ sequential-thinking  Dynamic problem-solving with step-by-step reasoning
 │  ◻ memory               Knowledge graph-based persistent memory system
 │  ◻ context7 [✓]         Up-to-date documentation lookup to reduce AI hallucinations
 │  ◻ exa [⚠ key missing]  AI-powered web search, code context and deep research
@@ -22,7 +21,6 @@ Preselected: the servers marked `default: true` in the catalog, plus any other s
 
 | Server | Description | Preselected |
 |--------|-------------|-------------|
-| sequential-thinking | Dynamic problem-solving with step-by-step reasoning | yes |
 | memory | Knowledge graph-based persistent memory system | yes |
 | filesystem | Secure local file operations with configurable access | no |
 | fuse-browser | Stealth browser automation: snapshots, multi-step plans, themed (light/dark) screenshots | yes |
@@ -97,7 +95,7 @@ export TREG_TOKEN="<your-token>"
 Install a specific MCP server manually:
 
 ```bash
-claude mcp add-json --scope=user sequential-thinking '{"command":"npx","args":["-y","@modelcontextprotocol/server-sequential-thinking"],"type":"stdio"}'
+claude mcp add-json --scope=user memory '{"command":"npx","args":["-y","@modelcontextprotocol/server-memory"],"type":"stdio"}'
 ```
 
 List installed MCP servers:
@@ -109,5 +107,7 @@ claude mcp list
 Remove an MCP server:
 
 ```bash
-claude mcp remove sequential-thinking
+claude mcp remove memory
 ```
+
+Existing installs: `sequential-thinking` left the catalog; remove it with `claude mcp remove sequential-thinking`.

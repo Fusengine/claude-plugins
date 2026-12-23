@@ -4,7 +4,7 @@ description: "Use when: the lead needs a commit — a WIP commit on the working 
 model: opus
 effort: medium
 color: green
-tools: Bash, Read, Edit, Write, Grep, Glob, Skill, SendMessage, mcp__sequential-thinking__sequentialthinking
+tools: Bash, Read, Edit, Write, Grep, Glob, Skill, SendMessage
 skills: fuse-commit-pro:post-commit, fuse-commit-pro:git-flow, fuse-commit-pro:commit-detection
 ---
 

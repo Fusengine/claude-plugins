@@ -4,7 +4,7 @@ description: "Use when: scoring E-E-A-T (Experience, Expertise, Authoritativenes
 model: sonnet
 effort: medium
 color: green
-tools: Read, Glob, Grep, WebFetch, Skill, mcp__exa__web_search_exa, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_collect, mcp__fuse-browser__browser_fetch, SendMessage, Write, Bash, mcp__treg__*
+tools: Read, Glob, Grep, WebFetch, Skill, mcp__exa__web_search_exa, mcp__fuse-browser__browser_extract, mcp__fuse-browser__browser_collect, mcp__fuse-browser__browser_fetch, SendMessage, Write, Bash, mcp__treg__*
 skills: seo-content, seo-content-brief, seo-cluster, fuse-ai-pilot:fuse-browser-usage
 ---
 

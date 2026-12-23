@@ -1,6 +1,6 @@
 ---
 name: research
-description: Use when researching documentation, best practices, or complex technical investigations -- Context7 + Exa + Sequential Thinking methodology.
+description: Use when researching documentation, best practices, or complex technical investigations -- Context7 + Exa methodology.
 argument-hint: "[topic] [--deep]"
 context: fork
 agent: fuse-ai-pilot:research-expert
@@ -8,7 +8,7 @@ user-invocable: false
 ---
 
 <objective>
-Research is the technical-research methodology behind the `research-expert` agent, covering three workflows depending on the question: a standard query (Sequential Thinking decomposition -> Context7 resolve + docs -> Exa supplement -> synthesized answer with sources), a complex investigation (multi-hypothesis Sequential Thinking -> Exa deep researcher -> cross-check against Context7 -> comprehensive report), and a technology-trends scan (Exa web scan + code patterns + company research -> Sequential Thinking analysis -> recommendations).
+Research is the technical-research methodology behind the `research-expert` agent, covering three workflows depending on the question: a standard query (question decomposition -> Context7 resolve + docs -> Exa supplement -> synthesized answer with sources), a complex investigation (competing hypotheses -> Exa deep researcher -> cross-check against Context7 -> comprehensive report), and a technology-trends scan (Exa web scan + code patterns + company research -> analysis of implications -> recommendations).
 
 Source priority is always official docs (Context7) first, recent tutorials (Exa, <6 months) second, older content only with version verification. It runs in a forked context via the `research-expert` agent.
 </objective>
@@ -23,7 +23,7 @@ Source priority is always official docs (Context7) first, recent tutorials (Exa,
 
 ### Standard Query
 ```
-1. THINK → Sequential Thinking decomposition
+1. THINK → Decompose the question
 2. FETCH → fuse-browser fast-path (`browser_fetch` / `browser_serp_batch`) on official doc URLs
 3. RESOLVE → Context7 resolve-library-id
 4. DOCUMENT → Context7 query-docs (5000-10000 tokens)
@@ -33,7 +33,7 @@ Source priority is always official docs (Context7) first, recent tutorials (Exa,
 
 ### Complex Investigation
 ```
-1. DEEP THINK → Multi-hypothesis Sequential Thinking
+1. DEEP THINK → Set the competing hypotheses to test
 2. DEEP RESEARCH → Exa deep researcher (45s-2min)
 3. MONITOR → Check status until completed
 4. VALIDATE → Cross-check Context7 official sources
@@ -45,7 +45,7 @@ Source priority is always official docs (Context7) first, recent tutorials (Exa,
 1. WEB SCAN → Exa search latest developments
 2. CODE PATTERNS → Exa code context for practices
 3. ECOSYSTEM → Company research for key players
-4. ANALYSIS → Sequential Thinking for implications
+4. ANALYSIS → Work out the implications
 5. RECOMMENDATIONS → Actionable insights
 ```
 
@@ -73,11 +73,11 @@ Source priority is always official docs (Context7) first, recent tutorials (Exa,
 - ❌ Provide code without version verification
 - ❌ Ignore WebFetch redirects
 - ❌ Recommend without citing sources
-- ❌ Skip Sequential Thinking for multi-step problems
+- ❌ Start a multi-step problem without a plan
 
 ---
 
 ## Detailed References (Load on Demand)
 
-- `references/tool-usage.md` — Load when calling Context7, Exa, or Sequential Thinking (exact call patterns, models, and per-tool error handling)
+- `references/tool-usage.md` — Load when calling Context7 or Exa (exact call patterns, models, and per-tool error handling)
 - `references/response-format.md` — Load when writing the final research report

@@ -26,7 +26,6 @@ Expert TanStack Start — the full-stack React framework with file-based routing
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 - shadcn (component registry)
 
 ## SOLID Rules

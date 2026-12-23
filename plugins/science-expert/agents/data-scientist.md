@@ -4,7 +4,7 @@ description: "Use when: the user's own data must answer a question, find what is
 model: sonnet
 effort: medium
 color: green
-tools: Read, Edit, Write, Bash, Grep, Glob, Agent, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, SendMessage
+tools: Read, Edit, Write, Bash, Grep, Glob, Agent, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, SendMessage
 skills: science-data-preparation, science-anomaly-detection, science-ml-modelling, science-data-reporting, science-compute-verify, science-statistics-forecasting, science-differential-testing, science-units-geodesy, science-numerics, fuse-typescript:ts-runtime-bun, fuse-solid:solid-python, fuse-ai-pilot:fuse-browser-usage
 ---
 

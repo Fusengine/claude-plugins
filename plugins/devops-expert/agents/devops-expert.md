@@ -4,7 +4,7 @@ description: "Use when: building, operating or troubleshooting self-hosted infra
 model: sonnet
 effort: medium
 color: yellow
-tools: Read, Edit, Write, Bash, Grep, Glob, Agent, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, SendMessage
+tools: Read, Edit, Write, Bash, Grep, Glob, Agent, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, SendMessage
 skills: devops-docker, devops-kubernetes, devops-k8s-cluster, devops-gitops-packaging, devops-linux, devops-networking, devops-opnsense, devops-proxmox, devops-virtualization, devops-openstack, devops-iac, devops-ansible, devops-cicd, devops-observability, devops-storage-backup, devops-sre-ops, devops-secrets, devops-databases, fuse-ai-pilot:fuse-browser-usage
 ---
 

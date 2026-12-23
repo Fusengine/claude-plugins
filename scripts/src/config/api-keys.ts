@@ -5,7 +5,7 @@ import type { EnvKey } from "../interfaces/env";
 
 export const API_KEYS: EnvKey[] = [
 	// No API key required (free):
-	// sequential-thinking, memory, filesystem, playwright, postgres, shadcn,
+	// memory, filesystem, playwright, postgres, shadcn,
 	// next-devtools, XcodeBuildMCP, apple-docs
 
 	// API key required

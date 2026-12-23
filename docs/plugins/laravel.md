@@ -32,7 +32,6 @@ Pin the patched minimums, not `^13.0`: `laravel/framework ^13.46` (Laravel 12: `
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 
 ## SOLID Rules
 

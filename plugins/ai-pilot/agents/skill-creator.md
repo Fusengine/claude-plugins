@@ -4,7 +4,7 @@ description: "Use when: creating a new skill, restructuring one that lacks the S
 model: opus
 effort: medium
 color: purple
-tools: Read, Write, Edit, Glob, Grep, Bash, Skill, SendMessage, mcp__sequential-thinking__sequentialthinking, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_serp_batch
+tools: Read, Write, Edit, Glob, Grep, Bash, Skill, SendMessage, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, mcp__fuse-browser__browser_crawl, mcp__fuse-browser__browser_serp_batch
 skills: skill-creator
 ---
 

@@ -4,7 +4,7 @@ description: "Use when: a result must be computed and proven rather than recalle
 model: sonnet
 effort: medium
 color: cyan
-tools: Read, Edit, Write, Bash, Grep, Glob, Agent, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__sequential-thinking__sequentialthinking, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, SendMessage
+tools: Read, Edit, Write, Bash, Grep, Glob, Agent, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__exa__web_search_exa, mcp__exa__get_code_context_exa, mcp__fuse-browser__browser_fetch, mcp__fuse-browser__browser_fetch_batch, SendMessage
 skills: science-compute-verify, science-algorithm-design, science-numerics, science-units-geodesy, science-physics-simulation, science-optimization-solvers, science-differential-testing, science-security-math, science-accounting, science-statistics-forecasting, science-signals-sensors, fuse-typescript:ts-runtime-bun, fuse-solid:solid-python, fuse-ai-pilot:fuse-browser-usage
 ---
 

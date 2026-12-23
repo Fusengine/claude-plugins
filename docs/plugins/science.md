@@ -69,7 +69,6 @@ No project file marks a science project; the agent is chosen by the request, lik
 
 - Context7 (documentation)
 - Exa (web search)
-- Sequential Thinking
 - fuse-browser (fast-path fetch of official standards and test vectors)
 
 ## SOLID Rules
